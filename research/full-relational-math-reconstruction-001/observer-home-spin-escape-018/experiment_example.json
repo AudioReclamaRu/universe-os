@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "target": "constructed finite observation",
+  "outcomes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "budget": 2,
+  "conditional_independence": "DECLARED_GIVEN_HYPOTHESIS",
+  "prior": [
+    0.5,
+    0.5
+  ],
+  "actions": [
+    {
+      "id": "weak",
+      "cost": 1
+    },
+    {
+      "id": "strong",
+      "cost": 1
+    },
+    {
+      "id": "same",
+      "cost": 1
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "predictions": {
+        "weak": [
+          0.495,
+          0.495,
+          0.01
+        ],
+        "strong": [
+          0.89,
+          0.1,
+          0.01
+        ],
+        "same": [
+          0.5,
+          0.49,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "h2",
+      "predictions": {
+        "weak": [
+          0.485,
+          0.505,
+          0.01
+        ],
+        "strong": [
+          0.1,
+          0.89,
+          0.01
+        ],
+        "same": [
+          0.5,
+          0.49,
+          0.01
+        ]
+      }
+    }
+  ]
+}
