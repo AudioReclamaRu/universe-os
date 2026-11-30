@@ -1,0 +1,4980 @@
+{
+  "status": "FINITE_ARCHIVE_IDENTIFIABILITY_AUDIT_ONLY",
+  "rows_replayed": 315,
+  "replay_checks": "first archived events, full count, end and maximum pre-state 1e-10",
+  "tests": {
+    "assertions": 16,
+    "controls": {
+      "parity_8_gaps": {
+        "n": 256,
+        "budget_ceiling": 128,
+        "joint_ceiling": 256,
+        "reason": "two expressions depend on at most six gap indices; adding last leaves at least one of eight independent bits unobserved"
+      },
+      "identical_raw": {
+        "n": 2,
+        "ceiling": 1,
+        "extra_exact_ceiling": 2,
+        "at_error_half_unresolved": 1
+      },
+      "discarded_start": {
+        "same_joint": true,
+        "different_raw": true
+      }
+    }
+  },
+  "summary": {
+    "operator_instances": 29343,
+    "raw_errors": 22,
+    "raw_conflict_pairs": 46,
+    "budget_errors": 85,
+    "joint_errors": 78,
+    "configuration_errors": 0,
+    "channels": [
+      {
+        "error": 0,
+        "best_all_three_resolved": 46,
+        "unresolved": 0
+      },
+      {
+        "error": 0.0001,
+        "best_all_three_resolved": 46,
+        "unresolved": 0
+      },
+      {
+        "error": 0.001,
+        "best_all_three_resolved": 44,
+        "unresolved": 2
+      },
+      {
+        "error": 0.01,
+        "best_all_three_resolved": 27,
+        "unresolved": 19
+      }
+    ]
+  },
+  "horizons": [
+    {
+      "k": 3,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 98,
+          "errors": 140,
+          "correct_ceiling": 175,
+          "conflicting_pairs": 1006,
+          "ambiguous_classes": 52
+        },
+        "joint": {
+          "n": 315,
+          "classes": 212,
+          "errors": 39,
+          "correct_ceiling": 276,
+          "conflicting_pairs": 271,
+          "ambiguous_classes": 24
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 226,
+          "errors": 34,
+          "correct_ceiling": 281,
+          "conflicting_pairs": 167,
+          "ambiguous_classes": 25
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 273,
+          "errors": 14,
+          "correct_ceiling": 301,
+          "conflicting_pairs": 34,
+          "ambiguous_classes": 10
+        },
+        "raw": {
+          "n": 315,
+          "classes": 274,
+          "errors": 14,
+          "correct_ceiling": 301,
+          "conflicting_pairs": 34,
+          "ambiguous_classes": 10
+        }
+      },
+      "budget": {
+        "primitives": 4,
+        "checked": 11,
+        "best": {
+          "errors": 39,
+          "conflicting_pairs": 271,
+          "classes": 212,
+          "exprs": [
+            {
+              "op": "lag",
+              "i": 0
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 140,
+              "conflicting_pairs": 1006,
+              "classes": 98,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 4,
+            "best": {
+              "errors": 39,
+              "conflicting_pairs": 271,
+              "classes": 212,
+              "exprs": [
+                {
+                  "op": "lag",
+                  "i": 0
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 6,
+            "best": {
+              "errors": 39,
+              "conflicting_pairs": 271,
+              "classes": 212,
+              "exprs": [
+                {
+                  "op": "lag",
+                  "i": 0
+                },
+                {
+                  "op": "sub",
+                  "i": 0,
+                  "j": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "REPRESENTATION_DISCARDS_INFORMATION",
+        "RAW_HISTORY_INSUFFICIENT_FOR_DETERMINISTIC_TARGET"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 34,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 26
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 33
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 34
+            }
+          ],
+          "minimal_complete": [
+            "pre"
+          ],
+          "best_resolved": 34,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 34,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 26
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 33
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 34
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 34
+            }
+          ],
+          "minimal_complete": [
+            "pre"
+          ],
+          "best_resolved": 34,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 34,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 32
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 32
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 32
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 33
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 33
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 33
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 33,
+          "unresolved_all": [
+            [
+              118,
+              139
+            ]
+          ]
+        },
+        {
+          "error": 0.01,
+          "total": 34,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 25
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 12
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 25
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 12
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 25
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 25
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 25,
+          "unresolved_all": [
+            [
+              9,
+              30
+            ],
+            [
+              10,
+              51
+            ],
+            [
+              13,
+              34
+            ],
+            [
+              20,
+              41
+            ],
+            [
+              115,
+              135
+            ],
+            [
+              118,
+              139
+            ],
+            [
+              142,
+              143
+            ],
+            [
+              282,
+              283
+            ],
+            [
+              310,
+              311
+            ]
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "a": 9,
+          "b": 30,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            162,
+            243
+          ],
+          "target_a_ticks": 81,
+          "target_b_ticks": 80,
+          "measurement_a": {
+            "t": 243,
+            "pre": 1.003914121250862,
+            "post": 0,
+            "delta": 0.012394001496924207
+          },
+          "measurement_b": {
+            "t": 243,
+            "pre": 1.0091714573005095,
+            "post": 0,
+            "delta": 0.010901815348036996
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0
+          ]
+        },
+        {
+          "a": 10,
+          "b": 51,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            161,
+            241
+          ],
+          "target_a_ticks": 80,
+          "target_b_ticks": 79,
+          "measurement_a": {
+            "t": 241,
+            "pre": 1.004122358197426,
+            "post": 0.01260227083755108,
+            "delta": 0.012394001496924207
+          },
+          "measurement_b": {
+            "t": 241,
+            "pre": 1.0059949627303757,
+            "post": 0,
+            "delta": 0.009116146582943681
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.0125505330447719
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0
+          ]
+        },
+        {
+          "a": 13,
+          "b": 34,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            89,
+            97
+          ],
+          "target_a_ticks": 8,
+          "target_b_ticks": 7,
+          "measurement_a": {
+            "t": 97,
+            "pre": 1.0015592609664465,
+            "post": 0.9014033348698018,
+            "delta": 0.012394001496924207
+          },
+          "measurement_b": {
+            "t": 97,
+            "pre": 1.0109986651293885,
+            "post": 0.9098987986164496,
+            "delta": 0.01381401488100465
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.9
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.9
+          ]
+        },
+        {
+          "a": 20,
+          "b": 41,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            60,
+            65
+          ],
+          "target_a_ticks": 6,
+          "target_b_ticks": 5,
+          "measurement_a": {
+            "t": 97.5,
+            "pre": 1.0065168615652167,
+            "post": 0.9058651754086949,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 97.5,
+            "pre": 1.016991402643755,
+            "post": 0.9152922623793796,
+            "delta": 0.02078591799646181
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.9
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.9
+          ]
+        },
+        {
+          "a": 21,
+          "b": 22,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009693064951928,
+            "post": 0.9809499203652888,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.020932324706289,
+            "post": 1.010723001459226,
+            "delta": 0.01859100224538631
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0,
+            0.99
+          ]
+        },
+        {
+          "a": 21,
+          "b": 43,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009693064951928,
+            "post": 0.9809499203652888,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0208984299803319,
+            "post": 1.0106894456805287,
+            "delta": 0.018342137829826036
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.99
+          ]
+        },
+        {
+          "a": 21,
+          "b": 64,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009693064951928,
+            "post": 0.9809499203652888,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.020864535254376,
+            "post": 1.0106558899018323,
+            "delta": 0.018093273414265768
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0.99
+          ]
+        },
+        {
+          "a": 21,
+          "b": 85,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009693064951928,
+            "post": 0.9809499203652888,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207967458024643,
+            "post": 1.0105887783444396,
+            "delta": 0.01759554458314522
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.99
+          ]
+        },
+        {
+          "a": 21,
+          "b": 106,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009693064951928,
+            "post": 0.9809499203652888,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207289563505528,
+            "post": 1.0105216667870471,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.99
+          ]
+        },
+        {
+          "a": 22,
+          "b": 42,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.020932324706289,
+            "post": 1.010723001459226,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0009256076021797,
+            "post": 0.9809070954501362,
+            "delta": 0.018342137829826036
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ]
+        },
+        {
+          "a": 22,
+          "b": 63,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.020932324706289,
+            "post": 1.010723001459226,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0008819087091676,
+            "post": 0.9808642705349842,
+            "delta": 0.018093273414265768
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ]
+        },
+        {
+          "a": 22,
+          "b": 84,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.020932324706289,
+            "post": 1.010723001459226,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0007945109231435,
+            "post": 0.9807786207046807,
+            "delta": 0.01759554458314522
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ]
+        },
+        {
+          "a": 22,
+          "b": 105,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.020932324706289,
+            "post": 1.010723001459226,
+            "delta": 0.01859100224538631
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.00070711313712,
+            "post": 0.9806929708743775,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.98
+          ]
+        },
+        {
+          "a": 42,
+          "b": 43,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009256076021797,
+            "post": 0.9809070954501362,
+            "delta": 0.018342137829826036
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0208984299803319,
+            "post": 1.0106894456805287,
+            "delta": 0.018342137829826036
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.99
+          ]
+        },
+        {
+          "a": 42,
+          "b": 64,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009256076021797,
+            "post": 0.9809070954501362,
+            "delta": 0.018342137829826036
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.020864535254376,
+            "post": 1.0106558899018323,
+            "delta": 0.018093273414265768
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0.99
+          ]
+        },
+        {
+          "a": 42,
+          "b": 85,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009256076021797,
+            "post": 0.9809070954501362,
+            "delta": 0.018342137829826036
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207967458024643,
+            "post": 1.0105887783444396,
+            "delta": 0.01759554458314522
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.99
+          ]
+        },
+        {
+          "a": 42,
+          "b": 106,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0009256076021797,
+            "post": 0.9809070954501362,
+            "delta": 0.018342137829826036
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207289563505528,
+            "post": 1.0105216667870471,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.99
+          ]
+        },
+        {
+          "a": 43,
+          "b": 63,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0208984299803319,
+            "post": 1.0106894456805287,
+            "delta": 0.018342137829826036
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0008819087091676,
+            "post": 0.9808642705349842,
+            "delta": 0.018093273414265768
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ]
+        },
+        {
+          "a": 43,
+          "b": 84,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0208984299803319,
+            "post": 1.0106894456805287,
+            "delta": 0.018342137829826036
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0007945109231435,
+            "post": 0.9807786207046807,
+            "delta": 0.01759554458314522
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ]
+        },
+        {
+          "a": 43,
+          "b": 105,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0208984299803319,
+            "post": 1.0106894456805287,
+            "delta": 0.018342137829826036
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.00070711313712,
+            "post": 0.9806929708743775,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.98
+          ]
+        },
+        {
+          "a": 63,
+          "b": 64,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0008819087091676,
+            "post": 0.9808642705349842,
+            "delta": 0.018093273414265768
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.020864535254376,
+            "post": 1.0106558899018323,
+            "delta": 0.018093273414265768
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0.99
+          ]
+        },
+        {
+          "a": 63,
+          "b": 85,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0008819087091676,
+            "post": 0.9808642705349842,
+            "delta": 0.018093273414265768
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207967458024643,
+            "post": 1.0105887783444396,
+            "delta": 0.01759554458314522
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.99
+          ]
+        },
+        {
+          "a": 63,
+          "b": 106,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0008819087091676,
+            "post": 0.9808642705349842,
+            "delta": 0.018093273414265768
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207289563505528,
+            "post": 1.0105216667870471,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.99
+          ]
+        },
+        {
+          "a": 64,
+          "b": 84,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.020864535254376,
+            "post": 1.0106558899018323,
+            "delta": 0.018093273414265768
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0007945109231435,
+            "post": 0.9807786207046807,
+            "delta": 0.01759554458314522
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.3,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ]
+        },
+        {
+          "a": 64,
+          "b": 105,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.020864535254376,
+            "post": 1.0106558899018323,
+            "delta": 0.018093273414265768
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.00070711313712,
+            "post": 0.9806929708743775,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.3,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.98
+          ]
+        },
+        {
+          "a": 84,
+          "b": 85,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0007945109231435,
+            "post": 0.9807786207046807,
+            "delta": 0.01759554458314522
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207967458024643,
+            "post": 1.0105887783444396,
+            "delta": 0.01759554458314522
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.99
+          ]
+        },
+        {
+          "a": 84,
+          "b": 106,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0007945109231435,
+            "post": 0.9807786207046807,
+            "delta": 0.01759554458314522
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207289563505528,
+            "post": 1.0105216667870471,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.99
+          ]
+        },
+        {
+          "a": 85,
+          "b": 105,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 1,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.0207967458024643,
+            "post": 1.0105887783444396,
+            "delta": 0.01759554458314522
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.00070711313712,
+            "post": 0.9806929708743775,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.6,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.98
+          ]
+        },
+        {
+          "a": 105,
+          "b": 106,
+          "dt": 1.5,
+          "prefix_ticks": [
+            54,
+            55,
+            56
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 84,
+            "pre": 1.00070711313712,
+            "post": 0.9806929708743775,
+            "delta": 0.017097815752024677
+          },
+          "measurement_b": {
+            "t": 84,
+            "pre": 1.0207289563505528,
+            "post": 1.0105216667870471,
+            "delta": 0.017097815752024677
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.9,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.9,
+            0.99
+          ]
+        },
+        {
+          "a": 115,
+          "b": 135,
+          "dt": 1,
+          "prefix_ticks": [
+            75,
+            149,
+            223
+          ],
+          "target_a_ticks": 74,
+          "target_b_ticks": 75,
+          "measurement_a": {
+            "t": 223,
+            "pre": 1.002869344155065,
+            "post": 0.013589915956774692,
+            "delta": 0.013368641463250303
+          },
+          "measurement_b": {
+            "t": 223,
+            "pre": 1.009529782841721,
+            "post": 0,
+            "delta": 0.012023668410704137
+          },
+          "config_a": [
+            1.0136432647705078,
+            0,
+            0.013551033378355417
+          ],
+          "config_b": [
+            1.0136432647705078,
+            0.15,
+            0
+          ]
+        },
+        {
+          "a": 118,
+          "b": 139,
+          "dt": 1,
+          "prefix_ticks": [
+            75,
+            83,
+            90
+          ],
+          "target_a_ticks": 8,
+          "target_b_ticks": 7,
+          "measurement_a": {
+            "t": 90,
+            "pre": 1.0019796776706096,
+            "post": 0.9017817099035486,
+            "delta": 0.013368641463250303
+          },
+          "measurement_b": {
+            "t": 90,
+            "pre": 1.0033835114880325,
+            "post": 0.9030451603392292,
+            "delta": 0.014062005197756501
+          },
+          "config_a": [
+            1.0136432647705078,
+            0,
+            0.9
+          ],
+          "config_b": [
+            1.0136432647705078,
+            0.15,
+            0.9
+          ]
+        },
+        {
+          "a": 142,
+          "b": 143,
+          "dt": 1.5,
+          "prefix_ticks": [
+            50,
+            99,
+            148
+          ],
+          "target_a_ticks": 50,
+          "target_b_ticks": 49,
+          "measurement_a": {
+            "t": 222,
+            "pre": 1.0033690719562303,
+            "post": 0,
+            "delta": 0.018205344309710145
+          },
+          "measurement_b": {
+            "t": 222,
+            "pre": 1.017148576089458,
+            "post": 0.013783414305334932,
+            "delta": 0.018205344309710145
+          },
+          "config_a": [
+            1.0136432647705078,
+            0.15,
+            0
+          ],
+          "config_b": [
+            1.0136432647705078,
+            0.15,
+            0.013551033378355417
+          ]
+        },
+        {
+          "a": 282,
+          "b": 283,
+          "dt": 1,
+          "prefix_ticks": [
+            60,
+            124,
+            198
+          ],
+          "target_a_ticks": 76,
+          "target_b_ticks": 75,
+          "measurement_a": {
+            "t": 198,
+            "pre": 1.0038435650645867,
+            "post": 0,
+            "delta": 0.022040358674167974
+          },
+          "measurement_b": {
+            "t": 198,
+            "pre": 1.0186361037079696,
+            "post": 0.014821698966691619,
+            "delta": 0.022040358674167974
+          },
+          "config_a": [
+            1.0146569080352783,
+            0.6,
+            0
+          ],
+          "config_b": [
+            1.0146569080352783,
+            0.6,
+            0.014550533711438935
+          ]
+        },
+        {
+          "a": 310,
+          "b": 311,
+          "dt": 1.5,
+          "prefix_ticks": [
+            31,
+            79,
+            130
+          ],
+          "target_a_ticks": 52,
+          "target_b_ticks": 51,
+          "measurement_a": {
+            "t": 195,
+            "pre": 1.0069067085377321,
+            "post": 0,
+            "delta": 0.04030886220731672
+          },
+          "measurement_b": {
+            "t": 195,
+            "pre": 1.0217994597059525,
+            "post": 0.01486772748478155,
+            "delta": 0.04030886220731672
+          },
+          "config_a": [
+            1.0146569080352783,
+            0.9,
+            0
+          ],
+          "config_b": [
+            1.0146569080352783,
+            0.9,
+            0.014550533711438935
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 93,
+          "errors": 122,
+          "correct_ceiling": 193,
+          "conflicting_pairs": 822,
+          "ambiguous_classes": 47
+        },
+        "joint": {
+          "n": 315,
+          "classes": 241,
+          "errors": 17,
+          "correct_ceiling": 298,
+          "conflicting_pairs": 79,
+          "ambiguous_classes": 10
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 253,
+          "errors": 13,
+          "correct_ceiling": 302,
+          "conflicting_pairs": 39,
+          "ambiguous_classes": 9
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 283,
+          "errors": 2,
+          "correct_ceiling": 313,
+          "conflicting_pairs": 4,
+          "ambiguous_classes": 2
+        },
+        "raw": {
+          "n": 315,
+          "classes": 284,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 2,
+          "ambiguous_classes": 1
+        }
+      },
+      "budget": {
+        "primitives": 12,
+        "checked": 79,
+        "best": {
+          "errors": 17,
+          "conflicting_pairs": 79,
+          "classes": 241,
+          "exprs": [
+            {
+              "op": "lag",
+              "i": 0
+            },
+            {
+              "op": "lag",
+              "i": 1
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 122,
+              "conflicting_pairs": 822,
+              "classes": 93,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 12,
+            "best": {
+              "errors": 22,
+              "conflicting_pairs": 114,
+              "classes": 232,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 1
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 66,
+            "best": {
+              "errors": 17,
+              "conflicting_pairs": 79,
+              "classes": 241,
+              "exprs": [
+                {
+                  "op": "lag",
+                  "i": 0
+                },
+                {
+                  "op": "lag",
+                  "i": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "REPRESENTATION_DISCARDS_INFORMATION",
+        "RAW_HISTORY_INSUFFICIENT_FOR_DETERMINISTIC_TARGET"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 2,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 2
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 2,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 2,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 2
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 2,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 2,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 2
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 2,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.01,
+          "total": 2,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 1,
+          "unresolved_all": [
+            [
+              125,
+              146
+            ]
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "a": 125,
+          "b": 146,
+          "dt": 1.5,
+          "prefix_ticks": [
+            50,
+            55,
+            60,
+            65
+          ],
+          "target_a_ticks": 5,
+          "target_b_ticks": 4,
+          "measurement_a": {
+            "t": 97.5,
+            "pre": 1.0026481097437734,
+            "post": 0.902383298769396,
+            "delta": 0.020052962194875453
+          },
+          "measurement_b": {
+            "t": 97.5,
+            "pre": 1.0134884960924133,
+            "post": 0.9121396464831719,
+            "delta": 0.02242048181518945
+          },
+          "config_a": [
+            1.0136432647705078,
+            0,
+            0.9
+          ],
+          "config_b": [
+            1.0136432647705078,
+            0.15,
+            0.9
+          ]
+        },
+        {
+          "a": 125,
+          "b": 167,
+          "dt": 1.5,
+          "prefix_ticks": [
+            50,
+            55,
+            60,
+            65
+          ],
+          "target_a_ticks": 5,
+          "target_b_ticks": 4,
+          "measurement_a": {
+            "t": 97.5,
+            "pre": 1.0026481097437734,
+            "post": 0.902383298769396,
+            "delta": 0.020052962194875453
+          },
+          "measurement_b": {
+            "t": 97.5,
+            "pre": 1.024328882441054,
+            "post": 0.9218959941969485,
+            "delta": 0.024788001435503443
+          },
+          "config_a": [
+            1.0136432647705078,
+            0,
+            0.9
+          ],
+          "config_b": [
+            1.0136432647705078,
+            0.3,
+            0.9
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 91,
+          "errors": 122,
+          "correct_ceiling": 193,
+          "conflicting_pairs": 815,
+          "ambiguous_classes": 55
+        },
+        "joint": {
+          "n": 315,
+          "classes": 253,
+          "errors": 10,
+          "correct_ceiling": 305,
+          "conflicting_pairs": 20,
+          "ambiguous_classes": 9
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 264,
+          "errors": 6,
+          "correct_ceiling": 309,
+          "conflicting_pairs": 8,
+          "ambiguous_classes": 6
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 285,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        },
+        "raw": {
+          "n": 315,
+          "classes": 285,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        }
+      },
+      "budget": {
+        "primitives": 23,
+        "checked": 277,
+        "best": {
+          "errors": 10,
+          "conflicting_pairs": 20,
+          "classes": 253,
+          "exprs": [
+            {
+              "op": "add",
+              "i": 0,
+              "j": 1
+            },
+            {
+              "op": "curvature",
+              "i": 0
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 122,
+              "conflicting_pairs": 815,
+              "classes": 91,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 23,
+            "best": {
+              "errors": 19,
+              "conflicting_pairs": 69,
+              "classes": 231,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 1
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 253,
+            "best": {
+              "errors": 10,
+              "conflicting_pairs": 20,
+              "classes": 253,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "curvature",
+                  "i": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "REPRESENTATION_DISCARDS_INFORMATION",
+        "RAW_HISTORY_INSUFFICIENT_FOR_DETERMINISTIC_TARGET"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.01,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "pre"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        }
+      ],
+      "witnesses": [
+        {
+          "a": 146,
+          "b": 167,
+          "dt": 1.5,
+          "prefix_ticks": [
+            50,
+            55,
+            60,
+            65,
+            69
+          ],
+          "target_a_ticks": 5,
+          "target_b_ticks": 4,
+          "measurement_a": {
+            "t": 103.5,
+            "pre": 1.0034029916916491,
+            "post": 0.9030626925224843,
+            "delta": 0.022986886562930086
+          },
+          "measurement_b": {
+            "t": 103.5,
+            "pre": 1.024210835834401,
+            "post": 0.9217897522509609,
+            "delta": 0.02592081093098472
+          },
+          "config_a": [
+            1.0136432647705078,
+            0.15,
+            0.9
+          ],
+          "config_b": [
+            1.0136432647705078,
+            0.3,
+            0.9
+          ]
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 96,
+          "errors": 123,
+          "correct_ceiling": 192,
+          "conflicting_pairs": 837,
+          "ambiguous_classes": 51
+        },
+        "joint": {
+          "n": 315,
+          "classes": 262,
+          "errors": 4,
+          "correct_ceiling": 311,
+          "conflicting_pairs": 9,
+          "ambiguous_classes": 4
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 270,
+          "errors": 4,
+          "correct_ceiling": 311,
+          "conflicting_pairs": 6,
+          "ambiguous_classes": 4
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 286,
+          "errors": 2,
+          "correct_ceiling": 313,
+          "conflicting_pairs": 4,
+          "ambiguous_classes": 2
+        },
+        "raw": {
+          "n": 315,
+          "classes": 286,
+          "errors": 2,
+          "correct_ceiling": 313,
+          "conflicting_pairs": 4,
+          "ambiguous_classes": 2
+        }
+      },
+      "budget": {
+        "primitives": 37,
+        "checked": 704,
+        "best": {
+          "errors": 5,
+          "conflicting_pairs": 17,
+          "classes": 250,
+          "exprs": [
+            {
+              "op": "add",
+              "i": 0,
+              "j": 1
+            },
+            {
+              "op": "sub",
+              "i": 0,
+              "j": 3
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 123,
+              "conflicting_pairs": 837,
+              "classes": 96,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 37,
+            "best": {
+              "errors": 21,
+              "conflicting_pairs": 45,
+              "classes": 225,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 3
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 666,
+            "best": {
+              "errors": 5,
+              "conflicting_pairs": 17,
+              "classes": 250,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "sub",
+                  "i": 0,
+                  "j": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "EXPRESSION_BUDGET_LIMIT_WITNESSED",
+        "REPRESENTATION_DISCARDS_INFORMATION",
+        "RAW_HISTORY_INSUFFICIENT_FOR_DETERMINISTIC_TARGET"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 4,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 4
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 4,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 4,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 4
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 4,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 4,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 4
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 4
+            }
+          ],
+          "minimal_complete": [
+            "post"
+          ],
+          "best_resolved": 4,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.01,
+          "total": 4,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": [
+            [
+              14,
+              77
+            ],
+            [
+              35,
+              77
+            ],
+            [
+              56,
+              77
+            ],
+            [
+              49,
+              70
+            ]
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "a": 14,
+          "b": 77,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            83,
+            84,
+            86,
+            88,
+            89
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 89,
+            "pre": 1.0024802946744422,
+            "post": 0.9824306887809533,
+            "delta": 0.012394001496924207
+          },
+          "measurement_b": {
+            "t": 89,
+            "pre": 1.0072639357219357,
+            "post": 0.987118657007497,
+            "delta": 0.01444422733522352
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ]
+        },
+        {
+          "a": 35,
+          "b": 77,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            83,
+            84,
+            86,
+            88,
+            89
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 89,
+            "pre": 1.0036762049363146,
+            "post": 0.9836026808375882,
+            "delta": 0.012906557956499035
+          },
+          "measurement_b": {
+            "t": 89,
+            "pre": 1.0072639357219357,
+            "post": 0.987118657007497,
+            "delta": 0.01444422733522352
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ]
+        },
+        {
+          "a": 56,
+          "b": 77,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            83,
+            84,
+            86,
+            88,
+            89
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 89,
+            "pre": 1.0048721151981885,
+            "post": 0.9847746728942247,
+            "delta": 0.013419114416073862
+          },
+          "measurement_b": {
+            "t": 89,
+            "pre": 1.0072639357219357,
+            "post": 0.987118657007497,
+            "delta": 0.01444422733522352
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ]
+        },
+        {
+          "a": 49,
+          "b": 70,
+          "dt": 0.5,
+          "prefix_ticks": [
+            161,
+            165,
+            168,
+            172,
+            175,
+            178
+          ],
+          "target_a_ticks": 3,
+          "target_b_ticks": 2,
+          "measurement_a": {
+            "t": 89,
+            "pre": 1.0049579878653,
+            "post": 0.9848588281079941,
+            "delta": 0.006709557208036931
+          },
+          "measurement_b": {
+            "t": 89,
+            "pre": 1.0070807713670626,
+            "post": 0.9869391559397213,
+            "delta": 0.00722211366761176
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.6,
+            0.98
+          ]
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 102,
+          "errors": 116,
+          "correct_ceiling": 199,
+          "conflicting_pairs": 850,
+          "ambiguous_classes": 57
+        },
+        "joint": {
+          "n": 315,
+          "classes": 266,
+          "errors": 3,
+          "correct_ceiling": 312,
+          "conflicting_pairs": 31,
+          "ambiguous_classes": 3
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 274,
+          "errors": 3,
+          "correct_ceiling": 312,
+          "conflicting_pairs": 20,
+          "ambiguous_classes": 3
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 288,
+          "errors": 2,
+          "correct_ceiling": 313,
+          "conflicting_pairs": 3,
+          "ambiguous_classes": 2
+        },
+        "raw": {
+          "n": 315,
+          "classes": 288,
+          "errors": 2,
+          "correct_ceiling": 313,
+          "conflicting_pairs": 3,
+          "ambiguous_classes": 2
+        }
+      },
+      "budget": {
+        "primitives": 54,
+        "checked": 1486,
+        "best": {
+          "errors": 4,
+          "conflicting_pairs": 32,
+          "classes": 259,
+          "exprs": [
+            {
+              "op": "add",
+              "i": 0,
+              "j": 1
+            },
+            {
+              "op": "curvature",
+              "i": 2
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 116,
+              "conflicting_pairs": 850,
+              "classes": 102,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 54,
+            "best": {
+              "errors": 18,
+              "conflicting_pairs": 90,
+              "classes": 230,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 1
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 1431,
+            "best": {
+              "errors": 4,
+              "conflicting_pairs": 32,
+              "classes": 259,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "curvature",
+                  "i": 2
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "EXPRESSION_BUDGET_LIMIT_WITNESSED",
+        "REPRESENTATION_DISCARDS_INFORMATION",
+        "RAW_HISTORY_INSUFFICIENT_FOR_DETERMINISTIC_TARGET"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 3,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 3
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 3,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 3,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 3
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 3,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 3,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 2
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 3
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 3
+            }
+          ],
+          "minimal_complete": [
+            "pre"
+          ],
+          "best_resolved": 3,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.01,
+          "total": 3,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": [
+            [
+              7,
+              28
+            ],
+            [
+              14,
+              35
+            ],
+            [
+              14,
+              56
+            ]
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "a": 7,
+          "b": 28,
+          "dt": 0.5,
+          "prefix_ticks": [
+            162,
+            165,
+            168,
+            172,
+            175,
+            178,
+            181
+          ],
+          "target_a_ticks": 4,
+          "target_b_ticks": 3,
+          "measurement_a": {
+            "t": 90.5,
+            "pre": 1.0012574705645676,
+            "post": 0.9812323211532762,
+            "delta": 0.006197000748462103
+          },
+          "measurement_b": {
+            "t": 90.5,
+            "pre": 1.0032665543492905,
+            "post": 0.9832012232623047,
+            "delta": 0.0065503389660011395
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ]
+        },
+        {
+          "a": 14,
+          "b": 35,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            83,
+            84,
+            86,
+            88,
+            89,
+            91
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 91,
+            "pre": 1.0072186917748016,
+            "post": 0.9870743179393057,
+            "delta": 0.012394001496924207
+          },
+          "measurement_b": {
+            "t": 91,
+            "pre": 1.0098030762606853,
+            "post": 0.9896070147354716,
+            "delta": 0.013163579831187754
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ]
+        },
+        {
+          "a": 14,
+          "b": 56,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            83,
+            84,
+            86,
+            88,
+            89,
+            91
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 91,
+            "pre": 1.0072186917748016,
+            "post": 0.9870743179393057,
+            "delta": 0.012394001496924207
+          },
+          "measurement_b": {
+            "t": 91,
+            "pre": 1.012387460746571,
+            "post": 0.9921397115316395,
+            "delta": 0.013933158165451303
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ]
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 93,
+          "errors": 119,
+          "correct_ceiling": 196,
+          "conflicting_pairs": 835,
+          "ambiguous_classes": 53
+        },
+        "joint": {
+          "n": 315,
+          "classes": 269,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 2,
+          "ambiguous_classes": 1
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 277,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 290,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        },
+        "raw": {
+          "n": 315,
+          "classes": 290,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        }
+      },
+      "budget": {
+        "primitives": 74,
+        "checked": 2776,
+        "best": {
+          "errors": 3,
+          "conflicting_pairs": 5,
+          "classes": 260,
+          "exprs": [
+            {
+              "op": "add",
+              "i": 0,
+              "j": 2
+            },
+            {
+              "op": "add",
+              "i": 1,
+              "j": 5
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 119,
+              "conflicting_pairs": 835,
+              "classes": 93,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 74,
+            "best": {
+              "errors": 19,
+              "conflicting_pairs": 73,
+              "classes": 233,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 2
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 2701,
+            "best": {
+              "errors": 3,
+              "conflicting_pairs": 5,
+              "classes": 260,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 2
+                },
+                {
+                  "op": "add",
+                  "i": 1,
+                  "j": 5
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "EXPRESSION_BUDGET_LIMIT_WITNESSED",
+        "RAW_HISTORY_INSUFFICIENT_FOR_DETERMINISTIC_TARGET"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "post"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.01,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": [
+            [
+              35,
+              56
+            ]
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "a": 35,
+          "b": 56,
+          "dt": 1,
+          "prefix_ticks": [
+            81,
+            83,
+            84,
+            86,
+            88,
+            89,
+            91,
+            92
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 92,
+            "pre": 1.0028931765050246,
+            "post": 0.982835312974924,
+            "delta": 0.013286161769552836
+          },
+          "measurement_b": {
+            "t": 92,
+            "pre": 1.0063180335738209,
+            "post": 0.9861916729023446,
+            "delta": 0.014178322042181465
+          },
+          "config_a": [
+            1.0126296215057373,
+            0.15,
+            0.98
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.3,
+            0.98
+          ]
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 96,
+          "errors": 119,
+          "correct_ceiling": 196,
+          "conflicting_pairs": 919,
+          "ambiguous_classes": 57
+        },
+        "joint": {
+          "n": 315,
+          "classes": 270,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 278,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 291,
+          "errors": 0,
+          "correct_ceiling": 315,
+          "conflicting_pairs": 0,
+          "ambiguous_classes": 0
+        },
+        "raw": {
+          "n": 315,
+          "classes": 291,
+          "errors": 0,
+          "correct_ceiling": 315,
+          "conflicting_pairs": 0,
+          "ambiguous_classes": 0
+        }
+      },
+      "budget": {
+        "primitives": 97,
+        "checked": 4754,
+        "best": {
+          "errors": 2,
+          "conflicting_pairs": 3,
+          "classes": 256,
+          "exprs": [
+            {
+              "op": "add",
+              "i": 0,
+              "j": 1
+            },
+            {
+              "op": "curvature",
+              "i": 3
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 119,
+              "conflicting_pairs": 919,
+              "classes": 96,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 97,
+            "best": {
+              "errors": 15,
+              "conflicting_pairs": 57,
+              "classes": 221,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 3,
+                  "j": 4
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 4656,
+            "best": {
+              "errors": 2,
+              "conflicting_pairs": 3,
+              "classes": 256,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 1
+                },
+                {
+                  "op": "curvature",
+                  "i": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "EXPRESSION_BUDGET_LIMIT_WITNESSED",
+        "REPRESENTATION_DISCARDS_INFORMATION"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.01,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        }
+      ],
+      "witnesses": []
+    },
+    {
+      "k": 10,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 97,
+          "errors": 120,
+          "correct_ceiling": 195,
+          "conflicting_pairs": 760,
+          "ambiguous_classes": 58
+        },
+        "joint": {
+          "n": 315,
+          "classes": 271,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 2,
+          "ambiguous_classes": 1
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 279,
+          "errors": 0,
+          "correct_ceiling": 315,
+          "conflicting_pairs": 0,
+          "ambiguous_classes": 0
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 291,
+          "errors": 0,
+          "correct_ceiling": 315,
+          "conflicting_pairs": 0,
+          "ambiguous_classes": 0
+        },
+        "raw": {
+          "n": 315,
+          "classes": 291,
+          "errors": 0,
+          "correct_ceiling": 315,
+          "conflicting_pairs": 0,
+          "ambiguous_classes": 0
+        }
+      },
+      "budget": {
+        "primitives": 123,
+        "checked": 7627,
+        "best": {
+          "errors": 2,
+          "conflicting_pairs": 3,
+          "classes": 258,
+          "exprs": [
+            {
+              "op": "add",
+              "i": 4,
+              "j": 5
+            },
+            {
+              "op": "curvature",
+              "i": 0
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 120,
+              "conflicting_pairs": 760,
+              "classes": 97,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 123,
+            "best": {
+              "errors": 14,
+              "conflicting_pairs": 56,
+              "classes": 225,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 4,
+                  "j": 5
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 7503,
+            "best": {
+              "errors": 2,
+              "conflicting_pairs": 3,
+              "classes": 258,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 4,
+                  "j": 5
+                },
+                {
+                  "op": "curvature",
+                  "i": 0
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "EXPRESSION_BUDGET_LIMIT_WITNESSED",
+        "REPRESENTATION_DISCARDS_INFORMATION"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.01,
+          "total": 0,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": []
+        }
+      ],
+      "witnesses": []
+    },
+    {
+      "k": 11,
+      "eligible": 315,
+      "layers": {
+        "last": {
+          "n": 315,
+          "classes": 102,
+          "errors": 119,
+          "correct_ceiling": 196,
+          "conflicting_pairs": 870,
+          "ambiguous_classes": 56
+        },
+        "joint": {
+          "n": 315,
+          "classes": 272,
+          "errors": 2,
+          "correct_ceiling": 313,
+          "conflicting_pairs": 2,
+          "ambiguous_classes": 2
+        },
+        "joint_dt": {
+          "n": 315,
+          "classes": 279,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        },
+        "joint_start": {
+          "n": 315,
+          "classes": 291,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        },
+        "raw": {
+          "n": 315,
+          "classes": 291,
+          "errors": 1,
+          "correct_ceiling": 314,
+          "conflicting_pairs": 1,
+          "ambiguous_classes": 1
+        }
+      },
+      "budget": {
+        "primitives": 152,
+        "checked": 11629,
+        "best": {
+          "errors": 3,
+          "conflicting_pairs": 4,
+          "classes": 259,
+          "exprs": [
+            {
+              "op": "add",
+              "i": 0,
+              "j": 3
+            },
+            {
+              "op": "curvature",
+              "i": 4
+            }
+          ]
+        },
+        "byBudget": [
+          {
+            "budget": 0,
+            "candidates": 1,
+            "best": {
+              "errors": 119,
+              "conflicting_pairs": 870,
+              "classes": 102,
+              "exprs": []
+            }
+          },
+          {
+            "budget": 1,
+            "candidates": 152,
+            "best": {
+              "errors": 17,
+              "conflicting_pairs": 75,
+              "classes": 227,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 4,
+                  "j": 5
+                }
+              ]
+            }
+          },
+          {
+            "budget": 2,
+            "candidates": 11476,
+            "best": {
+              "errors": 3,
+              "conflicting_pairs": 4,
+              "classes": 259,
+              "exprs": [
+                {
+                  "op": "add",
+                  "i": 0,
+                  "j": 3
+                },
+                {
+                  "op": "curvature",
+                  "i": 4
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "classification": [
+        "EXPRESSION_BUDGET_LIMIT_WITNESSED",
+        "REPRESENTATION_DISCARDS_INFORMATION",
+        "RAW_HISTORY_INSUFFICIENT_FOR_DETERMINISTIC_TARGET"
+      ],
+      "config": {
+        "n": 315,
+        "classes": 315,
+        "errors": 0,
+        "correct_ceiling": 315,
+        "conflicting_pairs": 0,
+        "ambiguous_classes": 0
+      },
+      "channels": [
+        {
+          "error": 0,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.0001,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 1
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 1
+            }
+          ],
+          "minimal_complete": [
+            "delta"
+          ],
+          "best_resolved": 1,
+          "unresolved_all": []
+        },
+        {
+          "error": 0.001,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": [
+            [
+              8,
+              29
+            ]
+          ]
+        },
+        {
+          "error": 0.01,
+          "total": 1,
+          "results": [
+            {
+              "fields": [
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "delta"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post"
+              ],
+              "resolved": 0
+            },
+            {
+              "fields": [
+                "pre",
+                "post",
+                "delta"
+              ],
+              "resolved": 0
+            }
+          ],
+          "minimal_complete": null,
+          "best_resolved": 0,
+          "unresolved_all": [
+            [
+              8,
+              29
+            ]
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "a": 8,
+          "b": 29,
+          "dt": 0.5,
+          "prefix_ticks": [
+            162,
+            163,
+            165,
+            167,
+            168,
+            170,
+            172,
+            173,
+            175,
+            176,
+            178
+          ],
+          "target_a_ticks": 2,
+          "target_b_ticks": 1,
+          "measurement_a": {
+            "t": 89,
+            "pre": 1.0027874120277638,
+            "post": 0.9927595379074861,
+            "delta": 0.006197000748462103
+          },
+          "measurement_b": {
+            "t": 89,
+            "pre": 1.0038569139289129,
+            "post": 0.9938183447896239,
+            "delta": 0.006453278978249518
+          },
+          "config_a": [
+            1.0126296215057373,
+            0,
+            0.99
+          ],
+          "config_b": [
+            1.0126296215057373,
+            0.15,
+            0.99
+          ]
+        }
+      ]
+    }
+  ],
+  "source_git_blob": "950d997fdb98c3fc461599f54b2f8081d05ddf38",
+  "parent": "e27a43157d20b4cf88ecb33a7e306e7e9299a4f6"
+}
