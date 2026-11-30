@@ -1,0 +1,5272 @@
+{
+  "status": "SYNTHETIC_HELD_OUT_MODEL_TEST_ONLY",
+  "source": "Phase 02 scalar recurrence with declared parameter sampling and second-harmonic perturbation",
+  "train": 16000,
+  "test_each": 4000,
+  "seeds": {
+    "train": 731,
+    "id": 991,
+    "shift": 1777,
+    "noise_id": 771,
+    "noise_shift": 9917
+  },
+  "unit_assertions": 13,
+  "results": [
+    {
+      "k": 3,
+      "error": 0.001,
+      "cohort": "in_distribution",
+      "supported_training_groups": 271,
+      "n": 4000,
+      "absent_or_sparse_home": 417,
+      "chosen": {
+        "none": 58,
+        "pre": 1708,
+        "post": 1793,
+        "delta": 24
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.8441235163204645,
+      "summary": {
+        "home": {
+          "predictions": 3583,
+          "correct": 2350,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 3583,
+          "paired_correct": 2350,
+          "home_paired_correct": 2350,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 3506,
+          "correct": 2625,
+          "measurements": 3583,
+          "unsupported_measurements": 77,
+          "paired_with_home": 3506,
+          "paired_correct": 2625,
+          "home_paired_correct": 2315,
+          "wins": 575,
+          "losses": 265
+        },
+        "post": {
+          "predictions": 3297,
+          "correct": 2393,
+          "measurements": 3583,
+          "unsupported_measurements": 286,
+          "paired_with_home": 3297,
+          "paired_correct": 2393,
+          "home_paired_correct": 2238,
+          "wins": 424,
+          "losses": 269
+        },
+        "delta": {
+          "predictions": 3533,
+          "correct": 2297,
+          "measurements": 3583,
+          "unsupported_measurements": 50,
+          "paired_with_home": 3533,
+          "paired_correct": 2297,
+          "home_paired_correct": 2323,
+          "wins": 189,
+          "losses": 215
+        },
+        "adaptive": {
+          "predictions": 3374,
+          "correct": 2570,
+          "measurements": 3525,
+          "unsupported_measurements": 209,
+          "paired_with_home": 3374,
+          "paired_correct": 2570,
+          "home_paired_correct": 2269,
+          "wins": 547,
+          "losses": 246
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 0,
+          "prefix": [
+            80,
+            82,
+            84
+          ],
+          "chosen": "post",
+          "reading": 0.9806537065281257,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 153,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7371427734707519
+            },
+            {
+              "f": "pre",
+              "score": 0.7333718517840715
+            },
+            {
+              "f": "delta",
+              "score": 0.6292778430246653
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "prefix": [
+            73,
+            77,
+            80
+          ],
+          "chosen": "pre",
+          "reading": 1.0050084295094492,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 53,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7652626450573538
+            },
+            {
+              "f": "post",
+              "score": 0.7138691581843347
+            },
+            {
+              "f": "delta",
+              "score": 0.57181797559977
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "prefix": [
+            81,
+            85,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.9567330683924609,
+          "actual": 3,
+          "predicted": 4,
+          "home": 4,
+          "training_count": 44,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6888242695552628
+            },
+            {
+              "f": "pre",
+              "score": 0.6665832744980528
+            },
+            {
+              "f": "delta",
+              "score": 0.552258469907262
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "prefix": [
+            74,
+            76,
+            77
+          ],
+          "chosen": "pre",
+          "reading": 1.0061214004546055,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 70,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8870992655853694
+            },
+            {
+              "f": "post",
+              "score": 0.88230790663985
+            },
+            {
+              "f": "delta",
+              "score": 0.7142857142857142
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "prefix": [
+            74,
+            76,
+            78
+          ],
+          "chosen": "post",
+          "reading": 0.9853866659785508,
+          "actual": 2,
+          "predicted": 1,
+          "home": 2,
+          "training_count": 139,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7795685749802482
+            },
+            {
+              "f": "pre",
+              "score": 0.7558182187923822
+            },
+            {
+              "f": "delta",
+              "score": 0.671297079524445
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "prefix": [
+            77,
+            80,
+            83
+          ],
+          "chosen": "pre",
+          "reading": 1.0062927743890575,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 133,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7092298784169306
+            },
+            {
+              "f": "post",
+              "score": 0.685177754630001
+            },
+            {
+              "f": "delta",
+              "score": 0.6009927106049519
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "prefix": [
+            72,
+            73,
+            75
+          ],
+          "chosen": "pre",
+          "reading": 1.009709284576611,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 49,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9431839275790084
+            },
+            {
+              "f": "post",
+              "score": 0.9004168133426451
+            },
+            {
+              "f": "delta",
+              "score": 0.7146349266465303
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "prefix": [
+            80,
+            82,
+            83
+          ],
+          "chosen": "pre",
+          "reading": 1.0146158853689262,
+          "actual": 1,
+          "predicted": null,
+          "home": 2,
+          "training_count": 68,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9163276775426921
+            },
+            {
+              "f": "post",
+              "score": 0.8872955917894837
+            },
+            {
+              "f": "delta",
+              "score": 0.604451844906681
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "prefix": [
+            70,
+            74,
+            78
+          ],
+          "chosen": "post",
+          "reading": 0.9531814383317065,
+          "actual": 5,
+          "predicted": 4,
+          "home": 4,
+          "training_count": 46,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7454133994199201
+            },
+            {
+              "f": "pre",
+              "score": 0.7338688330512088
+            },
+            {
+              "f": "delta",
+              "score": 0.659052656132159
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "prefix": [
+            73,
+            76,
+            79
+          ],
+          "chosen": "post",
+          "reading": 0.9672551952442159,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 126,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7431083372023977
+            },
+            {
+              "f": "pre",
+              "score": 0.67207394101529
+            },
+            {
+              "f": "delta",
+              "score": 0.5836260274334264
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "prefix": [
+            73,
+            75,
+            77
+          ],
+          "chosen": "post",
+          "reading": 0.9865520820428548,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 100,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7792239235613768
+            },
+            {
+              "f": "pre",
+              "score": 0.7191178425823025
+            },
+            {
+              "f": "delta",
+              "score": 0.622643081997299
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "prefix": [
+            75,
+            77,
+            80
+          ],
+          "chosen": "pre",
+          "reading": 1.0066866250996993,
+          "actual": 2,
+          "predicted": 3,
+          "home": 2,
+          "training_count": 65,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8701454895767073
+            },
+            {
+              "f": "post",
+              "score": 0.8627443495748903
+            },
+            {
+              "f": "delta",
+              "score": 0.6673485141674856
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "error": 0.001,
+      "cohort": "shifted_second_harmonic",
+      "supported_training_groups": 271,
+      "n": 4000,
+      "absent_or_sparse_home": 409,
+      "chosen": {
+        "none": 63,
+        "pre": 1705,
+        "post": 1790,
+        "delta": 33
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.8448870067855248,
+      "summary": {
+        "home": {
+          "predictions": 3591,
+          "correct": 2328,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 3591,
+          "paired_correct": 2328,
+          "home_paired_correct": 2328,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 3493,
+          "correct": 2669,
+          "measurements": 3591,
+          "unsupported_measurements": 98,
+          "paired_with_home": 3493,
+          "paired_correct": 2669,
+          "home_paired_correct": 2278,
+          "wins": 629,
+          "losses": 238
+        },
+        "post": {
+          "predictions": 3285,
+          "correct": 2391,
+          "measurements": 3591,
+          "unsupported_measurements": 306,
+          "paired_with_home": 3285,
+          "paired_correct": 2391,
+          "home_paired_correct": 2201,
+          "wins": 465,
+          "losses": 275
+        },
+        "delta": {
+          "predictions": 3517,
+          "correct": 2286,
+          "measurements": 3591,
+          "unsupported_measurements": 74,
+          "paired_with_home": 3517,
+          "paired_correct": 2286,
+          "home_paired_correct": 2288,
+          "wins": 187,
+          "losses": 189
+        },
+        "adaptive": {
+          "predictions": 3372,
+          "correct": 2570,
+          "measurements": 3528,
+          "unsupported_measurements": 219,
+          "paired_with_home": 3372,
+          "paired_correct": 2570,
+          "home_paired_correct": 2247,
+          "wins": 575,
+          "losses": 252
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 0,
+          "prefix": [
+            80,
+            81,
+            82
+          ],
+          "chosen": "post",
+          "reading": 0.9840296760963823,
+          "actual": 1,
+          "predicted": 2,
+          "home": 1,
+          "training_count": 286,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.944715010138496
+            },
+            {
+              "f": "pre",
+              "score": 0.9445014813938424
+            },
+            {
+              "f": "delta",
+              "score": 0.906301013865333
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "prefix": [
+            75,
+            78,
+            81
+          ],
+          "chosen": "post",
+          "reading": 0.9526475294035718,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 179,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7103275143381742
+            },
+            {
+              "f": "pre",
+              "score": 0.675373638699385
+            },
+            {
+              "f": "delta",
+              "score": 0.609103402949726
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "prefix": [
+            77,
+            79,
+            81
+          ],
+          "chosen": "pre",
+          "reading": 1.0017038506024996,
+          "actual": 2,
+          "predicted": 3,
+          "home": 2,
+          "training_count": 192,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7619298093747209
+            },
+            {
+              "f": "post",
+              "score": 0.7305895493264254
+            },
+            {
+              "f": "delta",
+              "score": 0.6556290310036885
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "prefix": [
+            74,
+            77,
+            81
+          ],
+          "chosen": "pre",
+          "reading": 1.005712393153977,
+          "actual": 3,
+          "predicted": 4,
+          "home": 3,
+          "training_count": 50,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8236955990089789
+            },
+            {
+              "f": "post",
+              "score": 0.7667390690224585
+            },
+            {
+              "f": "delta",
+              "score": 0.6758340168166662
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "prefix": [
+            65,
+            67,
+            69
+          ],
+          "chosen": "post",
+          "reading": 0.9926421812428173,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 11,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7466032702575459
+            },
+            {
+              "f": "delta",
+              "score": 0.6944146837240716
+            },
+            {
+              "f": "pre",
+              "score": 0.6883282451978122
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "prefix": [
+            77,
+            79,
+            81
+          ],
+          "chosen": "pre",
+          "reading": 1.015274436527527,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 192,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7619298093747209
+            },
+            {
+              "f": "post",
+              "score": 0.7305895493264254
+            },
+            {
+              "f": "delta",
+              "score": 0.6556290310036885
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "prefix": [
+            78,
+            80,
+            82
+          ],
+          "chosen": "pre",
+          "reading": 1.0053136998178036,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 178,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7799030567587875
+            },
+            {
+              "f": "post",
+              "score": 0.7691493834161339
+            },
+            {
+              "f": "delta",
+              "score": 0.6865176212704952
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "prefix": [
+            80,
+            83,
+            86
+          ],
+          "chosen": "post",
+          "reading": 0.9740538347844264,
+          "actual": 3,
+          "predicted": 2,
+          "home": 3,
+          "training_count": 132,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7176253095885958
+            },
+            {
+              "f": "pre",
+              "score": 0.705511913888509
+            },
+            {
+              "f": "delta",
+              "score": 0.656175676175044
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "prefix": [
+            66,
+            69,
+            72
+          ],
+          "chosen": "post",
+          "reading": 0.9667535810448313,
+          "actual": 4,
+          "predicted": null,
+          "home": 3,
+          "training_count": 16,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 1.0000000000000009
+            },
+            {
+              "f": "pre",
+              "score": 0.8803910017525473
+            },
+            {
+              "f": "delta",
+              "score": 0.8749999999999998
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "prefix": [
+            71,
+            72,
+            73
+          ],
+          "chosen": "post",
+          "reading": 1.0233652436072271,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 140,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9625310069958175
+            },
+            {
+              "f": "pre",
+              "score": 0.9621900596109257
+            },
+            {
+              "f": "delta",
+              "score": 0.8785714285714282
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "prefix": [
+            66,
+            68,
+            71
+          ],
+          "chosen": "post",
+          "reading": 0.9661912389661875,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 12,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8901385247252017
+            },
+            {
+              "f": "delta",
+              "score": 0.6999268995962885
+            },
+            {
+              "f": "pre",
+              "score": 0.6622494407239563
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "prefix": [
+            75,
+            78,
+            82
+          ],
+          "chosen": "pre",
+          "reading": 1.0082144503802746,
+          "actual": 3,
+          "predicted": 4,
+          "home": 4,
+          "training_count": 54,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.6915019914973233
+            },
+            {
+              "f": "post",
+              "score": 0.6412775230205803
+            },
+            {
+              "f": "delta",
+              "score": 0.5729569432952787
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "error": 0.01,
+      "cohort": "in_distribution",
+      "supported_training_groups": 271,
+      "n": 4000,
+      "absent_or_sparse_home": 417,
+      "chosen": {
+        "none": 913,
+        "pre": 701,
+        "post": 1969,
+        "delta": 0
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.7287456228585268,
+      "summary": {
+        "home": {
+          "predictions": 3583,
+          "correct": 2350,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 3583,
+          "paired_correct": 2350,
+          "home_paired_correct": 2350,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 3582,
+          "correct": 2454,
+          "measurements": 3583,
+          "unsupported_measurements": 1,
+          "paired_with_home": 3582,
+          "paired_correct": 2454,
+          "home_paired_correct": 2350,
+          "wins": 209,
+          "losses": 105
+        },
+        "post": {
+          "predictions": 3572,
+          "correct": 2535,
+          "measurements": 3583,
+          "unsupported_measurements": 11,
+          "paired_with_home": 3572,
+          "paired_correct": 2535,
+          "home_paired_correct": 2346,
+          "wins": 368,
+          "losses": 179
+        },
+        "delta": {
+          "predictions": 3576,
+          "correct": 2354,
+          "measurements": 3583,
+          "unsupported_measurements": 7,
+          "paired_with_home": 3576,
+          "paired_correct": 2354,
+          "home_paired_correct": 2346,
+          "wins": 34,
+          "losses": 26
+        },
+        "adaptive": {
+          "predictions": 3574,
+          "correct": 2494,
+          "measurements": 2670,
+          "unsupported_measurements": 9,
+          "paired_with_home": 3574,
+          "paired_correct": 2494,
+          "home_paired_correct": 2347,
+          "wins": 302,
+          "losses": 155
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 0,
+          "prefix": [
+            80,
+            82,
+            84
+          ],
+          "chosen": "post",
+          "reading": 0.9894151493831261,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 153,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6697385559790786
+            },
+            {
+              "f": "pre",
+              "score": 0.6465362652710942
+            },
+            {
+              "f": "delta",
+              "score": 0.6218304271852099
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "prefix": [
+            81,
+            84,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.9567770886525735,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 39,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6957492360701445
+            },
+            {
+              "f": "pre",
+              "score": 0.6907882444042285
+            },
+            {
+              "f": "delta",
+              "score": 0.6699928212436299
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "prefix": [
+            73,
+            77,
+            80
+          ],
+          "chosen": "post",
+          "reading": 0.9585438988817463,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 53,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.621393363819615
+            },
+            {
+              "f": "pre",
+              "score": 0.5871890486014666
+            },
+            {
+              "f": "delta",
+              "score": 0.5144822105975783
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "prefix": [
+            81,
+            85,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.949591258260736,
+          "actual": 3,
+          "predicted": 4,
+          "home": 4,
+          "training_count": 44,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.5579941206244983
+            },
+            {
+              "f": "pre",
+              "score": 0.556640212719059
+            },
+            {
+              "f": "delta",
+              "score": 0.5257401958790143
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "prefix": [
+            74,
+            76,
+            77
+          ],
+          "chosen": "post",
+          "reading": 0.9808154521771851,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 70,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7743522686365958
+            },
+            {
+              "f": "pre",
+              "score": 0.7642818617400343
+            },
+            {
+              "f": "delta",
+              "score": 0.7142857142857139
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "prefix": [
+            77,
+            80,
+            83
+          ],
+          "chosen": "pre",
+          "reading": 0.9990855968455105,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 133,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.617319194843907
+            },
+            {
+              "f": "post",
+              "score": 0.6103343386737915
+            },
+            {
+              "f": "delta",
+              "score": 0.5886559956754424
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "prefix": [
+            78,
+            80,
+            83
+          ],
+          "chosen": "post",
+          "reading": 0.9527883041541655,
+          "actual": 2,
+          "predicted": 3,
+          "home": 2,
+          "training_count": 86,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7398462522709476
+            },
+            {
+              "f": "pre",
+              "score": 0.7101074673985616
+            },
+            {
+              "f": "delta",
+              "score": 0.6163317376591348
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "prefix": [
+            72,
+            73,
+            75
+          ],
+          "chosen": "post",
+          "reading": 0.9844013304007634,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 49,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7789737280724218
+            },
+            {
+              "f": "pre",
+              "score": 0.7465225613059251
+            },
+            {
+              "f": "delta",
+              "score": 0.6982701624480324
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "prefix": [
+            70,
+            74,
+            78
+          ],
+          "chosen": "post",
+          "reading": 0.9516690689490457,
+          "actual": 5,
+          "predicted": 4,
+          "home": 4,
+          "training_count": 46,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6448339364698195
+            },
+            {
+              "f": "pre",
+              "score": 0.6261426562627017
+            },
+            {
+              "f": "delta",
+              "score": 0.6162708470666611
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "prefix": [
+            77,
+            80,
+            82
+          ],
+          "chosen": "post",
+          "reading": 0.985826674093837,
+          "actual": 3,
+          "predicted": 2,
+          "home": 3,
+          "training_count": 120,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7298842719100642
+            },
+            {
+              "f": "pre",
+              "score": 0.6960779193188912
+            },
+            {
+              "f": "delta",
+              "score": 0.6019962624131663
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "prefix": [
+            78,
+            80,
+            82
+          ],
+          "chosen": "post",
+          "reading": 0.9841377251238963,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 178,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7131614500183626
+            },
+            {
+              "f": "pre",
+              "score": 0.7043937410545864
+            },
+            {
+              "f": "delta",
+              "score": 0.6855056947113191
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "prefix": [
+            73,
+            76,
+            79
+          ],
+          "chosen": "post",
+          "reading": 0.9649945064904173,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 126,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6402259310436038
+            },
+            {
+              "f": "pre",
+              "score": 0.5925819615576668
+            },
+            {
+              "f": "delta",
+              "score": 0.5728978310604163
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "error": 0.01,
+      "cohort": "shifted_second_harmonic",
+      "supported_training_groups": 271,
+      "n": 4000,
+      "absent_or_sparse_home": 409,
+      "chosen": {
+        "none": 912,
+        "pre": 656,
+        "post": 2023,
+        "delta": 0
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.7309313762498932,
+      "summary": {
+        "home": {
+          "predictions": 3591,
+          "correct": 2328,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 3591,
+          "paired_correct": 2328,
+          "home_paired_correct": 2328,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 3580,
+          "correct": 2442,
+          "measurements": 3591,
+          "unsupported_measurements": 11,
+          "paired_with_home": 3580,
+          "paired_correct": 2442,
+          "home_paired_correct": 2324,
+          "wins": 234,
+          "losses": 116
+        },
+        "post": {
+          "predictions": 3566,
+          "correct": 2497,
+          "measurements": 3591,
+          "unsupported_measurements": 25,
+          "paired_with_home": 3566,
+          "paired_correct": 2497,
+          "home_paired_correct": 2318,
+          "wins": 354,
+          "losses": 175
+        },
+        "delta": {
+          "predictions": 3579,
+          "correct": 2320,
+          "measurements": 3591,
+          "unsupported_measurements": 12,
+          "paired_with_home": 3579,
+          "paired_correct": 2320,
+          "home_paired_correct": 2322,
+          "wins": 30,
+          "losses": 32
+        },
+        "adaptive": {
+          "predictions": 3571,
+          "correct": 2482,
+          "measurements": 2679,
+          "unsupported_measurements": 20,
+          "paired_with_home": 3571,
+          "paired_correct": 2482,
+          "home_paired_correct": 2322,
+          "wins": 325,
+          "losses": 165
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 2,
+          "prefix": [
+            79,
+            81,
+            82
+          ],
+          "chosen": "post",
+          "reading": 0.9806136833406193,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 84,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7530859864873052
+            },
+            {
+              "f": "pre",
+              "score": 0.7112787130070034
+            },
+            {
+              "f": "delta",
+              "score": 0.6309523809523806
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "prefix": [
+            75,
+            78,
+            81
+          ],
+          "chosen": "post",
+          "reading": 0.9517224704542987,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 179,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6378133772897985
+            },
+            {
+              "f": "pre",
+              "score": 0.6118529513238237
+            },
+            {
+              "f": "delta",
+              "score": 0.5981060872801576
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "prefix": [
+            69,
+            73,
+            77
+          ],
+          "chosen": "post",
+          "reading": 0.9584732400268328,
+          "actual": 3,
+          "predicted": 4,
+          "home": 4,
+          "training_count": 31,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.5420309615762455
+            },
+            {
+              "f": "pre",
+              "score": 0.4484903750588703
+            },
+            {
+              "f": "delta",
+              "score": 0.4323794737150302
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "prefix": [
+            74,
+            77,
+            81
+          ],
+          "chosen": "pre",
+          "reading": 0.9973458583527771,
+          "actual": 3,
+          "predicted": 4,
+          "home": 3,
+          "training_count": 50,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.6457950542164479
+            },
+            {
+              "f": "post",
+              "score": 0.6369540863274621
+            },
+            {
+              "f": "delta",
+              "score": 0.5860878984360101
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "prefix": [
+            77,
+            79,
+            81
+          ],
+          "chosen": "pre",
+          "reading": 1.0090127412072747,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 192,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.6762972422350797
+            },
+            {
+              "f": "post",
+              "score": 0.6674812875029316
+            },
+            {
+              "f": "delta",
+              "score": 0.6515004031003685
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "prefix": [
+            78,
+            80,
+            82
+          ],
+          "chosen": "post",
+          "reading": 0.9610574845188908,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 178,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7131614500183626
+            },
+            {
+              "f": "pre",
+              "score": 0.7043937410545864
+            },
+            {
+              "f": "delta",
+              "score": 0.6855056947113191
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "prefix": [
+            81,
+            83,
+            86
+          ],
+          "chosen": "post",
+          "reading": 0.9642972500430286,
+          "actual": 2,
+          "predicted": 3,
+          "home": 2,
+          "training_count": 80,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7196867053310805
+            },
+            {
+              "f": "pre",
+              "score": 0.6581476397457167
+            },
+            {
+              "f": "delta",
+              "score": 0.5889353769976823
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "prefix": [
+            66,
+            69,
+            72
+          ],
+          "chosen": "post",
+          "reading": 0.9714497779832305,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 16,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9056086660338785
+            },
+            {
+              "f": "pre",
+              "score": 0.8750000000000008
+            },
+            {
+              "f": "delta",
+              "score": 0.8749999999999999
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "prefix": [
+            81,
+            84,
+            87
+          ],
+          "chosen": "pre",
+          "reading": 1.0144516383090054,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 104,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.6713191009526335
+            },
+            {
+              "f": "post",
+              "score": 0.6470721136177013
+            },
+            {
+              "f": "delta",
+              "score": 0.6350299257395283
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "prefix": [
+            72,
+            75,
+            78
+          ],
+          "chosen": "post",
+          "reading": 0.9627656433271359,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 106,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6537376391089132
+            },
+            {
+              "f": "pre",
+              "score": 0.5996079031999743
+            },
+            {
+              "f": "delta",
+              "score": 0.5794848399068936
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "prefix": [
+            72,
+            74,
+            76
+          ],
+          "chosen": "post",
+          "reading": 0.9691814721255309,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 97,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7212839672263768
+            },
+            {
+              "f": "pre",
+              "score": 0.6514764831617359
+            },
+            {
+              "f": "delta",
+              "score": 0.6399761012376751
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "prefix": [
+            82,
+            85,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.9601603235741132,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 42,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.5749863130150464
+            },
+            {
+              "f": "pre",
+              "score": 0.573043468141851
+            },
+            {
+              "f": "delta",
+              "score": 0.4430718819004522
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "error": 0.001,
+      "cohort": "in_distribution",
+      "supported_training_groups": 472,
+      "n": 4000,
+      "absent_or_sparse_home": 1328,
+      "chosen": {
+        "none": 700,
+        "pre": 1049,
+        "post": 879,
+        "delta": 44
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.9153109537733268,
+      "summary": {
+        "home": {
+          "predictions": 2672,
+          "correct": 1911,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 2672,
+          "paired_correct": 1911,
+          "home_paired_correct": 1911,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 2455,
+          "correct": 2032,
+          "measurements": 2672,
+          "unsupported_measurements": 217,
+          "paired_with_home": 2455,
+          "paired_correct": 2032,
+          "home_paired_correct": 1791,
+          "wins": 371,
+          "losses": 130
+        },
+        "post": {
+          "predictions": 2134,
+          "correct": 1660,
+          "measurements": 2672,
+          "unsupported_measurements": 538,
+          "paired_with_home": 2134,
+          "paired_correct": 1660,
+          "home_paired_correct": 1603,
+          "wins": 219,
+          "losses": 162
+        },
+        "delta": {
+          "predictions": 2500,
+          "correct": 1773,
+          "measurements": 2672,
+          "unsupported_measurements": 172,
+          "paired_with_home": 2500,
+          "paired_correct": 1773,
+          "home_paired_correct": 1811,
+          "wins": 144,
+          "losses": 182
+        },
+        "adaptive": {
+          "predictions": 2384,
+          "correct": 1973,
+          "measurements": 1972,
+          "unsupported_measurements": 288,
+          "paired_with_home": 2384,
+          "paired_correct": 1973,
+          "home_paired_correct": 1753,
+          "wins": 343,
+          "losses": 123
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 3,
+          "prefix": [
+            73,
+            77,
+            80,
+            84,
+            87
+          ],
+          "chosen": "pre",
+          "reading": 1.0046749492296272,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 13,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9462562443874717
+            },
+            {
+              "f": "delta",
+              "score": 0.9141321851932528
+            },
+            {
+              "f": "post",
+              "score": 0.7635094274134164
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "prefix": [
+            75,
+            78,
+            81,
+            84,
+            87
+          ],
+          "chosen": "pre",
+          "reading": 1.0085280237224723,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 69,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7501568994425464
+            },
+            {
+              "f": "post",
+              "score": 0.6763299444579157
+            },
+            {
+              "f": "delta",
+              "score": 0.5675375290731954
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "prefix": [
+            76,
+            79,
+            81,
+            84,
+            86
+          ],
+          "chosen": "pre",
+          "reading": 1.0051702568698224,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 35,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8756807951168462
+            },
+            {
+              "f": "post",
+              "score": 0.8032671622092662
+            },
+            {
+              "f": "delta",
+              "score": 0.7163180683555084
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "prefix": [
+            77,
+            80,
+            83,
+            85,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.9832531366890671,
+          "actual": 2,
+          "predicted": null,
+          "home": 2,
+          "training_count": 27,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9166840357472025
+            },
+            {
+              "f": "pre",
+              "score": 0.8555958245740974
+            },
+            {
+              "f": "delta",
+              "score": 0.6444484551059605
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "prefix": [
+            78,
+            80,
+            83,
+            85,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.9526664978796728,
+          "actual": 3,
+          "predicted": null,
+          "home": 3,
+          "training_count": 32,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8446077942264318
+            },
+            {
+              "f": "pre",
+              "score": 0.7075622307734074
+            },
+            {
+              "f": "delta",
+              "score": 0.6838874061020866
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "prefix": [
+            75,
+            77,
+            80,
+            83,
+            86
+          ],
+          "chosen": "post",
+          "reading": 0.9704871931696788,
+          "actual": 3,
+          "predicted": null,
+          "home": 2,
+          "training_count": 14,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.771091527108192
+            },
+            {
+              "f": "pre",
+              "score": 0.764009749121723
+            },
+            {
+              "f": "delta",
+              "score": 0.6615618260594889
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "prefix": [
+            80,
+            82,
+            83,
+            84,
+            85
+          ],
+          "chosen": "pre",
+          "reading": 1.0073777670847697,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 17,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9853941881152477
+            },
+            {
+              "f": "post",
+              "score": 0.953674522436002
+            },
+            {
+              "f": "delta",
+              "score": 0.7138608986866675
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "prefix": [
+            73,
+            75,
+            76,
+            78,
+            79
+          ],
+          "chosen": "pre",
+          "reading": 1.006972629219978,
+          "actual": 2,
+          "predicted": 1,
+          "home": 2,
+          "training_count": 21,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9404354854501338
+            },
+            {
+              "f": "post",
+              "score": 0.883179201905163
+            },
+            {
+              "f": "delta",
+              "score": 0.8572948229048792
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "prefix": [
+            78,
+            80,
+            82,
+            83,
+            85
+          ],
+          "chosen": "pre",
+          "reading": 1.009469130963471,
+          "actual": 2,
+          "predicted": 1,
+          "home": 2,
+          "training_count": 29,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8215070861895756
+            },
+            {
+              "f": "post",
+              "score": 0.778080310132256
+            },
+            {
+              "f": "delta",
+              "score": 0.6791573751378092
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "prefix": [
+            74,
+            76,
+            77,
+            79,
+            80
+          ],
+          "chosen": "post",
+          "reading": 0.9901685984543226,
+          "actual": 2,
+          "predicted": null,
+          "home": 2,
+          "training_count": 28,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9285573457289122
+            },
+            {
+              "f": "pre",
+              "score": 0.9230945073736384
+            },
+            {
+              "f": "delta",
+              "score": 0.7710761761414672
+            }
+          ]
+        },
+        {
+          "id": 80,
+          "prefix": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "chosen": "pre",
+          "reading": 1.0547957518211126,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 80,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9948045055114346
+            },
+            {
+              "f": "post",
+              "score": 0.9772761184823349
+            },
+            {
+              "f": "delta",
+              "score": 0.9375000000000004
+            }
+          ]
+        },
+        {
+          "id": 82,
+          "prefix": [
+            75,
+            78,
+            80,
+            82,
+            84
+          ],
+          "chosen": "post",
+          "reading": 0.9806678739838229,
+          "actual": 1,
+          "predicted": null,
+          "home": 2,
+          "training_count": 19,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9848129874073621
+            },
+            {
+              "f": "pre",
+              "score": 0.8714546236382985
+            },
+            {
+              "f": "delta",
+              "score": 0.7896557449684748
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "error": 0.001,
+      "cohort": "shifted_second_harmonic",
+      "supported_training_groups": 472,
+      "n": 4000,
+      "absent_or_sparse_home": 1337,
+      "chosen": {
+        "none": 687,
+        "pre": 1079,
+        "post": 853,
+        "delta": 44
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.919986836273552,
+      "summary": {
+        "home": {
+          "predictions": 2663,
+          "correct": 1885,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 2663,
+          "paired_correct": 1885,
+          "home_paired_correct": 1885,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 2405,
+          "correct": 1962,
+          "measurements": 2663,
+          "unsupported_measurements": 258,
+          "paired_with_home": 2405,
+          "paired_correct": 1962,
+          "home_paired_correct": 1754,
+          "wins": 356,
+          "losses": 148
+        },
+        "post": {
+          "predictions": 2131,
+          "correct": 1659,
+          "measurements": 2663,
+          "unsupported_measurements": 532,
+          "paired_with_home": 2131,
+          "paired_correct": 1659,
+          "home_paired_correct": 1598,
+          "wins": 212,
+          "losses": 151
+        },
+        "delta": {
+          "predictions": 2496,
+          "correct": 1745,
+          "measurements": 2663,
+          "unsupported_measurements": 167,
+          "paired_with_home": 2496,
+          "paired_correct": 1745,
+          "home_paired_correct": 1787,
+          "wins": 155,
+          "losses": 197
+        },
+        "adaptive": {
+          "predictions": 2319,
+          "correct": 1870,
+          "measurements": 1976,
+          "unsupported_measurements": 344,
+          "paired_with_home": 2319,
+          "paired_correct": 1870,
+          "home_paired_correct": 1720,
+          "wins": 303,
+          "losses": 153
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 5,
+          "prefix": [
+            79,
+            82,
+            85,
+            88,
+            91
+          ],
+          "chosen": "post",
+          "reading": 0.9702373476878576,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 52,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7806050029462493
+            },
+            {
+              "f": "pre",
+              "score": 0.7196430200569172
+            },
+            {
+              "f": "delta",
+              "score": 0.711538461538462
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "prefix": [
+            77,
+            79,
+            81,
+            83,
+            85
+          ],
+          "chosen": "pre",
+          "reading": 1.0125531448706566,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 83,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8398344582483901
+            },
+            {
+              "f": "post",
+              "score": 0.7860329337331022
+            },
+            {
+              "f": "delta",
+              "score": 0.7228915662650608
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "prefix": [
+            74,
+            77,
+            81,
+            84,
+            87
+          ],
+          "chosen": "post",
+          "reading": 0.9792061795923896,
+          "actual": 2,
+          "predicted": null,
+          "home": 3,
+          "training_count": 15,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9052360027696937
+            },
+            {
+              "f": "pre",
+              "score": 0.8756164835091045
+            },
+            {
+              "f": "delta",
+              "score": 0.7419548480212457
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "prefix": [
+            74,
+            77,
+            80,
+            83,
+            86
+          ],
+          "chosen": "pre",
+          "reading": 1.001893680892947,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 48,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7626216937760497
+            },
+            {
+              "f": "post",
+              "score": 0.7575176702720824
+            },
+            {
+              "f": "delta",
+              "score": 0.6398165831889061
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "prefix": [
+            81,
+            83,
+            86,
+            88,
+            90
+          ],
+          "chosen": "pre",
+          "reading": 1.0019023128471178,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 19,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8289497520580473
+            },
+            {
+              "f": "post",
+              "score": 0.7447048538630208
+            },
+            {
+              "f": "delta",
+              "score": 0.6660397608424755
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "prefix": [
+            76,
+            79,
+            82,
+            85,
+            89
+          ],
+          "chosen": "pre",
+          "reading": 1.0140879307825406,
+          "actual": 4,
+          "predicted": null,
+          "home": 3,
+          "training_count": 17,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7511503659695857
+            },
+            {
+              "f": "post",
+              "score": 0.7437970157284481
+            },
+            {
+              "f": "delta",
+              "score": 0.6759141065919647
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "prefix": [
+            77,
+            80,
+            82,
+            84,
+            86
+          ],
+          "chosen": "post",
+          "reading": 0.971842498847832,
+          "actual": 3,
+          "predicted": null,
+          "home": 2,
+          "training_count": 24,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9443431600490506
+            },
+            {
+              "f": "pre",
+              "score": 0.8448198519938263
+            },
+            {
+              "f": "delta",
+              "score": 0.8396708416326687
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "prefix": [
+            80,
+            83,
+            86,
+            89,
+            92
+          ],
+          "chosen": "post",
+          "reading": 0.9660831775704207,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 58,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7910846970008749
+            },
+            {
+              "f": "pre",
+              "score": 0.7428129576987696
+            },
+            {
+              "f": "delta",
+              "score": 0.7285999740215173
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "prefix": [
+            74,
+            76,
+            79,
+            81,
+            83
+          ],
+          "chosen": "post",
+          "reading": 0.9546681355645441,
+          "actual": 3,
+          "predicted": null,
+          "home": 2,
+          "training_count": 16,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.857024289473568
+            },
+            {
+              "f": "pre",
+              "score": 0.8272077891299557
+            },
+            {
+              "f": "delta",
+              "score": 0.7570888142418762
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "prefix": [
+            72,
+            75,
+            78,
+            80,
+            83
+          ],
+          "chosen": "pre",
+          "reading": 1.0095595306187501,
+          "actual": 3,
+          "predicted": 2,
+          "home": 3,
+          "training_count": 15,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9352194953485456
+            },
+            {
+              "f": "post",
+              "score": 0.8666666666666675
+            },
+            {
+              "f": "delta",
+              "score": 0.7205464822049404
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "prefix": [
+            71,
+            74,
+            77,
+            80,
+            83
+          ],
+          "chosen": "post",
+          "reading": 0.9614494468031792,
+          "actual": 4,
+          "predicted": null,
+          "home": 3,
+          "training_count": 32,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8409757199732606
+            },
+            {
+              "f": "pre",
+              "score": 0.7588765463395191
+            },
+            {
+              "f": "delta",
+              "score": 0.6210681234469474
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "prefix": [
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "chosen": "post",
+          "reading": 1.046557176181397,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 120,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9934960250713915
+            },
+            {
+              "f": "pre",
+              "score": 0.9718618931863622
+            },
+            {
+              "f": "delta",
+              "score": 0.9583333333333333
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "error": 0.01,
+      "cohort": "in_distribution",
+      "supported_training_groups": 472,
+      "n": 4000,
+      "absent_or_sparse_home": 1328,
+      "chosen": {
+        "none": 1117,
+        "pre": 594,
+        "post": 961,
+        "delta": 0
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.8039731229244071,
+      "summary": {
+        "home": {
+          "predictions": 2672,
+          "correct": 1911,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 2672,
+          "paired_correct": 1911,
+          "home_paired_correct": 1911,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 2657,
+          "correct": 1988,
+          "measurements": 2672,
+          "unsupported_measurements": 15,
+          "paired_with_home": 2657,
+          "paired_correct": 1988,
+          "home_paired_correct": 1906,
+          "wins": 169,
+          "losses": 87
+        },
+        "post": {
+          "predictions": 2631,
+          "correct": 1986,
+          "measurements": 2672,
+          "unsupported_measurements": 41,
+          "paired_with_home": 2631,
+          "paired_correct": 1986,
+          "home_paired_correct": 1892,
+          "wins": 190,
+          "losses": 96
+        },
+        "delta": {
+          "predictions": 2662,
+          "correct": 1900,
+          "measurements": 2672,
+          "unsupported_measurements": 10,
+          "paired_with_home": 2662,
+          "paired_correct": 1900,
+          "home_paired_correct": 1906,
+          "wins": 37,
+          "losses": 43
+        },
+        "adaptive": {
+          "predictions": 2655,
+          "correct": 2016,
+          "measurements": 1555,
+          "unsupported_measurements": 17,
+          "paired_with_home": 2655,
+          "paired_correct": 2016,
+          "home_paired_correct": 1905,
+          "wins": 204,
+          "losses": 93
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 7,
+          "prefix": [
+            75,
+            78,
+            81,
+            84,
+            87
+          ],
+          "chosen": "pre",
+          "reading": 1.0013664708224896,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 69,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.5546372749344433
+            },
+            {
+              "f": "post",
+              "score": 0.5515719293190025
+            },
+            {
+              "f": "delta",
+              "score": 0.4804738353333996
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "prefix": [
+            76,
+            79,
+            81,
+            84,
+            86
+          ],
+          "chosen": "pre",
+          "reading": 0.996345831522673,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 35,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7380384722911993
+            },
+            {
+              "f": "post",
+              "score": 0.7056016227769385
+            },
+            {
+              "f": "delta",
+              "score": 0.6857142857142857
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "prefix": [
+            74,
+            76,
+            78,
+            80,
+            83
+          ],
+          "chosen": "pre",
+          "reading": 1.005538027885973,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 16,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8954049124020937
+            },
+            {
+              "f": "post",
+              "score": 0.8925508874608234
+            },
+            {
+              "f": "delta",
+              "score": 0.8757224860096722
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "prefix": [
+            71,
+            74,
+            77,
+            80,
+            84
+          ],
+          "chosen": "pre",
+          "reading": 0.9985171249302431,
+          "actual": 3,
+          "predicted": 4,
+          "home": 3,
+          "training_count": 10,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.5288297067030545
+            },
+            {
+              "f": "delta",
+              "score": 0.5115227728751315
+            },
+            {
+              "f": "post",
+              "score": 0.5094365932782097
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "prefix": [
+            78,
+            80,
+            83,
+            85,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.944649193523463,
+          "actual": 3,
+          "predicted": 4,
+          "home": 3,
+          "training_count": 32,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6979718874935231
+            },
+            {
+              "f": "pre",
+              "score": 0.5829054237186271
+            },
+            {
+              "f": "delta",
+              "score": 0.5608455040440373
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "prefix": [
+            75,
+            77,
+            80,
+            83,
+            86
+          ],
+          "chosen": "pre",
+          "reading": 1.0132713775215851,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 14,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.5062134859603875
+            },
+            {
+              "f": "post",
+              "score": 0.48927395758975784
+            },
+            {
+              "f": "delta",
+              "score": 0.3895099014667051
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "prefix": [
+            80,
+            83,
+            87,
+            90,
+            94
+          ],
+          "chosen": "post",
+          "reading": 0.96417134545526,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 15,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7481639089953215
+            },
+            {
+              "f": "pre",
+              "score": 0.6905631747710883
+            },
+            {
+              "f": "delta",
+              "score": 0.6006246968503792
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "prefix": [
+            75,
+            77,
+            80,
+            82,
+            84
+          ],
+          "chosen": "pre",
+          "reading": 1.0002886899312453,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 19,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7418615793833674
+            },
+            {
+              "f": "post",
+              "score": 0.6802910007635873
+            },
+            {
+              "f": "delta",
+              "score": 0.6097855484303388
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "prefix": [
+            71,
+            73,
+            75,
+            77,
+            79
+          ],
+          "chosen": "post",
+          "reading": 0.9823906809748344,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 32,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7173210298822037
+            },
+            {
+              "f": "pre",
+              "score": 0.705990639804479
+            },
+            {
+              "f": "delta",
+              "score": 0.6890668638501236
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "prefix": [
+            75,
+            76,
+            78,
+            79,
+            81
+          ],
+          "chosen": "pre",
+          "reading": 1.0082804917594,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 38,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7335822437506403
+            },
+            {
+              "f": "post",
+              "score": 0.7251936718654789
+            },
+            {
+              "f": "delta",
+              "score": 0.690719385808885
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "prefix": [
+            79,
+            81,
+            83,
+            86,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.9826186612914286,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 30,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6994542827460953
+            },
+            {
+              "f": "pre",
+              "score": 0.6923328663431716
+            },
+            {
+              "f": "delta",
+              "score": 0.6397018349255353
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "prefix": [
+            72,
+            75,
+            79,
+            83,
+            87
+          ],
+          "chosen": "pre",
+          "reading": 0.9975501024937642,
+          "actual": 4,
+          "predicted": 5,
+          "home": 4,
+          "training_count": 9,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.5934690519624253
+            },
+            {
+              "f": "post",
+              "score": 0.5695530419699533
+            },
+            {
+              "f": "delta",
+              "score": 0.5588435004949718
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "error": 0.01,
+      "cohort": "shifted_second_harmonic",
+      "supported_training_groups": 472,
+      "n": 4000,
+      "absent_or_sparse_home": 1337,
+      "chosen": {
+        "none": 1124,
+        "pre": 594,
+        "post": 941,
+        "delta": 4
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.8071087554190182,
+      "summary": {
+        "home": {
+          "predictions": 2663,
+          "correct": 1885,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 2663,
+          "paired_correct": 1885,
+          "home_paired_correct": 1885,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 2646,
+          "correct": 1965,
+          "measurements": 2663,
+          "unsupported_measurements": 17,
+          "paired_with_home": 2646,
+          "paired_correct": 1965,
+          "home_paired_correct": 1878,
+          "wins": 169,
+          "losses": 82
+        },
+        "post": {
+          "predictions": 2632,
+          "correct": 1966,
+          "measurements": 2663,
+          "unsupported_measurements": 31,
+          "paired_with_home": 2632,
+          "paired_correct": 1966,
+          "home_paired_correct": 1871,
+          "wins": 212,
+          "losses": 117
+        },
+        "delta": {
+          "predictions": 2647,
+          "correct": 1883,
+          "measurements": 2663,
+          "unsupported_measurements": 16,
+          "paired_with_home": 2647,
+          "paired_correct": 1883,
+          "home_paired_correct": 1874,
+          "wins": 47,
+          "losses": 38
+        },
+        "adaptive": {
+          "predictions": 2653,
+          "correct": 1968,
+          "measurements": 1539,
+          "unsupported_measurements": 10,
+          "paired_with_home": 2653,
+          "paired_correct": 1968,
+          "home_paired_correct": 1883,
+          "wins": 203,
+          "losses": 118
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 6,
+          "prefix": [
+            77,
+            79,
+            81,
+            83,
+            85
+          ],
+          "chosen": "pre",
+          "reading": 1.0070649171414368,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 83,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7453693424281599
+            },
+            {
+              "f": "post",
+              "score": 0.7380464471215356
+            },
+            {
+              "f": "delta",
+              "score": 0.7228915662650598
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "prefix": [
+            74,
+            77,
+            81,
+            84,
+            87
+          ],
+          "chosen": "pre",
+          "reading": 1.0013530299158058,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 15,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.75531712688367
+            },
+            {
+              "f": "post",
+              "score": 0.7456636653477552
+            },
+            {
+              "f": "delta",
+              "score": 0.7333333333333333
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "prefix": [
+            74,
+            77,
+            80,
+            83,
+            86
+          ],
+          "chosen": "post",
+          "reading": 0.9565072080410701,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 48,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6516887957697063
+            },
+            {
+              "f": "pre",
+              "score": 0.6495419219726839
+            },
+            {
+              "f": "delta",
+              "score": 0.6264816583188906
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "prefix": [
+            81,
+            83,
+            86,
+            88,
+            90
+          ],
+          "chosen": "pre",
+          "reading": 1.0083595070315365,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 19,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.6670141743913793
+            },
+            {
+              "f": "post",
+              "score": 0.6354253034608898
+            },
+            {
+              "f": "delta",
+              "score": 0.6331655361716589
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "prefix": [
+            76,
+            79,
+            82,
+            85,
+            89
+          ],
+          "chosen": "pre",
+          "reading": 1.0216678475577672,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 17,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.5585893657290315
+            },
+            {
+              "f": "post",
+              "score": 0.5467947229037562
+            },
+            {
+              "f": "delta",
+              "score": 0.5316691521966849
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "prefix": [
+            77,
+            80,
+            82,
+            84,
+            86
+          ],
+          "chosen": "post",
+          "reading": 0.9752663332532058,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 24,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8477996046694181
+            },
+            {
+              "f": "pre",
+              "score": 0.734846857647412
+            },
+            {
+              "f": "delta",
+              "score": 0.7319916146621108
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "prefix": [
+            80,
+            83,
+            86,
+            89,
+            92
+          ],
+          "chosen": "post",
+          "reading": 0.9573084795066896,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 58,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6779813785983039
+            },
+            {
+              "f": "pre",
+              "score": 0.6720355270835301
+            },
+            {
+              "f": "delta",
+              "score": 0.663257441030949
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "prefix": [
+            74,
+            76,
+            79,
+            81,
+            83
+          ],
+          "chosen": "post",
+          "reading": 0.947932667144344,
+          "actual": 3,
+          "predicted": null,
+          "home": 2,
+          "training_count": 16,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6724976459763068
+            },
+            {
+              "f": "pre",
+              "score": 0.6666753613943942
+            },
+            {
+              "f": "delta",
+              "score": 0.6250000000000001
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "prefix": [
+            71,
+            74,
+            77,
+            80,
+            83
+          ],
+          "chosen": "post",
+          "reading": 0.9642927130523479,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 32,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6358477405193671
+            },
+            {
+              "f": "pre",
+              "score": 0.62929213507468
+            },
+            {
+              "f": "delta",
+              "score": 0.5964818123446948
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "prefix": [
+            75,
+            78,
+            82,
+            85,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.9614662138807948,
+          "actual": 5,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 9,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.815362345710658
+            },
+            {
+              "f": "pre",
+              "score": 0.7691127685288592
+            },
+            {
+              "f": "delta",
+              "score": 0.6691549974420209
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "prefix": [
+            68,
+            70,
+            72,
+            74,
+            76
+          ],
+          "chosen": "post",
+          "reading": 0.9802224130648564,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 11,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6213407160770986
+            },
+            {
+              "f": "pre",
+              "score": 0.5670078139926109
+            },
+            {
+              "f": "delta",
+              "score": 0.48254525449008995
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "prefix": [
+            74,
+            78,
+            81,
+            85,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.9765650669731659,
+          "actual": 4,
+          "predicted": 3,
+          "home": 4,
+          "training_count": 12,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8046940098273054
+            },
+            {
+              "f": "pre",
+              "score": 0.6242495058729352
+            },
+            {
+              "f": "delta",
+              "score": 0.6031958913209801
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "error": 0.001,
+      "cohort": "in_distribution",
+      "supported_training_groups": 152,
+      "n": 4000,
+      "absent_or_sparse_home": 3040,
+      "chosen": {
+        "none": 504,
+        "pre": 281,
+        "post": 170,
+        "delta": 5
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.9756575207147357,
+      "summary": {
+        "home": {
+          "predictions": 960,
+          "correct": 859,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 960,
+          "paired_correct": 859,
+          "home_paired_correct": 859,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 853,
+          "correct": 778,
+          "measurements": 960,
+          "unsupported_measurements": 107,
+          "paired_with_home": 853,
+          "paired_correct": 778,
+          "home_paired_correct": 776,
+          "wins": 31,
+          "losses": 29
+        },
+        "post": {
+          "predictions": 808,
+          "correct": 743,
+          "measurements": 960,
+          "unsupported_measurements": 152,
+          "paired_with_home": 808,
+          "paired_correct": 743,
+          "home_paired_correct": 745,
+          "wins": 20,
+          "losses": 22
+        },
+        "delta": {
+          "predictions": 917,
+          "correct": 824,
+          "measurements": 960,
+          "unsupported_measurements": 43,
+          "paired_with_home": 917,
+          "paired_correct": 824,
+          "home_paired_correct": 831,
+          "wins": 13,
+          "losses": 20
+        },
+        "adaptive": {
+          "predictions": 866,
+          "correct": 793,
+          "measurements": 456,
+          "unsupported_measurements": 94,
+          "paired_with_home": 866,
+          "paired_correct": 793,
+          "home_paired_correct": 793,
+          "wins": 27,
+          "losses": 27
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 39,
+          "prefix": [
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "chosen": "post",
+          "reading": 1.0273643205964973,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 188,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9939669080049205
+            },
+            {
+              "f": "pre",
+              "score": 0.9839585517882875
+            },
+            {
+              "f": "delta",
+              "score": 0.9680851063829787
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "prefix": [
+            81,
+            83,
+            85,
+            87,
+            89,
+            91,
+            93,
+            95
+          ],
+          "chosen": "post",
+          "reading": 0.9666146537849498,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 23,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9030032846028425
+            },
+            {
+              "f": "pre",
+              "score": 0.7549565351043158
+            },
+            {
+              "f": "delta",
+              "score": 0.7439714824488067
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "prefix": [
+            78,
+            80,
+            81,
+            83,
+            84,
+            86,
+            88,
+            90
+          ],
+          "chosen": "post",
+          "reading": 0.978449860191468,
+          "actual": 2,
+          "predicted": null,
+          "home": 2,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 1.0000000000000009
+            },
+            {
+              "f": "pre",
+              "score": 0.8791244333919562
+            },
+            {
+              "f": "delta",
+              "score": 0.8749999999999999
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "prefix": [
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89
+          ],
+          "chosen": "pre",
+          "reading": 1.0936813874093207,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 110,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9933355338447404
+            },
+            {
+              "f": "post",
+              "score": 0.9772730733939113
+            },
+            {
+              "f": "delta",
+              "score": 0.972727272727274
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "prefix": [
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73
+          ],
+          "chosen": "post",
+          "reading": 1.000455746346705,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 24,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9999999999999268
+            },
+            {
+              "f": "pre",
+              "score": 0.965264021619637
+            },
+            {
+              "f": "delta",
+              "score": 0.8818558826375804
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "prefix": [
+            70,
+            72,
+            74,
+            76,
+            78,
+            80,
+            82,
+            84
+          ],
+          "chosen": "pre",
+          "reading": 1.0104331016853916,
+          "actual": 2,
+          "predicted": 1,
+          "home": 2,
+          "training_count": 10,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.808414992485279
+            },
+            {
+              "f": "post",
+              "score": 0.7991786021145919
+            },
+            {
+              "f": "delta",
+              "score": 0.7374419203928494
+            }
+          ]
+        },
+        {
+          "id": 133,
+          "prefix": [
+            77,
+            80,
+            84,
+            87,
+            90,
+            93,
+            96,
+            99
+          ],
+          "chosen": "post",
+          "reading": 0.9657342353965411,
+          "actual": 3,
+          "predicted": null,
+          "home": 3,
+          "training_count": 9,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 1.0000000000000007
+            },
+            {
+              "f": "pre",
+              "score": 0.8697103315141668
+            },
+            {
+              "f": "delta",
+              "score": 0.8450976056907246
+            }
+          ]
+        },
+        {
+          "id": 157,
+          "prefix": [
+            74,
+            77,
+            80,
+            83,
+            86,
+            89,
+            92,
+            95
+          ],
+          "chosen": "pre",
+          "reading": 1.0035618851363048,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 17,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9166991581828471
+            },
+            {
+              "f": "post",
+              "score": 0.8823529411764713
+            },
+            {
+              "f": "delta",
+              "score": 0.8329937316229691
+            }
+          ]
+        },
+        {
+          "id": 172,
+          "prefix": [
+            77,
+            78,
+            79,
+            81,
+            82,
+            83,
+            85,
+            86
+          ],
+          "chosen": "post",
+          "reading": 0.9898892187444907,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.941217135012315
+            },
+            {
+              "f": "pre",
+              "score": 0.8427910700965907
+            },
+            {
+              "f": "delta",
+              "score": 0.8331590631119433
+            }
+          ]
+        },
+        {
+          "id": 181,
+          "prefix": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "chosen": "post",
+          "reading": 1.0073372212856777,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 30,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9999999999999306
+            },
+            {
+              "f": "pre",
+              "score": 0.9815679901408136
+            },
+            {
+              "f": "delta",
+              "score": 0.9666666666666669
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "prefix": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            82,
+            83,
+            84
+          ],
+          "chosen": "post",
+          "reading": 0.983438896655752,
+          "actual": 2,
+          "predicted": null,
+          "home": 1,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9096895853667603
+            },
+            {
+              "f": "pre",
+              "score": 0.8958607985383726
+            },
+            {
+              "f": "delta",
+              "score": 0.7941697105272307
+            }
+          ]
+        },
+        {
+          "id": 217,
+          "prefix": [
+            77,
+            80,
+            83,
+            86,
+            89,
+            92,
+            95,
+            98
+          ],
+          "chosen": "post",
+          "reading": 0.960171931864229,
+          "actual": 3,
+          "predicted": null,
+          "home": 3,
+          "training_count": 12,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8904166815326362
+            },
+            {
+              "f": "pre",
+              "score": 0.8239365754832556
+            },
+            {
+              "f": "delta",
+              "score": 0.8089159955530931
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "error": 0.001,
+      "cohort": "shifted_second_harmonic",
+      "supported_training_groups": 152,
+      "n": 4000,
+      "absent_or_sparse_home": 3038,
+      "chosen": {
+        "none": 496,
+        "pre": 280,
+        "post": 181,
+        "delta": 5
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.9771438052048069,
+      "summary": {
+        "home": {
+          "predictions": 962,
+          "correct": 872,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 962,
+          "paired_correct": 872,
+          "home_paired_correct": 872,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 854,
+          "correct": 801,
+          "measurements": 962,
+          "unsupported_measurements": 108,
+          "paired_with_home": 854,
+          "paired_correct": 801,
+          "home_paired_correct": 781,
+          "wins": 41,
+          "losses": 21
+        },
+        "post": {
+          "predictions": 811,
+          "correct": 757,
+          "measurements": 962,
+          "unsupported_measurements": 151,
+          "paired_with_home": 811,
+          "paired_correct": 757,
+          "home_paired_correct": 760,
+          "wins": 17,
+          "losses": 20
+        },
+        "delta": {
+          "predictions": 915,
+          "correct": 819,
+          "measurements": 962,
+          "unsupported_measurements": 47,
+          "paired_with_home": 915,
+          "paired_correct": 819,
+          "home_paired_correct": 834,
+          "wins": 12,
+          "losses": 27
+        },
+        "adaptive": {
+          "predictions": 865,
+          "correct": 814,
+          "measurements": 466,
+          "unsupported_measurements": 97,
+          "paired_with_home": 865,
+          "paired_correct": 814,
+          "home_paired_correct": 799,
+          "wins": 31,
+          "losses": 16
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 36,
+          "prefix": [
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ],
+          "chosen": "pre",
+          "reading": 1.085221847379762,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 202,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.990371285319013
+            },
+            {
+              "f": "post",
+              "score": 0.9783819978666862
+            },
+            {
+              "f": "delta",
+              "score": 0.9702970297029697
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "prefix": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ],
+          "chosen": "pre",
+          "reading": 1.079845968414212,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 107,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9963762162683457
+            },
+            {
+              "f": "post",
+              "score": 0.9906542056073971
+            },
+            {
+              "f": "delta",
+              "score": 0.97196261682243
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "prefix": [
+            77,
+            79,
+            82,
+            84,
+            86,
+            88,
+            90,
+            92
+          ],
+          "chosen": "post",
+          "reading": 0.9871516100466662,
+          "actual": 1,
+          "predicted": null,
+          "home": 2,
+          "training_count": 10,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 1.0000000000000009
+            },
+            {
+              "f": "pre",
+              "score": 0.9176655000806777
+            },
+            {
+              "f": "delta",
+              "score": 0.8370598894472667
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "prefix": [
+            75,
+            77,
+            79,
+            80,
+            82,
+            84,
+            86,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.9792696057510861,
+          "actual": 2,
+          "predicted": null,
+          "home": 2,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9399889728029589
+            },
+            {
+              "f": "pre",
+              "score": 0.8606683109493724
+            },
+            {
+              "f": "delta",
+              "score": 0.7320246505139206
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "prefix": [
+            77,
+            79,
+            80,
+            82,
+            84,
+            85,
+            87,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.9726223424204828,
+          "actual": 2,
+          "predicted": null,
+          "home": 2,
+          "training_count": 11,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9179785397483633
+            },
+            {
+              "f": "delta",
+              "score": 0.8890838289756865
+            },
+            {
+              "f": "pre",
+              "score": 0.7866236342094188
+            }
+          ]
+        },
+        {
+          "id": 112,
+          "prefix": [
+            76,
+            78,
+            80,
+            82,
+            83,
+            85,
+            87,
+            89
+          ],
+          "chosen": "delta",
+          "reading": 0.016201436021028175,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 9,
+          "training_scores": [
+            {
+              "f": "delta",
+              "score": 0.9379541717829122
+            },
+            {
+              "f": "post",
+              "score": 0.9289160084409287
+            },
+            {
+              "f": "pre",
+              "score": 0.8888888888887909
+            }
+          ]
+        },
+        {
+          "id": 152,
+          "prefix": [
+            82,
+            84,
+            86,
+            88,
+            90,
+            92,
+            94,
+            96
+          ],
+          "chosen": "pre",
+          "reading": 1.002738971163166,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 13,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9230769230768257
+            },
+            {
+              "f": "post",
+              "score": 0.8727153453552041
+            },
+            {
+              "f": "delta",
+              "score": 0.7721865856384014
+            }
+          ]
+        },
+        {
+          "id": 170,
+          "prefix": [
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "chosen": "pre",
+          "reading": 1.0018072743284467,
+          "actual": 1,
+          "predicted": 2,
+          "home": 1,
+          "training_count": 181,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9938809261399782
+            },
+            {
+              "f": "post",
+              "score": 0.981112744916046
+            },
+            {
+              "f": "delta",
+              "score": 0.9723756906077351
+            }
+          ]
+        },
+        {
+          "id": 172,
+          "prefix": [
+            74,
+            75,
+            76,
+            77,
+            79,
+            80,
+            81,
+            82
+          ],
+          "chosen": "pre",
+          "reading": 1.0025499019185469,
+          "actual": 1,
+          "predicted": 2,
+          "home": 1,
+          "training_count": 10,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.98494847135987
+            },
+            {
+              "f": "post",
+              "score": 0.8682702954314059
+            },
+            {
+              "f": "delta",
+              "score": 0.8078686329031856
+            }
+          ]
+        },
+        {
+          "id": 213,
+          "prefix": [
+            76,
+            78,
+            80,
+            82,
+            84,
+            85,
+            87,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.9896816975760866,
+          "actual": 1,
+          "predicted": null,
+          "home": 2,
+          "training_count": 11,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.9779109342759204
+            },
+            {
+              "f": "pre",
+              "score": 0.853020603338856
+            },
+            {
+              "f": "delta",
+              "score": 0.7930388115394054
+            }
+          ]
+        },
+        {
+          "id": 257,
+          "prefix": [
+            74,
+            76,
+            77,
+            79,
+            80,
+            82,
+            83,
+            85
+          ],
+          "chosen": "pre",
+          "reading": 1.00957843888833,
+          "actual": 1,
+          "predicted": null,
+          "home": 1,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9999999999998899
+            },
+            {
+              "f": "delta",
+              "score": 0.8537525025932946
+            },
+            {
+              "f": "post",
+              "score": 0.8517383424620772
+            }
+          ]
+        },
+        {
+          "id": 266,
+          "prefix": [
+            82,
+            84,
+            86,
+            88,
+            90,
+            92,
+            94,
+            96
+          ],
+          "chosen": "pre",
+          "reading": 1.0027001364650827,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 13,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9230769230768257
+            },
+            {
+              "f": "post",
+              "score": 0.8727153453552041
+            },
+            {
+              "f": "delta",
+              "score": 0.7721865856384014
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "error": 0.01,
+      "cohort": "in_distribution",
+      "supported_training_groups": 152,
+      "n": 4000,
+      "absent_or_sparse_home": 3040,
+      "chosen": {
+        "none": 752,
+        "pre": 76,
+        "post": 132,
+        "delta": 0
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.9279903762711261,
+      "summary": {
+        "home": {
+          "predictions": 960,
+          "correct": 859,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 960,
+          "paired_correct": 859,
+          "home_paired_correct": 859,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 955,
+          "correct": 855,
+          "measurements": 960,
+          "unsupported_measurements": 5,
+          "paired_with_home": 955,
+          "paired_correct": 855,
+          "home_paired_correct": 858,
+          "wins": 10,
+          "losses": 13
+        },
+        "post": {
+          "predictions": 952,
+          "correct": 861,
+          "measurements": 960,
+          "unsupported_measurements": 8,
+          "paired_with_home": 952,
+          "paired_correct": 861,
+          "home_paired_correct": 856,
+          "wins": 15,
+          "losses": 10
+        },
+        "delta": {
+          "predictions": 955,
+          "correct": 850,
+          "measurements": 960,
+          "unsupported_measurements": 5,
+          "paired_with_home": 955,
+          "paired_correct": 850,
+          "home_paired_correct": 855,
+          "wins": 4,
+          "losses": 9
+        },
+        "adaptive": {
+          "predictions": 957,
+          "correct": 858,
+          "measurements": 208,
+          "unsupported_measurements": 3,
+          "paired_with_home": 957,
+          "paired_correct": 858,
+          "home_paired_correct": 859,
+          "wins": 13,
+          "losses": 14
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 9,
+          "prefix": [
+            77,
+            79,
+            80,
+            82,
+            84,
+            85,
+            87,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.9816113647343231,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 11,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6856031531404945
+            },
+            {
+              "f": "delta",
+              "score": 0.6008753592435799
+            },
+            {
+              "f": "pre",
+              "score": 0.5579372797006185
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "prefix": [
+            81,
+            83,
+            85,
+            87,
+            89,
+            91,
+            93,
+            95
+          ],
+          "chosen": "post",
+          "reading": 0.9712126687557254,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 23,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7746308407790466
+            },
+            {
+              "f": "pre",
+              "score": 0.699381681911262
+            },
+            {
+              "f": "delta",
+              "score": 0.6956521739130433
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "prefix": [
+            75,
+            78,
+            81,
+            84,
+            87,
+            90,
+            93,
+            96
+          ],
+          "chosen": "pre",
+          "reading": 1.016992659536389,
+          "actual": 2,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 18,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7743467522014146
+            },
+            {
+              "f": "post",
+              "score": 0.736348910578713
+            },
+            {
+              "f": "delta",
+              "score": 0.7222222222222223
+            }
+          ]
+        },
+        {
+          "id": 133,
+          "prefix": [
+            77,
+            80,
+            84,
+            87,
+            90,
+            93,
+            96,
+            99
+          ],
+          "chosen": "post",
+          "reading": 0.9736359352701599,
+          "actual": 3,
+          "predicted": 2,
+          "home": 3,
+          "training_count": 9,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8465130612412911
+            },
+            {
+              "f": "pre",
+              "score": 0.7777777777777785
+            },
+            {
+              "f": "delta",
+              "score": 0.7777777777777779
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "prefix": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            82,
+            83,
+            84
+          ],
+          "chosen": "pre",
+          "reading": 1.0061668587570485,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7860833594695166
+            },
+            {
+              "f": "post",
+              "score": 0.779446986182944
+            },
+            {
+              "f": "delta",
+              "score": 0.7517076468621864
+            }
+          ]
+        },
+        {
+          "id": 242,
+          "prefix": [
+            79,
+            81,
+            83,
+            85,
+            86,
+            88,
+            90,
+            92
+          ],
+          "chosen": "post",
+          "reading": 0.9923749334560731,
+          "actual": 2,
+          "predicted": 1,
+          "home": 2,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6805456218987357
+            },
+            {
+              "f": "pre",
+              "score": 0.5957351904466279
+            },
+            {
+              "f": "delta",
+              "score": 0.5085471658308263
+            }
+          ]
+        },
+        {
+          "id": 245,
+          "prefix": [
+            72,
+            74,
+            76,
+            78,
+            80,
+            82,
+            84,
+            86
+          ],
+          "chosen": "pre",
+          "reading": 1.0052887086376812,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 17,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8435345047957026
+            },
+            {
+              "f": "post",
+              "score": 0.8331872436283918
+            },
+            {
+              "f": "delta",
+              "score": 0.8296960650227474
+            }
+          ]
+        },
+        {
+          "id": 291,
+          "prefix": [
+            77,
+            80,
+            82,
+            85,
+            87,
+            90,
+            92,
+            95
+          ],
+          "chosen": "post",
+          "reading": 0.9759132161533801,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 11,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.8300134056177179
+            },
+            {
+              "f": "delta",
+              "score": 0.6456442823591396
+            },
+            {
+              "f": "pre",
+              "score": 0.593966746854633
+            }
+          ]
+        },
+        {
+          "id": 356,
+          "prefix": [
+            76,
+            78,
+            80,
+            82,
+            84,
+            86,
+            87,
+            89
+          ],
+          "chosen": "post",
+          "reading": 0.9846942650261358,
+          "actual": 2,
+          "predicted": 1,
+          "home": 2,
+          "training_count": 13,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7843938810161659
+            },
+            {
+              "f": "pre",
+              "score": 0.619886348221878
+            },
+            {
+              "f": "delta",
+              "score": 0.6073205837103653
+            }
+          ]
+        },
+        {
+          "id": 469,
+          "prefix": [
+            80,
+            83,
+            86,
+            89,
+            92,
+            95,
+            98,
+            101
+          ],
+          "chosen": "pre",
+          "reading": 1.0086997674088476,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 19,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7853964850348768
+            },
+            {
+              "f": "post",
+              "score": 0.766177133749591
+            },
+            {
+              "f": "delta",
+              "score": 0.7393415876444048
+            }
+          ]
+        },
+        {
+          "id": 556,
+          "prefix": [
+            76,
+            78,
+            79,
+            81,
+            82,
+            84,
+            85,
+            87
+          ],
+          "chosen": "post",
+          "reading": 0.9885006869776468,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7396955044030442
+            },
+            {
+              "f": "delta",
+              "score": 0.6512711859101749
+            },
+            {
+              "f": "pre",
+              "score": 0.6397965875188163
+            }
+          ]
+        },
+        {
+          "id": 617,
+          "prefix": [
+            78,
+            81,
+            84,
+            87,
+            90,
+            93,
+            96,
+            99
+          ],
+          "chosen": "post",
+          "reading": 0.9491689990957922,
+          "actual": 3,
+          "predicted": 4,
+          "home": 3,
+          "training_count": 15,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7172679351057976
+            },
+            {
+              "f": "pre",
+              "score": 0.6464518372450627
+            },
+            {
+              "f": "delta",
+              "score": 0.6035381767619394
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "error": 0.01,
+      "cohort": "shifted_second_harmonic",
+      "supported_training_groups": 152,
+      "n": 4000,
+      "absent_or_sparse_home": 3038,
+      "chosen": {
+        "none": 770,
+        "pre": 75,
+        "post": 117,
+        "delta": 0
+      },
+      "mean_training_expected_accuracy_on_supported_cases": 0.9316145375055644,
+      "summary": {
+        "home": {
+          "predictions": 962,
+          "correct": 872,
+          "measurements": 0,
+          "unsupported_measurements": 0,
+          "paired_with_home": 962,
+          "paired_correct": 872,
+          "home_paired_correct": 872,
+          "wins": 0,
+          "losses": 0
+        },
+        "pre": {
+          "predictions": 955,
+          "correct": 868,
+          "measurements": 962,
+          "unsupported_measurements": 7,
+          "paired_with_home": 955,
+          "paired_correct": 868,
+          "home_paired_correct": 865,
+          "wins": 13,
+          "losses": 10
+        },
+        "post": {
+          "predictions": 953,
+          "correct": 873,
+          "measurements": 962,
+          "unsupported_measurements": 9,
+          "paired_with_home": 953,
+          "paired_correct": 873,
+          "home_paired_correct": 867,
+          "wins": 18,
+          "losses": 12
+        },
+        "delta": {
+          "predictions": 956,
+          "correct": 864,
+          "measurements": 962,
+          "unsupported_measurements": 6,
+          "paired_with_home": 956,
+          "paired_correct": 864,
+          "home_paired_correct": 867,
+          "wins": 4,
+          "losses": 7
+        },
+        "adaptive": {
+          "predictions": 961,
+          "correct": 881,
+          "measurements": 192,
+          "unsupported_measurements": 1,
+          "paired_with_home": 961,
+          "paired_correct": 881,
+          "home_paired_correct": 871,
+          "wins": 20,
+          "losses": 10
+        }
+      },
+      "first_adaptive_failures": [
+        {
+          "id": 55,
+          "prefix": [
+            78,
+            79,
+            80,
+            82,
+            83,
+            84,
+            86,
+            87
+          ],
+          "chosen": "pre",
+          "reading": 1.012833514554004,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.724518290137649
+            },
+            {
+              "f": "delta",
+              "score": 0.7117001221051733
+            },
+            {
+              "f": "post",
+              "score": 0.6250000000000006
+            }
+          ]
+        },
+        {
+          "id": 112,
+          "prefix": [
+            76,
+            78,
+            80,
+            82,
+            83,
+            85,
+            87,
+            89
+          ],
+          "chosen": "pre",
+          "reading": 1.0015560636098082,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 9,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8265953202735056
+            },
+            {
+              "f": "post",
+              "score": 0.8131417345201144
+            },
+            {
+              "f": "delta",
+              "score": 0.7978190632326789
+            }
+          ]
+        },
+        {
+          "id": 121,
+          "prefix": [
+            78,
+            80,
+            82,
+            84,
+            86,
+            88,
+            90,
+            92
+          ],
+          "chosen": "pre",
+          "reading": 1.0041834602727722,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 36,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7532735228320323
+            },
+            {
+              "f": "post",
+              "score": 0.7312099199786292
+            },
+            {
+              "f": "delta",
+              "score": 0.7222222222222225
+            }
+          ]
+        },
+        {
+          "id": 127,
+          "prefix": [
+            73,
+            74,
+            75,
+            76,
+            78,
+            79,
+            80,
+            81
+          ],
+          "chosen": "post",
+          "reading": 0.9886097753746107,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 11,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7087467246249454
+            },
+            {
+              "f": "pre",
+              "score": 0.6631060661788505
+            },
+            {
+              "f": "delta",
+              "score": 0.5506962234518015
+            }
+          ]
+        },
+        {
+          "id": 152,
+          "prefix": [
+            82,
+            84,
+            86,
+            88,
+            90,
+            92,
+            94,
+            96
+          ],
+          "chosen": "pre",
+          "reading": 1.0027903861595515,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 13,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8094711539137638
+            },
+            {
+              "f": "post",
+              "score": 0.8011057548710147
+            },
+            {
+              "f": "delta",
+              "score": 0.7695263508715323
+            }
+          ]
+        },
+        {
+          "id": 178,
+          "prefix": [
+            75,
+            78,
+            81,
+            84,
+            87,
+            90,
+            93,
+            96
+          ],
+          "chosen": "pre",
+          "reading": 0.9952066735019479,
+          "actual": 4,
+          "predicted": 3,
+          "home": 3,
+          "training_count": 18,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7743467522014146
+            },
+            {
+              "f": "post",
+              "score": 0.736348910578713
+            },
+            {
+              "f": "delta",
+              "score": 0.7222222222222223
+            }
+          ]
+        },
+        {
+          "id": 266,
+          "prefix": [
+            82,
+            84,
+            86,
+            88,
+            90,
+            92,
+            94,
+            96
+          ],
+          "chosen": "pre",
+          "reading": 0.9993330350593355,
+          "actual": 3,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 13,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.8094711539137638
+            },
+            {
+              "f": "post",
+              "score": 0.8011057548710147
+            },
+            {
+              "f": "delta",
+              "score": 0.7695263508715323
+            }
+          ]
+        },
+        {
+          "id": 295,
+          "prefix": [
+            81,
+            83,
+            85,
+            87,
+            89,
+            90,
+            92,
+            94
+          ],
+          "chosen": "post",
+          "reading": 0.9879549702307673,
+          "actual": 1,
+          "predicted": 2,
+          "home": 2,
+          "training_count": 10,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.7684267224408681
+            },
+            {
+              "f": "pre",
+              "score": 0.7624288565996928
+            },
+            {
+              "f": "delta",
+              "score": 0.6999999999999998
+            }
+          ]
+        },
+        {
+          "id": 302,
+          "prefix": [
+            79,
+            80,
+            81,
+            83,
+            84,
+            85,
+            87,
+            88
+          ],
+          "chosen": "post",
+          "reading": 0.9800500627973772,
+          "actual": 1,
+          "predicted": 2,
+          "home": 1,
+          "training_count": 9,
+          "training_scores": [
+            {
+              "f": "post",
+              "score": 0.6354027859323615
+            },
+            {
+              "f": "pre",
+              "score": 0.628948005229662
+            },
+            {
+              "f": "delta",
+              "score": 0.5855995721599218
+            }
+          ]
+        },
+        {
+          "id": 404,
+          "prefix": [
+            78,
+            79,
+            80,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "chosen": "pre",
+          "reading": 1.0011174316652305,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 10,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.9223601828781447
+            },
+            {
+              "f": "delta",
+              "score": 0.9
+            },
+            {
+              "f": "post",
+              "score": 0.8999999999999986
+            }
+          ]
+        },
+        {
+          "id": 587,
+          "prefix": [
+            74,
+            75,
+            76,
+            77,
+            79,
+            80,
+            81,
+            82
+          ],
+          "chosen": "pre",
+          "reading": 1.0048279218623888,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 10,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.7398122519231698
+            },
+            {
+              "f": "post",
+              "score": 0.7307845176883832
+            },
+            {
+              "f": "delta",
+              "score": 0.7110584635074699
+            }
+          ]
+        },
+        {
+          "id": 625,
+          "prefix": [
+            73,
+            75,
+            76,
+            78,
+            79,
+            81,
+            82,
+            84
+          ],
+          "chosen": "pre",
+          "reading": 1.0113217491165174,
+          "actual": 2,
+          "predicted": 1,
+          "home": 1,
+          "training_count": 8,
+          "training_scores": [
+            {
+              "f": "pre",
+              "score": 0.6842095424833161
+            },
+            {
+              "f": "post",
+              "score": 0.6765304557871762
+            },
+            {
+              "f": "delta",
+              "score": 0.6371785376783797
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
