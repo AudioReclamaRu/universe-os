@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "target": "constructed binary state; change is label inequality, not physical harm",
+  "states": [
+    "zero",
+    "one"
+  ],
+  "outcomes": [
+    "zero",
+    "one"
+  ],
+  "prior": [
+    0.5,
+    0.5
+  ],
+  "budget": 2,
+  "max_expected_label_change": 0.1,
+  "missingness": "IGNORABLE_CONDITIONAL_ON_EXECUTED_ACTION",
+  "actions": [
+    {
+      "id": "passive",
+      "cost": 1,
+      "kernel": [
+        [
+          [
+            0.75,
+            0
+          ],
+          [
+            0.25,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0.25
+          ],
+          [
+            0,
+            0.75
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "read_reset",
+      "cost": 1,
+      "kernel": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "read_flip",
+      "cost": 1,
+      "kernel": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "blind_reset",
+      "cost": 1,
+      "kernel": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ]
+}
