@@ -1,0 +1,938 @@
+{
+  "status": "UNCERTAINTY_ATTRIBUTION_CONDITIONAL_ON_OBSERVATION_MODEL",
+  "tests": 35,
+  "previous_checks": 33,
+  "synthetic": {
+    "type": "CONSTRUCTED_FINITE_IDENTIFIABILITY_CONTROL_NOT_PHYSICAL_DATA",
+    "models": [
+      {
+        "id": "stable_variable",
+        "latent": [
+          0.5,
+          0,
+          0,
+          0.5
+        ],
+        "eps": 0
+      },
+      {
+        "id": "fixed_noisy",
+        "latent": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "eps": 0.5
+      },
+      {
+        "id": "changing_precise",
+        "latent": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "eps": 0
+      }
+    ],
+    "prior": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "actions": [
+      {
+        "action": "single",
+        "p": [
+          0.5,
+          0.5
+        ],
+        "measurement_bits": 0.3333333333333333,
+        "process_information_bits": 0.6666666666666666,
+        "model_information_bits": 0,
+        "total_bits": 1,
+        "per_model": [
+          {
+            "id": "stable_variable",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "sensor": 0,
+            "process": 1,
+            "total": 1
+          },
+          {
+            "id": "fixed_noisy",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "sensor": 1,
+            "process": 0,
+            "total": 1
+          },
+          {
+            "id": "changing_precise",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "sensor": 0,
+            "process": 1,
+            "total": 1
+          }
+        ],
+        "cost": 1,
+        "information_per_cost": 0
+      },
+      {
+        "action": "repeat",
+        "p": [
+          0.3333333333333333,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.3333333333333333
+        ],
+        "measurement_bits": 0.6666666666666666,
+        "process_information_bits": 1,
+        "model_information_bits": 0.25162916738782304,
+        "total_bits": 1.9182958340544896,
+        "per_model": [
+          {
+            "id": "stable_variable",
+            "p": [
+              0.5,
+              0,
+              0,
+              0.5
+            ],
+            "sensor": 0,
+            "process": 1,
+            "total": 1
+          },
+          {
+            "id": "fixed_noisy",
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "sensor": 2,
+            "process": 0,
+            "total": 2
+          },
+          {
+            "id": "changing_precise",
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "sensor": 0,
+            "process": 2,
+            "total": 2
+          }
+        ],
+        "cost": 2,
+        "information_per_cost": 0.12581458369391152
+      },
+      {
+        "action": "reference",
+        "p": [
+          0.5,
+          0.16666666666666666,
+          0,
+          0.3333333333333333
+        ],
+        "measurement_bits": 0.3333333333333333,
+        "process_information_bits": 0.6666666666666666,
+        "model_information_bits": 0.45914791702724456,
+        "total_bits": 1.4591479170272446,
+        "per_model": [
+          {
+            "id": "stable_variable",
+            "p": [
+              0.5,
+              0,
+              0,
+              0.5
+            ],
+            "sensor": 0,
+            "process": 1,
+            "total": 1
+          },
+          {
+            "id": "fixed_noisy",
+            "p": [
+              0.5,
+              0.5,
+              0,
+              0
+            ],
+            "sensor": 1,
+            "process": 0,
+            "total": 1
+          },
+          {
+            "id": "changing_precise",
+            "p": [
+              0.5,
+              0,
+              0,
+              0.5
+            ],
+            "sensor": 0,
+            "process": 1,
+            "total": 1
+          }
+        ],
+        "cost": 3,
+        "information_per_cost": 0.15304930567574818
+      }
+    ],
+    "ranked": [
+      {
+        "action": "reference",
+        "information_per_cost": 0.15304930567574818
+      },
+      {
+        "action": "repeat",
+        "information_per_cost": 0.12581458369391152
+      },
+      {
+        "action": "single",
+        "information_per_cost": 0
+      }
+    ],
+    "selected": "reference",
+    "ambiguous_pair": [
+      {
+        "action": "single",
+        "p": [
+          0.5,
+          0.5
+        ],
+        "measurement_bits": 0.5,
+        "process_information_bits": 0.5,
+        "model_information_bits": 0,
+        "total_bits": 1,
+        "per_model": [
+          {
+            "id": "fixed_noisy",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "sensor": 1,
+            "process": 0,
+            "total": 1
+          },
+          {
+            "id": "changing_precise",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "sensor": 0,
+            "process": 1,
+            "total": 1
+          }
+        ]
+      },
+      {
+        "action": "repeat",
+        "p": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "measurement_bits": 1,
+        "process_information_bits": 1,
+        "model_information_bits": 0,
+        "total_bits": 2,
+        "per_model": [
+          {
+            "id": "fixed_noisy",
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "sensor": 2,
+            "process": 0,
+            "total": 2
+          },
+          {
+            "id": "changing_precise",
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "sensor": 0,
+            "process": 2,
+            "total": 2
+          }
+        ]
+      },
+      {
+        "action": "reference",
+        "p": [
+          0.5,
+          0.25,
+          0,
+          0.25
+        ],
+        "measurement_bits": 0.5,
+        "process_information_bits": 0.5,
+        "model_information_bits": 0.5,
+        "total_bits": 1.5,
+        "per_model": [
+          {
+            "id": "fixed_noisy",
+            "p": [
+              0.5,
+              0.5,
+              0,
+              0
+            ],
+            "sensor": 1,
+            "process": 0,
+            "total": 1
+          },
+          {
+            "id": "changing_precise",
+            "p": [
+              0.5,
+              0,
+              0,
+              0.5
+            ],
+            "sensor": 0,
+            "process": 1,
+            "total": 1
+          }
+        ]
+      }
+    ],
+    "conclusion": "repeat discriminates stable persistent variation from iid readings, but not iid process variation from iid sensor error; ideal simultaneous reference distinguishes the latter under declared model"
+  },
+  "rail": {
+    "measurements": 18,
+    "variance": {
+      "groups": 6,
+      "repeats": 3,
+      "grand_mean": 66.5,
+      "ss": {
+        "within": 194,
+        "between": 9310.5,
+        "total": 9504.5
+      },
+      "descriptive_variance": {
+        "within": 10.777777777777779,
+        "between": 517.25,
+        "total": 528.0277777777778
+      },
+      "between_share": 0.9795886159187753,
+      "random_intercept_moments": {
+        "within": 16.166666666666668,
+        "between_unconstrained": 615.311111111111,
+        "between_nonnegative": 615.311111111111,
+        "boundary_clipped": false
+      }
+    },
+    "replay": {
+      "heldout_cells": 6,
+      "distinct_heldout_groups": 6,
+      "metrics": {
+        "global": {
+          "mae": 25.588888888888892,
+          "rmse": 27.291553434879606
+        },
+        "local": {
+          "mae": 0.25,
+          "rmse": 0.3535533905932738
+        },
+        "shrink": {
+          "mae": 0.4370251679847996,
+          "rmse": 0.49436145876968424
+        }
+      },
+      "rows": [
+        {
+          "id": 1,
+          "machine": null,
+          "prefix": [
+            55,
+            53
+          ],
+          "target": 54,
+          "p": {
+            "global": 69,
+            "local": 54,
+            "shrink": 54.19666757716471,
+            "weight": 0.9868888281890194,
+            "train_components": {
+              "within": 19.2,
+              "between_unconstrained": 722.5999999999999,
+              "between_nonnegative": 722.5999999999999,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 2,
+          "machine": null,
+          "prefix": [
+            26,
+            37
+          ],
+          "target": 32,
+          "p": {
+            "global": 73.46666666666667,
+            "local": 31.5,
+            "shrink": 32.17564666738221,
+            "weight": 0.9839003971235376,
+            "train_components": {
+              "within": 13.333333333333334,
+              "between_unconstrained": 407.4222222222223,
+              "between_nonnegative": 407.4222222222223,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 3,
+          "machine": null,
+          "prefix": [
+            78,
+            91
+          ],
+          "target": 85,
+          "p": {
+            "global": 62.86666666666667,
+            "local": 84.5,
+            "shrink": 84.32574899315674,
+            "weight": 0.9919452539209587,
+            "train_components": {
+              "within": 10.933333333333334,
+              "between_unconstrained": 673.2222222222221,
+              "between_nonnegative": 673.2222222222221,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 4,
+          "machine": null,
+          "prefix": [
+            92,
+            100
+          ],
+          "target": 96,
+          "p": {
+            "global": 60.6,
+            "local": 96,
+            "shrink": 95.44591304347826,
+            "weight": 0.9843478260869566,
+            "train_components": {
+              "within": 16.2,
+              "between_unconstrained": 509.40000000000015,
+              "between_nonnegative": 509.40000000000015,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 5,
+          "machine": null,
+          "prefix": [
+            49,
+            51
+          ],
+          "target": 50,
+          "p": {
+            "global": 69.8,
+            "local": 50,
+            "shrink": 50.27255520504732,
+            "weight": 0.9862345856036707,
+            "train_components": {
+              "within": 19.2,
+              "between_unconstrained": 687.8000000000002,
+              "between_nonnegative": 687.8000000000002,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 6,
+          "machine": null,
+          "prefix": [
+            80,
+            85
+          ],
+          "target": 83,
+          "p": {
+            "global": 63.266666666666666,
+            "local": 82.5,
+            "shrink": 82.25105640505045,
+            "weight": 0.987056658841444,
+            "train_components": {
+              "within": 18.133333333333333,
+              "between_unconstrained": 691.4222222222223,
+              "between_nonnegative": 691.4222222222223,
+              "boundary_clipped": false
+            }
+          }
+        }
+      ],
+      "status": "DESCRIPTIVE_SMALL_GROUP_REPLAY_NOT_PROSPECTIVE"
+    }
+  },
+  "machines": {
+    "measurements": 54,
+    "variance": {
+      "workers": 6,
+      "machines": 3,
+      "repeats": 3,
+      "grand_mean": 59.65,
+      "ss": {
+        "worker": 1241.8950000000013,
+        "machine": 1755.263333333338,
+        "interaction": 426.5299999999994,
+        "within": 33.28666666666674,
+        "total": 3456.974999999999
+      },
+      "shares": {
+        "worker": 0.35924326904302223,
+        "machine": 0.507745451828069,
+        "interaction": 0.12338243695716618,
+        "within": 0.00962884217174459
+      },
+      "machine_means": {
+        "A": 52.35555555555554,
+        "B": 60.32222222222222,
+        "C": 66.27222222222223
+      }
+    },
+    "replay": {
+      "heldout_cells": 18,
+      "distinct_heldout_groups": 6,
+      "metrics": {
+        "global": {
+          "mae": 4.942592592592593,
+          "rmse": 6.803353385202815
+        },
+        "local": {
+          "mae": 1.1250000000000027,
+          "rmse": 1.391990980175123
+        },
+        "shrink": {
+          "mae": 1.1163294064697784,
+          "rmse": 1.3851875761154206
+        }
+      },
+      "rows": [
+        {
+          "id": 1,
+          "machine": "A",
+          "prefix": [
+            52,
+            52.8
+          ],
+          "target": 53.1,
+          "p": {
+            "global": 52.29999999999999,
+            "local": 52.4,
+            "shrink": 52.396445117743795,
+            "weight": 0.9644511774380151,
+            "train_components": {
+              "within": 1.5226666666666702,
+              "between_unconstrained": 20.655222222222243,
+              "between_nonnegative": 20.655222222222243,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 1,
+          "machine": "B",
+          "prefix": [
+            62.1,
+            62.6
+          ],
+          "target": 64,
+          "p": {
+            "global": 59.806666666666665,
+            "local": 62.35,
+            "shrink": 62.33606383391871,
+            "weight": 0.994520511370394,
+            "train_components": {
+              "within": 1.0033333333333359,
+              "between_unconstrained": 91.05188888888885,
+              "between_nonnegative": 91.05188888888885,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 1,
+          "machine": "C",
+          "prefix": [
+            67.5,
+            67.2
+          ],
+          "target": 66.9,
+          "p": {
+            "global": 66.08666666666667,
+            "local": 67.35,
+            "shrink": 67.33632638596747,
+            "weight": 0.9891765588133081,
+            "train_components": {
+              "within": 0.5260000000000018,
+              "between_unconstrained": 24.036111111111094,
+              "between_nonnegative": 24.036111111111094,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 2,
+          "machine": "A",
+          "prefix": [
+            51.8,
+            52.8
+          ],
+          "target": 53.1,
+          "p": {
+            "global": 52.313333333333325,
+            "local": 52.3,
+            "shrink": 52.30046515729142,
+            "weight": 0.9651132031432351,
+            "train_components": {
+              "within": 1.4946666666666697,
+              "between_unconstrained": 20.674333333333358,
+              "between_nonnegative": 20.674333333333358,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 2,
+          "machine": "B",
+          "prefix": [
+            59.7,
+            60
+          ],
+          "target": 59,
+          "p": {
+            "global": 60.473333333333336,
+            "local": 59.85,
+            "shrink": 59.85381966799668,
+            "weight": 0.9938721903796601,
+            "train_components": {
+              "within": 1.1446666666666687,
+              "between_unconstrained": 92.82699999999994,
+              "between_nonnegative": 92.82699999999994,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 2,
+          "machine": "C",
+          "prefix": [
+            61.5,
+            61.7
+          ],
+          "target": 62.3,
+          "p": {
+            "global": 67.16000000000001,
+            "local": 61.6,
+            "shrink": 61.675948769600275,
+            "weight": 0.9863401493524682,
+            "train_components": {
+              "within": 0.5093333333333351,
+              "between_unconstrained": 18.388777777777765,
+              "between_nonnegative": 18.388777777777765,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 3,
+          "machine": "A",
+          "prefix": [
+            60,
+            60.2
+          ],
+          "target": 58.4,
+          "p": {
+            "global": 50.919999999999995,
+            "local": 60.1,
+            "shrink": 59.02779954153233,
+            "weight": 0.8832025644370727,
+            "train_components": {
+              "within": 1.3926666666666696,
+              "between_unconstrained": 5.2655555555555695,
+              "between_nonnegative": 5.2655555555555695,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 3,
+          "machine": "B",
+          "prefix": [
+            68.6,
+            65.8
+          ],
+          "target": 69.7,
+          "p": {
+            "global": 58.78,
+            "local": 67.19999999999999,
+            "shrink": 67.17835777772552,
+            "weight": 0.9974296648130078,
+            "train_components": {
+              "within": 0.3886666666666672,
+              "between_unconstrained": 75.41188888888891,
+              "between_nonnegative": 75.41188888888891,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 3,
+          "machine": "C",
+          "prefix": [
+            70.8,
+            70.6
+          ],
+          "target": 71,
+          "p": {
+            "global": 65.36666666666667,
+            "local": 70.69999999999999,
+            "shrink": 70.6223558809505,
+            "weight": 0.9854417276782211,
+            "train_components": {
+              "within": 0.5360000000000011,
+              "between_unconstrained": 18.140777777777767,
+              "between_nonnegative": 18.140777777777767,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 4,
+          "machine": "A",
+          "prefix": [
+            51.1,
+            52.3
+          ],
+          "target": 50.3,
+          "p": {
+            "global": 52.58,
+            "local": 51.7,
+            "shrink": 51.72895843675733,
+            "weight": 0.9670926855030367,
+            "train_components": {
+              "within": 1.3846666666666703,
+              "between_unconstrained": 20.346555555555575,
+              "between_nonnegative": 20.346555555555575,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 4,
+          "machine": "B",
+          "prefix": [
+            63.2,
+            62.8
+          ],
+          "target": 62.2,
+          "p": {
+            "global": 59.84,
+            "local": 63,
+            "shrink": 62.98027012179923,
+            "weight": 0.9937563676579845,
+            "train_components": {
+              "within": 1.1466666666666687,
+              "between_unconstrained": 91.25355555555552,
+              "between_nonnegative": 91.25355555555552,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 4,
+          "machine": "C",
+          "prefix": [
+            64.1,
+            66.2
+          ],
+          "target": 64,
+          "p": {
+            "global": 66.57333333333334,
+            "local": 65.15,
+            "shrink": 65.15702839690385,
+            "weight": 0.9950620162268022,
+            "train_components": {
+              "within": 0.23533333333333317,
+              "between_unconstrained": 23.711222222222204,
+              "between_nonnegative": 23.711222222222204,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 5,
+          "machine": "A",
+          "prefix": [
+            50.9,
+            51.8
+          ],
+          "target": 51.4,
+          "p": {
+            "global": 52.55333333333332,
+            "local": 51.349999999999994,
+            "shrink": 51.39399825587198,
+            "weight": 0.9634363524609542,
+            "train_components": {
+              "within": 1.5466666666666704,
+              "between_unconstrained": 20.377000000000024,
+              "between_nonnegative": 20.377000000000024,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 5,
+          "machine": "B",
+          "prefix": [
+            64.8,
+            65
+          ],
+          "target": 65.4,
+          "p": {
+            "global": 59.37333333333334,
+            "local": 64.9,
+            "shrink": 64.862486479569,
+            "weight": 0.993212270127078,
+            "train_components": {
+              "within": 1.178666666666668,
+              "between_unconstrained": 86.23399999999991,
+              "between_nonnegative": 86.23399999999991,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 5,
+          "machine": "C",
+          "prefix": [
+            72.1,
+            72
+          ],
+          "target": 71.1,
+          "p": {
+            "global": 65.18,
+            "local": 72.05,
+            "shrink": 71.94359493833139,
+            "weight": 0.984511635856097,
+            "train_components": {
+              "within": 0.48333333333333445,
+              "between_unconstrained": 15.361444444444425,
+              "between_nonnegative": 15.361444444444425,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 6,
+          "machine": "A",
+          "prefix": [
+            46.4,
+            44.8
+          ],
+          "target": 49.2,
+          "p": {
+            "global": 53.466666666666654,
+            "local": 45.599999999999994,
+            "shrink": 45.794716953239764,
+            "weight": 0.975247844927148,
+            "train_components": {
+              "within": 0.5953333333333343,
+              "between_unconstrained": 11.728222222222223,
+              "between_nonnegative": 11.728222222222223,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 6,
+          "machine": "B",
+          "prefix": [
+            43.7,
+            44.2
+          ],
+          "target": 43,
+          "p": {
+            "global": 63.66,
+            "local": 43.95,
+            "shrink": 45.0570797078931,
+            "weight": 0.9438315724052204,
+            "train_components": {
+              "within": 1.1246666666666685,
+              "between_unconstrained": 9.449222222222204,
+              "between_nonnegative": 9.449222222222204,
+              "boundary_clipped": false
+            }
+          }
+        },
+        {
+          "id": 6,
+          "machine": "C",
+          "prefix": [
+            62,
+            61.4
+          ],
+          "target": 60.5,
+          "p": {
+            "global": 67.26666666666668,
+            "local": 61.7,
+            "shrink": 61.76989034518557,
+            "weight": 0.9874448481702569,
+            "train_components": {
+              "within": 0.4300000000000014,
+              "between_unconstrained": 16.909444444444436,
+              "between_nonnegative": 16.909444444444436,
+              "boundary_clipped": false
+            }
+          }
+        }
+      ],
+      "status": "DESCRIPTIVE_SMALL_GROUP_REPLAY_NOT_PROSPECTIVE"
+    }
+  },
+  "decision_contract": {
+    "within_group_variation": "REPEATABILITY_LIMIT_NOT_PURE_INSTRUMENT_NOISE",
+    "between_group_variation": "OBSERVED_HETEROGENEITY_NOT_INTRINSIC_PHYSICAL_RANDOMNESS",
+    "model_information": "CONDITIONAL_ON_DECLARED_CATALOGUE_NOT_MODEL_ERROR",
+    "unidentified": "REQUEST_QUALIFIED_REFERENCE_OR_ABSTAIN"
+  },
+  "physical_admission": "NOT_AUTHORIZED",
+  "causal_admission": "NOT_AUTHORIZED",
+  "sources": {
+    "rail": "8d695458b730b18c2865bd68fae594df49ea372b",
+    "machines": "856d5041a64c9472c0a4148fbc00613a8b7b5ad3"
+  },
+  "parent": "ec3dfb27869e9c5748941ff62c828ea088b8cc58"
+}
