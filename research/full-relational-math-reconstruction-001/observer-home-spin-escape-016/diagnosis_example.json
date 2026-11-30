@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "target_definition": "constructed finite discrete outcome, engineering control only",
+  "cases": [
+    {
+      "id": "a",
+      "observation": "recorded",
+      "available_at": 1,
+      "cutoff": 2,
+      "target_at": 3,
+      "home": [
+        0
+      ],
+      "raw": [
+        1
+      ],
+      "target": 0
+    },
+    {
+      "id": "b",
+      "observation": "recorded",
+      "available_at": 1,
+      "cutoff": 2,
+      "target_at": 3,
+      "home": [
+        0
+      ],
+      "raw": [
+        2
+      ],
+      "target": 1
+    },
+    {
+      "id": "c",
+      "observation": "recorded",
+      "available_at": 1,
+      "cutoff": 2,
+      "target_at": 3,
+      "home": [
+        0
+      ],
+      "raw": [
+        2
+      ],
+      "target": 2
+    },
+    {
+      "id": "d",
+      "observation": "unknown",
+      "available_at": 1,
+      "cutoff": 2,
+      "target_at": 3
+    }
+  ]
+}
