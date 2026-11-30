@@ -1,0 +1,124 @@
+{
+  "scope": "REPLAY_AUDIT_016",
+  "baseline_commit": "ba107ae2378ce0ea898f748203873451a4a9f85d",
+  "execution_environment": "15 JavaScript computational functions fetched by GitHub at pinned parent and executed in JS isolate; CLI wrappers reconstructed for report metadata; stage 008 actual Python subprocess on original private inputs",
+  "suite_pure_checks": 29,
+  "full_checkout_replay": "NOT_RUN_NETWORK_DNS_BLOCKED",
+  "independent_ci": "NOT_RUN",
+  "results": [
+    {
+      "id": "001",
+      "checks": 10,
+      "status": "RETROSPECTIVE_COMPUTATIONAL_ARCHIVE_ONLY",
+      "verdict": "FINITE_DISTINCTION_ONLY",
+      "reproduction": "EXACT_VALUES_DECLARED_METADATA_EXCEPTION"
+    },
+    {
+      "id": "002",
+      "checks": 15,
+      "status": "RETROSPECTIVE_MODEL_REPLAY_ONLY",
+      "verdict": "NO_INDEPENDENT_MEASUREMENT",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "003",
+      "checks": 13,
+      "status": "SYNTHETIC_HELD_OUT_MODEL_TEST_ONLY",
+      "verdict": "CONDITIONAL_SYNTHETIC_ONLY",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "004",
+      "checks": 15,
+      "status": "SYNTHETIC_HOLDOUT_AND_RETROSPECTIVE_COMPUTATIONAL_ARCHIVE",
+      "verdict": "NO_UNIVERSAL_SUPERIORITY",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "005",
+      "checks": 15,
+      "status": "SYNTHETIC_PREQUENTIAL_OBSERVER_AUDIT",
+      "verdict": "DEGRADATION_NOT_MECHANISM_IDENTIFICATION",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "006",
+      "checks": 17,
+      "status": "BOUNDED_GRAMMAR_SYNTHESIS_SYNTHETIC_ONLY",
+      "verdict": "NO_REPLICATED_GAIN",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "007",
+      "checks": 16,
+      "status": "FINITE_ARCHIVE_IDENTIFIABILITY_AUDIT_ONLY",
+      "verdict": "FINITE_NONIDENTIFIABILITY_CERTIFICATE",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "008",
+      "checks": 8,
+      "status": "retrospective operational binary gate; not market prediction",
+      "verdict": "KNOWN_GATE_NOT_MARKET_PREDICTION",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "009",
+      "checks": 18,
+      "status": "NOT_ESTABLISHED",
+      "verdict": "GAIN_NOT_ESTABLISHED",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "010",
+      "checks": 9,
+      "status": "EXPLORATORY_RELATION_CHANGE_NOT_CAUSAL",
+      "verdict": "NO_CAUSAL_OR_ADVANCE_DETECTION",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "011",
+      "checks": 20,
+      "status": "INSUFFICIENT_INDEPENDENT_TEMPORAL_BLOCKS",
+      "verdict": "INSUFFICIENT_SUPPORT",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "011b",
+      "checks": 11,
+      "status": "NOT_ESTABLISHED",
+      "verdict": "GAIN_NOT_ESTABLISHED",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "012",
+      "checks": 17,
+      "status": "EXACT_RULE_DOMAIN_CONTROL_AND_HISTORICAL_REPLAY",
+      "verdict": "RULE_CONDITIONAL_ONLY",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "013",
+      "checks": 19,
+      "status": "RESTRICTED_MECHANISM_IDENTIFICATION_ONLY",
+      "verdict": "RESTRICTED_CATALOGUE_ONLY",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "014",
+      "checks": 15,
+      "status": "BOUNDED_STATE_AUGMENTATION_NOT_ONTOLOGY",
+      "verdict": "SYNTHETIC_GAIN_ARCHIVAL_NOT_ESTABLISHED",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    },
+    {
+      "id": "015",
+      "checks": 17,
+      "status": "EXPLORATORY_INSUFFICIENT_TEST_SUBJECTS",
+      "verdict": "INSUFFICIENT_SUPPORT_AND_NO_GAIN",
+      "reproduction": "BYTE_MATCH_OR_FINAL_LF_ONLY"
+    }
+  ],
+  "original_checks": 235,
+  "scientific_admission": "NOT_AUTHORIZED_BY_REPLAY"
+}

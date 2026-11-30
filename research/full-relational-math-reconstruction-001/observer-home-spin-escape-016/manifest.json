@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "baseline_commit": "ba107ae2378ce0ea898f748203873451a4a9f85d",
+  "scope": "RESEARCH_REPLAY_ONLY",
+  "entries": [
+    {
+      "id": "001",
+      "capability": "projection",
+      "provenance": "COMPUTATIONAL_ARCHIVE",
+      "verdict": "FINITE_DISTINCTION_ONLY",
+      "script": "observer-home-spin-escape-001/observer_escape.js",
+      "script_sha": "925c094fe142e30d1f58e6b425ae2923137042a1",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "checkout",
+          "path": "phase-02/data/LEGACY_RESET_PARAMETER_SWEEP.csv",
+          "sha": "950d997fdb98c3fc461599f54b2f8081d05ddf38",
+          "source": null,
+          "pass": false,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-001/archive_replay.json",
+        "sha": "66a6b31dbce1cb06d2f8aaf84f885e009ca47e89",
+        "kind": "git",
+        "mode": "legacy_execution_metadata"
+      },
+      "status_field": "status",
+      "status": "RETROSPECTIVE_COMPUTATIONAL_ARCHIVE_ONLY",
+      "test_field": "unit_tests",
+      "checks": 10
+    },
+    {
+      "id": "002",
+      "capability": "channel_precision",
+      "provenance": "RECONSTRUCTED_SIMULATION_CHANNEL",
+      "verdict": "NO_INDEPENDENT_MEASUREMENT",
+      "script": "observer-home-spin-escape-002/measurement_demand.js",
+      "script_sha": "48a988435e6fc49a8d77d2653ed5625aed9fc77a",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "checkout",
+          "path": "phase-02/data/LEGACY_RESET_PARAMETER_SWEEP.csv",
+          "sha": "950d997fdb98c3fc461599f54b2f8081d05ddf38",
+          "source": null,
+          "pass": false,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-002/archive_replay.json",
+        "sha": "b771397edb170ae5e2d1ddce5b632b081c212634",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "RETROSPECTIVE_MODEL_REPLAY_ONLY",
+      "test_field": "unit_assertions",
+      "checks": 15
+    },
+    {
+      "id": "003",
+      "capability": "channel_selection",
+      "provenance": "SYNTHETIC_HOLDOUT",
+      "verdict": "CONDITIONAL_SYNTHETIC_ONLY",
+      "script": "observer-home-spin-escape-003/experiment_selection.js",
+      "script_sha": "25e1f71ffb33c3e570640061995d0a988a3339d3",
+      "runtime": "node",
+      "inputs": [],
+      "report": {
+        "path": "observer-home-spin-escape-003/experiment_report.json",
+        "sha": "62c36da395f9dc701c3573cdab79704bb4a92abe",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "SYNTHETIC_HELD_OUT_MODEL_TEST_ONLY",
+      "test_field": "unit_assertions",
+      "checks": 13
+    },
+    {
+      "id": "004",
+      "capability": "representation_shift",
+      "provenance": "SYNTHETIC_AND_COMPUTATIONAL_ARCHIVE",
+      "verdict": "NO_UNIVERSAL_SUPERIORITY",
+      "script": "observer-home-spin-escape-004/transition_observer.js",
+      "script_sha": "0947ea29ab726409ebebd304bb3d24d486b4a34e",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "checkout",
+          "path": "phase-02/data/LEGACY_RESET_PARAMETER_SWEEP.csv",
+          "sha": "950d997fdb98c3fc461599f54b2f8081d05ddf38",
+          "source": null,
+          "pass": false,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-004/transition_report.json",
+        "sha": "15d3e5fdc4799bf95bebffc19b69475178f30dbb",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "SYNTHETIC_HOLDOUT_AND_RETROSPECTIVE_COMPUTATIONAL_ARCHIVE",
+      "test_field": "unit_assertions",
+      "checks": 15
+    },
+    {
+      "id": "005",
+      "capability": "observer_degradation",
+      "provenance": "SYNTHETIC_HOLDOUT",
+      "verdict": "DEGRADATION_NOT_MECHANISM_IDENTIFICATION",
+      "script": "observer-home-spin-escape-005/meta_observer.js",
+      "script_sha": "84a2c43f66181181ad7ebdfaba2da0b95dffa18f",
+      "runtime": "node",
+      "inputs": [],
+      "report": {
+        "path": "observer-home-spin-escape-005/meta_report.json",
+        "sha": "b014171f823ad903c1bf220fb8149fb7be7fcd5c",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "SYNTHETIC_PREQUENTIAL_OBSERVER_AUDIT",
+      "test_field": "tests",
+      "checks": 15
+    },
+    {
+      "id": "006",
+      "capability": "bounded_operator_synthesis",
+      "provenance": "SYNTHETIC_HOLDOUT",
+      "verdict": "NO_REPLICATED_GAIN",
+      "script": "observer-home-spin-escape-006/operator_synthesis.js",
+      "script_sha": "77861170b2a36c730783a68804db7bcb6c78e9e8",
+      "runtime": "node",
+      "inputs": [],
+      "report": {
+        "path": "observer-home-spin-escape-006/synthesis_report.json",
+        "sha": "98fe51162c0f3734d645142c64a61c7830c21216",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "BOUNDED_GRAMMAR_SYNTHESIS_SYNTHETIC_ONLY",
+      "test_field": "tests",
+      "checks": 17
+    },
+    {
+      "id": "007",
+      "capability": "information_limit",
+      "provenance": "COMPUTATIONAL_ARCHIVE",
+      "verdict": "FINITE_NONIDENTIFIABILITY_CERTIFICATE",
+      "script": "observer-home-spin-escape-007/identifiability_audit.js",
+      "script_sha": "8d31b5fbb58d21e3af9ca1caeaf62d330357d332",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "checkout",
+          "path": "phase-02/data/LEGACY_RESET_PARAMETER_SWEEP.csv",
+          "sha": "950d997fdb98c3fc461599f54b2f8081d05ddf38",
+          "source": null,
+          "pass": false,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-007/identifiability_report.json",
+        "sha": "5d56ab0d7866c3d518c1f7ddb6a4342f6c70022c",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "FINITE_ARCHIVE_IDENTIFIABILITY_AUDIT_ONLY",
+      "test_field": "tests.assertions",
+      "checks": 16
+    },
+    {
+      "id": "008",
+      "capability": "operational_state",
+      "provenance": "PRIVATE_OPERATIONAL_ARCHIVE",
+      "verdict": "KNOWN_GATE_NOT_MARKET_PREDICTION",
+      "script": "observer-home-spin-escape-008/operational_observer.py",
+      "script_sha": "0071acbdcb854cb3833f0e0f4666064cc41e6b21",
+      "runtime": "python",
+      "inputs": [
+        {
+          "scope": "private",
+          "path": "astraea-2026-06-12.log",
+          "sha": "244dd0bdbdef232e0461b960e5224a5f5c3242c3bac48f044c79cf34ccdfadc4",
+          "source": null,
+          "pass": true,
+          "kind": "sha256"
+        },
+        {
+          "scope": "private",
+          "path": "astraea-2026-06-14.log",
+          "sha": "788268c608565c00fe6b08d7c63275c5e66db8e30329cfabd640a0f613662b04",
+          "source": null,
+          "pass": true,
+          "kind": "sha256"
+        }
+      ],
+      "report": {
+        "path": null,
+        "sha": "5740a0c21af8a05ff31808a7e3f9776364838c42a6778acbf646d1cb409b8159",
+        "kind": "sha256",
+        "mode": "private_digest"
+      },
+      "status_field": "scope",
+      "status": "retrospective operational binary gate; not market prediction",
+      "test_field": "selftest_checks",
+      "checks": 8
+    },
+    {
+      "id": "009",
+      "capability": "coherence",
+      "provenance": "PUBLIC_HISTORICAL_ARCHIVE",
+      "verdict": "GAIN_NOT_ESTABLISHED",
+      "script": "observer-home-spin-escape-009/coherence_observer.js",
+      "script_sha": "cd5582073bf90e2beffbda838de482bb9d524212",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "EuStockMarkets.csv",
+          "sha": "a487f31ccd9f262fea1bcaa66b301e6aa38e22cb",
+          "source": "https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/a487f31ccd9f262fea1bcaa66b301e6aa38e22cb",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-009/coherence_report.json",
+        "sha": "5b03a5211ce49efa1dc825dfcd8dbf3c73c3cdef",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "NOT_ESTABLISHED",
+      "test_field": "tests",
+      "checks": 18
+    },
+    {
+      "id": "010",
+      "capability": "relation_change",
+      "provenance": "PUBLIC_HISTORICAL_ARCHIVE",
+      "verdict": "NO_CAUSAL_OR_ADVANCE_DETECTION",
+      "script": "observer-home-spin-escape-010/relation_change.js",
+      "script_sha": "4bef6ee267e87ccbf25d4b9065cb45771862778d",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "Seatbelts.csv",
+          "sha": "2913ff3f0e50ce94eccc9103379104020957ca96",
+          "source": "https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/2913ff3f0e50ce94eccc9103379104020957ca96",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-010/report.json",
+        "sha": "a1d49cc7cf313d1af037c22b2f84d90553155288",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "EXPLORATORY_RELATION_CHANGE_NOT_CAUSAL",
+      "test_field": "tests",
+      "checks": 9
+    },
+    {
+      "id": "011",
+      "capability": "absence",
+      "provenance": "PUBLIC_HISTORICAL_ARCHIVE",
+      "verdict": "INSUFFICIENT_SUPPORT",
+      "script": "observer-home-spin-escape-011/absence_observer.js",
+      "script_sha": "666ad44cf10c25f83aae5f8039a640402ab71fb2",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "sunspot.month.csv",
+          "sha": "4633c6034d69e76b4274d9bf1503bec43f07c92c",
+          "source": "https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/4633c6034d69e76b4274d9bf1503bec43f07c92c",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-011/absence_report.json",
+        "sha": "57f73ad41df8e9da10d14f02f3b7d8659346a1b1",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "INSUFFICIENT_INDEPENDENT_TEMPORAL_BLOCKS",
+      "test_field": "tests",
+      "checks": 20
+    },
+    {
+      "id": "011b",
+      "capability": "absence",
+      "provenance": "PUBLIC_DERIVED_ARCHIVE",
+      "verdict": "GAIN_NOT_ESTABLISHED",
+      "script": "observer-home-spin-escape-011/precipitation_observer.js",
+      "script_sha": "5594f64b142b0233f2783ffe7a31d2fea7b505fb",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "seattle-weather.csv",
+          "sha": "0f38b53bdc1c42c5e5d484f33b9d4d7b229e0e59",
+          "source": "https://api.github.com/repos/vega/vega-datasets/git/blobs/0f38b53bdc1c42c5e5d484f33b9d4d7b229e0e59",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-011/precipitation_report.json",
+        "sha": "bc45e59755ef2f0645f8a5384c2c01a57a5b31aa",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "NOT_ESTABLISHED",
+      "test_field": "tests",
+      "checks": 11
+    },
+    {
+      "id": "012",
+      "capability": "possibility_envelope",
+      "provenance": "HISTORICAL_RULE_DOMAIN_AND_CONTROL",
+      "verdict": "RULE_CONDITIONAL_ONLY",
+      "script": "observer-home-spin-escape-012/possibility_observer.js",
+      "script_sha": "b9c895de2676b4eeee7e527e0ff2a6714d74fb8f",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "chess.js",
+          "sha": "97e2183c3ea78dd900a374a57769c53a760ec328",
+          "source": "https://api.github.com/repos/jhlywa/chess.js/git/blobs/97e2183c3ea78dd900a374a57769c53a760ec328",
+          "pass": true,
+          "kind": "git"
+        },
+        {
+          "scope": "public",
+          "path": "games.pgn",
+          "sha": "7b5fcf0b0d5fc3afb9a4d5588cc386a25b9ddda9",
+          "source": "https://api.github.com/repos/niklasf/python-chess/git/blobs/7b5fcf0b0d5fc3afb9a4d5588cc386a25b9ddda9",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-012/possibility_report.json",
+        "sha": "2794ed0c57fec0fd9838083b164bef311ad6085e",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "EXACT_RULE_DOMAIN_CONTROL_AND_HISTORICAL_REPLAY",
+      "test_field": "tests",
+      "checks": 17
+    },
+    {
+      "id": "013",
+      "capability": "mechanism_change",
+      "provenance": "RULE_SOFTWARE_CROSSCHECK",
+      "verdict": "RESTRICTED_CATALOGUE_ONLY",
+      "script": "observer-home-spin-escape-013/mechanism_observer.js",
+      "script_sha": "d829ab2e59ddd5fe80741a13ef58fb34a399a22f",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "northamerica",
+          "sha": "20b47b481dddaf46c7d29bdb0b6fd3e2db143b78",
+          "source": "https://api.github.com/repos/eggert/tz/git/blobs/20b47b481dddaf46c7d29bdb0b6fd3e2db143b78",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-013/mechanism_report.json",
+        "sha": "a0c9a84601697f11a4dec8c818b6c1bf8c9ef29c",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "RESTRICTED_MECHANISM_IDENTIFICATION_ONLY",
+      "test_field": "tests",
+      "checks": 19
+    },
+    {
+      "id": "014",
+      "capability": "recursive_state",
+      "provenance": "SYNTHETIC_AND_PUBLIC_ARCHIVE",
+      "verdict": "SYNTHETIC_GAIN_ARCHIVAL_NOT_ESTABLISHED",
+      "script": "observer-home-spin-escape-014/recursive_observer.js",
+      "script_sha": "6245cadff9b06ab3a1c0a939cde1743bee4fe2d9",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "nottem.csv",
+          "sha": "3b1ee77d5cd23826bceae0bfa7ec5a5886266ba4",
+          "source": "https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/3b1ee77d5cd23826bceae0bfa7ec5a5886266ba4",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-014/recursive_report.json",
+        "sha": "d7ba2bde942fd708b53925a7da53667c36bc4a37",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "BOUNDED_STATE_AUGMENTATION_NOT_ONTOLOGY",
+      "test_field": "tests",
+      "checks": 15
+    },
+    {
+      "id": "015",
+      "capability": "external_acquisition",
+      "provenance": "PUBLIC_HISTORICAL_EXPERIMENT",
+      "verdict": "INSUFFICIENT_SUPPORT_AND_NO_GAIN",
+      "script": "observer-home-spin-escape-015/external_observer.js",
+      "script_sha": "02a6370635dcde8a2ef104c94f9593284e00e279",
+      "runtime": "node",
+      "inputs": [
+        {
+          "scope": "public",
+          "path": "ChickWeight.csv",
+          "sha": "870bf07b9753d1cef30e4b075ed34f8e96cb04ac",
+          "source": "https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/870bf07b9753d1cef30e4b075ed34f8e96cb04ac",
+          "pass": true,
+          "kind": "git"
+        }
+      ],
+      "report": {
+        "path": "observer-home-spin-escape-015/external_report.json",
+        "sha": "8e43df15f063f84f7e3348eb6aedde925db9c190",
+        "kind": "git",
+        "mode": "json"
+      },
+      "status_field": "status",
+      "status": "EXPLORATORY_INSUFFICIENT_TEST_SUBJECTS",
+      "test_field": "tests",
+      "checks": 17
+    }
+  ]
+}
