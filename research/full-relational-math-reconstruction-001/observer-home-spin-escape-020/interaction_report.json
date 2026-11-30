@@ -1,0 +1,1984 @@
+{
+  "status": "MODEL_CONDITIONAL_OBSERVER_INTERACTION_AND_ARCHIVED_ACTION_RESPONSE",
+  "tests": 32,
+  "previous_checks": {
+    "stage018": 33,
+    "stage019": 35
+  },
+  "control": {
+    "type": "CONSTRUCTED_CLASSICAL_JOINT_KERNEL_CONTROL",
+    "stats": [
+      {
+        "action": "passive",
+        "cost": 1,
+        "reading": [
+          0.5,
+          0.5
+        ],
+        "unconditioned_next": [
+          0.5,
+          0.5
+        ],
+        "pre_information_bits": 0.18872187554086717,
+        "post_information_bits": 0.18872187554086717,
+        "expected_label_change": 0,
+        "score": 0.18872187554086717
+      },
+      {
+        "action": "read_reset",
+        "cost": 1,
+        "reading": [
+          0.5,
+          0.5
+        ],
+        "unconditioned_next": [
+          1,
+          0
+        ],
+        "pre_information_bits": 1,
+        "post_information_bits": 0,
+        "expected_label_change": 0.5,
+        "score": 1
+      },
+      {
+        "action": "read_flip",
+        "cost": 1,
+        "reading": [
+          0.5,
+          0.5
+        ],
+        "unconditioned_next": [
+          0.5,
+          0.5
+        ],
+        "pre_information_bits": 1,
+        "post_information_bits": 1,
+        "expected_label_change": 1,
+        "score": 1
+      },
+      {
+        "action": "blind_reset",
+        "cost": 1,
+        "reading": [
+          1,
+          0
+        ],
+        "unconditioned_next": [
+          1,
+          0
+        ],
+        "pre_information_bits": 0,
+        "post_information_bits": 0,
+        "expected_label_change": 0.5,
+        "score": 0
+      }
+    ],
+    "constrained_choice": "passive",
+    "unconstrained_choice": "read_reset",
+    "reset_reading_one": {
+      "status": "UPDATED_JOINT_KERNEL",
+      "posterior": [
+        1,
+        0
+      ],
+      "probability": 0.5,
+      "stats": {
+        "action": "read_reset",
+        "cost": 1,
+        "reading": [
+          0.5,
+          0.5
+        ],
+        "unconditioned_next": [
+          1,
+          0
+        ],
+        "pre_information_bits": 1,
+        "post_information_bits": 0,
+        "expected_label_change": 0.5,
+        "score": 1
+      }
+    },
+    "order": {
+      "passive_then_reset": {
+        "first": [
+          0.5,
+          0.5
+        ],
+        "second": [
+          0.5,
+          0.5
+        ],
+        "final": [
+          1,
+          0
+        ]
+      },
+      "reset_then_passive": {
+        "first": [
+          0.5,
+          0.5
+        ],
+        "second": [
+          0.75,
+          0.25
+        ],
+        "final": [
+          1,
+          0
+        ]
+      }
+    },
+    "unknown_reading": {
+      "scope": "BOUNDED_ACTION_OBSERVATION_MODEL",
+      "budget_reserved": 1,
+      "remaining_budget": 1,
+      "posterior_current": [
+        1,
+        0
+      ],
+      "next": {
+        "status": "BUDGET_EXHAUSTED_OR_NO_ACTION"
+      },
+      "trace": [
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "action": "read_reset",
+            "cost": 1,
+            "ranked": [
+              {
+                "action": "read_reset",
+                "cost": 1,
+                "reading": [
+                  0.5,
+                  0.5
+                ],
+                "unconditioned_next": [
+                  1,
+                  0
+                ],
+                "pre_information_bits": 1,
+                "post_information_bits": 0,
+                "expected_label_change": 0.5,
+                "score": 1
+              }
+            ],
+            "chosen": {
+              "action": "read_reset",
+              "cost": 1,
+              "reading": [
+                0.5,
+                0.5
+              ],
+              "unconditioned_next": [
+                1,
+                0
+              ],
+              "pre_information_bits": 1,
+              "post_information_bits": 0,
+              "expected_label_change": 0.5,
+              "score": 1
+            }
+          },
+          "observation": {
+            "action": "read_reset",
+            "state": "unknown_reading"
+          },
+          "budget_reserved": 1,
+          "status": "UPDATED_TRANSITION_WITHOUT_READING",
+          "posterior": [
+            1,
+            0
+          ],
+          "probability": null,
+          "stats": {
+            "action": "read_reset",
+            "cost": 1,
+            "reading": [
+              0.5,
+              0.5
+            ],
+            "unconditioned_next": [
+              1,
+              0
+            ],
+            "pre_information_bits": 1,
+            "post_information_bits": 0,
+            "expected_label_change": 0.5,
+            "score": 1
+          }
+        }
+      ],
+      "physical_admission": "NOT_AUTHORIZED",
+      "actuator_admission": "NOT_AUTHORIZED"
+    },
+    "unknown_execution": {
+      "scope": "BOUNDED_ACTION_OBSERVATION_MODEL",
+      "budget_reserved": 1,
+      "remaining_budget": 1,
+      "posterior_current": null,
+      "next": {
+        "status": "BLOCKED_EXECUTION_UNCONFIRMED"
+      },
+      "trace": [
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "action": "passive",
+            "cost": 1,
+            "ranked": [
+              {
+                "action": "read_reset",
+                "cost": 1,
+                "reading": [
+                  0.5,
+                  0.5
+                ],
+                "unconditioned_next": [
+                  1,
+                  0
+                ],
+                "pre_information_bits": 1,
+                "post_information_bits": 0,
+                "expected_label_change": 0.5,
+                "score": 1
+              },
+              {
+                "action": "read_flip",
+                "cost": 1,
+                "reading": [
+                  0.5,
+                  0.5
+                ],
+                "unconditioned_next": [
+                  0.5,
+                  0.5
+                ],
+                "pre_information_bits": 1,
+                "post_information_bits": 1,
+                "expected_label_change": 1,
+                "score": 1
+              },
+              {
+                "action": "passive",
+                "cost": 1,
+                "reading": [
+                  0.5,
+                  0.5
+                ],
+                "unconditioned_next": [
+                  0.5,
+                  0.5
+                ],
+                "pre_information_bits": 0.18872187554086717,
+                "post_information_bits": 0.18872187554086717,
+                "expected_label_change": 0,
+                "score": 0.18872187554086717
+              },
+              {
+                "action": "blind_reset",
+                "cost": 1,
+                "reading": [
+                  1,
+                  0
+                ],
+                "unconditioned_next": [
+                  1,
+                  0
+                ],
+                "pre_information_bits": 0,
+                "post_information_bits": 0,
+                "expected_label_change": 0.5,
+                "score": 0
+              }
+            ],
+            "chosen": {
+              "action": "passive",
+              "cost": 1,
+              "reading": [
+                0.5,
+                0.5
+              ],
+              "unconditioned_next": [
+                0.5,
+                0.5
+              ],
+              "pre_information_bits": 0.18872187554086717,
+              "post_information_bits": 0.18872187554086717,
+              "expected_label_change": 0,
+              "score": 0.18872187554086717
+            }
+          },
+          "observation": {
+            "action": "passive",
+            "state": "execution_unknown"
+          },
+          "budget_reserved": 1,
+          "posterior": null,
+          "status": "BLOCKED_EXECUTION_UNCONFIRMED"
+        }
+      ],
+      "physical_admission": "NOT_AUTHORIZED",
+      "actuator_admission": "NOT_AUTHORIZED"
+    }
+  },
+  "archive": {
+    "scope": "ARCHIVED_CONTROLLED_INPUT_RESPONSE_NOT_MEASUREMENT_BACKACTION",
+    "source_rows": 400,
+    "wafer_count": 10,
+    "sites_per_wafer": 8,
+    "voltages": [
+      0.8,
+      1.2,
+      1.6,
+      2,
+      2.4
+    ],
+    "train_wafers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "test_wafers": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "train_cells": 48,
+    "test_cells": 32,
+    "heldout_outcomes": 96,
+    "model": {
+      "curve": [
+        0.9931245833333332,
+        3.990699999999999,
+        7.763650000000002,
+        11.846300000000001,
+        16.033708333333337
+      ],
+      "pool": 11.881219444444447,
+      "n": 48
+    },
+    "descriptive": {
+      "monotone_cells": 80,
+      "mean_endpoint_difference": 15.306097749999998,
+      "min_endpoint_difference": 14.652379999999999,
+      "max_endpoint_difference": 16.106
+    },
+    "metrics": {
+      "blind_train_pool": {
+        "mae": 3.088924768518518,
+        "rmse": 3.585114805256749
+      },
+      "blind_last": {
+        "mae": 8.202437499999998,
+        "rmse": 8.91561343790581
+      },
+      "conditioned_population": {
+        "mae": 0.7408243055555531,
+        "rmse": 0.8162533012241089
+      },
+      "conditioned_offset": {
+        "mae": 0.41774284722221955,
+        "rmse": 0.4527849572848504
+      },
+      "conditioned_affine": {
+        "mae": 0.24520726093016978,
+        "rmse": 0.3297587268230515
+      },
+      "local_linear": {
+        "mae": 1.7839874999999983,
+        "rmse": 1.9897628520755914
+      },
+      "wrong_voltage_offset": {
+        "mae": 5.749556874999997,
+        "rmse": 6.882998588077798
+      }
+    },
+    "by_wafer": [
+      {
+        "wafer": 7,
+        "metrics": {
+          "blind_train_pool": {
+            "mae": 3.0974435185185185,
+            "rmse": 3.59444175214243
+          },
+          "blind_last": {
+            "mae": 8.195624999999998,
+            "rmse": 8.907564829308477
+          },
+          "conditioned_population": {
+            "mae": 0.7774305555555534,
+            "rmse": 0.874424894030884
+          },
+          "conditioned_offset": {
+            "mae": 0.41520534722221947,
+            "rmse": 0.4527229622464273
+          },
+          "conditioned_affine": {
+            "mae": 0.27452593070821635,
+            "rmse": 0.37443564189515527
+          },
+          "local_linear": {
+            "mae": 1.7600749999999987,
+            "rmse": 1.9646388383109998
+          },
+          "wrong_voltage_offset": {
+            "mae": 5.745027708333333,
+            "rmse": 6.87843473174519
+          }
+        }
+      },
+      {
+        "wafer": 8,
+        "metrics": {
+          "blind_train_pool": {
+            "mae": 3.069893518518518,
+            "rmse": 3.5777674069391177
+          },
+          "blind_last": {
+            "mae": 8.191725,
+            "rmse": 8.904782110660166
+          },
+          "conditioned_population": {
+            "mae": 0.6909805555555532,
+            "rmse": 0.7956231605692833
+          },
+          "conditioned_offset": {
+            "mae": 0.3999553472222191,
+            "rmse": 0.4431819407351688
+          },
+          "conditioned_affine": {
+            "mae": 0.21867270802264227,
+            "rmse": 0.3250361617237144
+          },
+          "local_linear": {
+            "mae": 1.8015749999999982,
+            "rmse": 2.010499643123568
+          },
+          "wrong_voltage_offset": {
+            "mae": 5.741211041666666,
+            "rmse": 6.879556648512591
+          }
+        }
+      },
+      {
+        "wafer": 9,
+        "metrics": {
+          "blind_train_pool": {
+            "mae": 3.098768518518518,
+            "rmse": 3.587685019252502
+          },
+          "blind_last": {
+            "mae": 8.214091666666667,
+            "rmse": 8.928022499318274
+          },
+          "conditioned_population": {
+            "mae": 0.7592722222222202,
+            "rmse": 0.809209882142129
+          },
+          "conditioned_offset": {
+            "mae": 0.4329470138888864,
+            "rmse": 0.4644732117918787
+          },
+          "conditioned_affine": {
+            "mae": 0.2522424282312378,
+            "rmse": 0.31536286083060283
+          },
+          "local_linear": {
+            "mae": 1.7814416666666648,
+            "rmse": 1.9852991567183675
+          },
+          "wrong_voltage_offset": {
+            "mae": 5.758319375,
+            "rmse": 6.8881184905926585
+          }
+        }
+      },
+      {
+        "wafer": 10,
+        "metrics": {
+          "blind_train_pool": {
+            "mae": 3.0895935185185173,
+            "rmse": 3.5805415431768304
+          },
+          "blind_last": {
+            "mae": 8.208308333333333,
+            "rmse": 8.922063131454893
+          },
+          "conditioned_population": {
+            "mae": 0.7356138888888868,
+            "rmse": 0.7827017725451803
+          },
+          "conditioned_offset": {
+            "mae": 0.4228636805555528,
+            "rmse": 0.4505032658733351
+          },
+          "conditioned_affine": {
+            "mae": 0.23538797675858322,
+            "rmse": 0.2994310961190503
+          },
+          "local_linear": {
+            "mae": 1.7928583333333312,
+            "rmse": 1.9983236745665918
+          },
+          "wrong_voltage_offset": {
+            "mae": 5.7536693749999985,
+            "rmse": 6.8858796006397744
+          }
+        }
+      }
+    ],
+    "rows": [
+      {
+        "wafer": 7,
+        "site": 1,
+        "voltage": 1.6,
+        "target": 8.6864,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7124,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.335837708333337,
+          "conditioned_affine": 8.861722449351777,
+          "local_linear": 8.009000000000002,
+          "wrong_voltage_offset": 16.60589604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 1,
+        "voltage": 2,
+        "target": 12.932,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7124,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.418487708333334,
+          "conditioned_affine": 13.35163917176952,
+          "local_linear": 11.305600000000002,
+          "wrong_voltage_offset": 12.418487708333334
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 1,
+        "voltage": 2.4,
+        "target": 17.256,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7124,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.60589604166667,
+          "conditioned_affine": 17.956764445654066,
+          "local_linear": 14.602200000000003,
+          "wrong_voltage_offset": 8.335837708333337
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 2,
+        "voltage": 1.6,
+        "target": 8.2552,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3252,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.003737708333336,
+          "conditioned_affine": 8.335817318635717,
+          "local_linear": 7.511600000000001,
+          "wrong_voltage_offset": 16.27379604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 2,
+        "voltage": 2,
+        "target": 12.482,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3252,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.086387708333335,
+          "conditioned_affine": 12.675643395294061,
+          "local_linear": 10.698,
+          "wrong_voltage_offset": 12.086387708333335
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 2,
+        "voltage": 2.4,
+        "target": 16.802,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3252,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.27379604166667,
+          "conditioned_affine": 17.126826788094444,
+          "local_linear": 13.8844,
+          "wrong_voltage_offset": 8.003737708333336
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 3,
+        "voltage": 1.6,
+        "target": 9.1526,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 5.1116,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.667537708333336,
+          "conditioned_affine": 9.430842527815194,
+          "local_linear": 8.543200000000002,
+          "wrong_voltage_offset": 16.93759604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 3,
+        "voltage": 2,
+        "target": 13.438,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 5.1116,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.750187708333335,
+          "conditioned_affine": 14.104627101208608,
+          "local_linear": 11.974800000000002,
+          "wrong_voltage_offset": 12.750187708333335
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 3,
+        "voltage": 2.4,
+        "target": 17.786,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 5.1116,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.93759604166667,
+          "conditioned_affine": 18.89833816408012,
+          "local_linear": 15.406400000000001,
+          "wrong_voltage_offset": 8.667537708333336
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 4,
+        "voltage": 1.6,
+        "target": 8.441,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.4692,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.118337708333335,
+          "conditioned_affine": 8.553826952810892,
+          "local_linear": 7.714400000000001,
+          "wrong_voltage_offset": 16.38839604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 4,
+        "voltage": 2,
+        "target": 12.704,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.4692,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.200987708333335,
+          "conditioned_affine": 12.97373769344975,
+          "local_linear": 10.959600000000002,
+          "wrong_voltage_offset": 12.200987708333335
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 4,
+        "voltage": 2.4,
+        "target": 17.054,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.4692,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.38839604166667,
+          "conditioned_affine": 17.507060674342224,
+          "local_linear": 14.204800000000002,
+          "wrong_voltage_offset": 8.118337708333335
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 5,
+        "voltage": 1.6,
+        "target": 8.46,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5112,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.163737708333336,
+          "conditioned_affine": 8.587268015525327,
+          "local_linear": 7.749600000000001,
+          "wrong_voltage_offset": 16.43379604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 5,
+        "voltage": 2,
+        "target": 12.694,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5112,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.246387708333335,
+          "conditioned_affine": 12.997917264411337,
+          "local_linear": 10.988,
+          "wrong_voltage_offset": 12.246387708333335
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 5,
+        "voltage": 2.4,
+        "target": 17.018,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5112,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.43379604166667,
+          "conditioned_affine": 17.521741109265953,
+          "local_linear": 14.226399999999998,
+          "wrong_voltage_offset": 8.163737708333336
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 6,
+        "voltage": 1.6,
+        "target": 8.14,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.227,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.928037708333336,
+          "conditioned_affine": 8.180977292481247,
+          "local_linear": 7.368400000000003,
+          "wrong_voltage_offset": 16.19809604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 6,
+        "voltage": 2,
+        "target": 12.362,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.227,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.010687708333336,
+          "conditioned_affine": 12.459514085481034,
+          "local_linear": 10.509800000000002,
+          "wrong_voltage_offset": 12.010687708333336
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 6,
+        "voltage": 2.4,
+        "target": 16.676,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.227,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.19809604166667,
+          "conditioned_affine": 16.847835548619095,
+          "local_linear": 13.651200000000003,
+          "wrong_voltage_offset": 7.928037708333336
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 7,
+        "voltage": 1.6,
+        "target": 8.062,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.194,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.910937708333336,
+          "conditioned_affine": 8.107951673998754,
+          "local_linear": 7.303600000000001,
+          "wrong_voltage_offset": 16.18099604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 7,
+        "voltage": 2,
+        "target": 12.24,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.194,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.993587708333335,
+          "conditioned_affine": 12.34317737321316,
+          "local_linear": 10.413200000000002,
+          "wrong_voltage_offset": 11.993587708333335
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 7,
+        "voltage": 2.4,
+        "target": 16.516,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.194,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.18099604166667,
+          "conditioned_affine": 16.687076406056512,
+          "local_linear": 13.5228,
+          "wrong_voltage_offset": 7.910937708333336
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 8,
+        "voltage": 1.6,
+        "target": 8.0124,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1536,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.878837708333336,
+          "conditioned_affine": 8.046657797683993,
+          "local_linear": 7.246600000000002,
+          "wrong_voltage_offset": 16.14889604166667
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 8,
+        "voltage": 2,
+        "target": 12.182,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1536,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.961487708333335,
+          "conditioned_affine": 12.259274561148798,
+          "local_linear": 10.3396,
+          "wrong_voltage_offset": 11.961487708333335
+        }
+      },
+      {
+        "wafer": 7,
+        "site": 8,
+        "voltage": 2.4,
+        "target": 16.456,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1536,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.14889604166667,
+          "conditioned_affine": 16.579984526605607,
+          "local_linear": 13.4326,
+          "wrong_voltage_offset": 7.878837708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 1,
+        "voltage": 1.6,
+        "target": 8.8104,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.776,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.367637708333335,
+          "conditioned_affine": 9.005373686316766,
+          "local_linear": 8.136200000000002,
+          "wrong_voltage_offset": 16.637696041666672
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 1,
+        "voltage": 2,
+        "target": 13.112,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.776,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.450287708333335,
+          "conditioned_affine": 13.58191259630527,
+          "local_linear": 11.496400000000001,
+          "wrong_voltage_offset": 12.450287708333335
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 1,
+        "voltage": 2.4,
+        "target": 17.488,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.776,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.637696041666672,
+          "conditioned_affine": 18.27588273077923,
+          "local_linear": 14.8566,
+          "wrong_voltage_offset": 8.367637708333335
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 2,
+        "voltage": 1.6,
+        "target": 8.7288,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7206,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.328537708333336,
+          "conditioned_affine": 8.90894113403597,
+          "local_linear": 8.048200000000001,
+          "wrong_voltage_offset": 16.59859604166667
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 2,
+        "voltage": 2,
+        "target": 13.01,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7206,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.411187708333335,
+          "conditioned_affine": 13.441079362974055,
+          "local_linear": 11.375800000000002,
+          "wrong_voltage_offset": 12.411187708333335
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 2,
+        "voltage": 2.4,
+        "target": 17.368,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7206,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.59859604166667,
+          "conditioned_affine": 18.089509521737092,
+          "local_linear": 14.703400000000002,
+          "wrong_voltage_offset": 8.328537708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 3,
+        "voltage": 1.6,
+        "target": 8.1884,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.2704,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.962137708333336,
+          "conditioned_affine": 8.247788503291762,
+          "local_linear": 7.430400000000002,
+          "wrong_voltage_offset": 16.232196041666672
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 3,
+        "voltage": 2,
+        "target": 12.408,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.2704,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.044787708333335,
+          "conditioned_affine": 12.551658200203754,
+          "local_linear": 10.590400000000002,
+          "wrong_voltage_offset": 12.044787708333335
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 3,
+        "voltage": 2.4,
+        "target": 16.726,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.2704,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.232196041666672,
+          "conditioned_affine": 16.965962594268905,
+          "local_linear": 13.750400000000003,
+          "wrong_voltage_offset": 7.962137708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 4,
+        "voltage": 1.6,
+        "target": 8.0628,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1582,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.868137708333336,
+          "conditioned_affine": 8.089773015469033,
+          "local_linear": 7.281800000000001,
+          "wrong_voltage_offset": 16.13819604166667
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 4,
+        "voltage": 2,
+        "target": 12.28,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1582,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.950787708333335,
+          "conditioned_affine": 12.344066491821659,
+          "local_linear": 10.4054,
+          "wrong_voltage_offset": 11.950787708333335
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 4,
+        "voltage": 2.4,
+        "target": 16.592,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1582,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.13819604166667,
+          "conditioned_affine": 16.70752256944884,
+          "local_linear": 13.529,
+          "wrong_voltage_offset": 7.868137708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 5,
+        "voltage": 1.6,
+        "target": 8.03,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1514,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.870937708333336,
+          "conditioned_affine": 8.058806604309792,
+          "local_linear": 7.255800000000002,
+          "wrong_voltage_offset": 16.14099604166667
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 5,
+        "voltage": 2,
+        "target": 12.222,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1514,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.953587708333336,
+          "conditioned_affine": 12.286949986301433,
+          "local_linear": 10.360200000000003,
+          "wrong_voltage_offset": 11.953587708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 5,
+        "voltage": 2.4,
+        "target": 16.514,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1514,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.14099604166667,
+          "conditioned_affine": 16.62358497393936,
+          "local_linear": 13.4646,
+          "wrong_voltage_offset": 7.870937708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 6,
+        "voltage": 1.6,
+        "target": 8.0188,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1246,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.843737708333336,
+          "conditioned_affine": 8.033013538108094,
+          "local_linear": 7.229800000000002,
+          "wrong_voltage_offset": 16.11379604166667
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 6,
+        "voltage": 2,
+        "target": 12.23,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1246,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.926387708333335,
+          "conditioned_affine": 12.262246507364775,
+          "local_linear": 10.335,
+          "wrong_voltage_offset": 11.926387708333335
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 6,
+        "voltage": 2.4,
+        "target": 16.542,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1246,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.11379604166667,
+          "conditioned_affine": 16.599999040418922,
+          "local_linear": 13.4402,
+          "wrong_voltage_offset": 7.843737708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 7,
+        "voltage": 1.6,
+        "target": 7.9638,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.111,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.844537708333336,
+          "conditioned_affine": 7.983163921369232,
+          "local_linear": 7.187400000000001,
+          "wrong_voltage_offset": 16.11459604166667
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 7,
+        "voltage": 2,
+        "target": 12.134,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.111,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.927187708333335,
+          "conditioned_affine": 12.173171749084437,
+          "local_linear": 10.2638,
+          "wrong_voltage_offset": 11.927187708333335
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 7,
+        "voltage": 2.4,
+        "target": 16.404,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.111,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.11459604166667,
+          "conditioned_affine": 16.4706926471547,
+          "local_linear": 13.3402,
+          "wrong_voltage_offset": 7.844537708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 8,
+        "voltage": 1.6,
+        "target": 8.6998,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7316,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.351737708333335,
+          "conditioned_affine": 8.889229653187769,
+          "local_linear": 8.034800000000002,
+          "wrong_voltage_offset": 16.62179604166667
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 8,
+        "voltage": 2,
+        "target": 12.942,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7316,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.434387708333336,
+          "conditioned_affine": 13.388135470542101,
+          "local_linear": 11.338000000000003,
+          "wrong_voltage_offset": 12.434387708333336
+        }
+      },
+      {
+        "wafer": 8,
+        "site": 8,
+        "voltage": 2.4,
+        "target": 17.258,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7316,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.62179604166667,
+          "conditioned_affine": 18.002480494110458,
+          "local_linear": 14.641200000000003,
+          "wrong_voltage_offset": 8.351737708333335
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 1,
+        "voltage": 1.6,
+        "target": 8.3736,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.4462,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.112737708333336,
+          "conditioned_affine": 8.48702533258477,
+          "local_linear": 7.656600000000002,
+          "wrong_voltage_offset": 16.38279604166667
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 1,
+        "voltage": 2,
+        "target": 12.59,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.4462,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.195387708333335,
+          "conditioned_affine": 12.859539027194343,
+          "local_linear": 10.867,
+          "wrong_voltage_offset": 12.195387708333335
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 1,
+        "voltage": 2.4,
+        "target": 16.892,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.4462,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.38279604166667,
+          "conditioned_affine": 17.344248782481294,
+          "local_linear": 14.0774,
+          "wrong_voltage_offset": 8.112737708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 2,
+        "voltage": 1.6,
+        "target": 8.4444,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.473,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.122037708333336,
+          "conditioned_affine": 8.55787868626047,
+          "local_linear": 7.718400000000002,
+          "wrong_voltage_offset": 16.392096041666672
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 2,
+        "voltage": 2,
+        "target": 12.708,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.473,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.204687708333335,
+          "conditioned_affine": 12.978061823715588,
+          "local_linear": 10.963800000000003,
+          "wrong_voltage_offset": 12.204687708333335
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 2,
+        "voltage": 2.4,
+        "target": 17.054,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.473,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.392096041666672,
+          "conditioned_affine": 17.51166419096212,
+          "local_linear": 14.209200000000003,
+          "wrong_voltage_offset": 8.122037708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 3,
+        "voltage": 1.6,
+        "target": 8.271,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3534,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.035537708333335,
+          "conditioned_affine": 8.354954914451001,
+          "local_linear": 7.532600000000001,
+          "wrong_voltage_offset": 16.30559604166667
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 3,
+        "voltage": 2,
+        "target": 12.486,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3534,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.118187708333334,
+          "conditioned_affine": 12.684974705723976,
+          "local_linear": 10.7118,
+          "wrong_voltage_offset": 12.118187708333334
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 3,
+        "voltage": 2.4,
+        "target": 16.794,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3534,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.30559604166667,
+          "conditioned_affine": 17.12610018977838,
+          "local_linear": 13.891000000000002,
+          "wrong_voltage_offset": 8.035537708333335
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 4,
+        "voltage": 1.6,
+        "target": 8.546,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5442,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.172837708333336,
+          "conditioned_affine": 8.680432309973856,
+          "local_linear": 7.830400000000002,
+          "wrong_voltage_offset": 16.44289604166667
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 4,
+        "voltage": 2,
+        "target": 12.834,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5442,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.255487708333336,
+          "conditioned_affine": 13.156184397946067,
+          "local_linear": 11.116600000000002,
+          "wrong_voltage_offset": 12.255487708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 4,
+        "voltage": 2.4,
+        "target": 17.202,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5442,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.44289604166667,
+          "conditioned_affine": 17.746781581419768,
+          "local_linear": 14.402800000000003,
+          "wrong_voltage_offset": 8.172837708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 5,
+        "voltage": 1.6,
+        "target": 8.3164,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3854,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.057837708333336,
+          "conditioned_affine": 8.41137305905982,
+          "local_linear": 7.584000000000001,
+          "wrong_voltage_offset": 16.32789604166667
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 5,
+        "voltage": 2,
+        "target": 12.542,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3854,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.140487708333335,
+          "conditioned_affine": 12.767815341510039,
+          "local_linear": 10.782600000000002,
+          "wrong_voltage_offset": 12.140487708333335
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 5,
+        "voltage": 2.4,
+        "target": 16.86,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3854,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.32789604166667,
+          "conditioned_affine": 17.23604130190776,
+          "local_linear": 13.981200000000001,
+          "wrong_voltage_offset": 8.057837708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 6,
+        "voltage": 1.6,
+        "target": 8.1914,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.2498,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.939037708333336,
+          "conditioned_affine": 8.233481839531146,
+          "local_linear": 7.414800000000001,
+          "wrong_voltage_offset": 16.20909604166667
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 6,
+        "voltage": 2,
+        "target": 12.444,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.2498,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.021687708333335,
+          "conditioned_affine": 12.544161456849643,
+          "local_linear": 10.5798,
+          "wrong_voltage_offset": 12.021687708333335
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 6,
+        "voltage": 2.4,
+        "target": 16.792,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.2498,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.20909604166667,
+          "conditioned_affine": 16.96545050976616,
+          "local_linear": 13.744800000000001,
+          "wrong_voltage_offset": 7.939037708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 7,
+        "voltage": 1.6,
+        "target": 8.0194,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1588,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.883737708333336,
+          "conditioned_affine": 8.05261299803272,
+          "local_linear": 7.252400000000002,
+          "wrong_voltage_offset": 16.15379604166667
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 7,
+        "voltage": 2,
+        "target": 12.192,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1588,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.966387708333334,
+          "conditioned_affine": 12.266046951946308,
+          "local_linear": 10.346000000000004,
+          "wrong_voltage_offset": 11.966387708333334
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 7,
+        "voltage": 2.4,
+        "target": 16.468,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1588,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.15379604166667,
+          "conditioned_affine": 16.58759507646528,
+          "local_linear": 13.439600000000002,
+          "wrong_voltage_offset": 7.883737708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 8,
+        "voltage": 1.6,
+        "target": 8.8136,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.8004,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.396037708333335,
+          "conditioned_affine": 9.019704348333747,
+          "local_linear": 8.152600000000001,
+          "wrong_voltage_offset": 16.66609604166667
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 8,
+        "voltage": 2,
+        "target": 13.092,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.8004,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.478687708333336,
+          "conditioned_affine": 13.58534738567184,
+          "local_linear": 11.504800000000001,
+          "wrong_voltage_offset": 12.478687708333336
+        }
+      },
+      {
+        "wafer": 9,
+        "site": 8,
+        "voltage": 2.4,
+        "target": 17.446,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.8004,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.66609604166667,
+          "conditioned_affine": 18.268142065983614,
+          "local_linear": 14.857000000000001,
+          "wrong_voltage_offset": 8.396037708333335
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 1,
+        "voltage": 1.6,
+        "target": 8.0974,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1844,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.8900377083333355,
+          "conditioned_affine": 8.126797553800778,
+          "local_linear": 7.316600000000002,
+          "wrong_voltage_offset": 16.16009604166667
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 1,
+        "voltage": 2,
+        "target": 12.322,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1844,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.972687708333336,
+          "conditioned_affine": 12.392804093252593,
+          "local_linear": 10.448800000000002,
+          "wrong_voltage_offset": 11.972687708333336
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 1,
+        "voltage": 2.4,
+        "target": 16.644,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1844,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.16009604166667,
+          "conditioned_affine": 16.76827378410413,
+          "local_linear": 13.581000000000001,
+          "wrong_voltage_offset": 7.8900377083333355
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 2,
+        "voltage": 1.6,
+        "target": 8.726,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7182,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.326337708333336,
+          "conditioned_affine": 8.90603766713682,
+          "local_linear": 8.045400000000003,
+          "wrong_voltage_offset": 16.596396041666672
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 2,
+        "voltage": 2,
+        "target": 13.006,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7182,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.408987708333335,
+          "conditioned_affine": 13.437631102442383,
+          "local_linear": 11.372600000000002,
+          "wrong_voltage_offset": 12.408987708333335
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 2,
+        "voltage": 2.4,
+        "target": 17.362,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.7182,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.596396041666672,
+          "conditioned_affine": 18.085502488497312,
+          "local_linear": 14.699800000000003,
+          "wrong_voltage_offset": 8.326337708333336
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 3,
+        "voltage": 1.6,
+        "target": 8.5902,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.6052,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.235437708333336,
+          "conditioned_affine": 8.73740457478065,
+          "local_linear": 7.888200000000001,
+          "wrong_voltage_offset": 16.50549604166667
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 3,
+        "voltage": 2,
+        "target": 12.856,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.6052,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.318087708333335,
+          "conditioned_affine": 13.208798313692697,
+          "local_linear": 11.171200000000002,
+          "wrong_voltage_offset": 12.318087708333335
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 3,
+        "voltage": 2.4,
+        "target": 17.204,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.6052,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.50549604166667,
+          "conditioned_affine": 17.794925315501523,
+          "local_linear": 14.454200000000002,
+          "wrong_voltage_offset": 8.235437708333336
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 4,
+        "voltage": 1.6,
+        "target": 8.3026,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.34,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.010137708333335,
+          "conditioned_affine": 8.371762928400054,
+          "local_linear": 7.5432000000000015,
+          "wrong_voltage_offset": 16.28019604166667
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 4,
+        "voltage": 2,
+        "target": 12.566,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.34,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.092787708333335,
+          "conditioned_affine": 12.73447033762426,
+          "local_linear": 10.746400000000001,
+          "wrong_voltage_offset": 12.092787708333335
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 4,
+        "voltage": 2.4,
+        "target": 16.924,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.34,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.28019604166667,
+          "conditioned_affine": 17.20912218416524,
+          "local_linear": 13.9496,
+          "wrong_voltage_offset": 8.010137708333335
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 5,
+        "voltage": 1.6,
+        "target": 8.3282,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3784,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.048437708333337,
+          "conditioned_affine": 8.41041466184963,
+          "local_linear": 7.581800000000003,
+          "wrong_voltage_offset": 16.31849604166667
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 5,
+        "voltage": 2,
+        "target": 12.576,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3784,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.131087708333336,
+          "conditioned_affine": 12.773394467890096,
+          "local_linear": 10.785200000000003,
+          "wrong_voltage_offset": 12.131087708333336
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 5,
+        "voltage": 2.4,
+        "target": 16.916,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3784,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.31849604166667,
+          "conditioned_affine": 17.24832570078513,
+          "local_linear": 13.988600000000005,
+          "wrong_voltage_offset": 8.048437708333337
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 6,
+        "voltage": 1.6,
+        "target": 8.0508,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1654,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 7.881537708333336,
+          "conditioned_affine": 8.081365541595357,
+          "local_linear": 7.276600000000002,
+          "wrong_voltage_offset": 16.15159604166667
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 6,
+        "voltage": 2,
+        "target": 12.25,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1654,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 11.964187708333336,
+          "conditioned_affine": 12.318770415339849,
+          "local_linear": 10.387800000000002,
+          "wrong_voltage_offset": 11.964187708333336
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 6,
+        "voltage": 2.4,
+        "target": 16.546,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.1654,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.15159604166667,
+          "conditioned_affine": 16.664904539015637,
+          "local_linear": 13.499000000000002,
+          "wrong_voltage_offset": 7.881537708333336
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 7,
+        "voltage": 1.6,
+        "target": 8.4746,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5542,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.210737708333335,
+          "conditioned_affine": 8.620198677542312,
+          "local_linear": 7.784600000000001,
+          "wrong_voltage_offset": 16.48079604166667
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 7,
+        "voltage": 2,
+        "target": 12.678,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5542,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.293387708333334,
+          "conditioned_affine": 13.01995205377791,
+          "local_linear": 11.015,
+          "wrong_voltage_offset": 12.293387708333334
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 7,
+        "voltage": 2.4,
+        "target": 16.968,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.5542,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.48079604166667,
+          "conditioned_affine": 17.532600444470336,
+          "local_linear": 14.2454,
+          "wrong_voltage_offset": 8.210737708333335
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 8,
+        "voltage": 1.6,
+        "target": 8.2322,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3224,
+          "conditioned_population": 7.763650000000002,
+          "conditioned_offset": 8.008537708333336,
+          "conditioned_affine": 8.313885576467985,
+          "local_linear": 7.493600000000002,
+          "wrong_voltage_offset": 16.27859604166667
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 8,
+        "voltage": 2,
+        "target": 12.44,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3224,
+          "conditioned_population": 11.846300000000001,
+          "conditioned_offset": 12.091187708333335,
+          "conditioned_affine": 12.63300949509055,
+          "local_linear": 10.664800000000001,
+          "wrong_voltage_offset": 12.091187708333335
+        }
+      },
+      {
+        "wafer": 10,
+        "site": 8,
+        "voltage": 2.4,
+        "target": 16.744,
+        "pred": {
+          "blind_train_pool": 11.881219444444447,
+          "blind_last": 4.3224,
+          "conditioned_population": 16.033708333333337,
+          "conditioned_offset": 16.27859604166667,
+          "conditioned_affine": 17.062959524982766,
+          "local_linear": 13.836,
+          "wrong_voltage_offset": 8.008537708333336
+        }
+      }
+    ],
+    "status": "DESCRIPTIVE_HELDOUT_FOUR_WAFERS_NO_CAUSAL_BACKACTION_CLAIM"
+  },
+  "physical_admission": "NOT_AUTHORIZED",
+  "actuator_admission": "NOT_AUTHORIZED",
+  "source_git_blob": "ad764b74859a67310613c607da53b62424c20e7f",
+  "parent": "8e8d139c1881dbc773f45e0959d3d637b55f335e"
+}
