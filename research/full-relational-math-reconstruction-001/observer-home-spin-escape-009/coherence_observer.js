@@ -66,7 +66,7 @@ function fit(rows,kind,lambda){
  const n=rows.length,p=rows[0][kind].length,mu=Array.from({length:p},(_,j)=>mean(rows.map(x=>x[kind][j]))),sd=mu.map((m,j)=>Math.sqrt(mean(rows.map(x=>(x[kind][j]-m)**2)))||1),ym=mean(rows.map(x=>x.y));
  const A=Array.from({length:p},()=>Array(p).fill(0)),b=Array(p).fill(0);
  for(const x of rows){const z=x[kind].map((v,j)=>(v-mu[j])/sd[j]),dy=x.y-ym;for(let j=0;j<p;j++){b[j]+=z[j]*dy;for(let k=0;k<=j;k++)A[j][k]+=z[j]*z[k];}}
- for(let j=0;j<p;j++){for(let k=0;k<j;k++){A[j][k]/=n;A[k][j]=A[j][k];}A[j][j]=A[j][j]/n+lambda;}
+ for(let j=0;j<p;j++){for(let k=0;k<j;k++){A[j][k]/=n;A[k][j]=A[j][k];}A[j][j]=A[j][j]/n+lambda;b[j]/=n;}
  const w=solve(A,b);if(w.some(v=>!Number.isFinite(v)))throw Error("nonfinite fit");return {mu,sd,ym,w,kind,lambda};
 }
 
@@ -102,6 +102,8 @@ function tests(){
  ok(interval(Array(40).fill(2),10,1).lo===2);
  ok(interval(Array(40).fill(-2),10,1).hi===-2);
  const x=[{base:[0],y:1},{base:[1],y:3},{base:[2],y:5}];const m=fit(x,"base",.01);ok(Math.abs(predict(m,{base:[1]})-3)<1e-12);
+ ok(Math.abs(predict(m,{base:[0]})-(3-2/1.01))<1e-12);
+ const duplicate=fit(x.concat(x),"base",.01);ok(Math.abs(predict(duplicate,{base:[2]})-predict(m,{base:[2]}))<1e-12);
  const p=[[1,2,3,4],[2,4,6,8]],q=p.map(v=>v.map((a,j)=>a*(j+2)));ok(returns(p)[1].every((v,j)=>Math.abs(v-returns(q)[1][j])<1e-12));
  const inv=a.map(v=>v.map(x=>-x));ok(JSON.stringify(relation(a,60,false))===JSON.stringify(relation(inv,60,false)));
  let rejected=false;try{parse("bad")}catch{rejected=true}ok(rejected);return n;
@@ -121,4 +123,4 @@ function run(csv){
 }
 const fs=require("node:fs"),crypto=require("node:crypto");
 if(process.argv.length!==3)throw Error("usage: node coherence_observer.js /path/to/EuStockMarkets.csv");
-const bytes=fs.readFileSync(process.argv[2]);const blob=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");if(blob!=="a487f31ccd9f262fea1bcaa66b301e6aa38e22cb")throw Error("source blob mismatch");const result=run(bytes.toString("utf8"));result.source_git_blob=blob;result.source_url="https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/a487f31ccd9f262fea1bcaa66b301e6aa38e22cb";result.parent="ed38dd71248487895485b55ce6e545f3eccd6c3d";console.log(JSON.stringify(result,null,2));
+const bytes=fs.readFileSync(process.argv[2]);const blob=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");if(blob!=="a487f31ccd9f262fea1bcaa66b301e6aa38e22cb")throw Error("source blob mismatch");const result=run(bytes.toString("utf8"));result.source_git_blob=blob;result.source_url="https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/a487f31ccd9f262fea1bcaa66b301e6aa38e22cb";result.parent="ed38dd71248487895485b55ce6e545f3eccd6c3d";result.supersedes_invalid_commit="3121f46008f479d64b3e55bdb2b503abf73fa177";console.log(JSON.stringify(result,null,2));

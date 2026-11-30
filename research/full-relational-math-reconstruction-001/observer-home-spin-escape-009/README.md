@@ -10,11 +10,15 @@ Before outcome calculation, fixed chronological 60/20/20 source row partitions (
 
 All three fitted models use same standardized ridge least-squares estimator with intercept; training only, lambda chosen on validation from [.01,.1,1,10] independently, no post-test refit or selection. Forecasts clipped at zero. Primary MAE, RMSE secondary. Fixed exploratory admission rule: relation MAE improves at least 1% over joint marginal model, beats shifted control and both simple baselines, and paired mean absolute-error difference (base minus relation) 95% moving-block bootstrap percentile interval with block size 20 (2000 resamples) excludes zero on positive side. Also report sensitivity blocks 10,40. Overlapping five-row targets and regime dependence mean intervals are approximate; single public dataset, no independent replication, no preregistration. No causal mechanism or trading edge inferred. All test rows and all scores retained; no holdout recycling for tuning. Decisions (features, horizons, model, thresholds) authored for this experiment.
 
-## Results
+## Numerical correction
+
+The first draft commit 3121f46008f479d64b3e55bdb2b503abf73fa177 is INVALID: it divided the normal-equation matrix by training sample count but omitted division of the right-hand side. Coefficients were therefore inflated by n. The corrected solver divides both by n and adds a non-intercept slope regression check and a duplicated-training-set invariance check. The original source, splits, predictors, hyperparameter grid, targets, bootstrap and acceptance rule are unchanged. The invalid commit is preserved in history for audit, not used as scientific evidence.
+
+## Corrected results
 
 {
   "status": "NOT_ESTABLISHED",
-  "tests": 16,
+  "tests": 18,
   "source_rows": 1860,
   "scales": [
     0.009536029893215182,
@@ -41,89 +45,89 @@ All three fitted models use same standardized ridge least-squares estimator with
   },
   "validation": {
     "base": {
-      "selected": 10,
+      "selected": 1,
       "scores": [
-        {
-          "lambda": 10,
-          "n": 326,
-          "mae": 5.471139729821151,
-          "rmse": 17.506665993990573
-        },
         {
           "lambda": 1,
           "n": 326,
-          "mae": 9.146761816483224,
-          "rmse": 31.36573157784279
+          "mae": 0.1861095119924211,
+          "rmse": 0.24069370498448178
         },
         {
           "lambda": 0.1,
           "n": 326,
-          "mae": 12.947460338012192,
-          "rmse": 45.992262271906434
+          "mae": 0.19273459104100268,
+          "rmse": 0.24969992912896746
         },
         {
           "lambda": 0.01,
           "n": 326,
-          "mae": 17.746638826922087,
-          "rmse": 60.53338317683236
+          "mae": 0.2016306242694966,
+          "rmse": 0.2603944427921841
+        },
+        {
+          "lambda": 10,
+          "n": 326,
+          "mae": 0.2025182979005453,
+          "rmse": 0.24776576319531335
         }
       ]
     },
     "relation": {
-      "selected": 10,
+      "selected": 1,
       "scores": [
-        {
-          "lambda": 10,
-          "n": 326,
-          "mae": 5.9097072684766285,
-          "rmse": 18.927561816625854
-        },
         {
           "lambda": 1,
           "n": 326,
-          "mae": 9.348954950046647,
-          "rmse": 32.92134959143429
+          "mae": 0.18557021210789293,
+          "rmse": 0.2414806327026401
         },
         {
           "lambda": 0.1,
           "n": 326,
-          "mae": 14.505671330813453,
-          "rmse": 53.49156730830455
+          "mae": 0.1946149415789806,
+          "rmse": 0.2542095422750063
+        },
+        {
+          "lambda": 10,
+          "n": 326,
+          "mae": 0.20265106255752596,
+          "rmse": 0.24816880329079968
         },
         {
           "lambda": 0.01,
           "n": 326,
-          "mae": 23.38550603403094,
-          "rmse": 82.59049194798953
+          "mae": 0.2117880476784439,
+          "rmse": 0.275428551532619
         }
       ]
     },
     "shift": {
-      "selected": 10,
+      "selected": 1,
       "scores": [
-        {
-          "lambda": 10,
-          "n": 326,
-          "mae": 5.3896342551596605,
-          "rmse": 17.361827640938362
-        },
         {
           "lambda": 1,
           "n": 326,
-          "mae": 9.50357792819194,
-          "rmse": 33.18688824895581
+          "mae": 0.18943282658019836,
+          "rmse": 0.2458353403875776
         },
         {
           "lambda": 0.1,
           "n": 326,
-          "mae": 16.145243090795116,
-          "rmse": 50.66163858157198
+          "mae": 0.20108465490449698,
+          "rmse": 0.2626756904409427
+        },
+        {
+          "lambda": 10,
+          "n": 326,
+          "mae": 0.2029231721440903,
+          "rmse": 0.24819700009837067
         },
         {
           "lambda": 0.01,
           "n": 326,
-          "mae": 22.21161874755889,
-          "rmse": 68.03718957696967
+          "mae": 0.21244986882701658,
+          "rmse": 0.2765372756205064
         }
       ]
     }
@@ -141,54 +145,55 @@ All three fitted models use same standardized ridge least-squares estimator with
     },
     "base": {
       "n": 326,
-      "mae": 107.94922655353973,
-      "rmse": 160.40107369426633
+      "mae": 0.3390281303714585,
+      "rmse": 0.4788384630029159
     },
     "relation": {
       "n": 326,
-      "mae": 111.68971068330764,
-      "rmse": 165.3190796042641
+      "mae": 0.3366457178391588,
+      "rmse": 0.4779324443051768
     },
     "shift": {
       "n": 326,
-      "mae": 109.44244031079049,
-      "rmse": 162.51406330892758
+      "mae": 0.3385798923088837,
+      "rmse": 0.477717569362747
     }
   },
-  "relative_mae_improvement": -0.03465040231587703,
+  "relative_mae_improvement": 0.00702718246326462,
   "paired_base_minus_relation": {
-    "mean": -3.74048412976776,
-    "lo": -5.524163816160614,
-    "hi": -2.3544718744956823,
+    "mean": 0.0023824125322992064,
+    "lo": -0.002787099980109696,
+    "hi": 0.007372993866536086,
     "block": 20,
     "replicates": 2000
   },
   "block_sensitivity": [
     {
-      "mean": -3.74048412976776,
-      "lo": -5.543886692748546,
-      "hi": -2.472058746017195,
+      "mean": 0.0023824125322992064,
+      "lo": -0.002237546362993685,
+      "hi": 0.006919315360695601,
       "block": 10,
       "replicates": 2000
     },
     {
-      "mean": -3.74048412976776,
-      "lo": -5.8169844317360955,
-      "hi": -1.859242304800386,
+      "mean": 0.0023824125322992064,
+      "lo": -0.0036282860026465064,
+      "hi": 0.006595610264852668,
       "block": 40,
       "replicates": 2000
     }
   ],
   "paired_shift_minus_relation": {
-    "mean": -2.2472703725171495,
-    "lo": -3.954728651078046,
-    "hi": -0.4393761420179663,
+    "mean": 0.0019341744697245497,
+    "lo": -0.009198612003862388,
+    "hi": 0.011184198562388392,
     "block": 20,
     "replicates": 2000
   },
   "source_git_blob": "a487f31ccd9f262fea1bcaa66b301e6aa38e22cb",
   "source_url": "https://api.github.com/repos/vincentarelbundock/Rdatasets/git/blobs/a487f31ccd9f262fea1bcaa66b301e6aa38e22cb",
-  "parent": "ed38dd71248487895485b55ce6e545f3eccd6c3d"
+  "parent": "ed38dd71248487895485b55ce6e545f3eccd6c3d",
+  "supersedes_invalid_commit": "3121f46008f479d64b3e55bdb2b503abf73fa177"
 }
 
-No changes to original runtime or ontology. Tests executed in JS isolate; fresh checkout and independent CI pending. No new physical claim. Negative result is evidence against this particular operator/model/target, not all forms of relational observation.
+No changes to original runtime or ontology. All checks ran in the JS isolate using the pinned source; independent fresh-checkout CI is pending. No new physical claim, no trading deployment. This is exploratory retrospective evidence limited to one benchmark.
