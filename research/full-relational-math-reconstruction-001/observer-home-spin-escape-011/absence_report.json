@@ -1,0 +1,245 @@
+{
+  "status": "INSUFFICIENT_INDEPENDENT_TEMPORAL_BLOCKS",
+  "tests": 20,
+  "source_rows": 3310,
+  "definition": "published monthly sunspot index exactly zero; not physical absence or coverage proof",
+  "splits": [
+    {
+      "first_row": 1,
+      "last_row": 1986,
+      "counts": {
+        "positive": 1920,
+        "zero": 66,
+        "unknown": 0,
+        "eligible": 66,
+        "ineligible_zero": 0
+      }
+    },
+    {
+      "first_row": 1987,
+      "last_row": 2648,
+      "counts": {
+        "positive": 662,
+        "zero": 0,
+        "unknown": 0,
+        "eligible": 0,
+        "ineligible_zero": 0
+      }
+    },
+    {
+      "first_row": 2649,
+      "last_row": 3310,
+      "counts": {
+        "positive": 661,
+        "zero": 1,
+        "unknown": 0,
+        "eligible": 1,
+        "ineligible_zero": 0
+      }
+    }
+  ],
+  "training": {
+    "p": 0.47058823529411764,
+    "n": 66,
+    "byDuration": [
+      [
+        "1",
+        {
+          "n": 31,
+          "positive": 21
+        }
+      ],
+      [
+        "2",
+        {
+          "n": 10,
+          "positive": 5
+        }
+      ],
+      [
+        "3+",
+        {
+          "n": 25,
+          "positive": 5
+        }
+      ]
+    ],
+    "contextGroups": 9,
+    "jointGroups": 11
+  },
+  "validation": {
+    "n": 0,
+    "distinct_runs": 0,
+    "next_positive": 0,
+    "byDuration": {
+      "1": {
+        "n": 0,
+        "positive": 0
+      },
+      "2": {
+        "n": 0,
+        "positive": 0
+      },
+      "3+": {
+        "n": 0,
+        "positive": 0
+      }
+    },
+    "scores": {
+      "markov": {
+        "logloss": null,
+        "brier": null
+      },
+      "duration": {
+        "logloss": null,
+        "brier": null
+      },
+      "context": {
+        "logloss": null,
+        "brier": null
+      },
+      "context_duration": {
+        "logloss": null,
+        "brier": null
+      }
+    },
+    "forecasts": []
+  },
+  "test": {
+    "n": 1,
+    "distinct_runs": 1,
+    "next_positive": 1,
+    "byDuration": {
+      "1": {
+        "n": 1,
+        "positive": 1
+      },
+      "2": {
+        "n": 0,
+        "positive": 0
+      },
+      "3+": {
+        "n": 0,
+        "positive": 0
+      }
+    },
+    "scores": {
+      "markov": {
+        "logloss": 0.7537718023763802,
+        "brier": 0.28027681660899656
+      },
+      "duration": {
+        "logloss": 0.454142156503481,
+        "brier": 0.13323050533590852
+      },
+      "context": {
+        "logloss": 0.6461411381840148,
+        "brier": 0.22651491320884212
+      },
+      "context_duration": {
+        "logloss": 0.5745542315200166,
+        "brier": 0.1910076670032891
+      }
+    },
+    "forecasts": [
+      {
+        "t": 3127,
+        "run": 3127,
+        "length": 1,
+        "context": "[0,0,0]",
+        "duration": "1",
+        "y": 1,
+        "p": {
+          "markov": 0.47058823529411764,
+          "duration": 0.6349924585218704,
+          "context": 0.5240641711229946,
+          "context_duration": 0.5629557608167234
+        },
+        "paired_gain_nats": 0.07158690666399814
+      }
+    ]
+  },
+  "paired_logloss_gain_nats": 0.07158690666399814,
+  "blockAudit": {
+    "size_months": 132,
+    "blocks": [
+      {
+        "n": 0,
+        "gain": 0
+      },
+      {
+        "n": 0,
+        "gain": 0
+      },
+      {
+        "n": 0,
+        "gain": 0
+      },
+      {
+        "n": 1,
+        "gain": 0.07158690666399814
+      },
+      {
+        "n": 0,
+        "gain": 0
+      },
+      {
+        "n": 0,
+        "gain": 0
+      }
+    ],
+    "nonempty": 1,
+    "bootstrap_draws": 1337,
+    "interval": [
+      0.07158690666399814,
+      0.07158690666399814
+    ],
+    "qualification": "DESCRIPTIVE_FEW_SOLAR_CYCLE_SCALE_BLOCKS"
+  },
+  "missingControl": {
+    "control": "DELIBERATE_PERIODIC_MASK_NOT_REAL_SENSOR_FAILURE",
+    "removedPositive": 38,
+    "removedZero": 0,
+    "safeCounts": {
+      "positive": 623,
+      "zero": 1,
+      "unknown": 38,
+      "eligible": 0,
+      "ineligible_zero": 1
+    },
+    "naiveCounts": {
+      "positive": 623,
+      "zero": 39,
+      "unknown": 0,
+      "eligible": 39,
+      "ineligible_zero": 0
+    },
+    "naiveAnchorsOnUnknown": 38,
+    "naiveTargetsOnUnknown": 0,
+    "safeEligibleAnchors": 0,
+    "naiveEligibleAnchors": 39
+  },
+  "modelConditionalExamples": {
+    "same_q": 0.8,
+    "perfect_detection": {
+      "status": "MODEL_CONDITIONAL",
+      "probability": 0.19999999999999996,
+      "bits": 2.3219280948873626
+    },
+    "imperfect_detection": {
+      "status": "MODEL_CONDITIONAL",
+      "probability": 0.8,
+      "bits": 0.3219280948873623
+    },
+    "no_detection": {
+      "status": "MODEL_CONDITIONAL",
+      "probability": 1,
+      "bits": 0
+    },
+    "unknown": {
+      "status": "UNKNOWN_NO_EVENT_LIKELIHOOD_UPDATE"
+    }
+  },
+  "source_git_blob": "4633c6034d69e76b4274d9bf1503bec43f07c92c",
+  "parent": "a96a5624806dff993ff658bb9effd8cbb32c304d"
+}
