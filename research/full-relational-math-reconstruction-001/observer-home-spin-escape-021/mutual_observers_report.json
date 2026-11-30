@@ -1,0 +1,567 @@
+{
+  "status": "COORDINATE_EQUIVARIANCE_AND_ARCHIVAL_OBSERVER_DISAGREEMENT",
+  "tests": 24,
+  "previous_checks": {
+    "stage018": 33,
+    "stage019": 35,
+    "stage020": 32
+  },
+  "control": {
+    "kind": "CONSTRUCTED_CLASSICAL_RELABELING_NOT_PHYSICAL_SYMMETRY",
+    "coordinate_system_pairs": 36,
+    "action_audits": 108,
+    "posterior_audits": 324,
+    "planner_audits": 36,
+    "translation_triangles": 216,
+    "chosen_action": "reset",
+    "coarsening": [
+      {
+        "id": "passive",
+        "full_pre_bits": 0.6144023451459999,
+        "coarse_pre_bits": 0.39731260974948635,
+        "full_post_bits": 0.6144023451459999,
+        "coarse_post_bits": 0.39731260974948635
+      },
+      {
+        "id": "reset",
+        "full_pre_bits": 0.6666123800409255,
+        "coarse_pre_bits": 0.4322625001966789,
+        "full_post_bits": 0,
+        "coarse_post_bits": 0
+      },
+      {
+        "id": "mixed",
+        "full_pre_bits": 0.13835717956432125,
+        "coarse_pre_bits": 0.08643848163480783,
+        "full_post_bits": 0.08783527352582743,
+        "coarse_post_bits": 0.04254666083900349
+      }
+    ]
+  },
+  "archive": {
+    "status": "DESCRIPTIVE_OBSERVER_INVARIANTS_NOT_REFERENCE_TRUTH",
+    "source_rows": 59,
+    "ears": 4,
+    "observers": 15,
+    "unknown": [
+      {
+        "ear": "Ear11",
+        "obs": "Obs15",
+        "state": "UNKNOWN"
+      }
+    ],
+    "groups": {
+      "Ear08": {
+        "n": 15,
+        "total_values": {
+          "532": 15
+        },
+        "total_min": 532,
+        "total_max": 532,
+        "total_median": 532,
+        "modal_total_count": 15,
+        "full_composition_pairwise_tv_mean": 0.05236305048335124,
+        "full_composition_pairwise_tv_max": 0.15601503759398494,
+        "composition_ranges": [
+          {
+            "category": "ys",
+            "min": 298,
+            "max": 352
+          },
+          {
+            "category": "yt",
+            "min": 49,
+            "max": 104
+          },
+          {
+            "category": "ws",
+            "min": 52,
+            "max": 108
+          },
+          {
+            "category": "wt",
+            "min": 25,
+            "max": 79
+          }
+        ]
+      },
+      "Ear09": {
+        "n": 15,
+        "total_values": {
+          "419": 1,
+          "422": 13,
+          "424": 1
+        },
+        "total_min": 419,
+        "total_max": 424,
+        "total_median": 422,
+        "modal_total_count": 13,
+        "full_composition_pairwise_tv_mean": 0.028083602535170598,
+        "full_composition_pairwise_tv_max": 0.07582938388625597,
+        "composition_ranges": [
+          {
+            "category": "ys",
+            "min": 227,
+            "max": 249
+          },
+          {
+            "category": "yt",
+            "min": 62,
+            "max": 82
+          },
+          {
+            "category": "ws",
+            "min": 74,
+            "max": 93
+          },
+          {
+            "category": "wt",
+            "min": 18,
+            "max": 37
+          }
+        ]
+      },
+      "Ear10": {
+        "n": 15,
+        "total_values": {
+          "426": 1,
+          "431": 5,
+          "432": 9
+        },
+        "total_min": 426,
+        "total_max": 432,
+        "total_median": 432,
+        "modal_total_count": 9,
+        "full_composition_pairwise_tv_mean": 0.03322225971336021,
+        "full_composition_pairwise_tv_max": 0.07265618286499959,
+        "composition_ranges": [
+          {
+            "category": "ys",
+            "min": 245,
+            "max": 260
+          },
+          {
+            "category": "yt",
+            "min": 51,
+            "max": 78
+          },
+          {
+            "category": "ws",
+            "min": 76,
+            "max": 91
+          },
+          {
+            "category": "wt",
+            "min": 18,
+            "max": 45
+          }
+        ]
+      },
+      "Ear11": {
+        "n": 14,
+        "total_values": {
+          "404": 1,
+          "407": 13
+        },
+        "total_min": 404,
+        "total_max": 407,
+        "total_median": 407,
+        "modal_total_count": 13,
+        "full_composition_pairwise_tv_mean": 0.06176429938806176,
+        "full_composition_pairwise_tv_max": 0.257985257985258,
+        "composition_ranges": [
+          {
+            "category": "ys",
+            "min": 221,
+            "max": 292
+          },
+          {
+            "category": "yt",
+            "min": 53,
+            "max": 94
+          },
+          {
+            "category": "ws",
+            "min": 7,
+            "max": 78
+          },
+          {
+            "category": "wt",
+            "min": 14,
+            "max": 55
+          }
+        ]
+      }
+    },
+    "exact_linear_invariance": {
+      "training_difference_rank": 4,
+      "all_difference_rank": 4,
+      "training_nullity": 0,
+      "all_nullity": 0
+    },
+    "total": {
+      "modal_agreement": 50,
+      "n": 59,
+      "exact_consensus_ears": 1,
+      "order_pairs": [
+        {
+          "a": "Ear08",
+          "b": "Ear09",
+          "paired_observers": 15,
+          "a_greater": 15,
+          "b_greater": 0,
+          "tied": 0,
+          "unanimous": true,
+          "disjoint_observed_ranges": true,
+          "observed_direction": 1
+        },
+        {
+          "a": "Ear08",
+          "b": "Ear10",
+          "paired_observers": 15,
+          "a_greater": 15,
+          "b_greater": 0,
+          "tied": 0,
+          "unanimous": true,
+          "disjoint_observed_ranges": true,
+          "observed_direction": 1
+        },
+        {
+          "a": "Ear08",
+          "b": "Ear11",
+          "paired_observers": 14,
+          "a_greater": 14,
+          "b_greater": 0,
+          "tied": 0,
+          "unanimous": true,
+          "disjoint_observed_ranges": true,
+          "observed_direction": 1
+        },
+        {
+          "a": "Ear09",
+          "b": "Ear10",
+          "paired_observers": 15,
+          "a_greater": 0,
+          "b_greater": 15,
+          "tied": 0,
+          "unanimous": true,
+          "disjoint_observed_ranges": true,
+          "observed_direction": -1
+        },
+        {
+          "a": "Ear09",
+          "b": "Ear11",
+          "paired_observers": 14,
+          "a_greater": 14,
+          "b_greater": 0,
+          "tied": 0,
+          "unanimous": true,
+          "disjoint_observed_ranges": true,
+          "observed_direction": 1
+        },
+        {
+          "a": "Ear10",
+          "b": "Ear11",
+          "paired_observers": 14,
+          "a_greater": 14,
+          "b_greater": 0,
+          "tied": 0,
+          "unanimous": true,
+          "disjoint_observed_ranges": true,
+          "observed_direction": 1
+        }
+      ],
+      "unanimous_pairs": 6,
+      "range_separated_pairs": 6,
+      "paired_comparisons": 87
+    },
+    "bipartition": {
+      "selection_ears": [
+        "Ear08",
+        "Ear09",
+        "Ear10"
+      ],
+      "heldout_ear": "Ear11",
+      "chosen": "P5",
+      "chosen_categories": [
+        "ys",
+        "ws"
+      ],
+      "chosen_training_disagreement": 0.004128925184180572,
+      "chosen_heldout_disagreement": 0.0007793250367507744,
+      "full_heldout_disagreement": 0.06176429938806176,
+      "heldout_rank": 1,
+      "candidates": [
+        {
+          "id": "P5",
+          "categories": [
+            "ys",
+            "ws"
+          ],
+          "training_mean_disagreement": 0.004128925184180572,
+          "by_ear": {
+            "Ear08": {
+              "mean_pairwise_tv": 0.005084138918725374,
+              "max_pairwise_tv": 0.02819548872180455,
+              "min": 0.7349624060150376,
+              "max": 0.7631578947368421,
+              "median": 0.7575187969924813
+            },
+            "Ear09": {
+              "mean_pairwise_tv": 0.005596498801408135,
+              "max_pairwise_tv": 0.03391623024805168,
+              "min": 0.7369668246445498,
+              "max": 0.7708830548926014,
+              "median": 0.7654028436018957
+            },
+            "Ear10": {
+              "mean_pairwise_tv": 0.0017061378324082087,
+              "max_pairwise_tv": 0.011470213391719164,
+              "min": 0.777262180974478,
+              "max": 0.7887323943661971,
+              "median": 0.7777777777777778
+            },
+            "Ear11": {
+              "mean_pairwise_tv": 0.0007793250367507744,
+              "max_pairwise_tv": 0.005455275257255421,
+              "min": 0.7346437346437347,
+              "max": 0.7400990099009901,
+              "median": 0.7346437346437347
+            }
+          }
+        },
+        {
+          "id": "P4",
+          "categories": [
+            "ws"
+          ],
+          "training_mean_disagreement": 0.016108335251772864,
+          "by_ear": {
+            "Ear08": {
+              "mean_pairwise_tv": 0.027103472968134625,
+              "max_pairwise_tv": 0.10526315789473684,
+              "min": 0.09774436090225563,
+              "max": 0.20300751879699247,
+              "median": 0.17105263157894737
+            },
+            "Ear09": {
+              "mean_pairwise_tv": 0.012857278630580985,
+              "max_pairwise_tv": 0.04502369668246445,
+              "min": 0.17535545023696683,
+              "max": 0.22037914691943128,
+              "median": 0.1895734597156398
+            },
+            "Ear10": {
+              "mean_pairwise_tv": 0.008364254156602987,
+              "max_pairwise_tv": 0.03472222222222221,
+              "min": 0.17592592592592593,
+              "max": 0.21064814814814814,
+              "median": 0.20417633410672853
+            },
+            "Ear11": {
+              "mean_pairwise_tv": 0.030429097260780424,
+              "max_pairwise_tv": 0.17444717444717445,
+              "min": 0.0171990171990172,
+              "max": 0.19164619164619165,
+              "median": 0.18673218673218672
+            }
+          }
+        },
+        {
+          "id": "P1",
+          "categories": [
+            "ys"
+          ],
+          "training_mean_disagreement": 0.01807401443658604,
+          "by_ear": {
+            "Ear08": {
+              "mean_pairwise_tv": 0.028284998209810237,
+              "max_pairwise_tv": 0.10150375939849621,
+              "min": 0.5601503759398496,
+              "max": 0.6616541353383458,
+              "median": 0.5864661654135338
+            },
+            "Ear09": {
+              "mean_pairwise_tv": 0.016977199117346662,
+              "max_pairwise_tv": 0.05213270142180104,
+              "min": 0.5379146919431279,
+              "max": 0.590047393364929,
+              "median": 0.5734597156398105
+            },
+            "Ear10": {
+              "mean_pairwise_tv": 0.008959845982601224,
+              "max_pairwise_tv": 0.03472222222222221,
+              "min": 0.5671296296296297,
+              "max": 0.6018518518518519,
+              "median": 0.5740740740740741
+            },
+            "Ear11": {
+              "mean_pairwise_tv": 0.030292559995530273,
+              "max_pairwise_tv": 0.1744471744471745,
+              "min": 0.542997542997543,
+              "max": 0.7174447174447175,
+              "median": 0.547911547911548
+            }
+          }
+        },
+        {
+          "id": "P7",
+          "categories": [
+            "ys",
+            "yt",
+            "ws"
+          ],
+          "training_mean_disagreement": 0.020756350701383614,
+          "by_ear": {
+            "Ear08": {
+              "mean_pairwise_tv": 0.024955245255997134,
+              "max_pairwise_tv": 0.10150375939849632,
+              "min": 0.8515037593984962,
+              "max": 0.9530075187969925,
+              "median": 0.9454887218045113
+            },
+            "Ear09": {
+              "mean_pairwise_tv": 0.012665317245359782,
+              "max_pairwise_tv": 0.04502369668246442,
+              "min": 0.9123222748815166,
+              "max": 0.957345971563981,
+              "median": 0.943127962085308
+            },
+            "Ear10": {
+              "mean_pairwise_tv": 0.02464848960279392,
+              "max_pairwise_tv": 0.06240332559938122,
+              "min": 0.8958333333333334,
+              "max": 0.9582366589327146,
+              "median": 0.9466357308584686
+            },
+            "Ear11": {
+              "mean_pairwise_tv": 0.03149339287953147,
+              "max_pairwise_tv": 0.10073710073710074,
+              "min": 0.8648648648648649,
+              "max": 0.9656019656019657,
+              "median": 0.9238329238329238
+            }
+          }
+        },
+        {
+          "id": "P2",
+          "categories": [
+            "yt"
+          ],
+          "training_mean_disagreement": 0.02084057476484551,
+          "by_ear": {
+            "Ear08": {
+              "mean_pairwise_tv": 0.024382384532760468,
+              "max_pairwise_tv": 0.10338345864661654,
+              "min": 0.09210526315789473,
+              "max": 0.19548872180451127,
+              "median": 0.18609022556390978
+            },
+            "Ear09": {
+              "mean_pairwise_tv": 0.013667410077053766,
+              "max_pairwise_tv": 0.04739336492890997,
+              "min": 0.14691943127962084,
+              "max": 0.1943127962085308,
+              "median": 0.17772511848341233
+            },
+            "Ear10": {
+              "mean_pairwise_tv": 0.0244719296847223,
+              "max_pairwise_tv": 0.0629189224026811,
+              "min": 0.11805555555555555,
+              "max": 0.18097447795823665,
+              "median": 0.16473317865429235
+            },
+            "Ear11": {
+              "mean_pairwise_tv": 0.03131354864028132,
+              "max_pairwise_tv": 0.10073710073710074,
+              "min": 0.13022113022113022,
+              "max": 0.23095823095823095,
+              "median": 0.1891891891891892
+            }
+          }
+        },
+        {
+          "id": "P6",
+          "categories": [
+            "yt",
+            "ws"
+          ],
+          "training_mean_disagreement": 0.02544594179797663,
+          "by_ear": {
+            "Ear08": {
+              "mean_pairwise_tv": 0.032832080200501275,
+              "max_pairwise_tv": 0.12030075187969927,
+              "min": 0.2462406015037594,
+              "max": 0.36654135338345867,
+              "median": 0.35150375939849626
+            },
+            "Ear09": {
+              "mean_pairwise_tv": 0.015915996567330407,
+              "max_pairwise_tv": 0.05446278093859225,
+              "min": 0.33890214797136037,
+              "max": 0.3933649289099526,
+              "median": 0.37203791469194314
+            },
+            "Ear10": {
+              "mean_pairwise_tv": 0.027589748626098205,
+              "max_pairwise_tv": 0.07265618286499959,
+              "min": 0.3148148148148148,
+              "max": 0.3874709976798144,
+              "median": 0.3685446009389671
+            },
+            "Ear11": {
+              "mean_pairwise_tv": 0.04171798231204174,
+              "max_pairwise_tv": 0.1670761670761671,
+              "min": 0.23095823095823095,
+              "max": 0.39803439803439805,
+              "median": 0.37346437346437344
+            }
+          }
+        },
+        {
+          "id": "P3",
+          "categories": [
+            "ys",
+            "yt"
+          ],
+          "training_mean_disagreement": 0.030073584464249386,
+          "by_ear": {
+            "Ear08": {
+              "mean_pairwise_tv": 0.04597207303974224,
+              "max_pairwise_tv": 0.15601503759398505,
+              "min": 0.6973684210526315,
+              "max": 0.8533834586466166,
+              "median": 0.7744360902255639
+            },
+            "Ear09": {
+              "mean_pairwise_tv": 0.019754408716484033,
+              "max_pairwise_tv": 0.07582938388625593,
+              "min": 0.6919431279620853,
+              "max": 0.7677725118483413,
+              "median": 0.7582938388625592
+            },
+            "Ear10": {
+              "mean_pairwise_tv": 0.024494271636521875,
+              "max_pairwise_tv": 0.0625,
+              "min": 0.6921296296296297,
+              "max": 0.7546296296296297,
+              "median": 0.7453703703703703
+            },
+            "Ear11": {
+              "mean_pairwise_tv": 0.060310107339810314,
+              "max_pairwise_tv": 0.25798525798525795,
+              "min": 0.6732186732186732,
+              "max": 0.9312039312039312,
+              "median": 0.7346437346437347
+            }
+          }
+        }
+      ]
+    }
+  },
+  "physical_admission": "NOT_AUTHORIZED",
+  "causal_admission": "NOT_AUTHORIZED",
+  "observer_truth": "NO_PRIVILEGED_REFERENCE_ESTABLISHED",
+  "source_git_blob": "a2bc568a823281e9a226ff23c331ea765005ae10",
+  "parent": "8b7bd6cec6b674c67906c46f8eb6fe13f2def31b"
+}
