@@ -1,0 +1,2937 @@
+{
+  "status": "REDUNDANCY_AND_RECOVERY_BOUNDARY_AUDIT",
+  "tests": 29,
+  "previous_025_checks": 27,
+  "control": {
+    "type": "CONSTRUCTED_CLASSICAL_ERROR_CORRECTING_CODE",
+    "data_bits": 7,
+    "physical_claim": false,
+    "code_bits": 12,
+    "check_bits": 5,
+    "codewords": 128,
+    "minimum_distance": 4,
+    "codeword_pairs": 8128,
+    "linear_checks": 16384,
+    "erasure_masks": 4096,
+    "coverage_argument": "linear code: translating by the true codeword bijects all compatible candidates; uniqueness and target parity availability independent of transmitted codeword",
+    "erasure_by_count": [
+      {
+        "erasures": 0,
+        "masks": 1,
+        "unique_state": 1,
+        "ambiguous_state_known_parity": 0,
+        "unknown_parity": 0,
+        "max_candidates": 1
+      },
+      {
+        "erasures": 1,
+        "masks": 12,
+        "unique_state": 12,
+        "ambiguous_state_known_parity": 0,
+        "unknown_parity": 0,
+        "max_candidates": 1
+      },
+      {
+        "erasures": 2,
+        "masks": 66,
+        "unique_state": 66,
+        "ambiguous_state_known_parity": 0,
+        "unknown_parity": 0,
+        "max_candidates": 1
+      },
+      {
+        "erasures": 3,
+        "masks": 220,
+        "unique_state": 220,
+        "ambiguous_state_known_parity": 0,
+        "unknown_parity": 0,
+        "max_candidates": 1
+      },
+      {
+        "erasures": 4,
+        "masks": 495,
+        "unique_state": 456,
+        "ambiguous_state_known_parity": 18,
+        "unknown_parity": 21,
+        "max_candidates": 2
+      },
+      {
+        "erasures": 5,
+        "masks": 792,
+        "unique_state": 480,
+        "ambiguous_state_known_parity": 144,
+        "unknown_parity": 168,
+        "max_candidates": 2
+      },
+      {
+        "erasures": 6,
+        "masks": 924,
+        "unique_state": 0,
+        "ambiguous_state_known_parity": 402,
+        "unknown_parity": 522,
+        "max_candidates": 4
+      },
+      {
+        "erasures": 7,
+        "masks": 792,
+        "unique_state": 0,
+        "ambiguous_state_known_parity": 156,
+        "unknown_parity": 636,
+        "max_candidates": 8
+      },
+      {
+        "erasures": 8,
+        "masks": 495,
+        "unique_state": 0,
+        "ambiguous_state_known_parity": 36,
+        "unknown_parity": 459,
+        "max_candidates": 16
+      },
+      {
+        "erasures": 9,
+        "masks": 220,
+        "unique_state": 0,
+        "ambiguous_state_known_parity": 4,
+        "unknown_parity": 216,
+        "max_candidates": 16
+      },
+      {
+        "erasures": 10,
+        "masks": 66,
+        "unique_state": 0,
+        "ambiguous_state_known_parity": 0,
+        "unknown_parity": 66,
+        "max_candidates": 32
+      },
+      {
+        "erasures": 11,
+        "masks": 12,
+        "unique_state": 0,
+        "ambiguous_state_known_parity": 0,
+        "unknown_parity": 12,
+        "max_candidates": 64
+      },
+      {
+        "erasures": 12,
+        "masks": 1,
+        "unique_state": 0,
+        "ambiguous_state_known_parity": 0,
+        "unknown_parity": 1,
+        "max_candidates": 128
+      }
+    ],
+    "one_error_up_to_one_erasure_checks": 157,
+    "one_error_two_erasure_ambiguous_cases": 468,
+    "double_error_detection_checks": 66,
+    "underdeclared_error_bound_alias": {
+      "transmitted": 0,
+      "received_word": 7,
+      "actual_errors": 3,
+      "declared_max_errors": 1,
+      "decoded": 1
+    }
+  },
+  "archive": {
+    "status": "RETROSPECTIVE_MASKED_FORECAST_RECONSTRUCTION_NOT_CERTIFIED_RECOVERY",
+    "source_rows": 4971,
+    "partition": {
+      "train": 2889,
+      "validation": 705,
+      "test": 1337,
+      "embargo": 40
+    },
+    "groups": [
+      {
+        "erased_channels": 1,
+        "masks": 7,
+        "unique_test_dates": 1337,
+        "mask_date_occurrences": 9359,
+        "metrics": {
+          "climatology": {
+            "log_loss_bits": 0.9113041473896785,
+            "brier": 0.21989402442234707,
+            "accuracy": 0.6735762367774335
+          },
+          "known_count": {
+            "log_loss_bits": 0.6485484000858394,
+            "brier": 0.14597617318669526,
+            "accuracy": 0.7822416924885137
+          },
+          "known_pattern": {
+            "log_loss_bits": 0.6551656830964466,
+            "brier": 0.14811937695093327,
+            "accuracy": 0.7792499198632333
+          },
+          "extra_separate_counts": {
+            "log_loss_bits": 0.6444368923928047,
+            "brier": 0.14575649405328026,
+            "accuracy": 0.7797841649748906
+          },
+          "extra_pattern": {
+            "log_loss_bits": 0.6977161646047979,
+            "brier": 0.16297632525796263,
+            "accuracy": 0.7416390640025643
+          },
+          "selected_baseline": {
+            "log_loss_bits": 0.6497413677838423,
+            "brier": 0.1463598466457011,
+            "accuracy": 0.7809595042205364
+          },
+          "selected_extra": {
+            "log_loss_bits": 0.6444368923928047,
+            "brier": 0.14575649405328026,
+            "accuracy": 0.7797841649748906
+          }
+        },
+        "relative_log_loss_gain": 0.00816397978341796,
+        "blocks": [
+          {
+            "block_days": 30,
+            "nonempty_blocks": 46,
+            "mean_baseline_minus_extended_bits": 0.005304475391036744,
+            "descriptive_interval": [
+              -0.002058649174937746,
+              0.012487431551235747
+            ],
+            "block_sums": [
+              {
+                "n": 20,
+                "d": -0.4535194829350072
+              },
+              {
+                "n": 29,
+                "d": 1.2754334486327148
+              },
+              {
+                "n": 30,
+                "d": 1.3654324993021625
+              },
+              {
+                "n": 30,
+                "d": -0.47469484998769973
+              },
+              {
+                "n": 27,
+                "d": 0.07803388749307226
+              },
+              {
+                "n": 30,
+                "d": 0.049605004446004644
+              },
+              {
+                "n": 30,
+                "d": 1.3912178553330938
+              },
+              {
+                "n": 30,
+                "d": 0.6266313624284472
+              },
+              {
+                "n": 30,
+                "d": 0.007982335105402305
+              },
+              {
+                "n": 30,
+                "d": 1.101316221794626
+              },
+              {
+                "n": 30,
+                "d": 1.2326598136966358
+              },
+              {
+                "n": 30,
+                "d": 0.6639279934638169
+              },
+              {
+                "n": 30,
+                "d": -0.31466721566096195
+              },
+              {
+                "n": 30,
+                "d": -0.18877582881028515
+              },
+              {
+                "n": 30,
+                "d": 0.7203409954468766
+              },
+              {
+                "n": 29,
+                "d": -0.21640619116375043
+              },
+              {
+                "n": 30,
+                "d": -0.4109613927563347
+              },
+              {
+                "n": 30,
+                "d": 0.9654156360244212
+              },
+              {
+                "n": 30,
+                "d": -0.30575175911322894
+              },
+              {
+                "n": 30,
+                "d": 0.7166900731237752
+              },
+              {
+                "n": 30,
+                "d": -0.38491183054719125
+              },
+              {
+                "n": 30,
+                "d": 0.11263630639285072
+              },
+              {
+                "n": 30,
+                "d": -0.30891820716192264
+              },
+              {
+                "n": 30,
+                "d": 0.784885440144902
+              },
+              {
+                "n": 30,
+                "d": -0.5104334120548641
+              },
+              {
+                "n": 30,
+                "d": 0.12746804935432499
+              },
+              {
+                "n": 30,
+                "d": 0.05998298684286246
+              },
+              {
+                "n": 30,
+                "d": -0.07207218613255705
+              },
+              {
+                "n": 30,
+                "d": -0.6911931973227463
+              },
+              {
+                "n": 30,
+                "d": 0.1372391684196746
+              },
+              {
+                "n": 30,
+                "d": 0.3507164061948529
+              },
+              {
+                "n": 30,
+                "d": -0.13932618546729364
+              },
+              {
+                "n": 30,
+                "d": 0.891234115858887
+              },
+              {
+                "n": 30,
+                "d": -1.521795566554967
+              },
+              {
+                "n": 30,
+                "d": 0.16917845371432336
+              },
+              {
+                "n": 30,
+                "d": -0.5437066823713121
+              },
+              {
+                "n": 30,
+                "d": -0.20696679508297838
+              },
+              {
+                "n": 30,
+                "d": 0.7868496038202428
+              },
+              {
+                "n": 30,
+                "d": -2.581676152742531
+              },
+              {
+                "n": 30,
+                "d": 0.5994984500911517
+              },
+              {
+                "n": 30,
+                "d": 0.19384437387348005
+              },
+              {
+                "n": 26,
+                "d": 0.6797817806810222
+              },
+              {
+                "n": 30,
+                "d": -0.41003411567843173
+              },
+              {
+                "n": 30,
+                "d": 0.8341806993414362
+              },
+              {
+                "n": 30,
+                "d": 0.6269130162553469
+              },
+              {
+                "n": 6,
+                "d": 0.27879867208382614
+              }
+            ]
+          },
+          {
+            "block_days": 90,
+            "nonempty_blocks": 16,
+            "mean_baseline_minus_extended_bits": 0.005304475391036744,
+            "descriptive_interval": [
+              -0.0007880874003525435,
+              0.011651209705862876
+            ],
+            "block_sums": [
+              {
+                "n": 49,
+                "d": 0.8219139656977076
+              },
+              {
+                "n": 87,
+                "d": 0.968771536807533
+              },
+              {
+                "n": 90,
+                "d": 2.0674542222075436
+              },
+              {
+                "n": 90,
+                "d": 2.341958370596664
+              },
+              {
+                "n": 90,
+                "d": 0.16048494899256954
+              },
+              {
+                "n": 89,
+                "d": 0.09297341152679138
+              },
+              {
+                "n": 90,
+                "d": 1.3763539500349657
+              },
+              {
+                "n": 90,
+                "d": -0.5811937313162636
+              },
+              {
+                "n": 90,
+                "d": 0.4019200774443631
+              },
+              {
+                "n": 90,
+                "d": -0.7032823966124409
+              },
+              {
+                "n": 90,
+                "d": 0.34862938914723396
+              },
+              {
+                "n": 90,
+                "d": -0.4613829969817573
+              },
+              {
+                "n": 90,
+                "d": 0.03617612636595269
+              },
+              {
+                "n": 90,
+                "d": -1.788333328777901
+              },
+              {
+                "n": 86,
+                "d": 1.1039283643440267
+              },
+              {
+                "n": 36,
+                "d": 0.905711688339173
+              }
+            ]
+          }
+        ],
+        "verdict": "GAIN_NOT_ESTABLISHED",
+        "cases": [
+          {
+            "mask": 1,
+            "erased_member_indices": [
+              1
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.8890550760471067,
+                "brier": 0.21249835809847378,
+                "accuracy": 0.6950354609929078
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.4985097630681031,
+                "brier": 0.10470863449035601,
+                "accuracy": 0.8581560283687943
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.5124219200227267,
+                "brier": 0.10868830052037566,
+                "accuracy": 0.8553191489361702
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.4714075840004024,
+                "brier": 0.10197295001162131,
+                "accuracy": 0.8624113475177305
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.5541134696883868,
+                "brier": 0.12758341276350185,
+                "accuracy": 0.7957446808510639
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.900083502888977,
+                "brier": 0.21616494179104875,
+                "accuracy": 0.6843679880329095
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.5489580867025025,
+                "brier": 0.12195705288286486,
+                "accuracy": 0.8175018698578908
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.5635364103986905,
+                "brier": 0.12614040444265387,
+                "accuracy": 0.81226626776365
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.5389590447179685,
+                "brier": 0.12081159843741925,
+                "accuracy": 0.8160059835452506
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6230480811983847,
+                "brier": 0.1467309917293774,
+                "accuracy": 0.7591623036649214
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 841,
+                "unseen": 153,
+                "single": 343,
+                "single_contradictions": 117
+              }
+            }
+          },
+          {
+            "mask": 2,
+            "erased_member_indices": [
+              2
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9073799672357682,
+                "brier": 0.21857319908567321,
+                "accuracy": 0.6780141843971631
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.6109519376909083,
+                "brier": 0.1335357857579196,
+                "accuracy": 0.8141843971631205
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6134012830597433,
+                "brier": 0.13451770069875274,
+                "accuracy": 0.826950354609929
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.5933932384838683,
+                "brier": 0.13015941150653665,
+                "accuracy": 0.8113475177304964
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6524198207865852,
+                "brier": 0.1491221263986579,
+                "accuracy": 0.7659574468085106
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9251336597484894,
+                "brier": 0.2245049797683725,
+                "accuracy": 0.6596858638743456
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.632260785361235,
+                "brier": 0.14087383851695007,
+                "accuracy": 0.7905759162303665
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6445490867992839,
+                "brier": 0.14488370644381088,
+                "accuracy": 0.7898279730740464
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.6391460191968038,
+                "brier": 0.14366540189289695,
+                "accuracy": 0.7838444278234854
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7079927750992561,
+                "brier": 0.16580043328865182,
+                "accuracy": 0.7329842931937173
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 873,
+                "unseen": 153,
+                "single": 311,
+                "single_contradictions": 117
+              }
+            }
+          },
+          {
+            "mask": 4,
+            "erased_member_indices": [
+              3
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.8836685845535234,
+                "brier": 0.21065941072822536,
+                "accuracy": 0.7021276595744681
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.6169058349145281,
+                "brier": 0.1350230654871463,
+                "accuracy": 0.8085106382978723
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6104284511922774,
+                "brier": 0.1327999197203188,
+                "accuracy": 0.8198581560283688
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.5835933491673212,
+                "brier": 0.12837818559407602,
+                "accuracy": 0.8170212765957446
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6224327491411596,
+                "brier": 0.14066724220050644,
+                "accuracy": 0.7929078014184398
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9156536296939563,
+                "brier": 0.22133904403782242,
+                "accuracy": 0.6694091249065071
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.6673094544916431,
+                "brier": 0.15017625413048155,
+                "accuracy": 0.7756170531039641
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6756602283776636,
+                "brier": 0.15286196834352256,
+                "accuracy": 0.7666417352281226
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.6489441345014213,
+                "brier": 0.14514485675819172,
+                "accuracy": 0.7771129394166043
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7091302213393051,
+                "brier": 0.16444564580958976,
+                "accuracy": 0.7397157816005984
+              }
+            },
+            "selected_baseline": "known_pattern",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 884,
+                "unseen": 158,
+                "single": 295,
+                "single_contradictions": 112
+              }
+            }
+          },
+          {
+            "mask": 8,
+            "erased_member_indices": [
+              4
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.8774814806275743,
+                "brier": 0.2086463128540965,
+                "accuracy": 0.7063829787234043
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.5893867186604854,
+                "brier": 0.12813666139148444,
+                "accuracy": 0.8184397163120567
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.5953029222636858,
+                "brier": 0.12988771431645368,
+                "accuracy": 0.8156028368794326
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.5779302060576929,
+                "brier": 0.12716421491110724,
+                "accuracy": 0.8085106382978723
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6319405342527508,
+                "brier": 0.14357992660076865,
+                "accuracy": 0.7829787234042553
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.91091981734328,
+                "brier": 0.21976736661516946,
+                "accuracy": 0.6738967838444279
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.6619787094053096,
+                "brier": 0.14854949806020537,
+                "accuracy": 0.7808526551982049
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6686647471062322,
+                "brier": 0.1507984013968102,
+                "accuracy": 0.7733732236350037
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.6672430463067177,
+                "brier": 0.15236821941398165,
+                "accuracy": 0.7636499626028422
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7044134211900153,
+                "brier": 0.16477961029661492,
+                "accuracy": 0.7397157816005984
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 897,
+                "unseen": 158,
+                "single": 282,
+                "single_contradictions": 112
+              }
+            }
+          },
+          {
+            "mask": 16,
+            "erased_member_indices": [
+              5
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9061272730537541,
+                "brier": 0.21815179168031792,
+                "accuracy": 0.6794326241134752
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.5979981981945368,
+                "brier": 0.13091525985385102,
+                "accuracy": 0.8085106382978723
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6122194918582281,
+                "brier": 0.13541612374947426,
+                "accuracy": 0.8
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.5705105309553486,
+                "brier": 0.12537362161357057,
+                "accuracy": 0.8113475177304964
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6368073519837641,
+                "brier": 0.1460335107798341,
+                "accuracy": 0.7659574468085106
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.907135581048585,
+                "brier": 0.21848884835955593,
+                "accuracy": 0.6783844427823486
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.6831136110880462,
+                "brier": 0.15626621116048794,
+                "accuracy": 0.7643979057591623
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6755905008150617,
+                "brier": 0.15383434035775997,
+                "accuracy": 0.7756170531039641
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.6798411295230227,
+                "brier": 0.1544055667839385,
+                "accuracy": 0.7763649962602842
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7152163460366092,
+                "brier": 0.1662197663299875,
+                "accuracy": 0.7419596110695588
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 903,
+                "unseen": 183,
+                "single": 251,
+                "single_contradictions": 87
+              }
+            }
+          },
+          {
+            "mask": 32,
+            "erased_member_indices": [
+              6
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.890330435260228,
+                "brier": 0.21292756298927626,
+                "accuracy": 0.6936170212765957
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.6295947013853482,
+                "brier": 0.13869537044311606,
+                "accuracy": 0.7957446808510639
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6335300614049324,
+                "brier": 0.13929424356512543,
+                "accuracy": 0.7957446808510639
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.6106494331482321,
+                "brier": 0.1357767679127619,
+                "accuracy": 0.7900709219858156
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6414923540131146,
+                "brier": 0.14536610090895047,
+                "accuracy": 0.7900709219858156
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9054365637372253,
+                "brier": 0.21794627698294713,
+                "accuracy": 0.6791323859386686
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.6668662588683831,
+                "brier": 0.15009499067043922,
+                "accuracy": 0.7801047120418848
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6707973513760561,
+                "brier": 0.151662732056582,
+                "accuracy": 0.7726252804786836
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.6695646133724726,
+                "brier": 0.15169853595277666,
+                "accuracy": 0.7681376215407629
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7105754842898717,
+                "brier": 0.1656320571722805,
+                "accuracy": 0.7456993268511594
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 883,
+                "unseen": 166,
+                "single": 288,
+                "single_contradictions": 104
+              }
+            }
+          },
+          {
+            "mask": 64,
+            "erased_member_indices": [
+              7
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9226689894339194,
+                "brier": 0.22367687016932292,
+                "accuracy": 0.6624113475177305
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.6032373725138144,
+                "brier": 0.13352418950933384,
+                "accuracy": 0.8028368794326242
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6181453283783173,
+                "brier": 0.13822101900855993,
+                "accuracy": 0.7801418439716312
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.6102035882713019,
+                "brier": 0.13507681362785043,
+                "accuracy": 0.8042553191489362
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6766863461421406,
+                "brier": 0.15608230101991857,
+                "accuracy": 0.7489361702127659
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9147662772672361,
+                "brier": 0.2210467134015132,
+                "accuracy": 0.6701570680628273
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.6793518946837565,
+                "brier": 0.15391536688543783,
+                "accuracy": 0.7666417352281226
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6873614568021389,
+                "brier": 0.15665408561539346,
+                "accuracy": 0.7643979057591623
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.6673602591312261,
+                "brier": 0.15220127913375706,
+                "accuracy": 0.7733732236350037
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7136368230801433,
+                "brier": 0.16722577217923665,
+                "accuracy": 0.7322363500373972
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 876,
+                "unseen": 148,
+                "single": 313,
+                "single_contradictions": 122
+              }
+            }
+          }
+        ]
+      },
+      {
+        "erased_channels": 2,
+        "masks": 7,
+        "unique_test_dates": 1337,
+        "mask_date_occurrences": 9359,
+        "metrics": {
+          "climatology": {
+            "log_loss_bits": 0.8311947156685288,
+            "brier": 0.19374584824795943,
+            "accuracy": 0.7377924991986323
+          },
+          "known_count": {
+            "log_loss_bits": 0.7539982351340699,
+            "brier": 0.1742166563686361,
+            "accuracy": 0.7377924991986323
+          },
+          "known_pattern": {
+            "log_loss_bits": 0.7623907225225542,
+            "brier": 0.17676031298883801,
+            "accuracy": 0.7372582540869751
+          },
+          "extra_separate_counts": {
+            "log_loss_bits": 0.7459554039866604,
+            "brier": 0.17297766387976496,
+            "accuracy": 0.7377924991986323
+          },
+          "extra_pattern": {
+            "log_loss_bits": 0.7837003685355085,
+            "brier": 0.18364268618210997,
+            "accuracy": 0.7377924991986323
+          },
+          "selected_baseline": {
+            "log_loss_bits": 0.756268318099657,
+            "brier": 0.17488511813828403,
+            "accuracy": 0.7372582540869751
+          },
+          "selected_extra": {
+            "log_loss_bits": 0.7459554039866604,
+            "brier": 0.17297766387976496,
+            "accuracy": 0.7377924991986323
+          }
+        },
+        "relative_log_loss_gain": 0.013636580914708684,
+        "blocks": [
+          {
+            "block_days": 30,
+            "nonempty_blocks": 46,
+            "mean_baseline_minus_extended_bits": 0.010312914112998159,
+            "descriptive_interval": [
+              0.0028482732623328756,
+              0.017311004837216076
+            ],
+            "block_sums": [
+              {
+                "n": 20,
+                "d": -0.8492879262535875
+              },
+              {
+                "n": 29,
+                "d": 0.36014423265684675
+              },
+              {
+                "n": 30,
+                "d": 1.295137211700848
+              },
+              {
+                "n": 30,
+                "d": -0.3075787736089457
+              },
+              {
+                "n": 27,
+                "d": 0.5496687520184953
+              },
+              {
+                "n": 30,
+                "d": -0.6453735938801657
+              },
+              {
+                "n": 30,
+                "d": 1.6947254534147471
+              },
+              {
+                "n": 30,
+                "d": 0.47534453152678036
+              },
+              {
+                "n": 30,
+                "d": -0.2173703491560154
+              },
+              {
+                "n": 30,
+                "d": 1.0834673204082783
+              },
+              {
+                "n": 30,
+                "d": 0.034888568442102225
+              },
+              {
+                "n": 30,
+                "d": -0.0051785316780622245
+              },
+              {
+                "n": 30,
+                "d": 0.40034216929245897
+              },
+              {
+                "n": 30,
+                "d": 0.7439282019660675
+              },
+              {
+                "n": 30,
+                "d": 0.3683513303703355
+              },
+              {
+                "n": 29,
+                "d": -0.09199815700209166
+              },
+              {
+                "n": 30,
+                "d": 0.2262008877494072
+              },
+              {
+                "n": 30,
+                "d": 1.111250619466194
+              },
+              {
+                "n": 30,
+                "d": -0.5000641509082057
+              },
+              {
+                "n": 30,
+                "d": 1.1644331585770857
+              },
+              {
+                "n": 30,
+                "d": 1.1791138614435548
+              },
+              {
+                "n": 30,
+                "d": 0.461507284583342
+              },
+              {
+                "n": 30,
+                "d": 1.4153338767682706
+              },
+              {
+                "n": 30,
+                "d": 0.3649052314964917
+              },
+              {
+                "n": 30,
+                "d": -0.15899275685712888
+              },
+              {
+                "n": 30,
+                "d": -0.38502004720244526
+              },
+              {
+                "n": 30,
+                "d": 1.5124046223239414
+              },
+              {
+                "n": 30,
+                "d": -1.034375369843143
+              },
+              {
+                "n": 30,
+                "d": -0.8067529487123976
+              },
+              {
+                "n": 30,
+                "d": 0.13367972173759274
+              },
+              {
+                "n": 30,
+                "d": 0.9137024364652448
+              },
+              {
+                "n": 30,
+                "d": 0.27755425261441397
+              },
+              {
+                "n": 30,
+                "d": 0.8334899038555711
+              },
+              {
+                "n": 30,
+                "d": -1.0969928701315654
+              },
+              {
+                "n": 30,
+                "d": 0.6804635136313838
+              },
+              {
+                "n": 30,
+                "d": 0.700412315026137
+              },
+              {
+                "n": 30,
+                "d": -0.7941871568291733
+              },
+              {
+                "n": 30,
+                "d": 1.1062219476017097
+              },
+              {
+                "n": 30,
+                "d": -1.0405987574281088
+              },
+              {
+                "n": 30,
+                "d": 0.5242944955456531
+              },
+              {
+                "n": 30,
+                "d": 0.5332766725878063
+              },
+              {
+                "n": 26,
+                "d": 1.5324127188014864
+              },
+              {
+                "n": 30,
+                "d": -0.30308711958452605
+              },
+              {
+                "n": 30,
+                "d": 0.09431242794043623
+              },
+              {
+                "n": 30,
+                "d": 0.5690557610985826
+              },
+              {
+                "n": 6,
+                "d": -0.31479880295710483
+              }
+            ]
+          },
+          {
+            "block_days": 90,
+            "nonempty_blocks": 16,
+            "mean_baseline_minus_extended_bits": 0.010312914112998159,
+            "descriptive_interval": [
+              0.005507256768416639,
+              0.01550081532014626
+            ],
+            "block_sums": [
+              {
+                "n": 49,
+                "d": -0.48914369359674076
+              },
+              {
+                "n": 87,
+                "d": 1.5372271901103982
+              },
+              {
+                "n": 90,
+                "d": 1.5246963910613618
+              },
+              {
+                "n": 90,
+                "d": 0.9009855396943657
+              },
+              {
+                "n": 90,
+                "d": 1.1390918395804643
+              },
+              {
+                "n": 89,
+                "d": 0.5025540611176507
+              },
+              {
+                "n": 90,
+                "d": 1.775619627135074
+              },
+              {
+                "n": 90,
+                "d": 3.0559550227951684
+              },
+              {
+                "n": 90,
+                "d": -0.17910757256308235
+              },
+              {
+                "n": 90,
+                "d": -0.3287236962315994
+              },
+              {
+                "n": 90,
+                "d": 1.3249364108172526
+              },
+              {
+                "n": 90,
+                "d": 0.41696054735538973
+              },
+              {
+                "n": 90,
+                "d": 1.0124471057986733
+              },
+              {
+                "n": 90,
+                "d": 0.01697241070535102
+              },
+              {
+                "n": 86,
+                "d": 1.3236380271573978
+              },
+              {
+                "n": 36,
+                "d": 0.25425695814147764
+              }
+            ]
+          }
+        ],
+        "verdict": "EXPLORATORY_PREDICTIVE_GAIN",
+        "cases": [
+          {
+            "mask": 3,
+            "erased_member_indices": [
+              1,
+              2
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.6982709102090572,
+                "brier": 0.15276595118024278,
+                "accuracy": 0.8127659574468085
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.6574039770773972,
+                "brier": 0.14413898972780248,
+                "accuracy": 0.8127659574468085
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6558780545161152,
+                "brier": 0.14376297878512997,
+                "accuracy": 0.8127659574468085
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.6251027836247325,
+                "brier": 0.13768125751573262,
+                "accuracy": 0.8127659574468085
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6487662406115745,
+                "brier": 0.14407839263665043,
+                "accuracy": 0.8127659574468085
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.7531788377043718,
+                "brier": 0.16945408069932066,
+                "accuracy": 0.7838444278234854
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.6791989650095377,
+                "brier": 0.1531804079605761,
+                "accuracy": 0.7838444278234854
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.6866840372251224,
+                "brier": 0.1553786244935637,
+                "accuracy": 0.7838444278234854
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.6774059867352366,
+                "brier": 0.1539691554221966,
+                "accuracy": 0.7838444278234854
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7058802398303415,
+                "brier": 0.16135552945124623,
+                "accuracy": 0.7838444278234854
+              }
+            },
+            "selected_baseline": "known_pattern",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1049,
+                "unseen": 51,
+                "single": 237,
+                "single_contradictions": 113
+              }
+            }
+          },
+          {
+            "mask": 6,
+            "erased_member_indices": [
+              2,
+              3
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.812964983575032,
+                "brier": 0.18803210430780118,
+                "accuracy": 0.7489361702127659
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7480932573943582,
+                "brier": 0.1711964831385546,
+                "accuracy": 0.7489361702127659
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7506448069988159,
+                "brier": 0.17192999980537998,
+                "accuracy": 0.7489361702127659
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7068799855093012,
+                "brier": 0.16063097164255638,
+                "accuracy": 0.7489361702127659
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7482858280122399,
+                "brier": 0.17350767185743815,
+                "accuracy": 0.7489361702127659
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.8263990716684393,
+                "brier": 0.19226977721737717,
+                "accuracy": 0.7404637247569185
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.7590615033017398,
+                "brier": 0.17521407509503706,
+                "accuracy": 0.7404637247569185
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7660244981283681,
+                "brier": 0.17724452018610856,
+                "accuracy": 0.7404637247569185
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7487461493031966,
+                "brier": 0.1726092116276328,
+                "accuracy": 0.7404637247569185
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7826763357925518,
+                "brier": 0.18263902271911125,
+                "accuracy": 0.7404637247569185
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1065,
+                "unseen": 57,
+                "single": 215,
+                "single_contradictions": 100
+              }
+            }
+          },
+          {
+            "mask": 12,
+            "erased_member_indices": [
+              3,
+              4
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.7949997355788663,
+                "brier": 0.18236358289161522,
+                "accuracy": 0.7602836879432624
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7274691659992025,
+                "brier": 0.16490028856480146,
+                "accuracy": 0.7602836879432624
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7268036837089416,
+                "brier": 0.16477358247382648,
+                "accuracy": 0.7617021276595745
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.6954137616574672,
+                "brier": 0.15750335623827946,
+                "accuracy": 0.7602836879432624
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7331191249712196,
+                "brier": 0.16909445512520063,
+                "accuracy": 0.7602836879432624
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.8441333555134731,
+                "brier": 0.19786696324350025,
+                "accuracy": 0.7292445774121167
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.7767186792829485,
+                "brier": 0.18015088697736506,
+                "accuracy": 0.7292445774121167
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7851241878264729,
+                "brier": 0.18263190283191277,
+                "accuracy": 0.7255048616305161
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7649599366939351,
+                "brier": 0.17814998397986606,
+                "accuracy": 0.7292445774121167
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7953497526318051,
+                "brier": 0.18670393343548278,
+                "accuracy": 0.7292445774121167
+              }
+            },
+            "selected_baseline": "known_pattern",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1068,
+                "unseen": 60,
+                "single": 209,
+                "single_contradictions": 100
+              }
+            }
+          },
+          {
+            "mask": 24,
+            "erased_member_indices": [
+              4,
+              5
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.7810231499224047,
+                "brier": 0.17798209191942277,
+                "accuracy": 0.7687943262411348
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7159758576392584,
+                "brier": 0.16194030506720683,
+                "accuracy": 0.7687943262411348
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7165666031447134,
+                "brier": 0.162154103348772,
+                "accuracy": 0.7687943262411348
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.6874995304665257,
+                "brier": 0.15567735653316495,
+                "accuracy": 0.7687943262411348
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7153659974461816,
+                "brier": 0.16396084334313876,
+                "accuracy": 0.7687943262411348
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.8544403392002313,
+                "brier": 0.2010717498140777,
+                "accuracy": 0.7232610321615557
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.7685984659977513,
+                "brier": 0.1784886878223595,
+                "accuracy": 0.7232610321615557
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7774423123306896,
+                "brier": 0.1812734157437796,
+                "accuracy": 0.7232610321615557
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7681853699175417,
+                "brier": 0.1794249732595653,
+                "accuracy": 0.7232610321615557
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8057178266934227,
+                "brier": 0.19004151343218229,
+                "accuracy": 0.7232610321615557
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1068,
+                "unseen": 58,
+                "single": 211,
+                "single_contradictions": 97
+              }
+            }
+          },
+          {
+            "mask": 48,
+            "erased_member_indices": [
+              5,
+              6
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.7923433723193658,
+                "brier": 0.18154894232812174,
+                "accuracy": 0.7617021276595745
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7225776655827266,
+                "brier": 0.16319016804350917,
+                "accuracy": 0.7617021276595745
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7379682662736394,
+                "brier": 0.1679623371241823,
+                "accuracy": 0.7617021276595745
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.6912394021158156,
+                "brier": 0.15628448544998014,
+                "accuracy": 0.7617021276595745
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7367772034761095,
+                "brier": 0.16959367971629624,
+                "accuracy": 0.7617021276595745
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.8561652467956424,
+                "brier": 0.20158424504381114,
+                "accuracy": 0.7225130890052356
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.776311164014767,
+                "brier": 0.18082664305582966,
+                "accuracy": 0.7225130890052356
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7818445663081818,
+                "brier": 0.18251892460986305,
+                "accuracy": 0.7225130890052356
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7754511447439357,
+                "brier": 0.18082786563930323,
+                "accuracy": 0.7225130890052356
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8113866724612792,
+                "brier": 0.1912202165597828,
+                "accuracy": 0.7225130890052356
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1069,
+                "unseen": 79,
+                "single": 189,
+                "single_contradictions": 78
+              }
+            }
+          },
+          {
+            "mask": 96,
+            "erased_member_indices": [
+              6,
+              7
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.7923123396557986,
+                "brier": 0.18154100580068325,
+                "accuracy": 0.7617021276595745
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7194748018080516,
+                "brier": 0.16256616418103823,
+                "accuracy": 0.7617021276595745
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7297275325024554,
+                "brier": 0.16585179332990144,
+                "accuracy": 0.7617021276595745
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7141612843643678,
+                "brier": 0.16205425351886443,
+                "accuracy": 0.7617021276595745
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7430540963978823,
+                "brier": 0.17043630040988175,
+                "accuracy": 0.7617021276595745
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.8624569928818431,
+                "brier": 0.2035476666079669,
+                "accuracy": 0.718773373223635
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.7882676158229364,
+                "brier": 0.18387440768434768,
+                "accuracy": 0.718773373223635
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7976272858197426,
+                "brier": 0.1867633502939875,
+                "accuracy": 0.718773373223635
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7747675947252025,
+                "brier": 0.18087361180102154,
+                "accuracy": 0.718773373223635
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8174538238990441,
+                "brier": 0.19341966104753547,
+                "accuracy": 0.718773373223635
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1081,
+                "unseen": 63,
+                "single": 193,
+                "single_contradictions": 86
+              }
+            }
+          },
+          {
+            "mask": 65,
+            "erased_member_indices": [
+              1,
+              7
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.7287505716341062,
+                "brier": 0.16197021401800615,
+                "accuracy": 0.7971631205673759
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.65668461042477,
+                "brier": 0.1454964705406513,
+                "accuracy": 0.7971631205673759
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.6566879552967428,
+                "brier": 0.14554708795672888,
+                "accuracy": 0.7971631205673759
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.6451137239437571,
+                "brier": 0.14370549163879343,
+                "accuracy": 0.7971631205673759
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.668620518685857,
+                "brier": 0.15031545272437444,
+                "accuracy": 0.7971631205673759
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.8215891659157003,
+                "brier": 0.19042645510966213,
+                "accuracy": 0.7464472700074795
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.7298312525088094,
+                "brier": 0.1677814859849379,
+                "accuracy": 0.7464472700074795
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.741988170019302,
+                "brier": 0.1715114527626512,
+                "accuracy": 0.7464472700074795
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7121716457875742,
+                "brier": 0.16498884542876935,
+                "accuracy": 0.7464472700074795
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7674379284401149,
+                "brier": 0.1801189266294289,
+                "accuracy": 0.7464472700074795
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1019,
+                "unseen": 55,
+                "single": 263,
+                "single_contradictions": 114
+              }
+            }
+          }
+        ]
+      },
+      {
+        "erased_channels": 3,
+        "masks": 7,
+        "unique_test_dates": 1337,
+        "mask_date_occurrences": 9359,
+        "metrics": {
+          "climatology": {
+            "log_loss_bits": 0.9506702911586051,
+            "brier": 0.23309988702401768,
+            "accuracy": 0.6299818356662037
+          },
+          "known_count": {
+            "log_loss_bits": 0.8107615606742782,
+            "brier": 0.1901083882923403,
+            "accuracy": 0.7017843786729351
+          },
+          "known_pattern": {
+            "log_loss_bits": 0.8133600981074798,
+            "brier": 0.19096192194766184,
+            "accuracy": 0.7001816433379634
+          },
+          "extra_separate_counts": {
+            "log_loss_bits": 0.8025578737895839,
+            "brier": 0.18901934466617448,
+            "accuracy": 0.6945186451543969
+          },
+          "extra_pattern": {
+            "log_loss_bits": 0.822429574283075,
+            "brier": 0.1955926688965099,
+            "accuracy": 0.6810556683406347
+          },
+          "selected_baseline": {
+            "log_loss_bits": 0.8118272577038674,
+            "brier": 0.19045705193830237,
+            "accuracy": 0.7034939630302383
+          },
+          "selected_extra": {
+            "log_loss_bits": 0.8025578737895839,
+            "brier": 0.18901934466617448,
+            "accuracy": 0.6945186451543969
+          }
+        },
+        "relative_log_loss_gain": 0.011417926444722526,
+        "blocks": [
+          {
+            "block_days": 30,
+            "nonempty_blocks": 46,
+            "mean_baseline_minus_extended_bits": 0.009269383914283488,
+            "descriptive_interval": [
+              -0.0009180705707062926,
+              0.018477296365231204
+            ],
+            "block_sums": [
+              {
+                "n": 20,
+                "d": -1.6847496461950564
+              },
+              {
+                "n": 29,
+                "d": -0.18395863192168144
+              },
+              {
+                "n": 30,
+                "d": 1.0458349181948672
+              },
+              {
+                "n": 30,
+                "d": -0.34338095449977285
+              },
+              {
+                "n": 27,
+                "d": 0.4132248839633922
+              },
+              {
+                "n": 30,
+                "d": -0.7062277770293532
+              },
+              {
+                "n": 30,
+                "d": 1.5921386210399318
+              },
+              {
+                "n": 30,
+                "d": 1.2848652409360166
+              },
+              {
+                "n": 30,
+                "d": -0.9841722713663728
+              },
+              {
+                "n": 30,
+                "d": 0.44806073803823815
+              },
+              {
+                "n": 30,
+                "d": -0.17625174487248071
+              },
+              {
+                "n": 30,
+                "d": 0.3611180122301912
+              },
+              {
+                "n": 30,
+                "d": 0.8686885713394007
+              },
+              {
+                "n": 30,
+                "d": 0.102240290548626
+              },
+              {
+                "n": 30,
+                "d": 0.47002688381928803
+              },
+              {
+                "n": 29,
+                "d": -0.8126673553729411
+              },
+              {
+                "n": 30,
+                "d": 0.37577925952395225
+              },
+              {
+                "n": 30,
+                "d": 0.884543223423994
+              },
+              {
+                "n": 30,
+                "d": -0.45878775337333716
+              },
+              {
+                "n": 30,
+                "d": 1.7467424285313728
+              },
+              {
+                "n": 30,
+                "d": 0.9165441150898807
+              },
+              {
+                "n": 30,
+                "d": -0.3012522453411658
+              },
+              {
+                "n": 30,
+                "d": 0.9091686050530281
+              },
+              {
+                "n": 30,
+                "d": 1.7575394812893708
+              },
+              {
+                "n": 30,
+                "d": -0.7153325813126021
+              },
+              {
+                "n": 30,
+                "d": -0.6047401600007967
+              },
+              {
+                "n": 30,
+                "d": 1.6668695643830667
+              },
+              {
+                "n": 30,
+                "d": -0.38326545585414573
+              },
+              {
+                "n": 30,
+                "d": -0.37383501492690385
+              },
+              {
+                "n": 30,
+                "d": 0.4741066105555924
+              },
+              {
+                "n": 30,
+                "d": 1.2447497844942859
+              },
+              {
+                "n": 30,
+                "d": 0.6583365132449006
+              },
+              {
+                "n": 30,
+                "d": 0.6368280340821711
+              },
+              {
+                "n": 30,
+                "d": -2.5884709924584373
+              },
+              {
+                "n": 30,
+                "d": 0.11519741330876561
+              },
+              {
+                "n": 30,
+                "d": 1.294621593818563
+              },
+              {
+                "n": 30,
+                "d": -0.6100569324866774
+              },
+              {
+                "n": 30,
+                "d": 1.0541020626625186
+              },
+              {
+                "n": 30,
+                "d": -1.569826385946189
+              },
+              {
+                "n": 30,
+                "d": 0.40792553862613445
+              },
+              {
+                "n": 30,
+                "d": 1.2880752234223298
+              },
+              {
+                "n": 26,
+                "d": 2.4394741577189136
+              },
+              {
+                "n": 30,
+                "d": -0.8608404985797085
+              },
+              {
+                "n": 30,
+                "d": 0.28238334416441335
+              },
+              {
+                "n": 30,
+                "d": 1.4187595364760897
+              },
+              {
+                "n": 6,
+                "d": -0.40696195504468435
+              }
+            ]
+          },
+          {
+            "block_days": 90,
+            "nonempty_blocks": 16,
+            "mean_baseline_minus_extended_bits": 0.009269383914283488,
+            "descriptive_interval": [
+              0.0016710776054638858,
+              0.016068456727607733
+            ],
+            "block_sums": [
+              {
+                "n": 49,
+                "d": -1.8687082781167383
+              },
+              {
+                "n": 87,
+                "d": 1.1156788476584867
+              },
+              {
+                "n": 90,
+                "d": 2.1707760849465947
+              },
+              {
+                "n": 90,
+                "d": -0.7123632782006146
+              },
+              {
+                "n": 90,
+                "d": 1.3320468741182179
+              },
+              {
+                "n": 89,
+                "d": 0.033138787970299136
+              },
+              {
+                "n": 90,
+                "d": 2.1724978985820287
+              },
+              {
+                "n": 90,
+                "d": 1.5244604748017434
+              },
+              {
+                "n": 90,
+                "d": 0.4374667399759716
+              },
+              {
+                "n": 90,
+                "d": 0.9097690936020182
+              },
+              {
+                "n": 90,
+                "d": 2.3771929082947785
+              },
+              {
+                "n": 90,
+                "d": -1.8364455450675
+              },
+              {
+                "n": 90,
+                "d": 1.7386667239944047
+              },
+              {
+                "n": 90,
+                "d": 0.12617437610227603
+              },
+              {
+                "n": 86,
+                "d": 1.8610170033036184
+              },
+              {
+                "n": 36,
+                "d": 1.0117975814314055
+              }
+            ]
+          }
+        ],
+        "verdict": "GAIN_NOT_ESTABLISHED",
+        "cases": [
+          {
+            "mask": 7,
+            "erased_member_indices": [
+              1,
+              2,
+              3
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9244899026636187,
+                "brier": 0.22425593959131077,
+                "accuracy": 0.6624113475177305
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7801767931172745,
+                "brier": 0.1800231221514765,
+                "accuracy": 0.724822695035461
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.777397401751024,
+                "brier": 0.17912014163941034,
+                "accuracy": 0.724822695035461
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.733895038159245,
+                "brier": 0.16867249973785012,
+                "accuracy": 0.7489361702127659
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7441498455702811,
+                "brier": 0.17216087587685133,
+                "accuracy": 0.7390070921985815
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9449442206497194,
+                "brier": 0.23116310476424434,
+                "accuracy": 0.637247569184742
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.7885945707564889,
+                "brier": 0.18368600694298026,
+                "accuracy": 0.7075542258788332
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7899494072813649,
+                "brier": 0.18412624894366222,
+                "accuracy": 0.7135377711293942
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7780911180996362,
+                "brier": 0.1817468980199306,
+                "accuracy": 0.7165295437546746
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8044165231528391,
+                "brier": 0.1906478340323436,
+                "accuracy": 0.6955871353777113
+              }
+            },
+            "selected_baseline": "known_pattern",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1225,
+                "unseen": 3,
+                "single": 109,
+                "single_contradictions": 57
+              }
+            }
+          },
+          {
+            "mask": 14,
+            "erased_member_indices": [
+              2,
+              3,
+              4
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9087429689720525,
+                "brier": 0.21893170336655426,
+                "accuracy": 0.6822695035460993
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.8030366210366235,
+                "brier": 0.18683172368243545,
+                "accuracy": 0.7432624113475177
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7997032445671722,
+                "brier": 0.1857905435234654,
+                "accuracy": 0.7219858156028369
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7718839380612582,
+                "brier": 0.17862928109630397,
+                "accuracy": 0.7432624113475177
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7816671660705153,
+                "brier": 0.18195675461854102,
+                "accuracy": 0.7290780141843972
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9641984213947832,
+                "brier": 0.23766840959999988,
+                "accuracy": 0.6133133881824981
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.8277929785021497,
+                "brier": 0.19512337393183088,
+                "accuracy": 0.6716529543754675
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8306928230132146,
+                "brier": 0.19605918768081107,
+                "accuracy": 0.6836200448765893
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.8219034171877685,
+                "brier": 0.1947693833858953,
+                "accuracy": 0.6851159311892296
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8435136389094673,
+                "brier": 0.20180035113792139,
+                "accuracy": 0.6626776364996261
+              }
+            },
+            "selected_baseline": "known_pattern",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1227,
+                "unseen": 13,
+                "single": 97,
+                "single_contradictions": 51
+              }
+            }
+          },
+          {
+            "mask": 28,
+            "erased_member_indices": [
+              3,
+              4,
+              5
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9183513968039062,
+                "brier": 0.2221527199230426,
+                "accuracy": 0.6723404255319149
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.8008693054388956,
+                "brier": 0.18610662243747114,
+                "accuracy": 0.7276595744680852
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.796562840320325,
+                "brier": 0.1846674705757977,
+                "accuracy": 0.7361702127659574
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7657776149109438,
+                "brier": 0.1775801404253543,
+                "accuracy": 0.7177304964539007
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7701107816385023,
+                "brier": 0.17919477401963324,
+                "accuracy": 0.7262411347517731
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.953705548472982,
+                "brier": 0.23412742914469728,
+                "accuracy": 0.6260284218399401
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.8189132532426298,
+                "brier": 0.19227520791258418,
+                "accuracy": 0.7023186237845924
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8221184514138137,
+                "brier": 0.1933397976846563,
+                "accuracy": 0.6963350785340314
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.8135903662423742,
+                "brier": 0.19162957892226704,
+                "accuracy": 0.6918474195961107
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.833414777465917,
+                "brier": 0.19804052021764262,
+                "accuracy": 0.675392670157068
+              }
+            },
+            "selected_baseline": "known_pattern",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1224,
+                "unseen": 10,
+                "single": 103,
+                "single_contradictions": 49
+              }
+            }
+          },
+          {
+            "mask": 56,
+            "erased_member_indices": [
+              4,
+              5,
+              6
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9263106828824345,
+                "brier": 0.224859826444742,
+                "accuracy": 0.6609929078014184
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.8000098406963715,
+                "brier": 0.18545333353844384,
+                "accuracy": 0.7304964539007093
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.8012018137493405,
+                "brier": 0.18586175322948523,
+                "accuracy": 0.7191489361702128
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7636428493506744,
+                "brier": 0.1762003496587752,
+                "accuracy": 0.7262411347517731
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7714990218353383,
+                "brier": 0.17885417781928378,
+                "accuracy": 0.7262411347517731
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9555931680018201,
+                "brier": 0.23476397512664213,
+                "accuracy": 0.6237845923709798
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.8213392453357181,
+                "brier": 0.19324759988656517,
+                "accuracy": 0.6955871353777113
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8210266671139351,
+                "brier": 0.19313818280663486,
+                "accuracy": 0.6933433059087509
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.8183212223117582,
+                "brier": 0.19355731224081482,
+                "accuracy": 0.6679132385938669
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8285244197437426,
+                "brier": 0.1969908149682054,
+                "accuracy": 0.6761406133133882
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1198,
+                "unseen": 6,
+                "single": 133,
+                "single_contradictions": 55
+              }
+            }
+          },
+          {
+            "mask": 112,
+            "erased_member_indices": [
+              5,
+              6,
+              7
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9248262979272445,
+                "brier": 0.22433044297162738,
+                "accuracy": 0.6652482269503546
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7836694132213582,
+                "brier": 0.18035888851774007,
+                "accuracy": 0.7489361702127659
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7864626019688554,
+                "brier": 0.18131567589305442,
+                "accuracy": 0.7390070921985815
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7683892851631483,
+                "brier": 0.17667623283136769,
+                "accuracy": 0.7375886524822695
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7799737725367,
+                "brier": 0.18057416133772347,
+                "accuracy": 0.7361702127659574
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.949275926136091,
+                "brier": 0.23262509581072555,
+                "accuracy": 0.6320119670905011
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.8213600166529684,
+                "brier": 0.19312543764571657,
+                "accuracy": 0.7008227374719521
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8243065753595563,
+                "brier": 0.19413228982790479,
+                "accuracy": 0.6918474195961107
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.8191124697493721,
+                "brier": 0.19353336749146183,
+                "accuracy": 0.6963350785340314
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8344575710320231,
+                "brier": 0.19864185293801787,
+                "accuracy": 0.674644727000748
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1241,
+                "unseen": 18,
+                "single": 78,
+                "single_contradictions": 32
+              }
+            }
+          },
+          {
+            "mask": 97,
+            "erased_member_indices": [
+              1,
+              6,
+              7
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9394785826634675,
+                "brier": 0.2293174277598969,
+                "accuracy": 0.6439716312056738
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7628232753478418,
+                "brier": 0.17413999386717824,
+                "accuracy": 0.7489361702127659
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7668466244707288,
+                "brier": 0.17549407969646824,
+                "accuracy": 0.7446808510638298
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7433619010036497,
+                "brier": 0.1704820319496913,
+                "accuracy": 0.7276595744680852
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7607573583271606,
+                "brier": 0.17644074862768838,
+                "accuracy": 0.7219858156028369
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9540636781607028,
+                "brier": 0.23424263053277394,
+                "accuracy": 0.6260284218399401
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.8081978183207585,
+                "brier": 0.18957009631207336,
+                "accuracy": 0.7053103964098728
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8132785701442506,
+                "brier": 0.19122641558876996,
+                "accuracy": 0.7023186237845924
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7917847004960594,
+                "brier": 0.18624842273500009,
+                "accuracy": 0.6993268511593119
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.8179519851232595,
+                "brier": 0.19497800864373088,
+                "accuracy": 0.6828721017202692
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1225,
+                "unseen": 15,
+                "single": 97,
+                "single_contradictions": 41
+              }
+            }
+          },
+          {
+            "mask": 67,
+            "erased_member_indices": [
+              1,
+              2,
+              7
+            ],
+            "validation": {
+              "climatology": {
+                "n": 705,
+                "log_loss_bits": 0.9283794254187274,
+                "brier": 0.2255827658904241,
+                "accuracy": 0.6567375886524822
+              },
+              "known_count": {
+                "n": 705,
+                "log_loss_bits": 0.7582201583369159,
+                "brier": 0.1734600966960188,
+                "accuracy": 0.7375886524822695
+              },
+              "known_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7590727664013102,
+                "brier": 0.1737870692964191,
+                "accuracy": 0.7446808510638298
+              },
+              "extra_separate_counts": {
+                "n": 705,
+                "log_loss_bits": 0.7305681369523535,
+                "brier": 0.1666236130107461,
+                "accuracy": 0.750354609929078
+              },
+              "extra_pattern": {
+                "n": 705,
+                "log_loss_bits": 0.7545491899464956,
+                "brier": 0.17469949662266981,
+                "accuracy": 0.7347517730496453
+              }
+            },
+            "test": {
+              "climatology": {
+                "n": 1337,
+                "log_loss_bits": 0.9329110752941379,
+                "brier": 0.22710856418904038,
+                "accuracy": 0.6514584891548242
+              },
+              "known_count": {
+                "n": 1337,
+                "log_loss_bits": 0.7891330419092337,
+                "brier": 0.18373099541463175,
+                "accuracy": 0.7292445774121167
+              },
+              "known_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7921481924262238,
+                "brier": 0.18471133110119364,
+                "accuracy": 0.7202692595362753
+              },
+              "extra_separate_counts": {
+                "n": 1337,
+                "log_loss_bits": 0.7751018224401178,
+                "brier": 0.18165044986785156,
+                "accuracy": 0.7045624532535527
+              },
+              "extra_pattern": {
+                "n": 1337,
+                "log_loss_bits": 0.7947281045542761,
+                "brier": 0.18804930033770756,
+                "accuracy": 0.700074794315632
+              }
+            },
+            "selected_baseline": "known_count",
+            "selected_extra": "extra_separate_counts",
+            "empirical_support": {
+              "known_pattern": {
+                "mixed": 1337,
+                "unseen": 0,
+                "single": 0,
+                "single_contradictions": 0
+              },
+              "extra_pattern": {
+                "mixed": 1243,
+                "unseen": 5,
+                "single": 89,
+                "single_contradictions": 47
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "observed_target": "parity of withheld actual binary member forecasts, not observed rainfall",
+    "exact_recovery_admission": "NOT_AUTHORIZED",
+    "unknown_originals_policy": "never write prediction back as recorded observation"
+  },
+  "physical_admission": "NOT_AUTHORIZED",
+  "causal_admission": "NOT_AUTHORIZED",
+  "source_git_blob": "14e23f1df9dea9d077e6194f61f0098fc4f58139",
+  "parent": "b5f1cfcc00bfcfa6841a0b36bf98aa8a175ee8df"
+}
