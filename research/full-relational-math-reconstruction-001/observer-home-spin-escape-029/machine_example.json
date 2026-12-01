@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "output": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "actions": [
+    {
+      "id": "switch",
+      "next": [
+        2,
+        3,
+        0,
+        1
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "hidden_bit",
+      "values": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "observed_bit",
+      "values": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ]
+}
