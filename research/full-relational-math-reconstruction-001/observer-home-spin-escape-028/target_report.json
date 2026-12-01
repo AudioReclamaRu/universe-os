@@ -1,0 +1,2336 @@
+{
+  "status": "TARGET_SPECIFIC_ACTIVE_OBSERVATION_AUDIT",
+  "tests": {
+    "checks": 21,
+    "independent_small_contracts": 33
+  },
+  "previous_027": {
+    "checks": 12,
+    "exhaustive_box_cases": 352,
+    "exhaustive_margin_cases": 125
+  },
+  "finite_control": {
+    "type": "CONSTRUCTED_CLASSICAL_FINITE_DECISION_TREE",
+    "target": "parity of first three bits",
+    "full_catalogue": 128,
+    "with_relation_target": {
+      "objective": "target",
+      "menu": [
+        "bit1",
+        "bit2",
+        "bit3",
+        "bit4",
+        "bit5",
+        "bit6",
+        "bit7",
+        "pair12"
+      ],
+      "optimal_worst_case_cost": 2,
+      "first_query": "bit3",
+      "verified_states": 128,
+      "total_queries": 256,
+      "leaf_state_count_range": [
+        32,
+        32
+      ],
+      "memoized_candidate_sets": 2673
+    },
+    "with_relation_state": {
+      "objective": "state",
+      "menu": [
+        "bit1",
+        "bit2",
+        "bit3",
+        "bit4",
+        "bit5",
+        "bit6",
+        "bit7",
+        "pair12"
+      ],
+      "optimal_worst_case_cost": 7,
+      "first_query": "bit1",
+      "verified_states": 128,
+      "total_queries": 896,
+      "leaf_state_count_range": [
+        1,
+        1
+      ],
+      "memoized_candidate_sets": 2673
+    },
+    "individual_only_target": {
+      "objective": "target",
+      "menu": [
+        "bit1",
+        "bit2",
+        "bit3",
+        "bit4",
+        "bit5",
+        "bit6",
+        "bit7"
+      ],
+      "optimal_worst_case_cost": 3,
+      "first_query": "bit1",
+      "verified_states": 128,
+      "total_queries": 384,
+      "leaf_state_count_range": [
+        16,
+        16
+      ],
+      "memoized_candidate_sets": 2187
+    }
+  },
+  "archive": {
+    "status": "RETROSPECTIVE_TARGET_SPECIFIC_MEASUREMENT",
+    "source_rows": 24,
+    "records": 4526,
+    "contract": {
+      "schema": 1,
+      "groups": [
+        {
+          "id": "A",
+          "male": 825,
+          "female": 108,
+          "admitted": 601
+        },
+        {
+          "id": "B",
+          "male": 560,
+          "female": 25,
+          "admitted": 370
+        },
+        {
+          "id": "C",
+          "male": 325,
+          "female": 593,
+          "admitted": 322
+        },
+        {
+          "id": "D",
+          "male": 417,
+          "female": 375,
+          "admitted": 269
+        },
+        {
+          "id": "E",
+          "male": 191,
+          "female": 393,
+          "admitted": 147
+        },
+        {
+          "id": "F",
+          "male": 373,
+          "female": 341,
+          "admitted": 46
+        }
+      ],
+      "total_female_admitted": 557
+    },
+    "initial_count": "3857371856",
+    "target": {
+      "status": "TARGET_IDENTIFIED",
+      "state_count": "12060",
+      "target": {
+        "min": {
+          "numerator": "59821284866443488424420312500",
+          "denominator": "2153532823662094863738750000000",
+          "decimal": 0.02777820900111337
+        },
+        "max": {
+          "numerator": "99180325959749651464000312500",
+          "denominator": "2153532823662094863738750000000",
+          "decimal": 0.04605470827748655
+        },
+        "sign": "POSITIVE",
+        "min_witness": [
+          89,
+          17,
+          322,
+          35,
+          94,
+          0
+        ],
+        "max_witness": [
+          89,
+          17,
+          42,
+          269,
+          94,
+          46
+        ]
+      },
+      "remaining_budget": 3,
+      "ranked": [],
+      "objective": "target",
+      "spent": 3,
+      "trace": [
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "3857371856",
+            "target": {
+              "min": {
+                "numerator": "-428561451507959310505696875000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.19900390966838766
+              },
+              "max": {
+                "numerator": "297689893955447458938134062500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.13823327449879502
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                0,
+                0,
+                322,
+                235,
+                0,
+                0
+              ],
+              "max_witness": [
+                108,
+                25,
+                0,
+                231,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 6,
+            "next": "B",
+            "ranked": [
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 23,
+                "cost": 1,
+                "worst_width_numerator": "396752154717283018013745000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "156629536"
+              },
+              {
+                "id": "A",
+                "min_value": 0,
+                "max_value": 108,
+                "possible_answers": 109,
+                "ambiguous_answers": 109,
+                "cost": 1,
+                "worst_width_numerator": "516670864405187062543365937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "43413071"
+              },
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 148,
+                "cost": 1,
+                "worst_width_numerator": "582983510018054410342470937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "34000616"
+              },
+              {
+                "id": "C",
+                "min_value": 0,
+                "max_value": 322,
+                "possible_answers": 323,
+                "ambiguous_answers": 323,
+                "cost": 1,
+                "worst_width_numerator": "680180891383101253617480937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "19645899"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "717190951839465866219850937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "90359451"
+              },
+              {
+                "id": "D",
+                "min_value": 0,
+                "max_value": 269,
+                "possible_answers": 270,
+                "ambiguous_answers": 270,
+                "cost": 1,
+                "worst_width_numerator": "725463485148281473511310937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "19713294"
+              }
+            ]
+          },
+          "observation": {
+            "id": "B",
+            "state": "recorded",
+            "value": 17
+          },
+          "after": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "151454086",
+            "target": {
+              "min": {
+                "numerator": "-204502001800595159533238437500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.09496117242960725
+              },
+              "max": {
+                "numerator": "192250152916687858480506562500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.08927198638642776
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                0,
+                17,
+                322,
+                218,
+                0,
+                0
+              ],
+              "max_witness": [
+                108,
+                17,
+                0,
+                239,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 5,
+            "next": "A",
+            "ranked": [
+              {
+                "id": "A",
+                "min_value": 0,
+                "max_value": 108,
+                "possible_answers": 109,
+                "ambiguous_answers": 93,
+                "cost": 1,
+                "worst_width_numerator": "187171673659063311113280000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1688920"
+              },
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 148,
+                "cost": 1,
+                "worst_width_numerator": "253484319271930658912385000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1318654"
+              },
+              {
+                "id": "C",
+                "min_value": 0,
+                "max_value": 322,
+                "possible_answers": 323,
+                "ambiguous_answers": 257,
+                "cost": 1,
+                "worst_width_numerator": "355605827606510601765645000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "756572"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "387691761093342114789765000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "3534036"
+              },
+              {
+                "id": "D",
+                "min_value": 0,
+                "max_value": 269,
+                "possible_answers": 270,
+                "ambiguous_answers": 270,
+                "cost": 1,
+                "worst_width_numerator": "394479756157080623527575000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "758204"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "151454086",
+            "target": {
+              "min": {
+                "numerator": "-204502001800595159533238437500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.09496117242960725
+              },
+              "max": {
+                "numerator": "192250152916687858480506562500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.08927198638642776
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                0,
+                17,
+                322,
+                218,
+                0,
+                0
+              ],
+              "max_witness": [
+                108,
+                17,
+                0,
+                239,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 5,
+            "next": "A",
+            "ranked": [
+              {
+                "id": "A",
+                "min_value": 0,
+                "max_value": 108,
+                "possible_answers": 109,
+                "ambiguous_answers": 93,
+                "cost": 1,
+                "worst_width_numerator": "187171673659063311113280000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1688920"
+              },
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 148,
+                "cost": 1,
+                "worst_width_numerator": "253484319271930658912385000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1318654"
+              },
+              {
+                "id": "C",
+                "min_value": 0,
+                "max_value": 322,
+                "possible_answers": 323,
+                "ambiguous_answers": 257,
+                "cost": 1,
+                "worst_width_numerator": "355605827606510601765645000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "756572"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "387691761093342114789765000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "3534036"
+              },
+              {
+                "id": "D",
+                "min_value": 0,
+                "max_value": 269,
+                "possible_answers": 270,
+                "ambiguous_answers": 270,
+                "cost": 1,
+                "worst_width_numerator": "394479756157080623527575000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "758204"
+              }
+            ]
+          },
+          "observation": {
+            "id": "A",
+            "state": "recorded",
+            "value": 89
+          },
+          "after": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "1606973",
+            "target": {
+              "min": {
+                "numerator": "-31792160928543734402299687500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.01476279375880651
+              },
+              "max": {
+                "numerator": "155379512730519576710980312500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.0721509841982793
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                89,
+                17,
+                322,
+                129,
+                0,
+                0
+              ],
+              "max_witness": [
+                89,
+                17,
+                0,
+                258,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 4,
+            "next": "E",
+            "ranked": [
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 30,
+                "cost": 1,
+                "worst_width_numerator": "43146372026976820516530000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "12690"
+              },
+              {
+                "id": "C",
+                "min_value": 0,
+                "max_value": 322,
+                "possible_answers": 323,
+                "ambiguous_answers": 189,
+                "cost": 1,
+                "worst_width_numerator": "152328229069293262325340000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "6956"
+              },
+              {
+                "id": "D",
+                "min_value": 0,
+                "max_value": 269,
+                "possible_answers": 270,
+                "ambiguous_answers": 210,
+                "cost": 1,
+                "worst_width_numerator": "173212653932105744983950000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "6956"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "178111280035122407889300000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "36408"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "1606973",
+            "target": {
+              "min": {
+                "numerator": "-31792160928543734402299687500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.01476279375880651
+              },
+              "max": {
+                "numerator": "155379512730519576710980312500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.0721509841982793
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                89,
+                17,
+                322,
+                129,
+                0,
+                0
+              ],
+              "max_witness": [
+                89,
+                17,
+                0,
+                258,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 4,
+            "next": "E",
+            "ranked": [
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 30,
+                "cost": 1,
+                "worst_width_numerator": "43146372026976820516530000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "12690"
+              },
+              {
+                "id": "C",
+                "min_value": 0,
+                "max_value": 322,
+                "possible_answers": 323,
+                "ambiguous_answers": 189,
+                "cost": 1,
+                "worst_width_numerator": "152328229069293262325340000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "6956"
+              },
+              {
+                "id": "D",
+                "min_value": 0,
+                "max_value": 269,
+                "possible_answers": 270,
+                "ambiguous_answers": 210,
+                "cost": 1,
+                "worst_width_numerator": "173212653932105744983950000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "6956"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "178111280035122407889300000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "36408"
+              }
+            ]
+          },
+          "observation": {
+            "id": "E",
+            "state": "recorded",
+            "value": 94
+          },
+          "after": {
+            "status": "TARGET_IDENTIFIED",
+            "state_count": "12060",
+            "target": {
+              "min": {
+                "numerator": "59821284866443488424420312500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.02777820900111337
+              },
+              "max": {
+                "numerator": "99180325959749651464000312500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.04605470827748655
+              },
+              "sign": "POSITIVE",
+              "min_witness": [
+                89,
+                17,
+                322,
+                35,
+                94,
+                0
+              ],
+              "max_witness": [
+                89,
+                17,
+                42,
+                269,
+                94,
+                46
+              ]
+            },
+            "remaining_budget": 3,
+            "ranked": []
+          }
+        }
+      ],
+      "raw_ledger": [
+        {
+          "id": "B",
+          "state": "recorded",
+          "value": 17
+        },
+        {
+          "id": "A",
+          "state": "recorded",
+          "value": 89
+        },
+        {
+          "id": "E",
+          "state": "recorded",
+          "value": 94
+        }
+      ]
+    },
+    "state": {
+      "status": "STATE_IDENTIFIED",
+      "state_count": "1",
+      "target": {
+        "min": {
+          "numerator": "77533581386923232511940312500",
+          "denominator": "2153532823662094863738750000000",
+          "decimal": 0.03600297173788925
+        },
+        "max": {
+          "numerator": "77533581386923232511940312500",
+          "denominator": "2153532823662094863738750000000",
+          "decimal": 0.03600297173788925
+        },
+        "sign": "POSITIVE",
+        "min_witness": [
+          89,
+          17,
+          202,
+          131,
+          94,
+          24
+        ],
+        "max_witness": [
+          89,
+          17,
+          202,
+          131,
+          94,
+          24
+        ]
+      },
+      "remaining_budget": 1,
+      "ranked": [],
+      "objective": "state",
+      "spent": 5,
+      "trace": [
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "3857371856",
+            "target": {
+              "min": {
+                "numerator": "-428561451507959310505696875000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.19900390966838766
+              },
+              "max": {
+                "numerator": "297689893955447458938134062500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.13823327449879502
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                0,
+                0,
+                322,
+                235,
+                0,
+                0
+              ],
+              "max_witness": [
+                108,
+                25,
+                0,
+                231,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 6,
+            "next": "C",
+            "ranked": [
+              {
+                "id": "C",
+                "min_value": 0,
+                "max_value": 322,
+                "possible_answers": 323,
+                "ambiguous_answers": 323,
+                "cost": 1,
+                "worst_width_numerator": "680180891383101253617480937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "19645899"
+              },
+              {
+                "id": "D",
+                "min_value": 0,
+                "max_value": 269,
+                "possible_answers": 270,
+                "ambiguous_answers": 270,
+                "cost": 1,
+                "worst_width_numerator": "725463485148281473511310937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "19713294"
+              },
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 148,
+                "cost": 1,
+                "worst_width_numerator": "582983510018054410342470937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "34000616"
+              },
+              {
+                "id": "A",
+                "min_value": 0,
+                "max_value": 108,
+                "possible_answers": 109,
+                "ambiguous_answers": 109,
+                "cost": 1,
+                "worst_width_numerator": "516670864405187062543365937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "43413071"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "717190951839465866219850937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "90359451"
+              },
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 23,
+                "cost": 1,
+                "worst_width_numerator": "396752154717283018013745000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "156629536"
+              }
+            ]
+          },
+          "observation": {
+            "id": "C",
+            "state": "recorded",
+            "value": 202
+          },
+          "after": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "17977453",
+            "target": {
+              "min": {
+                "numerator": "-367531478235146939714116875000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.17066444225825989
+              },
+              "max": {
+                "numerator": "275831583995405378642594062500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.12808329688068196
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                0,
+                0,
+                202,
+                269,
+                40,
+                46
+              ],
+              "max_witness": [
+                108,
+                25,
+                202,
+                29,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 5,
+            "next": "D",
+            "ranked": [
+              {
+                "id": "D",
+                "min_value": 29,
+                "max_value": 269,
+                "possible_answers": 241,
+                "ambiguous_answers": 220,
+                "cost": 1,
+                "worst_width_numerator": "445228110263765444618010937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "131566"
+              },
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 148,
+                "cost": 1,
+                "worst_width_numerator": "548140065428284361554530937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "133198"
+              },
+              {
+                "id": "A",
+                "min_value": 0,
+                "max_value": 108,
+                "possible_answers": 109,
+                "ambiguous_answers": 109,
+                "cost": 1,
+                "worst_width_numerator": "481827419815417013755425937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "180856"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "643363062230552318356710937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "408512"
+              },
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 21,
+                "cost": 1,
+                "worst_width_numerator": "338229149621393253848625000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "719053"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "17977453",
+            "target": {
+              "min": {
+                "numerator": "-367531478235146939714116875000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.17066444225825989
+              },
+              "max": {
+                "numerator": "275831583995405378642594062500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.12808329688068196
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                0,
+                0,
+                202,
+                269,
+                40,
+                46
+              ],
+              "max_witness": [
+                108,
+                25,
+                202,
+                29,
+                147,
+                46
+              ]
+            },
+            "remaining_budget": 5,
+            "next": "D",
+            "ranked": [
+              {
+                "id": "D",
+                "min_value": 29,
+                "max_value": 269,
+                "possible_answers": 241,
+                "ambiguous_answers": 220,
+                "cost": 1,
+                "worst_width_numerator": "445228110263765444618010937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "131566"
+              },
+              {
+                "id": "E",
+                "min_value": 0,
+                "max_value": 147,
+                "possible_answers": 148,
+                "ambiguous_answers": 148,
+                "cost": 1,
+                "worst_width_numerator": "548140065428284361554530937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "133198"
+              },
+              {
+                "id": "A",
+                "min_value": 0,
+                "max_value": 108,
+                "possible_answers": 109,
+                "ambiguous_answers": 109,
+                "cost": 1,
+                "worst_width_numerator": "481827419815417013755425937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "180856"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "643363062230552318356710937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "408512"
+              },
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 21,
+                "cost": 1,
+                "worst_width_numerator": "338229149621393253848625000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "719053"
+              }
+            ]
+          },
+          "observation": {
+            "id": "D",
+            "state": "recorded",
+            "value": 131
+          },
+          "after": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "82485",
+            "target": {
+              "min": {
+                "numerator": "-203090727505189830485045625000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.0943058426013832
+              },
+              "max": {
+                "numerator": "212192967344663576713334062500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.09853249739831141
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                31,
+                0,
+                202,
+                131,
+                147,
+                46
+              ],
+              "max_witness": [
+                108,
+                25,
+                202,
+                131,
+                91,
+                0
+              ]
+            },
+            "remaining_budget": 4,
+            "next": "A",
+            "ranked": [
+              {
+                "id": "A",
+                "min_value": 6,
+                "max_value": 108,
+                "possible_answers": 103,
+                "ambiguous_answers": 96,
+                "cost": 1,
+                "worst_width_numerator": "340905630757233185220585937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1222"
+              },
+              {
+                "id": "E",
+                "min_value": 45,
+                "max_value": 147,
+                "possible_answers": 103,
+                "ambiguous_answers": 88,
+                "cost": 1,
+                "worst_width_numerator": "361190557327947791214529687500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1222"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "379511976701779286485879687500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "2353"
+              },
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 11,
+                "cost": 1,
+                "worst_width_numerator": "134298504348687921254512500000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "3760"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "82485",
+            "target": {
+              "min": {
+                "numerator": "-203090727505189830485045625000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.0943058426013832
+              },
+              "max": {
+                "numerator": "212192967344663576713334062500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.09853249739831141
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                31,
+                0,
+                202,
+                131,
+                147,
+                46
+              ],
+              "max_witness": [
+                108,
+                25,
+                202,
+                131,
+                91,
+                0
+              ]
+            },
+            "remaining_budget": 4,
+            "next": "A",
+            "ranked": [
+              {
+                "id": "A",
+                "min_value": 6,
+                "max_value": 108,
+                "possible_answers": 103,
+                "ambiguous_answers": 96,
+                "cost": 1,
+                "worst_width_numerator": "340905630757233185220585937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1222"
+              },
+              {
+                "id": "E",
+                "min_value": 45,
+                "max_value": 147,
+                "possible_answers": 103,
+                "ambiguous_answers": 88,
+                "cost": 1,
+                "worst_width_numerator": "361190557327947791214529687500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1222"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "379511976701779286485879687500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "2353"
+              },
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 11,
+                "cost": 1,
+                "worst_width_numerator": "134298504348687921254512500000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "3760"
+              }
+            ]
+          },
+          "observation": {
+            "id": "A",
+            "state": "recorded",
+            "value": 89
+          },
+          "after": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "1222",
+            "target": {
+              "min": {
+                "numerator": "-147065692214644728216058125000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.06829043448920305
+              },
+              "max": {
+                "numerator": "193839938542588457004527812500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.09001020853397654
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                89,
+                0,
+                202,
+                131,
+                89,
+                46
+              ],
+              "max_witness": [
+                89,
+                25,
+                202,
+                131,
+                110,
+                0
+              ]
+            },
+            "remaining_budget": 3,
+            "next": "E",
+            "ranked": [
+              {
+                "id": "E",
+                "min_value": 64,
+                "max_value": 135,
+                "possible_answers": 72,
+                "ambiguous_answers": 49,
+                "cost": 1,
+                "worst_width_numerator": "324575063776590651851835937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "26"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "305133912609159064508085937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "26"
+              },
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 3,
+                "cost": 1,
+                "worst_width_numerator": "35771718148074120712500000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "47"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "1222",
+            "target": {
+              "min": {
+                "numerator": "-147065692214644728216058125000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.06829043448920305
+              },
+              "max": {
+                "numerator": "193839938542588457004527812500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.09001020853397654
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                89,
+                0,
+                202,
+                131,
+                89,
+                46
+              ],
+              "max_witness": [
+                89,
+                25,
+                202,
+                131,
+                110,
+                0
+              ]
+            },
+            "remaining_budget": 3,
+            "next": "E",
+            "ranked": [
+              {
+                "id": "E",
+                "min_value": 64,
+                "max_value": 135,
+                "possible_answers": 72,
+                "ambiguous_answers": 49,
+                "cost": 1,
+                "worst_width_numerator": "324575063776590651851835937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "26"
+              },
+              {
+                "id": "F",
+                "min_value": 0,
+                "max_value": 46,
+                "possible_answers": 47,
+                "ambiguous_answers": 47,
+                "cost": 1,
+                "worst_width_numerator": "305133912609159064508085937500",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "26"
+              },
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 3,
+                "cost": 1,
+                "worst_width_numerator": "35771718148074120712500000000",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "47"
+              }
+            ]
+          },
+          "observation": {
+            "id": "E",
+            "state": "recorded",
+            "value": 94
+          },
+          "after": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "26",
+            "target": {
+              "min": {
+                "numerator": "-143177461981158410747308125000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.06648492208151456
+              },
+              "max": {
+                "numerator": "181397601795432241104527812500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.0842325688293734
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                89,
+                0,
+                202,
+                131,
+                94,
+                41
+              ],
+              "max_witness": [
+                89,
+                25,
+                202,
+                131,
+                94,
+                16
+              ]
+            },
+            "remaining_budget": 2,
+            "next": "B",
+            "ranked": [
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 0,
+                "cost": 1,
+                "worst_width_numerator": "0",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1"
+              },
+              {
+                "id": "F",
+                "min_value": 16,
+                "max_value": 41,
+                "possible_answers": 26,
+                "ambiguous_answers": 0,
+                "cost": 1,
+                "worst_width_numerator": "0",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "status": "MEASUREMENT_REQUEST",
+            "state_count": "26",
+            "target": {
+              "min": {
+                "numerator": "-143177461981158410747308125000",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": -0.06648492208151456
+              },
+              "max": {
+                "numerator": "181397601795432241104527812500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.0842325688293734
+              },
+              "sign": "UNKNOWN",
+              "min_witness": [
+                89,
+                0,
+                202,
+                131,
+                94,
+                41
+              ],
+              "max_witness": [
+                89,
+                25,
+                202,
+                131,
+                94,
+                16
+              ]
+            },
+            "remaining_budget": 2,
+            "next": "B",
+            "ranked": [
+              {
+                "id": "B",
+                "min_value": 0,
+                "max_value": 25,
+                "possible_answers": 26,
+                "ambiguous_answers": 0,
+                "cost": 1,
+                "worst_width_numerator": "0",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1"
+              },
+              {
+                "id": "F",
+                "min_value": 16,
+                "max_value": 41,
+                "possible_answers": 26,
+                "ambiguous_answers": 0,
+                "cost": 1,
+                "worst_width_numerator": "0",
+                "worst_width_denominator": "2153532823662094863738750000000",
+                "worst_state_count": "1"
+              }
+            ]
+          },
+          "observation": {
+            "id": "B",
+            "state": "recorded",
+            "value": 17
+          },
+          "after": {
+            "status": "STATE_IDENTIFIED",
+            "state_count": "1",
+            "target": {
+              "min": {
+                "numerator": "77533581386923232511940312500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.03600297173788925
+              },
+              "max": {
+                "numerator": "77533581386923232511940312500",
+                "denominator": "2153532823662094863738750000000",
+                "decimal": 0.03600297173788925
+              },
+              "sign": "POSITIVE",
+              "min_witness": [
+                89,
+                17,
+                202,
+                131,
+                94,
+                24
+              ],
+              "max_witness": [
+                89,
+                17,
+                202,
+                131,
+                94,
+                24
+              ]
+            },
+            "remaining_budget": 1,
+            "ranked": []
+          }
+        }
+      ],
+      "raw_ledger": [
+        {
+          "id": "C",
+          "state": "recorded",
+          "value": 202
+        },
+        {
+          "id": "D",
+          "state": "recorded",
+          "value": 131
+        },
+        {
+          "id": "A",
+          "state": "recorded",
+          "value": 89
+        },
+        {
+          "id": "E",
+          "state": "recorded",
+          "value": 94
+        },
+        {
+          "id": "B",
+          "state": "recorded",
+          "value": 17
+        }
+      ]
+    },
+    "offline_minimum_subsets": {
+      "uses_hidden_truth_afterward": true,
+      "subsets_checked": 64,
+      "minimum_size": 3,
+      "minimal": [
+        {
+          "mask": 19,
+          "groups": [
+            "A",
+            "B",
+            "E"
+          ],
+          "size": 3,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "12060"
+        }
+      ],
+      "all": [
+        {
+          "mask": 0,
+          "groups": [],
+          "size": 0,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "3857371856"
+        },
+        {
+          "mask": 1,
+          "groups": [
+            "A"
+          ],
+          "size": 1,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "41149034"
+        },
+        {
+          "mask": 2,
+          "groups": [
+            "B"
+          ],
+          "size": 1,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "151454086"
+        },
+        {
+          "mask": 3,
+          "groups": [
+            "A",
+            "B"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "1606973"
+        },
+        {
+          "mask": 4,
+          "groups": [
+            "C"
+          ],
+          "size": 1,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "17977453"
+        },
+        {
+          "mask": 5,
+          "groups": [
+            "A",
+            "C"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "180856"
+        },
+        {
+          "mask": 6,
+          "groups": [
+            "B",
+            "C"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "703073"
+        },
+        {
+          "mask": 7,
+          "groups": [
+            "A",
+            "B",
+            "C"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "6956"
+        },
+        {
+          "mask": 8,
+          "groups": [
+            "D"
+          ],
+          "size": 1,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "16657693"
+        },
+        {
+          "mask": 9,
+          "groups": [
+            "A",
+            "D"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "180176"
+        },
+        {
+          "mask": 10,
+          "groups": [
+            "B",
+            "D"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "656120"
+        },
+        {
+          "mask": 11,
+          "groups": [
+            "A",
+            "B",
+            "D"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "6956"
+        },
+        {
+          "mask": 12,
+          "groups": [
+            "C",
+            "D"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "82485"
+        },
+        {
+          "mask": 13,
+          "groups": [
+            "A",
+            "C",
+            "D"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "1222"
+        },
+        {
+          "mask": 14,
+          "groups": [
+            "B",
+            "C",
+            "D"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "3384"
+        },
+        {
+          "mask": 15,
+          "groups": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "size": 4,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "47"
+        },
+        {
+          "mask": 16,
+          "groups": [
+            "E"
+          ],
+          "size": 1,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "29003858"
+        },
+        {
+          "mask": 17,
+          "groups": [
+            "A",
+            "E"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "308447"
+        },
+        {
+          "mask": 18,
+          "groups": [
+            "B",
+            "E"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "1137469"
+        },
+        {
+          "mask": 19,
+          "groups": [
+            "A",
+            "B",
+            "E"
+          ],
+          "size": 3,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "12060"
+        },
+        {
+          "mask": 20,
+          "groups": [
+            "C",
+            "E"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "133198"
+        },
+        {
+          "mask": 21,
+          "groups": [
+            "A",
+            "C",
+            "E"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "1222"
+        },
+        {
+          "mask": 22,
+          "groups": [
+            "B",
+            "C",
+            "E"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "5123"
+        },
+        {
+          "mask": 23,
+          "groups": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "size": 4,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "47"
+        },
+        {
+          "mask": 24,
+          "groups": [
+            "D",
+            "E"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "132978"
+        },
+        {
+          "mask": 25,
+          "groups": [
+            "A",
+            "D",
+            "E"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "1222"
+        },
+        {
+          "mask": 26,
+          "groups": [
+            "B",
+            "D",
+            "E"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "5123"
+        },
+        {
+          "mask": 27,
+          "groups": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "size": 4,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "47"
+        },
+        {
+          "mask": 28,
+          "groups": [
+            "C",
+            "D",
+            "E"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "969"
+        },
+        {
+          "mask": 29,
+          "groups": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "26"
+        },
+        {
+          "mask": 30,
+          "groups": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "size": 4,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "42"
+        },
+        {
+          "mask": 31,
+          "groups": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "size": 5,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "1"
+        },
+        {
+          "mask": 32,
+          "groups": [
+            "F"
+          ],
+          "size": 1,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "82597487"
+        },
+        {
+          "mask": 33,
+          "groups": [
+            "A",
+            "F"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "880932"
+        },
+        {
+          "mask": 34,
+          "groups": [
+            "B",
+            "F"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "3243031"
+        },
+        {
+          "mask": 35,
+          "groups": [
+            "A",
+            "B",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "34395"
+        },
+        {
+          "mask": 36,
+          "groups": [
+            "C",
+            "F"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "386204"
+        },
+        {
+          "mask": 37,
+          "groups": [
+            "A",
+            "C",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "3848"
+        },
+        {
+          "mask": 38,
+          "groups": [
+            "B",
+            "C",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "15097"
+        },
+        {
+          "mask": 39,
+          "groups": [
+            "A",
+            "B",
+            "C",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "148"
+        },
+        {
+          "mask": 40,
+          "groups": [
+            "D",
+            "F"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "358592"
+        },
+        {
+          "mask": 41,
+          "groups": [
+            "A",
+            "D",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "3848"
+        },
+        {
+          "mask": 42,
+          "groups": [
+            "B",
+            "D",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "14116"
+        },
+        {
+          "mask": 43,
+          "groups": [
+            "A",
+            "B",
+            "D",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "148"
+        },
+        {
+          "mask": 44,
+          "groups": [
+            "C",
+            "D",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "1781"
+        },
+        {
+          "mask": 45,
+          "groups": [
+            "A",
+            "C",
+            "D",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "26"
+        },
+        {
+          "mask": 46,
+          "groups": [
+            "B",
+            "C",
+            "D",
+            "F"
+          ],
+          "size": 4,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "73"
+        },
+        {
+          "mask": 47,
+          "groups": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F"
+          ],
+          "size": 5,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "1"
+        },
+        {
+          "mask": 48,
+          "groups": [
+            "E",
+            "F"
+          ],
+          "size": 2,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "621247"
+        },
+        {
+          "mask": 49,
+          "groups": [
+            "A",
+            "E",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "6617"
+        },
+        {
+          "mask": 50,
+          "groups": [
+            "B",
+            "E",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "24380"
+        },
+        {
+          "mask": 51,
+          "groups": [
+            "A",
+            "B",
+            "E",
+            "F"
+          ],
+          "size": 4,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "259"
+        },
+        {
+          "mask": 52,
+          "groups": [
+            "C",
+            "E",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "2834"
+        },
+        {
+          "mask": 53,
+          "groups": [
+            "A",
+            "C",
+            "E",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "26"
+        },
+        {
+          "mask": 54,
+          "groups": [
+            "B",
+            "C",
+            "E",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "109"
+        },
+        {
+          "mask": 55,
+          "groups": [
+            "A",
+            "B",
+            "C",
+            "E",
+            "F"
+          ],
+          "size": 5,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "1"
+        },
+        {
+          "mask": 56,
+          "groups": [
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 3,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "2834"
+        },
+        {
+          "mask": 57,
+          "groups": [
+            "A",
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "26"
+        },
+        {
+          "mask": 58,
+          "groups": [
+            "B",
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "109"
+        },
+        {
+          "mask": 59,
+          "groups": [
+            "A",
+            "B",
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 5,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "1"
+        },
+        {
+          "mask": 60,
+          "groups": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 4,
+          "identified": false,
+          "sign": "UNKNOWN",
+          "count": "26"
+        },
+        {
+          "mask": 61,
+          "groups": [
+            "A",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 5,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "1"
+        },
+        {
+          "mask": 62,
+          "groups": [
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 5,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "1"
+        },
+        {
+          "mask": 63,
+          "groups": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "size": 6,
+          "identified": true,
+          "sign": "POSITIVE",
+          "count": "1"
+        }
+      ]
+    },
+    "full_archive_truth_for_replay_only": [
+      89,
+      17,
+      202,
+      131,
+      94,
+      24
+    ],
+    "physical_admission": "NOT_AUTHORIZED",
+    "causal_admission": "NOT_AUTHORIZED"
+  },
+  "physical_admission": "NOT_AUTHORIZED",
+  "causal_admission": "NOT_AUTHORIZED",
+  "source_git_blob": "991588707083705c2bf8371baea44889794a3a3c",
+  "parent": "3cebe0ab8287c9e56c790f9eef3563b2aa508584"
+}
