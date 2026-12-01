@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "base": [
+    "visible",
+    "action"
+  ],
+  "extensions": [
+    {
+      "id": "bit_a",
+      "cost": 1
+    },
+    {
+      "id": "bit_b",
+      "cost": 1
+    },
+    {
+      "id": "irrelevant",
+      "cost": 1
+    }
+  ],
+  "error_budget": 0,
+  "rows": [
+    {
+      "id": "case0",
+      "available_at": 0,
+      "cutoff": 0,
+      "target_at": 1,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 0,
+        "bit_b": 0,
+        "irrelevant": 0
+      },
+      "target": 0
+    },
+    {
+      "id": "case1",
+      "available_at": 1,
+      "cutoff": 1,
+      "target_at": 2,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 0,
+        "bit_b": 0,
+        "irrelevant": 0
+      },
+      "target": 0
+    },
+    {
+      "id": "case2",
+      "available_at": 2,
+      "cutoff": 2,
+      "target_at": 3,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 0,
+        "bit_b": 1,
+        "irrelevant": 0
+      },
+      "target": 1
+    },
+    {
+      "id": "case3",
+      "available_at": 3,
+      "cutoff": 3,
+      "target_at": 4,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 0,
+        "bit_b": 1,
+        "irrelevant": 0
+      },
+      "target": 1
+    },
+    {
+      "id": "case4",
+      "available_at": 4,
+      "cutoff": 4,
+      "target_at": 5,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 1,
+        "bit_b": 0,
+        "irrelevant": 0
+      },
+      "target": 1
+    },
+    {
+      "id": "case5",
+      "available_at": 5,
+      "cutoff": 5,
+      "target_at": 6,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 1,
+        "bit_b": 0,
+        "irrelevant": 0
+      },
+      "target": 1
+    },
+    {
+      "id": "case6",
+      "available_at": 6,
+      "cutoff": 6,
+      "target_at": 7,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 1,
+        "bit_b": 1,
+        "irrelevant": 0
+      },
+      "target": 0
+    },
+    {
+      "id": "case7",
+      "available_at": 7,
+      "cutoff": 7,
+      "target_at": 8,
+      "features": {
+        "visible": 0,
+        "action": "step",
+        "bit_a": 1,
+        "bit_b": 1,
+        "irrelevant": 0
+      },
+      "target": 0
+    }
+  ]
+}
