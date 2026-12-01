@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "id": "A",
+      "male": 825,
+      "female": 108,
+      "admitted": 601
+    },
+    {
+      "id": "B",
+      "male": 560,
+      "female": 25,
+      "admitted": 370
+    },
+    {
+      "id": "C",
+      "male": 325,
+      "female": 593,
+      "admitted": 322
+    },
+    {
+      "id": "D",
+      "male": 417,
+      "female": 375,
+      "admitted": 269
+    },
+    {
+      "id": "E",
+      "male": 191,
+      "female": 393,
+      "admitted": 147
+    },
+    {
+      "id": "F",
+      "male": 373,
+      "female": 341,
+      "admitted": 46
+    }
+  ],
+  "total_female_admitted": 557
+}
