@@ -1,0 +1,279 @@
+{
+  "tests": {
+    "checks": 12,
+    "exhaustive_box_cases": 352,
+    "exhaustive_margin_cases": 125
+  },
+  "source_git_blob": "991588707083705c2bf8371baea44889794a3a3c",
+  "archive": {
+    "source_rows": 24,
+    "records": 4526,
+    "released_margins": {
+      "schema": 1,
+      "groups": [
+        {
+          "id": "A",
+          "male": 825,
+          "female": 108,
+          "admitted": 601
+        },
+        {
+          "id": "B",
+          "male": 560,
+          "female": 25,
+          "admitted": 370
+        },
+        {
+          "id": "C",
+          "male": 325,
+          "female": 593,
+          "admitted": 322
+        },
+        {
+          "id": "D",
+          "male": 417,
+          "female": 375,
+          "admitted": 269
+        },
+        {
+          "id": "E",
+          "male": 191,
+          "female": 393,
+          "admitted": 147
+        },
+        {
+          "id": "F",
+          "male": 373,
+          "female": 341,
+          "admitted": 46
+        }
+      ],
+      "total_female_admitted": 557
+    },
+    "conditional_identification": {
+      "status": "PARTIAL_IDENTIFICATION_ONLY",
+      "count": "3857371856",
+      "pooled_gap": {
+        "numerator": "-699443",
+        "denominator": "4937985",
+        "decimal": -0.14164542824654186
+      },
+      "mean_group_gap": {
+        "min": {
+          "numerator": "-323941454122669",
+          "denominator": "1627814522149200",
+          "decimal": -0.19900390966838766
+        },
+        "max": {
+          "numerator": "2811881172109",
+          "denominator": "20341565244000",
+          "decimal": 0.13823327449879502
+        },
+        "min_witness": [
+          0,
+          0,
+          322,
+          235,
+          0,
+          0
+        ],
+        "max_witness": [
+          108,
+          25,
+          0,
+          231,
+          147,
+          46
+        ],
+        "identified": false
+      },
+      "groups": [
+        {
+          "id": "A",
+          "min_female_admitted": 0,
+          "max_female_admitted": 108,
+          "min_gap": {
+            "numerator": "-601",
+            "denominator": "825",
+            "decimal": -0.7284848484848485
+          },
+          "max_gap": {
+            "numerator": "332",
+            "denominator": "825",
+            "decimal": 0.4024242424242424
+          }
+        },
+        {
+          "id": "B",
+          "min_female_admitted": 0,
+          "max_female_admitted": 25,
+          "min_gap": {
+            "numerator": "-37",
+            "denominator": "56",
+            "decimal": -0.6607142857142857
+          },
+          "max_gap": {
+            "numerator": "43",
+            "denominator": "112",
+            "decimal": 0.38392857142857145
+          }
+        },
+        {
+          "id": "C",
+          "min_female_admitted": 0,
+          "max_female_admitted": 322,
+          "min_gap": {
+            "numerator": "-322",
+            "denominator": "325",
+            "decimal": -0.9907692307692307
+          },
+          "max_gap": {
+            "numerator": "322",
+            "denominator": "593",
+            "decimal": 0.5430016863406408
+          }
+        },
+        {
+          "id": "D",
+          "min_female_admitted": 0,
+          "max_female_admitted": 269,
+          "min_gap": {
+            "numerator": "-269",
+            "denominator": "417",
+            "decimal": -0.645083932853717
+          },
+          "max_gap": {
+            "numerator": "269",
+            "denominator": "375",
+            "decimal": 0.7173333333333334
+          }
+        },
+        {
+          "id": "E",
+          "min_female_admitted": 0,
+          "max_female_admitted": 147,
+          "min_gap": {
+            "numerator": "-147",
+            "denominator": "191",
+            "decimal": -0.7696335078534031
+          },
+          "max_gap": {
+            "numerator": "49",
+            "denominator": "131",
+            "decimal": 0.37404580152671757
+          }
+        },
+        {
+          "id": "F",
+          "min_female_admitted": 0,
+          "max_female_admitted": 46,
+          "min_gap": {
+            "numerator": "-46",
+            "denominator": "373",
+            "decimal": -0.12332439678284182
+          },
+          "max_gap": {
+            "numerator": "46",
+            "denominator": "341",
+            "decimal": 0.1348973607038123
+          }
+        }
+      ],
+      "positive_group_count": {
+        "possible": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "witnesses": [
+          {
+            "count": 1,
+            "x": [
+              108,
+              15,
+              208,
+              127,
+              98,
+              1
+            ]
+          },
+          {
+            "count": 2,
+            "x": [
+              108,
+              25,
+              208,
+              127,
+              89,
+              0
+            ]
+          },
+          {
+            "count": 3,
+            "x": [
+              108,
+              25,
+              322,
+              102,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 4,
+            "x": [
+              108,
+              25,
+              296,
+              128,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 5,
+            "x": [
+              105,
+              16,
+              209,
+              128,
+              99,
+              0
+            ]
+          },
+          {
+            "count": 6,
+            "x": [
+              83,
+              16,
+              209,
+              128,
+              99,
+              22
+            ]
+          }
+        ],
+        "feasible_sign_patterns": 62,
+        "identified": false
+      }
+    },
+    "full_archive_audit": {
+      "female_admitted": [
+        89,
+        17,
+        202,
+        131,
+        94,
+        24
+      ],
+      "mean_group_gap": 0.03600297173788926,
+      "positive_groups": 4
+    },
+    "scientific_admission": "DESCRIPTIVE_HISTORICAL_AGGREGATES_NOT_CAUSAL"
+  },
+  "physical_admission": "NOT_AUTHORIZED",
+  "causal_admission": "NOT_AUTHORIZED"
+}
