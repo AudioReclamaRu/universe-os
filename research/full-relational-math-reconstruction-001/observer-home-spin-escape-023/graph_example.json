@@ -1,0 +1,46 @@
+{
+  "observers": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "edges": [
+    {
+      "a": "A",
+      "b": "B",
+      "weight": 1,
+      "delta": [
+        1
+      ],
+      "error_bound": 0.1
+    },
+    {
+      "a": "B",
+      "b": "C",
+      "weight": 1,
+      "delta": [
+        1
+      ],
+      "error_bound": 0.1
+    },
+    {
+      "a": "C",
+      "b": "D",
+      "weight": 1,
+      "delta": [
+        1
+      ],
+      "error_bound": 0.1
+    },
+    {
+      "a": "A",
+      "b": "D",
+      "weight": 1,
+      "delta": [
+        4
+      ],
+      "error_bound": 0.1
+    }
+  ]
+}
