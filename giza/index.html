@@ -139567,6 +139567,7 @@ var campaignDraw=function(){};
  function passport(){const box=$("camp-passport");if(!selected){box.textContent="SELECT A POINT ON THE COMMON GPMP PLAN.";return;}const p=selected;box.replaceChildren();for(const [k,v] of [["OBSERVATION",p.id],["SOURCE ID",p.source_id],["LAYER",p.layer],["E",p.x],["N",p.y],["Z",p.z??"UNKNOWN (NULL)"],["ROLE",p.kind],["SOURCE",p.source],["FRAME","GPMP / documented XY"]]){const e=document.createElement("div");e.textContent=k+" · "+v;box.append(e);}}
  function refresh(){if(selected&&!allowed().has(selected.layer)){selected=null;passport();}controls();draw();}
    function renderMeta(){
+    const esc=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
     const ident = CS.identity;
     document.getElementById('camp-identity').innerHTML =
       '<span class="lbl">OBSERVATIONS</span>' + ident.source_observations +
