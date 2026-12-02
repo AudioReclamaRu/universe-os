@@ -1,0 +1,10 @@
+{
+  "git_blob": "6bdc84d818617747b6882ce6ef384c2f92bafcd5",
+  "path": "csv/datasets/iris.csv",
+  "repo": "vincentarelbundock/Rdatasets",
+  "url": "https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/iris.csv",
+  "documentation": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html",
+  "code_blob": "d8cad8888c5232ba252284b0b0e60d7e2f68251d",
+  "frozen_code_commit": "b0767b0be0d91ed2b00de559033c8ccd15fe6ce3",
+  "execution": "exact connector-fetched source executed in V8; Git blob identities from connector, no local byte hash check"
+}
