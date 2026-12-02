@@ -8,7 +8,7 @@ objs={o['id']:o for o in d['objects']}
 obs={o['id']:o for o in d['observations']}
 class Evidence(unittest.TestCase):
  def test_catalogue(self):
-  self.assertEqual((len(sm),len(objs),len(d['relations']),len(obs)),(21,65,75,268))
+  self.assertEqual((len(sm),len(objs),len(d['relations']),len(obs)),(39,110,122,275))
   self.assertEqual(len([s for s in d['slots'] if any(o['slot']==s['id'] for o in objs.values())]),12)
  def test_mersyankh_local(self):
   n=d['mersyankh_local_rooms']
@@ -30,8 +30,8 @@ class Evidence(unittest.TestCase):
    self.assertEqual(len(rows),2)
    self.assertTrue(all(r['physical_energy_coupling']=='UNKNOWN' and r['to'] in objs for r in rows))
   expected=d['external_observation_sources']
-  self.assertEqual(len(expected),3)
-  self.assertTrue(all(o['evidence_url'].startswith('https://') for o in obs.values() if o['source'] in expected))
+  self.assertEqual(len(expected),7)
+  self.assertTrue(all((o.get('evidence_url') or sm[o['source']]['url']).startswith('https://') for o in obs.values() if o['source'] in expected))
   self.assertEqual(d,json.loads(re.search(r'id="giza-live-registry" type="application/json">\n([\s\S]*?)\n</script>',html)[1]))
   self.assertIn('giza-document-observations',html)
 if __name__=='__main__':unittest.main()
