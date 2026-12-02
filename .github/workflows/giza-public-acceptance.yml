@@ -23,6 +23,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check existing Giza page and all four tabs
         run: |
+          python giza/check-khafre.py
           python - <<'PY'
           import json, pathlib, threading
           from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -35,9 +36,9 @@ jobs:
               errors = []
               page.on('pageerror', lambda e: (errors.append(str(e)), print('PAGEERROR:',e,flush=True)))
               page.goto(f'http://127.0.0.1:{server.server_port}/giza/', wait_until='domcontentloaded')
-              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 17')
+              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 18')
               reg = page.evaluate('({sources:GIZA_LIVE_REGISTRY.sources.length,objects:GIZA_LIVE_REGISTRY.objects.length,relations:GIZA_LIVE_REGISTRY.relations.length})')
-              assert reg == {'sources':17,'objects':51,'relations':59}, reg
+              assert reg == {'sources':18,'objects':56,'relations':64}, reg
               tabs = page.locator('.ltab[data-layer]')
               assert tabs.count() == 4
               def tab(name):
@@ -83,11 +84,24 @@ jobs:
               page.locator('#giza-interior-toggle').check()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
               count('spatial-canvas',12010)
-              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 201
+              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 222
               assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.measurement_admission') is False
               assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.verified_transform') is None
               page.locator('#giza-interior-focus').click()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
+              assert float(page.locator('#spatial-canvas').get_attribute('data-zoom')) == 24
+              page.locator('#spatial-canvas').evaluate("(c)=>{const r=c.getBoundingClientRect();for(let i=0;i<36;i++)c.dispatchEvent(new WheelEvent('wheel',{clientX:r.left+r.width/2,clientY:r.top+r.height/2,deltaY:-120,bubbles:true,cancelable:true}))}")
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-zoom','64')
+              page.locator('[data-act="reset"]').click()
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-zoom','1')
+              local = page.locator('#giza-khafre-local')
+              local.locator('summary').click()
+              assert local.locator('svg rect').count() == 3
+              expect(local.locator('#giza-khafre-cuts')).to_contain_text('14.164 × 4.975 × 5.243')
+              expect(local.locator('#giza-khafre-cuts')).to_contain_text('10.453 × 3.133 м, высота неизвестна')
+              local.locator('#giza-khafre-links button').filter(has_text='Нижний проход').first.click()
+              expect(local.locator('#giza-khafre-evidence a')).to_have_attribute('href','https://pdfs.petrieproject.com/cu31924012038927.pdf#page=147')
+              assert page.evaluate('GIZA_LIVE_REGISTRY.khafre_comparison.gpmp_transform') is None
               page.locator('#giza-interior-toggle').uncheck()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','0')
               tab('relation')
