@@ -75,15 +75,16 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
   }
   function text(host,value){host.textContent=value;}
   function active(b,v){b.classList.toggle('on',v);b.setAttribute('aria-pressed',String(v));}
-  function resetLayers(){state.layers=new Set(all);state.year=state.role='ALL';state.main=state.secondary=true;refresh();}
+  function resetLayers(){state.layers=new Set(all);state.year=state.role='ALL';for(const k of ['main','secondary'])if(!state[k]){const b=sv.querySelector('[data-toggle="'+k+'"]');if(b)b.click();else state[k]=true;}refresh();}
   function toggleLayer(id){if(state.layers.has(id))state.layers.delete(id);else state.layers.add(id);refresh();}
   function filterHost(id,values,key){
     const h=q(id);if(!h)throw Error('GPMP_NATIVE_FILTER_MISSING:'+id);h.replaceChildren();
     for(const value of values){const b=button(h,value,()=>{state[key]=value;refresh();},state[key]===value);controls.push(()=>active(b,state[key]===value));}
   }
   const src=q('camp-source');src.replaceChildren();
-  button(src,'ALL 7 LAYERS',resetLayers,true);
-  button(src,'NONE',()=>{state.layers.clear();refresh();},false);
+  const allButton=button(src,'ALL 7 LAYERS',resetLayers,true),noneButton=button(src,'NONE',()=>{state.layers.clear();refresh();},false);
+  const allVisible=()=>state.layers.size===7&&state.year==='ALL'&&state.role==='ALL'&&state.main&&state.secondary;
+  controls.push(()=>active(allButton,allVisible()),()=>active(noneButton,state.layers.size===0));
   filterHost('camp-year',['ALL','2012','2015','2016','2018','UNKNOWN'],'year');
   filterHost('camp-status',['ALL','SURVEY','CONTROL','DERIVED','HISTORICAL'],'role');
   const crs=q('camp-crs');crs.replaceChildren();button(crs,'GPMP · COMMON XY',resetLayers,true);
@@ -102,7 +103,7 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
   const scontrol=sv.querySelector('.sp-controls'),panel=scontrol&&scontrol.querySelector('.sp-control');
   if(!panel)throw Error('GPMP_NATIVE_3D_CONTROLS_MISSING');
   const layerbar=document.createElement('div');layerbar.className='sp-control';layerbar.id='giza-gpmp-layer-controls';
-  button(layerbar,'ALL 7 LAYERS',resetLayers,true,'sp-btn');
+  const all3=button(layerbar,'ALL 7 LAYERS',resetLayers,true,'sp-btn');controls.push(()=>active(all3,allVisible()));
   for(const c of model.campaigns.values()){
     const b=button(layerbar,c.id,()=>toggleLayer(c.id),true,'sp-btn');b.style.borderColor=c.color;controls.push(()=>active(b,state.layers.has(c.id)));
   }
@@ -113,6 +114,7 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
   const s1=sv.querySelector('.sp-col .pnl-title em');if(s1)text(s1,'CONTROL STATION INDEX · SUBSET');
   const provenance=q('camp-provenance');
   const evidence=document.createElement('div');evidence.className='raw';
+  const meta=q('camp-identity');if(meta){const line=document.createElement('div');line.className='raw';line.textContent='Historical identity counters are unchanged. Shared GPMP XY enables comparison, not automatic object identity or physical relation promotion.';meta.appendChild(line);}
   evidence.textContent='GPMP XY: publisher-documented shared grid (Dash, 26.09.2018). Original snapshot preserved; no datum fitting or second Petrie transform. 41 GPMP station aliases joined once. Absolute geodetic/vertical precision not independently verified. ';
   const a=document.createElement('a');a.href='https://www.dashfoundation.org/Surveys-at-Giza.htm';a.textContent='PRIMARY SOURCE';a.target='_blank';a.rel='noopener noreferrer';evidence.appendChild(a);provenance.appendChild(evidence);
   function label(ctx,t,x,y,color='#b9b5aa'){ctx.font='10px Consolas, monospace';ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
