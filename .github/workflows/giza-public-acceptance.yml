@@ -80,6 +80,16 @@ jobs:
               count('spatial-canvas',2)
               page.locator('#giza-frame').select_option('GPMP')
               count('spatial-canvas',12010)
+              page.locator('#giza-interior-toggle').check()
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
+              count('spatial-canvas',12010)
+              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 201
+              assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.measurement_admission') is False
+              assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.verified_transform') is None
+              page.locator('#giza-interior-focus').click()
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
+              page.locator('#giza-interior-toggle').uncheck()
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','0')
               tab('relation')
               expect(page.locator('#map')).to_be_visible()
               assert page.locator('#map').evaluate('(c)=>c.width>0&&c.height>0')
