@@ -258,7 +258,13 @@ def browser_check(path, integrated, scratch):
                     raise Hold('BROWSER_DOCUMENT_NOT_READY')
                 result = call('Runtime.evaluate', {'expression': CHECK + '(' + json.dumps(integrated) + ')',
                               'awaitPromise': True, 'returnByValue': True})
-                require('exceptionDetails' not in result and not errors, 'BROWSER_ACCEPTANCE_FAILED')
+                details = result.get('exceptionDetails')
+                if details:
+                    description = str(details.get('exception', {}).get('description', ''))
+                    # Only the fixed assertion label, never local HTML or a stack dump.
+                    label = re.match(r'Error: ([A-Za-z0-9 _.-]{1,80})(?:\n|$)', description)
+                    raise Hold('BROWSER_ACCEPTANCE_FAILED:' + (label.group(1) if label else 'SCRIPT_EXCEPTION'))
+                require(not errors, 'BROWSER_UNCAUGHT_EXCEPTION')
                 signature = result.get('result', {}).get('value')
                 require(isinstance(signature, dict), 'BROWSER_SIGNATURE_MISSING')
                 return signature
