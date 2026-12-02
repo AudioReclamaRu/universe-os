@@ -1,0 +1,18 @@
+{
+  "status": "READBACK_CONSISTENCY_PASS",
+  "verified_head": "974365f77e7a22b085b852cadd0b2c28e69d74b7",
+  "source_identities": {
+    "code": "5981b82d63b0a9851f5a7a603d676724bb394ff7",
+    "parent_code": "5f1c7b0326010e6fb0f101fe8b9b8a2104d83778",
+    "parent_adapter": "c1bfcd20bbcfd13b2da9b395fa9dbca0299617e5",
+    "archive": "b6dd6cc2d2288938bb76d12dbe8e639c4ef22862",
+    "report": "0ded4e8c9d24ebad0508f837fa4be9c3de3023ee"
+  },
+  "assertions": 71008,
+  "ledger_records": 9480,
+  "certificates": 61,
+  "signature_groups": 4207,
+  "cross_partition_exact_signature_overlap": 0,
+  "gate_violations": 0,
+  "scope": "recomputed frozen fitted observations, certificate membership, independent binomial inversion check and ledger outcomes; not independent prospective validation or authentication"
+}
