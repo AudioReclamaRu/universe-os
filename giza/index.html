@@ -308,7 +308,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
           <div class="sp-cap" id="giza-sp-caption">SOURCE POINTS / NOT A TERRAIN MODEL. GRID = GRAPHIC SUPPORT ONLY.</div>
         </div>
         <div class="pnl sp-controls">
-          <div class="pnl-title">[ S3 ] <em>VIEW CONTROL</em></div><div class="giza-tools" id="giza-sp-controls"><label>ИСХОДНАЯ СЕТКА<select id="giza-frame"><option value="GPMP">GPMP · 41 control points</option></select></label><label>НАБЛЮДАТЕЛЬ<select id="giza-observer-mode"><option value="XYZ">XYZ · 3D</option><option value="PLAN">EN · PLAN</option></select></label><label class="giza-check"><input id="giza-envelope" type="checkbox" checked>IDEALIZED ENVELOPE</label><button id="giza-set-a" type="button">A ← SELECTED</button><button id="giza-set-b" type="button">B ← SELECTED</button><button id="giza-pair-clear" type="button">CLEAR A/B</button></div><div class="mono-line" id="giza-pair-result">Выбери две точки одной исходной сетки.</div>
+          <div class="pnl-title">[ S3 ] <em>VIEW CONTROL</em></div><div class="giza-tools" id="giza-sp-controls"><label>СЕТКА GPMP / ЛОКАЛЬНЫЙ РАЗРЕЗ<select id="giza-frame"><option value="GPMP">GPMP · 41 control points</option></select></label><label>НАБЛЮДАТЕЛЬ<select id="giza-observer-mode"><option value="XYZ">XYZ · 3D</option><option value="PLAN">EN · PLAN</option></select></label><label class="giza-check"><input id="giza-envelope" type="checkbox" checked>IDEALIZED ENVELOPE</label><button id="giza-set-a" type="button">A ← SELECTED</button><button id="giza-set-b" type="button">B ← SELECTED</button><button id="giza-pair-clear" type="button">CLEAR A/B</button></div><div class="mono-line" id="giza-pair-result">Выбери две точки одной исходной сетки.</div>
           <div class="sp-control">
             <div class="sp-btn on" data-toggle="main">MAIN 11</div>
             <div class="sp-btn on" data-toggle="secondary">SECONDARY 30</div>
@@ -355,15 +355,15 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
           <div class="camp-filters" id="camp-crs"></div>
           <div class="camp-filters" id="camp-geometry"></div>
           <div class="camp-filters" id="camp-status"></div>
-          <div class="mono-line" style="margin-top:6px">ФИЛЬТРЫ ВЫБИРАЮТ ОДНУ КАМПАНИЮ. НЕТ GEOMETRY ИЛИ STATUS — НЕТ ДАННЫХ ДЛЯ ПОКАЗА.</div>
+          <div class="mono-line" style="margin-top:6px">ФИЛЬТРЫ МЕНЯЮТ ВИДИМОСТЬ СЛОЁВ, НЕ СЕТКУ GPMP.</div>
         </div>
         <div class="pnl grow"><div class="camp-list" id="camp-list"></div></div>
       </div>
       <div class="camp-col" id="camp-center">
         <div class="pnl camp-canvas-panel">
-          <div class="pnl-title">[ B2 ] <em>LOCAL PLAN PROJECTION</em><span id="camp-count">0 OBSERVATIONS</span></div>
+          <div class="pnl-title">[ B2 ] <em>GPMP — UNIFIED PLAN</em><span id="camp-count">0 OBSERVATIONS</span></div>
           <canvas id="campaign-canvas"></canvas>
-          <div class="camp-note">ОДНА КАМПАНИЯ = ОДНА СЕТЬ. СОВМЕСТНАЯ ПРОЕКЦИЯ НЕ ВЫПОЛНЯЕТСЯ: DATUM НЕ ПРОВЕРЕН.</div>
+          <div class="camp-note">ЕДИНАЯ СЕТКА GPMP. ИСХОДНЫЕ КООРДИНАТЫ НЕ ИЗМЕНЕНЫ.</div>
         </div>
         <div class="pnl">
           <div class="pnl-title">[ B3 ] <em>SELECTED OBSERVATION</em></div>
@@ -54423,6 +54423,7 @@ function measure(a,b,mode="XYZ"){
  const de=b.x-a.x,dn=b.y-a.y,h=Math.hypot(de,dn),az=h===0?null:(Math.atan2(de,dn)*180/Math.PI+360)%360;
  if(![a.z,b.z].every(Number.isFinite))return {status:"Z_NOT_OBSERVED",dXY:h,dZ:null,d3D:null,az};
  if(mode==="PLAN")return {status:"Z_WITHHELD_BY_OBSERVER",dXY:h,dZ:null,d3D:null,az};
+ if(a.frame==="GPMP"&&a.layer&&b.layer&&a.layer!==b.layer)return {status:"CROSS_LAYER_VERTICAL_REFERENCE_UNVERIFIED",dXY:h,dZ:null,d3D:null,az};
  const dz=b.z-a.z;return {status:"XYZ_AVAILABLE_IN_SOURCE_FRAME",dXY:h,dZ:dz,d3D:Math.hypot(h,dz),az};
 }
 function fromPoint(p){return {id:p.id,frame:p.frame_id,x:p.E,y:p.N,z:p.Z};}
@@ -139484,166 +139485,56 @@ refresh();setInterval(refresh,30000);
 
 </script>
 <script>
-/* LAYER 03 — Phase B campaign observations.  One local grid at a time. */
-var campaignDraw = function(){};
+const GIZA_GRID=(()=>{
+ const counts={"GDFS-2012":1539,"GDFS-2015":1100,"GDFS-2016":4746,"GDFS-2018":4569,"GIZA_CORNER":15,"GPMP":41,"PETRIE":68},colors={"GDFS-2012":"#39ff7a","GDFS-2015":"#00d4ff","GDFS-2016":"#f5a623","GDFS-2018":"#d284ff","GIZA_CORNER":"#fff2ad","GPMP":"#ffcc44","PETRIE":"#ff627e"};
+ const require=(v,n)=>{if(!v)throw Error("GPMP_SHARED_"+n);},kind=id=>id==="GPMP"?"CONTROL":id==="PETRIE"?"HISTORICAL":id==="GIZA_CORNER"?"DERIVED":"SURVEY";
+ function join(cs,sp,d){
+  const key=(x,y,z)=>[x,y,z].join("|"),control=new Map(),used=new Set(),ids=new Set(),records=[],seen=new Set(),corners=new Map(d.points.filter(p=>p.frame_id==="DASH_GIZA_CORNERS_GPMP_PUBLISHED").map(p=>[p.id,p])),names=new Map(d.objects.map(o=>[o.id,o.name]));
+  for(const s of sp.points){const c=s.local_coordinates,k=key(c.easting,c.northing,c.elevation);require(!control.has(k),"CONTROL_DUP");control.set(k,s);}
+  require(control.size===41&&corners.size===15&&cs.observation_count===12078&&cs.campaign_count===7&&cs.campaigns.length===7,"INPUT_COUNT");
+  for(const c of cs.campaigns){const layer=c.campaign_id;require(!seen.has(layer)&&c.points.length===counts[layer]&&c.geometry==="Point","CAMPAIGN");seen.add(layer);
+   for(const p of c.points){require(typeof p[0]==="string"&&Number.isFinite(p[1])&&Number.isFinite(p[2])&&(layer==="PETRIE"?p[3]===null:Number.isFinite(p[3])),"POINT");
+    let r={id:p[0],source_id:p[0],name:p[0]+(p[4]?" · "+p[4]:""),feature:p[4],network:"source_campaign",layer,frame:"GPMP",x:p[1],y:p[2],z:p[3],source:c.source_file,datum:c.vertical_reference,system:"GPMP documented XY",status:c.status,color:colors[layer],kind:kind(layer)};
+    if(layer==="GPMP"){const s=control.get(key(p[1],p[2],p[3]));require(s&&!used.has(s.point_id),"CONTROL_ALIAS");used.add(s.point_id);r={...r,id:s.point_id,name:s.name,network:s.network,description:s.description,status:"CONTROL_STATION"};const g=d.functional_experiment?.gcf1;if(g&&g.point_ref===s.point_id){require(r.x===g.coordinates.E&&r.y===g.coordinates.N&&r.z===g.coordinates.Z&&g.kml_sha256===sp.source.sha256_of_kml,"GCF1");r={...r,object:g.outcrop_object,source:g.coordinate_source,locator:"GPMP-Control-Monuments.kmz / GCF1",status:"CONTROL_POINT_ON_OUTCROP_NOT_SURFACE"};}}
+    if(layer==="GIZA_CORNER"){const q=corners.get(p[0]);require(q&&q.E===p[1]&&q.N===p[2]&&q.Z===p[3]&&q.source_observation_id===p[0],"CORNER_ALIAS");r={...r,name:(names.get(q.object)||q.object)+" · "+q.role,object:q.object,role:q.role,source:q.source,locator:q.locator,datum:q.datum,status:q.evidence,uncertainty:q.uncertainty};}
+    require(!ids.has(r.id),"ID");ids.add(r.id);records.push(r);
+   }}
+  require(records.length===12078&&used.size===41&&records.filter(p=>p.z===null).length===68,"TOTAL");return records;
+ }
+ const state={layers:new Set(Object.keys(counts)),year:"ALL",role:"ALL"};
+ const yearOf=c=>String(c.year??"UNKNOWN"),visible=c=>state.layers.has(c.campaign_id)&&(state.year==="ALL"||state.year===yearOf(c))&&(state.role==="ALL"||state.role===kind(c.campaign_id));
+ const notify=()=>window.dispatchEvent(new Event("giza-grid-update")),toggle=id=>{state.layers.has(id)?state.layers.delete(id):state.layers.add(id);notify();},reset=()=>{state.layers=new Set(Object.keys(counts));state.year=state.role="ALL";notify();},include=id=>{state.layers.add(id);state.year=state.role="ALL";notify();},set=(k,v)=>{state[k]=v;notify();};
+ return {counts,colors,kind,join,state,visible,toggle,reset,include,set,yearOf};
+})();
+var campaignDraw=function(){};
 (function campaignLayer(){
-  const CS = JSON.parse(document.getElementById('campaign-snapshot').textContent);
-  const canvas = document.getElementById('campaign-canvas');
-  const context = canvas.getContext('2d');
-  const campaigns = CS.campaigns;
-  const byId = {};
-  campaigns.forEach(function(c){ byId[c.campaign_id] = c; });
-  const state = {campaign:null, source:'ALL', year:'ALL', crs:'ALL',
-                 geometry:'ALL', status:'ALL', selected:null, screen:[]};
-  const sources = ['ALL'];
-  campaigns.forEach(function(c){
-    if (sources.indexOf(c.source_file) < 0){ sources.push(c.source_file); }
-  });
-  const years = ['ALL'];
-  campaigns.forEach(function(c){
-    const value = c.year === null ? 'UNKNOWN' : String(c.year);
-    if (years.indexOf(value) < 0){ years.push(value); }
-  });
-  const crss = ['ALL'];
-  campaigns.forEach(function(c){
-    if (crss.indexOf(c.crs) < 0){ crss.push(c.crs); }
-  });
-  const geometries = ['ALL'];
-  campaigns.forEach(function(c){
-    if (geometries.indexOf(c.geometry) < 0){ geometries.push(c.geometry); }
-  });
-  const statuses = ['ALL'];
-  campaigns.forEach(function(c){
-    if (statuses.indexOf(c.status) < 0){ statuses.push(c.status); }
-  });
-
-  function esc(value){
-    return String(value).replace(/[&<>"]/g, function(ch){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];
-    });
-  }
-  function yearOf(c){ return c.year === null ? 'UNKNOWN' : String(c.year); }
-  function chips(container, values, active, kind){
-    container.innerHTML = '';
-    values.forEach(function(value){
-      const chip = document.createElement('div');
-      chip.className = 'camp-chip' + (active === value ? ' on' : '');
-      chip.textContent = value;
-      chip.addEventListener('click', function(){
-        state[kind] = value;
-        if (state.campaign && !visible().some(function(c){
-              return c.campaign_id === state.campaign;
-            })){
-          state.campaign = null; state.selected = null;
-        }
-        renderChips(); renderList(); draw(); renderPassport();
-      });
-      container.appendChild(chip);
-    });
-  }
-  function renderChips(){
-    chips(document.getElementById('camp-source'), sources, state.source, 'source');
-    chips(document.getElementById('camp-year'), years, state.year, 'year');
-    chips(document.getElementById('camp-crs'), crss, state.crs, 'crs');
-    chips(document.getElementById('camp-geometry'), geometries, state.geometry, 'geometry');
-    chips(document.getElementById('camp-status'), statuses, state.status, 'status');
-  }
-  function visible(){
-    return campaigns.filter(function(c){
-      if (state.source !== 'ALL' && c.source_file !== state.source){ return false; }
-      if (state.year !== 'ALL' && yearOf(c) !== state.year){ return false; }
-      if (state.crs !== 'ALL' && c.crs !== state.crs){ return false; }
-      if (state.geometry !== 'ALL' && c.geometry !== state.geometry){ return false; }
-      if (state.status !== 'ALL' && c.status !== state.status){ return false; }
-      return true;
-    });
-  }
-  function renderList(){
-    const box = document.getElementById('camp-list');
-    box.innerHTML = '';
-    visible().forEach(function(c){
-      const row = document.createElement('div');
-      row.className = 'camp-row' + (state.campaign === c.campaign_id ? ' sel' : '');
-      row.innerHTML = '<div><div class="camp-row-id">' + esc(c.campaign_id) +
-        '</div><div class="camp-row-meta">' + esc(yearOf(c)) + ' · ' +
-        esc(c.crs) + ' · ' + esc(c.geometry) + '</div></div>' +
-        '<div class="camp-row-n">' + c.points.length + '</div>';
-      row.addEventListener('click', function(){
-        state.campaign = c.campaign_id; state.selected = null;
-        renderList(); draw(); renderPassport();
-      });
-      box.appendChild(row);
-    });
-  }
-  function draw(){
-    const W = canvas.width = canvas.offsetWidth || 800;
-    const H = canvas.height = canvas.offsetHeight || 420;
-    context.clearRect(0,0,W,H);
-    context.fillStyle = 'rgba(5,5,15,0.4)'; context.fillRect(0,0,W,H);
-    state.screen = [];
-    const c = byId[state.campaign];
-    document.getElementById('camp-count').textContent = c ?
-      (c.points.length + ' OBSERVATIONS') : '0 OBSERVATIONS';
-    if (!c){ return; }
-    const e0 = c.extent.easting_min, e1 = c.extent.easting_max;
-    const n0 = c.extent.northing_min, n1 = c.extent.northing_max;
-    const de = Math.max(1e-9, e1-e0), dn = Math.max(1e-9, n1-n0);
-    const pad = 18;
-    const sx = (W - pad*2) / de, sy = (H - pad*2) / dn;
-    const scale = Math.min(sx, sy);
-    const ox = (W - de*scale)/2, oy = (H - dn*scale)/2;
-    context.strokeStyle = 'rgba(245,166,35,0.10)'; context.lineWidth = 1;
-    for (let i = 1; i < 5; i++){
-      const gx = ox + de*scale*i/5, gy = oy + dn*scale*i/5;
-      context.beginPath(); context.moveTo(gx,pad); context.lineTo(gx,H-pad); context.stroke();
-      context.beginPath(); context.moveTo(pad,gy); context.lineTo(W-pad,gy); context.stroke();
-    }
-    c.points.forEach(function(p){
-      const x = ox + (p[1]-e0)*scale, y = H - oy - (p[2]-n0)*scale;
-      state.screen.push({x:x, y:y, point:p});
-      const isFeature = !!p[4];
-      context.fillStyle = p[3] === null ? '#ff3c54' : (isFeature ? '#8855ff' : '#39ff7a');
-      const size = state.selected === p[0] ? 5 : 2;
-      context.fillRect(x-size/2, y-size/2, size, size);
-    });
-    context.textAlign = 'left'; context.textBaseline = 'top';
-    context.font = '10px Consolas,monospace'; context.fillStyle = '#5a3800';
-    context.fillText('X EASTING / Y NORTHING — ' + c.crs, 8, 8);
-    context.fillText('E ' + e0.toFixed(2) + '..' + e1.toFixed(2) +
-      '  N ' + n0.toFixed(2) + '..' + n1.toFixed(2), 8, 22);
-  }
-  function renderPassport(){
-    const box = document.getElementById('camp-passport');
-    const c = byId[state.campaign];
-    if (!c){ box.textContent = 'SELECT A CAMPAIGN.'; return; }
-    if (!state.selected){
-      box.innerHTML = '<span class="lbl">CAMPAIGN</span>' + esc(c.campaign_id) +
-        '<br><span class="lbl">SOURCE</span>' + esc(c.source_file) +
-        '<br><span class="lbl">OBSERVATIONS</span>' + c.points.length +
-        '<br><span class="lbl">YEAR</span>' + esc(yearOf(c)) +
-        '<br><span class="lbl">CRS</span>' + esc(c.crs) +
-        '<br><span class="lbl">VERTICAL</span>' + esc(c.vertical_reference) +
-        '<br><span class="lbl">ROLE</span>' + esc(c.semantic_role) +
-        '<br><span class="lbl">UNITS</span>' + esc(c.source_units) +
-        '<div class="raw">SELECT A POINT IN THE PLOT FOR ITS OBSERVATION PASSPORT.</div>';
-      return;
-    }
-    const point = c.points.filter(function(p){ return p[0] === state.selected; })[0];
-    if (!point){ box.textContent = 'OBSERVATION NOT FOUND.'; return; }
-    box.innerHTML = '<span class="lbl">OBSERVATION</span>' + esc(point[0]) +
-      '<br><span class="lbl">EASTING</span>' + point[1].toFixed(3) +
-      '<br><span class="lbl">NORTHING</span>' + point[2].toFixed(3) +
-      '<br><span class="lbl">ELEVATION</span>' +
-        (point[3] === null ? 'UNKNOWN (NULL)' : point[3].toFixed(3)) +
-      '<br><span class="lbl">FEATURE CANDIDATE</span>' +
-        (point[4] ? esc(point[4]) : 'NONE') +
-      '<br><span class="lbl">GEOMETRY</span>' + esc(c.geometry) +
-      '<br><span class="lbl">STATUS</span>' + esc(c.status) +
-      '<br><span class="lbl">CRS</span>' + esc(c.crs) +
-      '<div class="raw">ONE MEASUREMENT IS NOT NECESSARILY ONE OBJECT. ' +
-      'KML Z IS NOT HEIGHT. NO DATUM TRANSFORM PERFORMED.</div>';
-  }
-  function renderMeta(){
+ const $=id=>document.getElementById(id),CS=JSON.parse($("campaign-snapshot").textContent),SP=JSON.parse($("spatial-snapshot").textContent),R=JSON.parse($("giza-live-registry").textContent),M=GIZA_GRID.join(CS,SP,R),canvas=$("campaign-canvas"),ctx=canvas.getContext("2d");
+ const e0=Math.min(...M.map(p=>p.x)),e1=Math.max(...M.map(p=>p.x)),n0=Math.min(...M.map(p=>p.y)),n1=Math.max(...M.map(p=>p.y));let selected=null,screen=[],zoom=1,panX=0,panY=0,drag=null;
+ const allowed=()=>new Set(CS.campaigns.filter(GIZA_GRID.visible).map(c=>c.campaign_id));
+ function button(host,label,fn,on,cls="camp-chip"){const b=document.createElement("button");b.type="button";b.className=cls+(on?" on":"");b.textContent=label;b.style.font="inherit";b.style.color="inherit";b.setAttribute("aria-pressed",String(on));b.onclick=fn;host.append(b);return b;}
+ function controls(){
+  const src=$("camp-source");src.replaceChildren();button(src,"ALL 7 LAYERS",GIZA_GRID.reset,CS.campaigns.every(GIZA_GRID.visible));button(src,"NONE",()=>{GIZA_GRID.state.layers.clear();GIZA_GRID.set("year","ALL");},!GIZA_GRID.state.layers.size);button(src,"RESET VIEW",()=>{zoom=1;panX=panY=0;draw();},false);
+  for(const [id,k,vals] of [["camp-year","year",["ALL","2012","2015","2016","2018","UNKNOWN"]],["camp-status","role",["ALL","SURVEY","CONTROL","DERIVED","HISTORICAL"]]]){const h=$(id);h.replaceChildren();for(const v of vals)button(h,v,()=>GIZA_GRID.set(k,v),GIZA_GRID.state[k]===v);}
+  $("camp-crs").textContent="GPMP · COMMON XY";$("camp-geometry").textContent="POINT OBSERVATIONS";const list=$("camp-list");list.replaceChildren();
+  for(const c of CS.campaigns){const id=c.campaign_id,on=GIZA_GRID.visible(c),b=button(list,"",()=>GIZA_GRID.toggle(id),GIZA_GRID.state.layers.has(id),"camp-row");b.className="camp-row"+(on?" sel":"");b.style.cssText="width:100%;text-align:left;color:inherit;font:inherit;opacity:"+(on?"1":".45");const t=document.createElement("div"),n=document.createElement("div"),m=document.createElement("div"),num=document.createElement("div");n.className="camp-row-id";n.textContent=id;n.style.color=GIZA_GRID.colors[id];m.className="camp-row-meta";m.textContent=GIZA_GRID.yearOf(c)+" · GPMP XY · "+GIZA_GRID.kind(id);num.className="camp-row-n";num.textContent=c.points.length;t.append(n,m);b.append(t,num);}
+ }
+ function draw(){
+  if(!canvas.offsetWidth)return;
+  const w=canvas.width=canvas.offsetWidth,h=canvas.height=canvas.offsetHeight,s=Math.max(.001,Math.min((w-48)/(e1-e0),(h-48)/(n1-n0)))*zoom,X=x=>w/2+(x-(e0+e1)/2)*s+panX,Y=y=>h/2-(y-(n0+n1)/2)*s+panY;
+  ctx.fillStyle="rgba(5,5,15,.45)";ctx.fillRect(0,0,w,h);ctx.strokeStyle="rgba(0,212,255,.14)";
+  function seg(x,y,a,b){ctx.beginPath();ctx.moveTo(X(x),Y(y));ctx.lineTo(X(a),Y(b));ctx.stroke();}
+  for(let x=Math.floor(e0/250)*250;x<=e1+250;x+=250)seg(x,n0,x,n1);
+  for(let y=Math.floor(n0/250)*250;y<=n1+250;y+=250)seg(e0,y,e1,y);
+  ctx.strokeStyle="#f5a623";seg(500000,n0,500000,n1);seg(e0,100000,e1,100000);
+  const a=allowed(),ps=M.filter(p=>a.has(p.layer));screen=[];
+  for(const p of ps){const x=X(p.x),y=Y(p.y),sz=p.kind==="SURVEY"?2:4;screen.push({p,x,y});ctx.fillStyle=p.color;ctx.strokeStyle=p.color;if(p.z===null||p.kind==="DERIVED")ctx.strokeRect(x-sz/2,y-sz/2,sz,sz);else ctx.fillRect(x-sz/2,y-sz/2,sz,sz);if(p.id===selected?.id){ctx.strokeStyle="#fff";ctx.strokeRect(x-6,y-6,12,12);}}
+  const known=ps.filter(p=>p.z!==null).length;$("camp-count").textContent=ps.length+" / 12078 OBSERVATIONS";canvas.dataset.rendered=String(ps.length);canvas.dataset.gpmpFrame="GPMP";
+  document.querySelector(".camp-note").textContent="GPMP · ЕДИНАЯ СЕТКА · "+ps.length+" записей · "+known+" с Z · "+(ps.length-known)+" UNKNOWN Z. Dash 2018; независимая абсолютная геодезическая точность не подтверждена.";
+  ctx.font="10px monospace";ctx.fillStyle="#00d4ff";ctx.textAlign="left";ctx.fillText("GPMP XY · 250 m grid · "+ps.length+" observations",8,15);if(!ps.length)ctx.fillText("NO MATCHING OBSERVATIONS — RESET FILTERS",8,32);
+ }
+ function passport(){const box=$("camp-passport");if(!selected){box.textContent="SELECT A POINT ON THE COMMON GPMP PLAN.";return;}const p=selected;box.replaceChildren();for(const [k,v] of [["OBSERVATION",p.id],["SOURCE ID",p.source_id],["LAYER",p.layer],["E",p.x],["N",p.y],["Z",p.z??"UNKNOWN (NULL)"],["ROLE",p.kind],["SOURCE",p.source],["FRAME","GPMP / documented XY"]]){const e=document.createElement("div");e.textContent=k+" · "+v;box.append(e);}}
+ function refresh(){if(selected&&!allowed().has(selected.layer)){selected=null;passport();}controls();draw();}
+   function renderMeta(){
     const ident = CS.identity;
     document.getElementById('camp-identity').innerHTML =
       '<span class="lbl">OBSERVATIONS</span>' + ident.source_observations +
@@ -139677,22 +139568,17 @@ var campaignDraw = function(){};
       '<div class="raw">A VALID FILE IS NOT A CORROBORATED SOURCE. ' +
       'A CORRECT MODEL IS NOT A VALIDATED HISTORICAL OBJECT.</div>';
   }
-  canvas.addEventListener('click', function(event){
-    const rect = canvas.getBoundingClientRect();
-    const mx = event.clientX - rect.left, my = event.clientY - rect.top;
-    let best = null, bestDistance = 64;
-    state.screen.forEach(function(item){
-      const d = (item.x-mx)*(item.x-mx) + (item.y-my)*(item.y-my);
-      if (d < bestDistance){ bestDistance = d; best = item.point; }
-    });
-    if (best){ state.selected = best[0]; draw(); renderPassport(); }
-  });
-  window.addEventListener('resize', draw);
-  renderChips(); renderList(); renderMeta(); draw(); renderPassport();
-  campaignDraw = draw;
+
+ renderMeta();const p=document.createElement("div"),a=document.createElement("a");a.href="https://www.dashfoundation.org/Surveys-at-Giza.htm";a.textContent="Dash 26.09.2018 — common GPMP grid";p.append(a,document.createTextNode(" · 41 control and 15 corner registry aliases counted once. Archived epistemic counters unchanged."));$("camp-provenance").append(p);
+ canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,moved:0};canvas.setPointerCapture?.(e.pointerId);});
+ canvas.addEventListener("pointermove",e=>{if(!drag)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(x)+Math.abs(y);panX+=x;panY+=y;draw();});
+ canvas.addEventListener("pointerup",e=>{if(!drag)return;if(drag.moved<4){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;let best=null,dd=100;for(const p of screen){const q=(p.x-x)**2+(p.y-y)**2;if(q<=dd){dd=q;best=p.p;}}if(best){selected=best;passport();draw();}}drag=null;});
+ canvas.addEventListener("pointercancel",()=>drag=null);canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.35,Math.min(8,zoom*(e.deltaY<0?1.12:.89)));draw();},{passive:false});
+ window.addEventListener("giza-grid-update",refresh);window.addEventListener("resize",draw);campaignDraw=draw;refresh();passport();
 })();
 </script>
 <script>
+
 
 /* LAYER 02 — interactive projection of source control points.
    No network, no timers, no external libraries, no mutation of source values. */
@@ -139830,7 +139716,7 @@ var campaignDraw = function(){};
   }
   function draw(){
     if (!canvas.offsetWidth) { return; }
-    if(activeFrame!=="GPMP"||observerMode==="PLAN"){drawFrame();return;}
+    if(frameMeta){drawFrame();return;}
     width = canvas.width = canvas.offsetWidth;
     height = canvas.height = canvas.offsetHeight;
     scale = Math.min(width, height)*0.40/baseRadius*view.zoom;
@@ -139876,7 +139762,7 @@ var campaignDraw = function(){};
   }
   function showPassport(p){
     if (!p){ return; }
-    if(activeFrame!=="GPMP"||observerMode==="PLAN"){showSourcePassport(p);return;}
+    if(frameMeta){showSourcePassport(p);return;}
     document.getElementById('giza-sp-object-link').textContent='CONTROL STATION · object link unresolved';
     const box = document.getElementById('sp-passport');
     box.innerHTML =
@@ -139945,7 +139831,7 @@ var campaignDraw = function(){};
     box.innerHTML = markup;
   }
   function renderList(){
-    if(activeFrame!=="GPMP"||observerMode==="PLAN"){renderSourceList();return;}
+    if(frameMeta){renderSourceList();return;}
     const box = document.getElementById('sp-list');
     const query = document.getElementById('sp-search').textContent.trim().toLowerCase();
     box.innerHTML = '';
@@ -139969,25 +139855,16 @@ var campaignDraw = function(){};
   const $g=id=>document.getElementById(id);
   const registry=()=>{if(window.GIZA_LIVE_REGISTRY)return window.GIZA_LIVE_REGISTRY;const empty={points:[],objects:[],geometry_versions:[],sources:[]};try{const d=JSON.parse($g("giza-live-registry").textContent);GIZA_METHODS.validate(d);return d;}catch(e){return empty;}};
   const campaigns=JSON.parse($g("campaign-snapshot").textContent).campaigns;
+  const layerVisible=id=>campaigns.some(c=>c.campaign_id===id&&GIZA_GRID.visible(c));
   function textEl(tag,text){const e=document.createElement(tag);e.textContent=String(text);return e;}
   function sourceHref(id,label){const d=registry(),s=d.sources.find(x=>x.id===id);if(!s)return textEl("span",label||id);const a=textEl("a",label||s.title);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";return a;}
   function buildFrames(){
     const d=registry(),next=new Map();
 
-    const ctrl=d.functional_experiment?.gcf1;
-    const gpLinked=gpmpPoints.map(p=>{
-      if(!ctrl||p.id!==ctrl.point_ref)return p;
-      if(p.x!==ctrl.coordinates.E||p.y!==ctrl.coordinates.N||p.z!==ctrl.coordinates.Z||ctrl.kml_sha256!==SP.source.sha256_of_kml)throw Error("GCF1 snapshot/source mismatch");
-      return {...p,object:ctrl.outcrop_object,source:ctrl.coordinate_source,locator:"GPMP-Control-Monuments.kmz / archived GCF1 description",status:"CONTROL_POINT_ON_OUTCROP_NOT_SURFACE"};
-    });
-    next.set("GPMP",{id:"GPMP",name:"GPMP · 41 контрольная точка",source:SP.source.source_file,scope:"Контрольная сеть. Не поверхность рельефа. GCF1: отдельный сравнительный контроль.",datum:SP.coordinate_system.datum_status,unit:SP.coordinate_system.units,points:gpLinked,planOnly:false});
-    for(const c of campaigns){
-      if(c.campaign_id==="GPMP"||c.campaign_id==="GIZA_CORNER")continue;
-      const ps=c.points.map(p=>({id:p[0],name:p[0]+(p[4]?" · "+p[4]:""),feature:p[4],network:"source_campaign",frame:c.campaign_id,x:p[1],y:p[2],z:p[3],source:c.source_file,datum:c.vertical_reference,system:c.crs,status:c.status}));
-      next.set(c.campaign_id,{id:c.campaign_id,name:c.campaign_id+" · "+ps.length+" observations",source:c.source_file,sourceSHA:c.source_sha256,scope:c.geometry_role+" · separate source grid",datum:c.vertical_reference,unit:c.source_units,points:ps,planOnly:ps.every(p=>!Number.isFinite(p.z))});
-    }
+    const combined=GIZA_GRID.join(JSON.parse($g("campaign-snapshot").textContent),SP,d);
+    next.set("GPMP",{id:"GPMP",name:"GPMP · единая сетка / 7 слоёв",source:"GDFS_SURVEY_INDEX_2018",scope:"Общая опубликованная GPMP XY. 12078 записей, 12010 исходных Z, 68 UNKNOWN Z. Абсолютная точность и совместимость вертикальных реализаций не проверены.",datum:"GPMP XY DOCUMENTED · vertical realization unverified",unit:"m (source coordinates)",points:combined,geometries:d.geometry_versions.filter(g=>g.frame_id==="DASH_GIZA_CORNERS_GPMP_PUBLISHED"),planOnly:false});
     const grouped=new Map();
-    for(const p of d.points){if(!grouped.has(p.frame_id))grouped.set(p.frame_id,[]);grouped.get(p.frame_id).push(p);}
+    for(const p of d.points){if(p.frame_id==="DASH_GIZA_CORNERS_GPMP_PUBLISHED")continue;if(!grouped.has(p.frame_id))grouped.set(p.frame_id,[]);grouped.get(p.frame_id).push(p);}
     for(const [id,rows] of grouped){
       const ps=rows.map(p=>({id:p.id,name:(d.objects.find(o=>o.id===p.object)?.name||p.id)+(p.role?" · "+p.role:""),object:p.object,role:p.role,network:"published_registry",frame:id,x:p.E,y:p.N,z:p.Z,source:p.source,source_dataset:p.source_dataset,locator:p.locator,datum:p.datum,system:p.crs,status:p.evidence,uncertainty:p.uncertainty}));
       const isBases=(d.geometry_versions||[]).some(g=>g.frame_id===id);
@@ -140003,7 +139880,7 @@ var campaignDraw = function(){};
   }
   function switchFrame(id,reset=true){
     const f=frameMap.get(id);if(!f)return;const changed=activeFrame!==id;
-    activeFrame=id;frameMeta=f;points=f.points;origin=id==="GPMP"?SP.derived_geometry.centering_origin:frameOrigin(points);
+    activeFrame=id;frameMeta=f;points=f.points;origin=frameOrigin(points);
     if(!changed&&!reset){const latest=new Map(points.map(p=>[p.id,p]));pairA=pairA?latest.get(pairA.id)||null:null;pairB=pairB?latest.get(pairB.id)||null:null;if(view.selected&&!latest.has(view.selected)){view.selected=null;$g("sp-passport").textContent="SELECT A SOURCE POINT.";}}
     if(changed||reset){view.selected=null;pairA=null;pairB=null;linkedObject=null;Object.assign(view,initial);$g("ex-value").textContent="EX 1.0";$g("sp-passport").textContent="SELECT A SOURCE POINT."; $g("giza-sp-object-link").textContent="";}
     if(f.planOnly){observerMode="PLAN";$g("giza-observer-mode").value="PLAN";}else if(changed&&reset){observerMode="XYZ";$g("giza-observer-mode").value="XYZ";}
@@ -140012,10 +139889,10 @@ var campaignDraw = function(){};
     $g("giza-envelope").disabled=!(f.geometries?.length);
     for(const el of document.querySelectorAll('[data-toggle="main"],[data-toggle="secondary"],[data-toggle="axes"],[data-toggle="hull"]')){el.style.display=id==="GPMP"?"":"none";}
     computeRadius();if(envelope&&f.geometries?.length){for(const g of f.geometries){const c=points.find(p=>p.id===g.center_point_id);if(c)baseRadius=Math.max(baseRadius,Math.hypot(c.x-origin.easting,c.y-origin.northing,c.z+g.nominal_height_m-origin.elevation));}}
-    if(id==="GPMP"){renderProvenance();renderModels();}else renderFrameInfo();
+    renderFrameInfo();
     $g("giza-sp-title").textContent=f.name+(observerMode==="PLAN"?" / PLAN":" / 3D");
     $g("giza-sp-caption").textContent=f.scope+" · "+(observerMode==="PLAN"?"PLAN: Z excluded from observer":"XYZ in source frame")+" · НЕ СОВМЕЩАТЬ С ДРУГИМИ СЕТКАМИ.";
-    $g("giza-sp-index-note").textContent=f.planOnly?"HEIGHT NOT OBSERVED — NO Z=0 IMPUTATION":id==="GPMP"?"CONTROL STATIONS — NOT ARCHAEOLOGICAL OBJECTS":"SOURCE FRAME ONLY · see selected passport";
+    $g("giza-sp-index-note").textContent=f.planOnly?"HEIGHT NOT OBSERVED — NO Z=0 IMPUTATION":id==="GPMP"?"7 LAYERS · observations ≠ unique objects":"SOURCE FRAME ONLY · see selected passport";
     $g("giza-point-index-count").textContent=points.length+" records";$g("sp-count").textContent=points.length+" POINTS";
     renderList();if(!changed&&!reset&&view.selected){const selected=points.find(p=>p.id===view.selected);if(selected)showPassport(selected);}updatePair();draw();
   }
@@ -140039,7 +139916,8 @@ var campaignDraw = function(){};
     if(!plan)drawSegment([0,0,0],[0,0,reach],"rgba(57,255,122,.65)",1.5);
     const vec=p=>[p.x-origin.easting,p.y-origin.northing,plan||!Number.isFinite(p.z)?0:(p.z-origin.elevation)*view.ex];
     const byId=new Map(points.map(p=>[p.id,p]));
-    for(const g of frameMeta.geometries||[]){
+    if(activeFrame==="GPMP"&&layerVisible("GPMP")&&!plan)drawIdealization();
+    for(const g of (activeFrame==="GPMP"&&!layerVisible("GIZA_CORNER")?[]:frameMeta.geometries||[])){
       const v=g.base_point_ids.map(id=>byId.get(id)),c=byId.get(g.center_point_id);if(!c||v.some(x=>!x))continue;
       const hot=linkedObject===g.object||v.some(p=>p.id===view.selected)||c.id===view.selected;
       for(let i=0;i<4;i++)drawSegment(vec(v[i]),vec(v[(i+1)%4]),hot?"#ffffff":"rgba(0,212,255,.94)",hot?2.5:2);
@@ -140052,15 +139930,16 @@ var campaignDraw = function(){};
     if(activeFrame==="KKT_S182_SOURCE_FRAME"&&points.length===2){context.setLineDash([5,4]);drawSegment(vec(points[0]),vec(points[1]),"#f5a623",1.5);context.setLineDash([]);}
     projected=[];
     for(const p of points){
-      if(activeFrame==="GPMP"&&((p.network==="main_traverse"&&!view.main)||(p.network==="secondary_network"&&!view.secondary)))continue;
+      if(activeFrame==="GPMP"&&(!layerVisible(p.layer)||(p.network==="main_traverse"&&!view.main)||(p.network==="secondary_network"&&!view.secondary)))continue;
       if(![p.x,p.y].every(Number.isFinite)||(!plan&&!Number.isFinite(p.z)))continue;
       projected.push({point:p,screen:projectPoint(p)});
     }
     projected.sort((a,b)=>a.screen.depth-b.screen.depth);
     const dense=projected.length>250;
-    for(const item of projected){const p=item.point,s=item.screen,sel=view.selected===p.id||p.object&&p.object===linkedObject,marked=p.id===pairA?.id||p.id===pairB?.id,r=sel?5:marked?4:dense?1.6:3;context.beginPath();context.arc(s.x,s.y,r,0,Math.PI*2);context.fillStyle=sel?"#ffffff":marked?"#39ff7a":p.role?"#00d4ff":activeFrame==="GPMP"?"#f5a623":"rgba(0,212,255,.65)";context.fill();if(view.labels&&(!dense||sel||marked)){context.textAlign="left";context.font="9px monospace";context.fillStyle=sel?"#fff":"#c4a66c";context.fillText(p.role||p.id,s.x+5,s.y-5);}}
+    for(const item of projected){const p=item.point,s=item.screen,sel=view.selected===p.id||p.object&&p.object===linkedObject,marked=p.id===pairA?.id||p.id===pairB?.id,r=sel?5:marked?4:dense?1.6:3;context.beginPath();context.arc(s.x,s.y,r,0,Math.PI*2);context.fillStyle=sel?"#ffffff":marked?"#39ff7a":p.color||"#00d4ff";if(p.z===null||p.kind==="DERIVED"){context.strokeStyle=context.fillStyle;context.lineWidth=1;context.stroke();}else context.fill();if(view.labels&&(!dense||sel||marked||p.kind==="CONTROL"||p.role==="CENTER")){context.textAlign="left";context.font="9px monospace";context.fillStyle=sel?"#fff":"#c4a66c";context.fillText(p.role||p.id,s.x+5,s.y-5);}}
     drawPairOverlay();
-    context.textAlign="left";context.font="10px monospace";context.fillStyle="#00d4ff";context.fillText("SOURCE FRAME · "+projected.length+" plotted · "+(plan?"PLAN / Z not used":"XYZ / EX "+view.ex.toFixed(1)),8,13);
+    context.textAlign="left";context.font="10px monospace";context.fillStyle="#00d4ff";context.fillText((activeFrame==="GPMP"?"COMMON GPMP":"LOCAL UNREGISTERED FRAME")+" · "+projected.length+" plotted · "+(plan?"PLAN / Z not used":"XYZ / EX "+view.ex.toFixed(1)),8,13);
+    $g("sp-count").textContent=projected.length+" / "+(activeFrame==="GPMP"?(plan?12078:12010):points.length)+" POINTS";canvas.dataset.rendered=String(projected.length);canvas.dataset.gpmpFrame=activeFrame;
     context.fillStyle="#f5a623";context.fillText((frameMeta.geometries?.length?"CYAN: estimated bases / DASHED AMBER: conditional idealization":frameMeta.planOnly?"Z NOT OBSERVED":"POINTS ONLY / NO TERRAIN MESH"),8,height-9);
   }
   function showSourcePassport(p){
@@ -140074,7 +139953,7 @@ var campaignDraw = function(){};
   function renderSourceList(){
     const box=$g("sp-list"),q=$g("sp-search").textContent.trim().toLowerCase();
     let filtered=points.filter(p=>!q||q==="search id / name"||(p.id+" "+p.name+" "+(p.object||"")).toLowerCase().includes(q));
-    if(activeFrame==="GPMP")filtered=filtered.filter(p=>(p.network!=="main_traverse"||view.main)&&(p.network!=="secondary_network"||view.secondary));
+    if(activeFrame==="GPMP")filtered=filtered.filter(p=>layerVisible(p.layer)&&(p.network!=="main_traverse"||view.main)&&(p.network!=="secondary_network"||view.secondary));
     box.replaceChildren();$g("giza-point-index-count").textContent=filtered.length+" / "+points.length;
     for(const p of filtered.slice(0,300)){const row=textEl("div","");row.className="plist-row"+(p.id===view.selected?" sel":"");row.dataset.id=p.id;const a=textEl("span",p.name);a.className="plist-id";const b=textEl("span",p.role||"SRC");b.className="plist-net";const z=textEl("span",!Number.isFinite(p.z)?"UNKNOWN":observerMode==="PLAN"?"—":p.z.toFixed(2));z.className="plist-z";row.append(a,b,z);row.onclick=()=>showSourcePassport(p);box.append(row);}
     if(filtered.length>300)box.append(textEl("div","Первые 300 из "+filtered.length+" · все точки в сцене · уточни ID в поиске."));
@@ -140101,13 +139980,18 @@ var campaignDraw = function(){};
   window.addEventListener("giza-relation-selection",e=>{linkedObject=e.detail?.object||null;draw();});
   window.addEventListener("giza-spatial-locate",e=>{
     const id=e.detail?.object,d=registry(),g=(d.geometry_versions||[]).find(x=>x.object===id),p=g?d.points.find(x=>x.id===g.center_point_id):d.points.find(x=>x.object===id);
-    if(id===d.functional_experiment?.gcf1.outcrop_object){if(activeFrame!=="GPMP")switchFrame("GPMP");const row=points.find(x=>x.id===d.functional_experiment.gcf1.point_ref&&x.object===id);if(row)showSourcePassport(row);return;}
+    if(id===d.functional_experiment?.gcf1.outcrop_object){if(activeFrame!=="GPMP")switchFrame("GPMP");GIZA_GRID.include("GPMP");const row=points.find(x=>x.id===d.functional_experiment.gcf1.point_ref&&x.object===id);if(row)showSourcePassport(row);return;}
     if(!p){$g("giza-sp-object-link").textContent="OBJECT "+id+" · coordinates UNKNOWN — no placement";return;}
-    if(activeFrame!==p.frame_id)switchFrame(p.frame_id);
+    const dest=p.frame_id==="DASH_GIZA_CORNERS_GPMP_PUBLISHED"?"GPMP":p.frame_id;if(activeFrame!==dest)switchFrame(dest);if(dest==="GPMP")GIZA_GRID.include("GIZA_CORNER");
     const row=points.find(x=>x.id===p.id);if(row)showSourcePassport(row);
   });
   buildFrames();
-  switchFrame(frameMap.has("DASH_GIZA_CORNERS_GPMP_PUBLISHED")?"DASH_GIZA_CORNERS_GPMP_PUBLISHED":"GPMP");
+  switchFrame("GPMP");
+  const layerControls=document.createElement("div");layerControls.className="giza-tools";layerControls.id="giza-shared-layer-controls";$g("giza-sp-controls").after(layerControls);
+  function layerButtons(){layerControls.replaceChildren();layerControls.style.display=activeFrame==="GPMP"?"":"none";const b=(name,fn,on)=>{const el=textEl("button",name);el.type="button";el.setAttribute("aria-pressed",String(on));el.className="sp-btn"+(on?" on":"");el.onclick=fn;layerControls.append(el);};b("ALL 7 LAYERS",GIZA_GRID.reset,campaigns.every(GIZA_GRID.visible));for(const c of campaigns)b(c.campaign_id,()=>GIZA_GRID.toggle(c.campaign_id),GIZA_GRID.visible(c));}
+  function layerChanged(){if(activeFrame==="GPMP"){if(pairA&&!layerVisible(pairA.layer))pairA=null;if(pairB&&!layerVisible(pairB.layer))pairB=null;const sel=points.find(p=>p.id===view.selected);if(sel&&!layerVisible(sel.layer)){view.selected=null;linkedObject=null;$g("sp-passport").textContent="SELECT A VISIBLE SOURCE POINT.";}$g("giza-sp-object-link").textContent=linkedObject?"OBJECT "+linkedObject:"";renderList();updatePair();draw();}layerButtons();}
+  window.addEventListener("giza-grid-update",layerChanged);$g("giza-frame").addEventListener("change",layerButtons);window.addEventListener("giza-registry-update",layerButtons);layerButtons();
+
 
   window.addEventListener('resize', draw);
   document.getElementById('sp-search').addEventListener('focus', function(){
@@ -140194,6 +140078,7 @@ var campaignDraw = function(){};
     draw();
   });
 })();
+
 
 </script>
 <script id="r002-frf-data" type="application/json">[{"group":"coupled","f":0.5,"source":1,"receiver":1,"re":0.015294725877895002,"im":-0.0011505296171517565,"amplitude":0.015337938521192944,"phase":-0.07508253627323053,"run_id":"coupled_f0.5_r1_512"},{"group":"coupled","f":0.5,"source":1,"receiver":2,"re":0.005770225302697308,"im":-0.0005051228541920832,"amplitude":0.005792292218260004,"phase":-0.08731694989253828,"run_id":"coupled_f0.5_r1_512"},{"group":"coupled","f":0.5,"source":1,"receiver":3,"re":0.0023634645026675595,"im":-0.0002375621892649805,"amplitude":0.0023753737072591307,"phase":-0.10017792207068792,"run_id":"coupled_f0.5_r1_512"},{"group":"coupled","f":0.5,"source":2,"receiver":1,"re":0.005770225302697307,"im":-0.0005051228541920833,"amplitude":0.005792292218260003,"phase":-0.08731694989253831,"run_id":"coupled_f0.5_r2_512"},{"group":"coupled","f":0.5,"source":2,"receiver":2,"re":0.01157265973762787,"im":-0.0009232776248242482,"amplitude":0.011609431294228595,"phase":-0.07961231092852558,"run_id":"coupled_f0.5_r2_512"},{"group":"coupled","f":0.5,"source":2,"receiver":3,"re":0.00474059529245027,"im":-0.0004396322696498814,"amplitude":0.00476093690982344,"phase":-0.09247328319735337,"run_id":"coupled_f0.5_r2_512"},{"group":"coupled","f":0.5,"source":3,"receiver":1,"re":0.002363464502667559,"im":-0.00023756218926498032,"amplitude":0.0023753737072591302,"phase":-0.10017792207068785,"run_id":"coupled_f0.5_r3_512"},{"group":"coupled","f":0.5,"source":3,"receiver":2,"re":0.004740595292450271,"im":-0.0004396322696498816,"amplitude":0.004760936909823441,"phase":-0.0924732831973534,"run_id":"coupled_f0.5_r3_512"},{"group":"coupled","f":0.5,"source":3,"receiver":3,"re":0.013586685090109452,"im":-0.0011921719426560863,"amplitude":0.013638888725943139,"phase":-0.08752144950431512,"run_id":"coupled_f0.5_r3_512"},{"group":"coupled","f":1,"source":1,"receiver":1,"re":0.017504839352891856,"im":-0.027411593745927484,"amplitude":0.032524066050577415,"phase":-1.0024822536654845,"run_id":"coupled_f1_r1_512"},{"group":"coupled","f":1,"source":1,"receiver":2,"re":0.0011134052366794933,"im":-0.029812465195259236,"amplitude":0.029833249106317742,"phase":-1.5334667063023992,"run_id":"coupled_f1_r1_512"},{"group":"coupled","f":1,"source":1,"receiver":3,"re":-0.011363720954310819,"im":-0.033545034416173986,"amplitude":0.0354175590337581,"phase":-1.8974230405817767,"run_id":"coupled_f1_r1_512"},{"group":"coupled","f":1,"source":2,"receiver":1,"re":0.0011134052366794964,"im":-0.029812465195259236,"amplitude":0.02983324910631775,"phase":-1.533466706302399,"run_id":"coupled_f1_r2_512"},{"group":"coupled","f":1,"source":2,"receiver":2,"re":0.0050633714161146025,"im":-0.03797579701162718,"amplitude":0.03831186355120093,"phase":-1.438246558633402,"run_id":"coupled_f1_r2_512"},{"group":"coupled","f":1,"source":2,"receiver":3,"re":-0.010431435554442654,"im":-0.0442708690453315,"amplitude":0.04548323530439959,"phase":-1.8022028930162013,"run_id":"coupled_f1_r2_512"},{"group":"coupled","f":1,"source":3,"receiver":1,"re":-0.011363720954310815,"im":-0.03354503441617398,"amplitude":0.03541755903375809,"phase":-1.8974230405817767,"run_id":"coupled_f1_r3_512"},{"group":"coupled","f":1,"source":3,"receiver":2,"re":-0.01043143555444265,"im":-0.04427086904533151,"amplitude":0.0454832353043996,"phase":-1.802202893016201,"run_id":"coupled_f1_r3_512"},{"group":"coupled","f":1,"source":3,"receiver":3,"re":-0.0009239383107051571,"im":-0.06099728705301325,"amplitude":0.06100428419242116,"phase":-1.5859423718561003,"run_id":"coupled_f1_r3_512"},{"group":"coupled","f":1.25,"source":1,"receiver":1,"re":0.018747138367888126,"im":-0.03368058649958272,"amplitude":0.03854655761466408,"phase":-1.0628881868704996,"run_id":"coupled_f1.25_r1_512"},{"group":"coupled","f":1.25,"source":1,"receiver":2,"re":-0.002469017191232914,"im":-0.016828004054464434,"amplitude":0.01700816763639385,"phase":-1.716477640653127,"run_id":"coupled_f1.25_r1_512"},{"group":"coupled","f":1.25,"source":1,"receiver":3,"re":-0.01698553543324888,"im":0.016203764318319158,"amplitude":0.023474888541541287,"phase":2.379745049694871,"run_id":"coupled_f1.25_r1_512"},{"group":"coupled","f":1.25,"source":2,"receiver":1,"re":-0.0024690171912329106,"im":-0.016828004054464434,"amplitude":0.01700816763639385,"phase":-1.7164776406531268,"run_id":"coupled_f1.25_r2_512"},{"group":"coupled","f":1.25,"source":2,"receiver":2,"re":0.0021387605247325772,"im":-0.013120690210948466,"amplitude":0.013293863554055053,"phase":-1.409210789421276,"run_id":"coupled_f1.25_r2_512"},{"group":"coupled","f":1.25,"source":2,"receiver":3,"re":-0.016484994907442513,"im":0.008056501708473912,"amplitude":0.01834835896959313,"phase":2.687011900736875,"run_id":"coupled_f1.25_r2_512"},{"group":"coupled","f":1.25,"source":3,"receiver":1,"re":-0.0169855354332489,"im":0.016203764318319172,"amplitude":0.02347488854154131,"phase":2.379745049694871,"run_id":"coupled_f1.25_r3_512"},{"group":"coupled","f":1.25,"source":3,"receiver":2,"re":-0.01648499490744252,"im":0.008056501708473914,"amplitude":0.018348358969593137,"phase":2.687011900736875,"run_id":"coupled_f1.25_r3_512"},{"group":"coupled","f":1.25,"source":3,"receiver":3,"re":-0.005451356621722398,"im":-0.015071998812040554,"amplitude":0.016027552439700467,"phase":-1.917845173959185,"run_id":"coupled_f1.25_r3_512"},{"group":"coupled","f":1.5,"source":1,"receiver":1,"re":-0.009041191260683834,"im":-0.016023878388219007,"amplitude":0.01839858195657203,"phase":-2.084500815295148,"run_id":"coupled_f1.5_r1_512"},{"group":"coupled","f":1.5,"source":1,"receiver":2,"re":-0.018619146847731877,"im":-0.0007950031207887236,"amplitude":0.01863611170012317,"phase":-3.0989204235884937,"run_id":"coupled_f1.5_r1_512"},{"group":"coupled","f":1.5,"source":1,"receiver":3,"re":0.007526343610942996,"im":0.004560846623379657,"amplitude":0.008800407381023681,"phase":0.544808160408147,"run_id":"coupled_f1.5_r1_512"},{"group":"coupled","f":1.5,"source":2,"receiver":1,"re":-0.018619146847731884,"im":-0.0007950031207887223,"amplitude":0.01863611170012318,"phase":-3.0989204235884937,"run_id":"coupled_f1.5_r2_512"},{"group":"coupled","f":1.5,"source":2,"receiver":2,"re":-0.0016435791019433184,"im":-0.007610176861639139,"amplitude":0.007785637040716228,"phase":-1.7835006002742344,"run_id":"coupled_f1.5_r2_512"},{"group":"coupled","f":1.5,"source":2,"receiver":3,"re":-0.001049317967379408,"im":0.003523637780045383,"amplitude":0.003676559723658574,"phase":1.8602279834983804,"run_id":"coupled_f1.5_r2_512"},{"group":"coupled","f":1.5,"source":3,"receiver":1,"re":0.007526343610942996,"im":0.004560846623379656,"amplitude":0.00880040738102368,"phase":0.5448081604081468,"run_id":"coupled_f1.5_r3_512"},{"group":"coupled","f":1.5,"source":3,"receiver":2,"re":-0.001049317967379409,"im":0.003523637780045383,"amplitude":0.003676559723658574,"phase":1.8602279834983806,"run_id":"coupled_f1.5_r3_512"},{"group":"coupled","f":1.5,"source":3,"receiver":3,"re":-0.011403748992207344,"im":-0.004991056099225259,"amplitude":0.012448137694566352,"phase":-2.7290412045780883,"run_id":"coupled_f1.5_r3_512"},{"group":"coupled","f":1.75,"source":1,"receiver":1,"re":-0.006962350787613637,"im":-0.017746067114632627,"amplitude":0.019062980525794748,"phase":-1.9446749694312595,"run_id":"coupled_f1.75_r1_512"},{"group":"coupled","f":1.75,"source":1,"receiver":2,"re":-0.008187020521295612,"im":0.012065457086372251,"amplitude":0.01458089708211418,"phase":2.1669810573833552,"run_id":"coupled_f1.75_r1_512"},{"group":"coupled","f":1.75,"source":1,"receiver":3,"re":0.0032331739667364016,"im":-0.0019627002619713087,"amplitude":0.0037822752699300244,"phase":-0.545587657824634,"run_id":"coupled_f1.75_r1_512"},{"group":"coupled","f":1.75,"source":2,"receiver":1,"re":-0.008187020521295614,"im":0.012065457086372243,"amplitude":0.014580897082114175,"phase":2.1669810573833557,"run_id":"coupled_f1.75_r2_512"},{"group":"coupled","f":1.75,"source":2,"receiver":2,"re":-0.0024664274663937047,"im":-0.01282991505689165,"amplitude":0.013064837726280273,"phase":-1.7607196811678552,"run_id":"coupled_f1.75_r2_512"},{"group":"coupled","f":1.75,"source":2,"receiver":3,"re":-0.0008026155955100546,"im":0.003292597768109119,"amplitude":0.0033890104539102727,"phase":1.809896910704954,"run_id":"coupled_f1.75_r2_512"},{"group":"coupled","f":1.75,"source":3,"receiver":1,"re":0.003233173966736402,"im":-0.00196270026197131,"amplitude":0.0037822752699300257,"phase":-0.5455876578246343,"run_id":"coupled_f1.75_r3_512"},{"group":"coupled","f":1.75,"source":3,"receiver":2,"re":-0.0008026155955100564,"im":0.003292597768109117,"amplitude":0.003389010453910271,"phase":1.8098969107049547,"run_id":"coupled_f1.75_r3_512"},{"group":"coupled","f":1.75,"source":3,"receiver":3,"re":-0.0065234978051844986,"im":-0.001996697653437592,"amplitude":0.006822230216981113,"phase":-2.84456929360414,"run_id":"coupled_f1.75_r3_512"},{"group":"coupled","f":2,"source":1,"receiver":1,"re":-0.012668687771443062,"im":-0.00773209040536826,"amplitude":0.014841862143514838,"phase":-2.593611581413837,"run_id":"coupled_f2_r1_512"},{"group":"coupled","f":2,"source":1,"receiver":2,"re":0.0022392664590097926,"im":0.005401102792297516,"amplitude":0.005846898805983415,"phase":1.1777723045932553,"run_id":"coupled_f2_r1_512"},{"group":"coupled","f":2,"source":1,"receiver":3,"re":0.000022930463391388618,"im":-0.0010002849125233296,"amplitude":0.0010005477061955361,"phase":-1.5478764090128672,"run_id":"coupled_f2_r1_512"},{"group":"coupled","f":2,"source":2,"receiver":1,"re":0.0022392664590097913,"im":0.005401102792297517,"amplitude":0.005846898805983415,"phase":1.1777723045932558,"run_id":"coupled_f2_r2_512"},{"group":"coupled","f":2,"source":2,"receiver":2,"re":-0.008317284064867847,"im":-0.005813581048761216,"amplitude":0.010147656814566612,"phase":-2.5315543407030523,"run_id":"coupled_f2_r2_512"},{"group":"coupled","f":2,"source":2,"receiver":3,"re":0.0008999635572575432,"im":0.001485106857831665,"amplitude":0.0017365128227485947,"phase":1.0259822528134284,"run_id":"coupled_f2_r2_512"},{"group":"coupled","f":2,"source":3,"receiver":1,"re":0.000022930463391389363,"im":-0.0010002849125233294,"amplitude":0.001000547706195536,"phase":-1.5478764090128665,"run_id":"coupled_f2_r3_512"},{"group":"coupled","f":2,"source":3,"receiver":2,"re":0.0008999635572575444,"im":0.0014851068578316659,"amplitude":0.001736512822748596,"phase":1.0259822528134281,"run_id":"coupled_f2_r3_512"},{"group":"coupled","f":2,"source":3,"receiver":3,"re":-0.0046939069205760315,"im":-0.0009329554689049283,"amplitude":0.004785725450335736,"phase":-2.94539080643602,"run_id":"coupled_f2_r3_512"},{"group":"coupled","f":2.5,"source":1,"receiver":1,"re":-0.006286738145534187,"im":-0.0013941937422771752,"amplitude":0.006439476120114078,"phase":-2.923357142599629,"run_id":"coupled_f2.5_r1_512"},{"group":"coupled","f":2.5,"source":1,"receiver":2,"re":0.0008558569201154366,"im":0.0007504433005420946,"amplitude":0.0011382689554925028,"phase":0.7198670245888733,"run_id":"coupled_f2.5_r1_512"},{"group":"coupled","f":2.5,"source":1,"receiver":3,"re":-0.00004359371625382489,"im":-0.00009934997020855306,"amplitude":0.00010849344992790753,"phase":-1.9842885268364052,"run_id":"coupled_f2.5_r1_512"},{"group":"coupled","f":2.5,"source":2,"receiver":1,"re":0.0008558569201154373,"im":0.0007504433005420941,"amplitude":0.001138268955492503,"phase":0.7198670245888726,"run_id":"coupled_f2.5_r2_512"},{"group":"coupled","f":2.5,"source":2,"receiver":2,"re":-0.004203072545177338,"im":-0.0010152103476598826,"amplitude":0.004323941589570702,"phase":-2.9045920094053614,"run_id":"coupled_f2.5_r2_512"},{"group":"coupled","f":2.5,"source":2,"receiver":3,"re":0.000321900633208417,"im":0.00025736048308999334,"amplitude":0.00041213400237822477,"phase":0.6744377463140705,"run_id":"coupled_f2.5_r2_512"},{"group":"coupled","f":2.5,"source":3,"receiver":1,"re":-0.00004359371625382512,"im":-0.00009934997020855319,"amplitude":0.00010849344992790774,"phase":-1.9842885268364068,"run_id":"coupled_f2.5_r3_512"},{"group":"coupled","f":2.5,"source":3,"receiver":2,"re":0.00032190063320841687,"im":0.0002573604830899926,"amplitude":0.00041213400237822417,"phase":0.6744377463140692,"run_id":"coupled_f2.5_r3_512"},{"group":"coupled","f":2.5,"source":3,"receiver":3,"re":-0.002569462612198302,"im":-0.00027255723726863745,"amplitude":0.002583878008550797,"phase":-3.0359122639891263,"run_id":"coupled_f2.5_r3_512"},{"group":"coupled","f":3,"source":1,"receiver":1,"re":-0.003736262822378251,"im":-0.0005324624936290164,"amplitude":0.0037740132730301208,"phase":-3.00003380120437,"run_id":"coupled_f3_r1_512"},{"group":"coupled","f":3,"source":1,"receiver":2,"re":0.00032359257479874554,"im":0.00024043234136023314,"amplitude":0.0004031375264557312,"phase":0.639012124885582,"run_id":"coupled_f3_r1_512"},{"group":"coupled","f":3,"source":1,"receiver":3,"re":-0.000011086253607129876,"im":-0.000022746308198960424,"amplitude":0.000025304141078560526,"phase":-2.0243026708038143,"run_id":"coupled_f3_r1_512"},{"group":"coupled","f":3,"source":2,"receiver":1,"re":0.0003235925747987458,"im":0.00024043234136023324,"amplitude":0.0004031375264557315,"phase":0.6390121248855818,"run_id":"coupled_f3_r2_512"},{"group":"coupled","f":3,"source":2,"receiver":2,"re":-0.0024935402437319524,"im":-0.0003801786569626243,"amplitude":0.002522355795347022,"phase":-2.9902924150935806,"run_id":"coupled_f3_r2_512"},{"group":"coupled","f":3,"source":2,"receiver":3,"re":0.00012796889007457498,"im":0.00009322133570486012,"amplitude":0.00015832325873830694,"phase":0.6295780963674472,"run_id":"coupled_f3_r2_512"},{"group":"coupled","f":3,"source":3,"receiver":1,"re":-0.000011086253607129893,"im":-0.000022746308198960553,"amplitude":0.000025304141078560655,"phase":-2.024302670803813,"run_id":"coupled_f3_r3_512"},{"group":"coupled","f":3,"source":3,"receiver":2,"re":0.00012796889007457487,"im":0.00009322133570486002,"amplitude":0.00015832325873830678,"phase":0.6295780963674471,"run_id":"coupled_f3_r3_512"},{"group":"coupled","f":3,"source":3,"receiver":3,"re":-0.0016472426058661111,"im":-0.00012649527085334161,"amplitude":0.001652092387286146,"phase":-3.064950938747739,"run_id":"coupled_f3_r3_512"},{"group":"null","f":0.5,"source":1,"receiver":1,"re":0.024766983605295622,"im":-0.0019388738275144407,"amplitude":0.024842759682128766,"phase":-0.07812528061851562,"run_id":"null_f0.5_r1_512"},{"group":"null","f":0.5,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f0.5_r1_512"},{"group":"null","f":0.5,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f0.5_r1_512"},{"group":"null","f":0.5,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f0.5_r2_512"},{"group":"null","f":0.5,"source":2,"receiver":2,"re":0.021973166697840756,"im":-0.0018328531753797062,"amplitude":0.022049476308828683,"phase":-0.08322059364103924,"run_id":"null_f0.5_r2_512"},{"group":"null","f":0.5,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f0.5_r2_512"},{"group":"null","f":0.5,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f0.5_r3_512"},{"group":"null","f":0.5,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f0.5_r3_512"},{"group":"null","f":0.5,"source":3,"receiver":3,"re":0.019722847123647528,"im":-0.0018491895018724759,"amplitude":0.01980934629099625,"phase":-0.09348545537555428,"run_id":"null_f0.5_r3_512"},{"group":"null","f":1,"source":1,"receiver":1,"re":0.07005882490595992,"im":-0.041837108091068026,"amplitude":0.08160013823902297,"phase":-0.5383368573913592,"run_id":"null_f1_r1_512"},{"group":"null","f":1,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1_r1_512"},{"group":"null","f":1,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1_r1_512"},{"group":"null","f":1,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1_r2_512"},{"group":"null","f":1,"source":2,"receiver":2,"re":0.0136157248605754,"im":-0.1312162765550235,"amplitude":0.13192080653347787,"phase":-1.467400845718885,"run_id":"null_f1_r2_512"},{"group":"null","f":1,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1_r2_512"},{"group":"null","f":1,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1_r3_512"},{"group":"null","f":1,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1_r3_512"},{"group":"null","f":1,"source":3,"receiver":3,"re":-0.052982930482198924,"im":-0.055750981492708476,"amplitude":0.07691139616390959,"phase":-2.3307428786920728,"run_id":"null_f1_r3_512"},{"group":"null","f":1.25,"source":1,"receiver":1,"re":-0.05894833483186445,"im":-0.03962157025774451,"amplitude":0.07102657959622571,"phase":-2.549809959016731,"run_id":"null_f1.25_r1_512"},{"group":"null","f":1.25,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.25_r1_512"},{"group":"null","f":1.25,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.25_r1_512"},{"group":"null","f":1.25,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.25_r2_512"},{"group":"null","f":1.25,"source":2,"receiver":2,"re":-0.02836207726523753,"im":-0.008217844637669914,"amplitude":0.029528636901966603,"phase":-2.859568040533424,"run_id":"null_f1.25_r2_512"},{"group":"null","f":1.25,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.25_r2_512"},{"group":"null","f":1.25,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.25_r3_512"},{"group":"null","f":1.25,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.25_r3_512"},{"group":"null","f":1.25,"source":3,"receiver":3,"re":-0.01786652227981312,"im":-0.003943878390129392,"amplitude":0.01829663343708859,"phase":-2.92433543272374,"run_id":"null_f1.25_r3_512"},{"group":"null","f":1.5,"source":1,"receiver":1,"re":-0.024322483907136323,"im":-0.0059040698157173145,"amplitude":0.025028808677237713,"phase":-2.903457349405828,"run_id":"null_f1.5_r1_512"},{"group":"null","f":1.5,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.5_r1_512"},{"group":"null","f":1.5,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.5_r1_512"},{"group":"null","f":1.5,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.5_r2_512"},{"group":"null","f":1.5,"source":2,"receiver":2,"re":-0.013335801598803303,"im":-0.002059326380659361,"amplitude":0.013493866363082314,"phase":-2.9883819241712892,"run_id":"null_f1.5_r2_512"},{"group":"null","f":1.5,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.5_r2_512"},{"group":"null","f":1.5,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.5_r3_512"},{"group":"null","f":1.5,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.5_r3_512"},{"group":"null","f":1.5,"source":3,"receiver":3,"re":-0.009131636433250436,"im":-0.0011991826841823488,"amplitude":0.009210039253939666,"phase":-3.01101806387916,"run_id":"null_f1.5_r3_512"},{"group":"null","f":1.75,"source":1,"receiver":1,"re":-0.013772616226245241,"im":-0.002135855520846931,"amplitude":0.013937246375140464,"phase":-2.987738359198027,"run_id":"null_f1.75_r1_512"},{"group":"null","f":1.75,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.75_r1_512"},{"group":"null","f":1.75,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.75_r1_512"},{"group":"null","f":1.75,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.75_r2_512"},{"group":"null","f":1.75,"source":2,"receiver":2,"re":-0.008144076837982947,"im":-0.0008854968041247178,"amplitude":0.008192074958951818,"phase":-3.0332891682965846,"run_id":"null_f1.75_r2_512"},{"group":"null","f":1.75,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.75_r2_512"},{"group":"null","f":1.75,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.75_r3_512"},{"group":"null","f":1.75,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f1.75_r3_512"},{"group":"null","f":1.75,"source":3,"receiver":3,"re":-0.005767389346390288,"im":-0.0005536711187161315,"amplitude":0.00579390469204979,"phase":-3.045885646310452,"run_id":"null_f1.75_r3_512"},{"group":"null","f":2,"source":1,"receiver":1,"re":-0.00914268964813723,"im":-0.0010646512722974205,"amplitude":0.009204469367310654,"phase":-3.0256664011619954,"run_id":"null_f2_r1_512"},{"group":"null","f":2,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2_r1_512"},{"group":"null","f":2,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2_r1_512"},{"group":"null","f":2,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2_r2_512"},{"group":"null","f":2,"source":2,"receiver":2,"re":-0.005613052937298995,"im":-0.00047855827558469566,"amplitude":0.005633416485584167,"phase":-3.056540227745348,"run_id":"null_f2_r2_512"},{"group":"null","f":2,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2_r2_512"},{"group":"null","f":2,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2_r3_512"},{"group":"null","f":2,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2_r3_512"},{"group":"null","f":2,"source":3,"receiver":3,"re":-0.004044118295129893,"im":-0.0003100950190773287,"amplitude":0.004055989608697351,"phase":-3.0650643735504484,"run_id":"null_f2_r3_512"},{"group":"null","f":2.5,"source":1,"receiver":1,"re":-0.005050651661688903,"im":-0.0004032500071426202,"amplitude":0.005066724067480032,"phase":-3.0619204762045804,"run_id":"null_f2.5_r1_512"},{"group":"null","f":2.5,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2.5_r1_512"},{"group":"null","f":2.5,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2.5_r1_512"},{"group":"null","f":2.5,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2.5_r2_512"},{"group":"null","f":2.5,"source":2,"receiver":2,"re":-0.0032127904477183876,"im":-0.00019528438610432489,"amplitude":0.0032187200021758125,"phase":-3.0808839269482715,"run_id":"null_f2.5_r2_512"},{"group":"null","f":2.5,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2.5_r2_512"},{"group":"null","f":2.5,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2.5_r3_512"},{"group":"null","f":2.5,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f2.5_r3_512"},{"group":"null","f":2.5,"source":3,"receiver":3,"re":-0.002354097846230688,"im":-0.0001309792550274385,"amplitude":0.0023577387969992577,"phase":-3.0860111283276113,"run_id":"null_f2.5_r3_512"},{"group":"null","f":3,"source":1,"receiver":1,"re":-0.0032629671348729404,"im":-0.00020145535999913745,"amplitude":0.0032691801396272594,"phase":-3.0799309925695724,"run_id":"null_f3_r1_512"},{"group":"null","f":3,"source":1,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f3_r1_512"},{"group":"null","f":3,"source":1,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f3_r1_512"},{"group":"null","f":3,"source":2,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f3_r2_512"},{"group":"null","f":3,"source":2,"receiver":2,"re":-0.002109524734362752,"im":-0.00010088900283729206,"amplitude":0.002111935888179786,"phase":-3.093803601258712,"run_id":"null_f3_r2_512"},{"group":"null","f":3,"source":2,"receiver":3,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f3_r2_512"},{"group":"null","f":3,"source":3,"receiver":1,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f3_r3_512"},{"group":"null","f":3,"source":3,"receiver":2,"re":0,"im":0,"amplitude":0,"phase":null,"run_id":"null_f3_r3_512"},{"group":"null","f":3,"source":3,"receiver":3,"re":-0.0015579734873798754,"im":-0.00006876345710062548,"amplitude":0.001559490237356759,"phase":-3.0974848053379898,"run_id":"null_f3_r3_512"}]</script>
