@@ -1,6 +1,6 @@
 {
   "schema": "GIZA_LIVE_EVIDENCE_1",
-  "revision": "20261202-functional-02",
+  "revision": "20261202-functional-03",
   "historical_baseline": {
     "atlas": "R002",
     "commit": "90a688b7eff59c685d1436727642a24ff8231c74",
@@ -999,27 +999,6 @@
       "fill_state": "UNKNOWN"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH",
-      "name": "Подход к камере царя (участок HVSR)",
-      "type": "passage_region",
-      "slot": "causeways_roads_ramps_passages",
-      "source": "ELGABRY_2026_HVSR",
-      "locator": "Table 1, Mp.21–24",
-      "material": null,
-      "coordinates": null,
-      "geometry": null,
-      "datum": null,
-      "uncertainty": null,
-      "preservation_state": null,
-      "temporal_intervals": null,
-      "evidence": "published_identity",
-      "modeling_tier": "symbolic_partial",
-      "natural": false,
-      "absence_kind": "STRUCTURAL_VOID",
-      "fill_state": "UNKNOWN",
-      "scope": "Measurement region; exact segmentation relative to antechamber unresolved; not a new independent chamber."
-    },
-    {
       "id": "KHUFU_RELIEVING_CHAMBERS",
       "name": "Камеры над камерой царя (группа)",
       "type": "chamber_group",
@@ -1776,30 +1755,6 @@
       "class": "spatial",
       "source": "PETRIE_1883_INTERIOR",
       "locator": "§40",
-      "detail": null,
-      "evidence": "established_documented",
-      "physical_energy_coupling": "UNKNOWN"
-    },
-    {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__access_to__KHUFU_KINGS_CHAMBER",
-      "from": "KHUFU_KINGS_CHAMBER_APPROACH",
-      "to": "KHUFU_KINGS_CHAMBER",
-      "type": "access_to",
-      "class": "spatial",
-      "source": "ELGABRY_2026_HVSR",
-      "locator": "Table 1, Mp.21–24",
-      "detail": null,
-      "evidence": "established_documented",
-      "physical_energy_coupling": "UNKNOWN"
-    },
-    {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__inside__KHUFU_PYRAMID",
-      "from": "KHUFU_KINGS_CHAMBER_APPROACH",
-      "to": "KHUFU_PYRAMID",
-      "type": "inside",
-      "class": "spatial",
-      "source": "ELGABRY_2026_HVSR",
-      "locator": "Table 1, Mp.21–24",
       "detail": null,
       "evidence": "established_documented",
       "physical_energy_coupling": "UNKNOWN"
@@ -3241,8 +3196,8 @@
       "source_conflict": false
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP21_HVSR_peak",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP21_HVSR_peak",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP21_HVSR_peak",
       "value": 2.4,
       "unit": "Hz",
@@ -3251,16 +3206,17 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP21",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "TABLE_1_AS_PUBLISHED",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP21_HVSR_ratio",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP21_HVSR_ratio",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP21_HVSR_ratio",
       "value": 4,
       "unit": "ratio",
@@ -3269,16 +3225,17 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP21",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "REPORTED_HVSR_RATIO_NOT_TRUE_TRANSFER_FUNCTION",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP22_HVSR_peak",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP22_HVSR_peak",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP22_HVSR_peak",
       "value": 2.6,
       "unit": "Hz",
@@ -3287,16 +3244,17 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP22",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "TABLE_1_AS_PUBLISHED",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP22_HVSR_ratio",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP22_HVSR_ratio",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP22_HVSR_ratio",
       "value": 4,
       "unit": "ratio",
@@ -3305,16 +3263,17 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP22",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "REPORTED_HVSR_RATIO_NOT_TRUE_TRANSFER_FUNCTION",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP23_HVSR_peak",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP23_HVSR_peak",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP23_HVSR_peak",
       "value": 2.6,
       "unit": "Hz",
@@ -3323,16 +3282,17 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP23",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "TABLE_1_AS_PUBLISHED",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP23_HVSR_ratio",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP23_HVSR_ratio",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP23_HVSR_ratio",
       "value": 4,
       "unit": "ratio",
@@ -3341,16 +3301,17 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP23",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "REPORTED_HVSR_RATIO_NOT_TRUE_TRANSFER_FUNCTION",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP24_HVSR_peak",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP24_HVSR_peak",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP24_HVSR_peak",
       "value": 2.6,
       "unit": "Hz",
@@ -3359,16 +3320,17 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP24",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "TABLE_1_AS_PUBLISHED",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
-      "id": "KHUFU_KINGS_CHAMBER_APPROACH__MP24_HVSR_ratio",
-      "object": "KHUFU_KINGS_CHAMBER_APPROACH",
+      "id": "KHUFU_KINGS_CHAMBER__MP24_HVSR_ratio",
+      "object": "KHUFU_KINGS_CHAMBER",
       "quantity": "MP24_HVSR_ratio",
       "value": 4,
       "unit": "ratio",
@@ -3377,12 +3339,13 @@
       "evidence": "published_processed_observation",
       "uncertainty": null,
       "station_id": "MP24",
-      "source_location": "approach",
+      "source_location": "King chamber entrance passage (Table 1; region, not independent object)",
       "coordinates": null,
       "frame": null,
       "raw_data_status": "NOT_ACQUIRED",
       "value_semantics": "REPORTED_HVSR_RATIO_NOT_TRUE_TRANSFER_FUNCTION",
-      "source_conflict": false
+      "source_conflict": false,
+      "object_mapping": "ASSOCIATED_WITH_KC_NOT_LOCATED_INSIDE_CHAMBER"
     },
     {
       "id": "KHUFU_KINGS_CHAMBER__MP25_HVSR_peak",
@@ -4924,7 +4887,8 @@
         "non_soil_fraction": 0.7647058823529411,
         "paper_percent": 76,
         "denominator_inference": "26/34 non-soil approximately matches 76%; denominator not explicitly fixed by article."
-      }
+      },
+      "identity_scope": "Mp.21–24 associated with King's Chamber as approach-region records; no separate object counted because segmentation relative to antechamber is unresolved."
     },
     "queen_shape": {
       "source": "PETRIE_1883_INTERIOR",
