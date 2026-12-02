@@ -1,6 +1,6 @@
 {
   "schema": "GIZA_LIVE_EVIDENCE_1",
-  "revision": "20261202-functional-03",
+  "revision": "20261202-petrie-interior-01",
   "historical_baseline": {
     "atlas": "R002",
     "commit": "90a688b7eff59c685d1436727642a24ff8231c74",
@@ -3964,6 +3964,1347 @@
       "evidence": "published_measurement",
       "uncertainty": null,
       "value_semantics": "APPROXIMATE_SOURCE_REPORTED"
+    },
+    {
+      "id": "PETRIE64_ENTRANCE_NB",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_ENTRANCE_north_base_distance",
+      "value": 524.1,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ENTRANCE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.3,
+        "minus": 0.3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ENTRANCE_N",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_ENTRANCE_signed_north_from_center",
+      "value": 4010,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ENTRANCE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.3,
+        "minus": 0.3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ENTRANCE_E",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_ENTRANCE_signed_east_from_center",
+      "value": 287,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ENTRANCE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ENTRANCE_Z",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_ENTRANCE_height_above_pavement",
+      "value": 668.2,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ENTRANCE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.1,
+        "minus": 0.1,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_DESC_END_NB",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_DESC_END_north_base_distance",
+      "value": 4228,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: DESC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_DESC_END_N",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_DESC_END_signed_north_from_center",
+      "value": 306,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: DESC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_DESC_END_E",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_DESC_END_signed_east_from_center",
+      "value": 286.4,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: DESC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 1,
+        "minus": 1,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_DESC_END_Z",
+      "object": "KHUFU_DESCENDING_CORRIDOR",
+      "quantity": "p64_DESC_END_height_above_pavement",
+      "value": -1181,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: DESC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 1,
+        "minus": 1,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_N_END_NB",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_N_END_north_base_distance",
+      "value": 4574,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_N_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_N_END_N",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_N_END_signed_north_from_center",
+      "value": -40,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_N_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_N_END_E",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_N_END_signed_east_from_center",
+      "value": 286.3,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_N_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 1,
+        "minus": 1,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_N_END_Z",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_N_END_height_above_pavement",
+      "value": -1178,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_N_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 1,
+        "minus": 1,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_CENTER_NB",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "p64_SUB_CENTER_north_base_distance",
+      "value": 4737,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_CENTER",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_CENTER_N",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "p64_SUB_CENTER_signed_north_from_center",
+      "value": -203,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_CENTER",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_CENTER_E",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "p64_SUB_CENTER_signed_east_from_center",
+      "value": 25.9,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_CENTER",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_CENTER_Z",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "p64_SUB_CENTER_height_above_pavement",
+      "value": -1056,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_CENTER",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_START_NB",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_START_north_base_distance",
+      "value": 4900,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_START_N",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_START_signed_north_from_center",
+      "value": -366,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_START_E",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_START_signed_east_from_center",
+      "value": 284.9,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 1,
+        "minus": 1,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_START_Z",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_START_height_above_pavement",
+      "value": -1219,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 1.5,
+        "minus": 1.5,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_END_NB",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_END_north_base_distance",
+      "value": 5546,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_END_N",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_END_signed_north_from_center",
+      "value": -1012,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.3,
+        "minus": 0.3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_END_E",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_END_signed_east_from_center",
+      "value": 277.1,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_END",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_SUB_S_END_Z",
+      "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+      "quantity": "p64_SUB_S_END_height_above_pavement",
+      "value": -1213,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: SUB_S_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 2,
+        "minus": 2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_START_NB",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_START_north_base_distance",
+      "value": 1517.8,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.3,
+        "minus": 0.3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_START_N",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_START_signed_north_from_center",
+      "value": 3016.3,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.3,
+        "minus": 0.3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_START_E",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_START_signed_east_from_center",
+      "value": 286.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_START_Z",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_START_height_above_pavement",
+      "value": 179.9,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_START",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.2,
+        "minus": 0.2,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_END_NB",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_END_north_base_distance",
+      "value": 2907.3,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_END_N",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_END_signed_north_from_center",
+      "value": 1626.8,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_END_E",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_END_signed_east_from_center",
+      "value": 287,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 1.5,
+        "minus": 1.5,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ASC_END_Z",
+      "object": "KHUFU_ASCENDING_PASSAGE",
+      "quantity": "p64_ASC_END_height_above_pavement",
+      "value": 852.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ASC_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.3,
+        "minus": 0.3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_NE_NB",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_NE_north_base_distance",
+      "value": 4402.1,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_NE_N",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_NE_signed_north_from_center",
+      "value": 102,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_NE_E",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_NE_signed_east_from_center",
+      "value": 308,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_NE_Z",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_NE_height_above_pavement",
+      "value": 834.4,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.4,
+        "minus": 0.4,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_W_RIDGE_NB",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_W_RIDGE_north_base_distance",
+      "value": 4533.8,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_W_RIDGE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_W_RIDGE_N",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_W_RIDGE_signed_north_from_center",
+      "value": 0.3,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_W_RIDGE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_W_RIDGE_E",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_W_RIDGE_signed_east_from_center",
+      "value": 72,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_W_RIDGE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_QC_W_RIDGE_Z",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "p64_QC_W_RIDGE_height_above_pavement",
+      "value": 1078.7,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: QC_W_RIDGE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_VIRTUAL_END_NB",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_VIRTUAL_END_north_base_distance",
+      "value": 4595.8,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_VIRTUAL_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_VIRTUAL_END_N",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_VIRTUAL_END_signed_north_from_center",
+      "value": -61.7,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_VIRTUAL_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_VIRTUAL_END_E",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_VIRTUAL_END_signed_east_from_center",
+      "value": 284.4,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_VIRTUAL_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_VIRTUAL_END_Z",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_VIRTUAL_END_height_above_pavement",
+      "value": 1689,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_VIRTUAL_END",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.5,
+        "minus": 0.5,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_STEP_NB",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_STEP_north_base_distance",
+      "value": 4534.5,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_STEP",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_STEP_N",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_STEP_signed_north_from_center",
+      "value": -0.4,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_STEP",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_STEP_E",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_STEP_signed_east_from_center",
+      "value": 284.4,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_STEP",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_GG_STEP_Z",
+      "object": "KHUFU_GRAND_GALLERY",
+      "quantity": "p64_GG_STEP_height_above_pavement",
+      "value": 1694.1,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: GG_STEP",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.7,
+        "minus": 0.7,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ANTE_N_NB",
+      "object": "KHUFU_ANTECHAMBER",
+      "quantity": "p64_ANTE_N_north_base_distance",
+      "value": 4647.8,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ANTE_N",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ANTE_N_N",
+      "object": "KHUFU_ANTECHAMBER",
+      "quantity": "p64_ANTE_N_signed_north_from_center",
+      "value": -113.7,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ANTE_N",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ANTE_N_Z",
+      "object": "KHUFU_ANTECHAMBER",
+      "quantity": "p64_ANTE_N_height_above_pavement",
+      "value": 1692.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ANTE_N",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ANTE_S_NB",
+      "object": "KHUFU_ANTECHAMBER",
+      "quantity": "p64_ANTE_S_north_base_distance",
+      "value": 4763.9,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ANTE_S",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ANTE_S_N",
+      "object": "KHUFU_ANTECHAMBER",
+      "quantity": "p64_ANTE_S_signed_north_from_center",
+      "value": -229.8,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ANTE_S",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_ANTE_S_Z",
+      "object": "KHUFU_ANTECHAMBER",
+      "quantity": "p64_ANTE_S_height_above_pavement",
+      "value": 1841.5,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: ANTE_S",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_KC_DOOR_NB",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "p64_KC_DOOR_north_base_distance",
+      "value": 4865,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: KC_DOOR",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_KC_DOOR_N",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "p64_KC_DOOR_signed_north_from_center",
+      "value": -330.9,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: KC_DOOR",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_KC_DOOR_Z",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "p64_KC_DOOR_height_above_pavement",
+      "value": 1692.8,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: KC_DOOR",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_KC_NE_NB",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "p64_KC_NE_north_base_distance",
+      "value": 4864.7,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: KC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_KC_NE_N",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "p64_KC_NE_signed_north_from_center",
+      "value": -330.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: KC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.9,
+        "minus": 0.9,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_KC_NE_E",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "p64_KC_NE_signed_east_from_center",
+      "value": 305,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: KC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE64_KC_NE_Z",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "p64_KC_NE_height_above_pavement",
+      "value": 1688.5,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§64 p.95: KC_NE",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_north_wall",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "north_wall",
+      "value": -330.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_south_wall",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "south_wall",
+      "value": -537,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_east_wall",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "east_wall",
+      "value": 305.1,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_west_wall",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "west_wall",
+      "value": -107.7,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 3,
+        "minus": 3,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_wall_base_min",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "wall_base_min",
+      "value": 1686.3,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_wall_base_max",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "wall_base_max",
+      "value": 1688.5,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_floor_min",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "floor_min",
+      "value": 1691.4,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_floor_max",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "floor_max",
+      "value": 1693.7,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_ceiling_min",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "ceiling_min",
+      "value": 1921.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE55_KC_ceiling_max",
+      "object": "KHUFU_KINGS_CHAMBER",
+      "quantity": "ceiling_max",
+      "value": 1923.7,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§55 pp.82–83",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.6,
+        "minus": 0.6,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE37_SUB_north_wall",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "north_wall",
+      "value": -40,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§37 pp.59–60",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE37_SUB_south_wall",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "south_wall",
+      "value": -366,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§37 pp.59–60",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE37_SUB_east_at_north",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "east_at_north",
+      "value": 302.9,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§37 pp.59–60",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE37_SUB_east_at_south",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "east_at_south",
+      "value": 299.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§37 pp.59–60",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE37_SUB_west_at_north",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "west_at_north",
+      "value": -250.6,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§37 pp.59–60",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE37_SUB_west_at_south",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "west_at_south",
+      "value": -254.5,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§37 pp.59–60",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE37_SUB_roof_reference",
+      "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+      "quantity": "roof_reference",
+      "value": -1056,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§37 pp.59–60",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE40_QC_north_wall_from_center",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "north_wall_from_center",
+      "value": 102,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§40 p.66",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE40_QC_east_ridge_north_from_center",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "east_ridge_north_from_center",
+      "value": 0.3,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§40 p.66",
+      "evidence": "published_measurement",
+      "uncertainty": {
+        "plus": 0.8,
+        "minus": 0.8,
+        "type": "published_probable_error_not_standard_deviation"
+      },
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
+    },
+    {
+      "id": "PETRIE40_QC_east_ridge_level",
+      "object": "KHUFU_QUEENS_CHAMBER",
+      "quantity": "east_ridge_level",
+      "value": 1080.1,
+      "unit": "in",
+      "source": "PETRIE_1883_INTERIOR",
+      "locator": "§40 p.66",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "HISTORICAL_POSITION_AS_PUBLISHED",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883"
     }
   ],
   "points": [
@@ -4936,6 +6277,310 @@
       "locator": "Discussion",
       "state": "NOT_DETECTED_SCOPE_LIMITED",
       "scope": "No apparent direct connection; smaller corridor under 1 m cannot be excluded. No proven absence or physical edge."
+    },
+    "interior_layout": {
+      "schema": "GIZA_PETRIE_INTERIOR_1",
+      "source": "PETRIE_1883_INTERIOR",
+      "source_frame": "PETRIE_KHUFU_CENTER_PAVEMENT_1883",
+      "source_unit": "in",
+      "conversion_m_per_in": 0.0254,
+      "origin": "Petrie pyramid center XY, axes parallel to mean pyramid faces; pavement Z=0 (Ch.VII note 1); historical datum",
+      "source_rows": [
+        {
+          "id": "ENTRANCE",
+          "object": "KHUFU_DESCENDING_CORRIDOR",
+          "label": "Original entrance",
+          "east_kind": "mid",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_ENTRANCE_NB",
+            "north": "PETRIE64_ENTRANCE_N",
+            "east": "PETRIE64_ENTRANCE_E",
+            "height": "PETRIE64_ENTRANCE_Z"
+          }
+        },
+        {
+          "id": "DESC_END",
+          "object": "KHUFU_DESCENDING_CORRIDOR",
+          "label": "Descending passage south end",
+          "east_kind": "mid",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_DESC_END_NB",
+            "north": "PETRIE64_DESC_END_N",
+            "east": "PETRIE64_DESC_END_E",
+            "height": "PETRIE64_DESC_END_Z"
+          }
+        },
+        {
+          "id": "SUB_N_END",
+          "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+          "label": "Northern subterranean passage south end",
+          "east_kind": "mid",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_SUB_N_END_NB",
+            "north": "PETRIE64_SUB_N_END_N",
+            "east": "PETRIE64_SUB_N_END_E",
+            "height": "PETRIE64_SUB_N_END_Z"
+          }
+        },
+        {
+          "id": "SUB_CENTER",
+          "object": "KHUFU_SUBTERRANEAN_CHAMBER",
+          "label": "Large chamber centre",
+          "east_kind": "mid",
+          "height_kind": "roof",
+          "observations": {
+            "from_n_base": "PETRIE64_SUB_CENTER_NB",
+            "north": "PETRIE64_SUB_CENTER_N",
+            "east": "PETRIE64_SUB_CENTER_E",
+            "height": "PETRIE64_SUB_CENTER_Z"
+          }
+        },
+        {
+          "id": "SUB_S_START",
+          "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+          "label": "Southern passage north end",
+          "east_kind": "mid",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_SUB_S_START_NB",
+            "north": "PETRIE64_SUB_S_START_N",
+            "east": "PETRIE64_SUB_S_START_E",
+            "height": "PETRIE64_SUB_S_START_Z"
+          }
+        },
+        {
+          "id": "SUB_S_END",
+          "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+          "label": "Southern passage south end",
+          "east_kind": "mid",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_SUB_S_END_NB",
+            "north": "PETRIE64_SUB_S_END_N",
+            "east": "PETRIE64_SUB_S_END_E",
+            "height": "PETRIE64_SUB_S_END_Z"
+          }
+        },
+        {
+          "id": "ASC_START",
+          "object": "KHUFU_ASCENDING_PASSAGE",
+          "label": "Ascending passage virtual floor intersection",
+          "east_kind": "mid",
+          "height_kind": "floor_intersection",
+          "observations": {
+            "from_n_base": "PETRIE64_ASC_START_NB",
+            "north": "PETRIE64_ASC_START_N",
+            "east": "PETRIE64_ASC_START_E",
+            "height": "PETRIE64_ASC_START_Z"
+          }
+        },
+        {
+          "id": "ASC_END",
+          "object": "KHUFU_ASCENDING_PASSAGE",
+          "label": "Ascending passage upper end",
+          "east_kind": "mid",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_ASC_END_NB",
+            "north": "PETRIE64_ASC_END_N",
+            "east": "PETRIE64_ASC_END_E",
+            "height": "PETRIE64_ASC_END_Z"
+          }
+        },
+        {
+          "id": "QC_NE",
+          "object": "KHUFU_QUEENS_CHAMBER",
+          "label": "Queen chamber NE corner; conflict",
+          "east_kind": "side",
+          "height_kind": "base_reference",
+          "observations": {
+            "from_n_base": "PETRIE64_QC_NE_NB",
+            "north": "PETRIE64_QC_NE_N",
+            "east": "PETRIE64_QC_NE_E",
+            "height": "PETRIE64_QC_NE_Z"
+          }
+        },
+        {
+          "id": "QC_W_RIDGE",
+          "object": "KHUFU_QUEENS_CHAMBER",
+          "label": "Queen chamber west roof ridge; conflict",
+          "east_kind": "side",
+          "height_kind": "roof",
+          "observations": {
+            "from_n_base": "PETRIE64_QC_W_RIDGE_NB",
+            "north": "PETRIE64_QC_W_RIDGE_N",
+            "east": "PETRIE64_QC_W_RIDGE_E",
+            "height": "PETRIE64_QC_W_RIDGE_Z"
+          }
+        },
+        {
+          "id": "GG_VIRTUAL_END",
+          "object": "KHUFU_GRAND_GALLERY",
+          "label": "Gallery virtual southern floor end",
+          "east_kind": "mid",
+          "height_kind": "virtual_floor",
+          "observations": {
+            "from_n_base": "PETRIE64_GG_VIRTUAL_END_NB",
+            "north": "PETRIE64_GG_VIRTUAL_END_N",
+            "east": "PETRIE64_GG_VIRTUAL_END_E",
+            "height": "PETRIE64_GG_VIRTUAL_END_Z"
+          }
+        },
+        {
+          "id": "GG_STEP",
+          "object": "KHUFU_GRAND_GALLERY",
+          "label": "Gallery step top",
+          "east_kind": "mid",
+          "height_kind": "step",
+          "observations": {
+            "from_n_base": "PETRIE64_GG_STEP_NB",
+            "north": "PETRIE64_GG_STEP_N",
+            "east": "PETRIE64_GG_STEP_E",
+            "height": "PETRIE64_GG_STEP_Z"
+          }
+        },
+        {
+          "id": "ANTE_N",
+          "object": "KHUFU_ANTECHAMBER",
+          "label": "Antechamber north end",
+          "east_kind": "same?",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_ANTE_N_NB",
+            "north": "PETRIE64_ANTE_N_N",
+            "east": null,
+            "height": "PETRIE64_ANTE_N_Z"
+          }
+        },
+        {
+          "id": "ANTE_S",
+          "object": "KHUFU_ANTECHAMBER",
+          "label": "Antechamber south end",
+          "east_kind": "same?",
+          "height_kind": "roof",
+          "observations": {
+            "from_n_base": "PETRIE64_ANTE_S_NB",
+            "north": "PETRIE64_ANTE_S_N",
+            "east": null,
+            "height": "PETRIE64_ANTE_S_Z"
+          }
+        },
+        {
+          "id": "KC_DOOR",
+          "object": "KHUFU_KINGS_CHAMBER",
+          "label": "King chamber door floor",
+          "east_kind": "mid. same?",
+          "height_kind": "floor",
+          "observations": {
+            "from_n_base": "PETRIE64_KC_DOOR_NB",
+            "north": "PETRIE64_KC_DOOR_N",
+            "east": null,
+            "height": "PETRIE64_KC_DOOR_Z"
+          }
+        },
+        {
+          "id": "KC_NE",
+          "object": "KHUFU_KINGS_CHAMBER",
+          "label": "King chamber NE wall base",
+          "east_kind": "side",
+          "height_kind": "wall_base",
+          "observations": {
+            "from_n_base": "PETRIE64_KC_NE_NB",
+            "north": "PETRIE64_KC_NE_N",
+            "east": "PETRIE64_KC_NE_E",
+            "height": "PETRIE64_KC_NE_Z"
+          }
+        }
+      ],
+      "king_bounds": {
+        "north_wall": "PETRIE55_KC_north_wall",
+        "south_wall": "PETRIE55_KC_south_wall",
+        "east_wall": "PETRIE55_KC_east_wall",
+        "west_wall": "PETRIE55_KC_west_wall",
+        "wall_base_min": "PETRIE55_KC_wall_base_min",
+        "wall_base_max": "PETRIE55_KC_wall_base_max",
+        "floor_min": "PETRIE55_KC_floor_min",
+        "floor_max": "PETRIE55_KC_floor_max",
+        "ceiling_min": "PETRIE55_KC_ceiling_min",
+        "ceiling_max": "PETRIE55_KC_ceiling_max"
+      },
+      "subterranean_bounds": {
+        "north_wall": "PETRIE37_SUB_north_wall",
+        "south_wall": "PETRIE37_SUB_south_wall",
+        "east_at_north": "PETRIE37_SUB_east_at_north",
+        "east_at_south": "PETRIE37_SUB_east_at_south",
+        "west_at_north": "PETRIE37_SUB_west_at_north",
+        "west_at_south": "PETRIE37_SUB_west_at_south",
+        "roof_reference": "PETRIE37_SUB_roof_reference"
+      },
+      "queen_crosscheck": {
+        "north_wall_from_center": "PETRIE40_QC_north_wall_from_center",
+        "east_ridge_north_from_center": "PETRIE40_QC_east_ridge_north_from_center",
+        "east_ridge_level": "PETRIE40_QC_east_ridge_level"
+      },
+      "source_conflicts": [
+        {
+          "id": "QC_NBASE",
+          "difference_in": 30,
+          "scope": "§64 NE corner from north base 4402.1 in + 102.0 in north = 4504.1 in, while entrance row gives 4534.1 in. §40 corroborates 102.0, not correction of §64.",
+          "decision": "NO_PLACEMENT"
+        },
+        {
+          "id": "QC_EAST_WEST",
+          "difference_in": 9.53,
+          "scope": "§64 NE side 308 in E and west ridge side 72 in E are unlike-height references; difference 236 in vs §41 mean 226.47 in. Reference-height/tilt and transcription unresolved.",
+          "decision": "NO_PLACEMENT"
+        }
+      ],
+      "preview": {
+        "status": "CONDITIONAL_DISPLAY_NOT_SURVEY_REGISTRATION",
+        "anchor_center_id": "GIZA_CORNER:000004",
+        "anchor_base_id": "BASE_EST_KHUFU_PYRAMID",
+        "xy_rule": "Align historical center and orthogonal axes with mean modern estimated base east direction; independent tie unverified.",
+        "z_rule": "Display only: assume Cook estimated base elevation equals Petrie pavement; offset unverified.",
+        "verified_transform": null,
+        "uncertainty": null,
+        "physical_edges": 0,
+        "measurement_admission": false,
+        "segments": [
+          {
+            "object": "KHUFU_DESCENDING_CORRIDOR",
+            "from": "ENTRANCE",
+            "to": "DESC_END"
+          },
+          {
+            "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+            "from": "DESC_END",
+            "to": "SUB_N_END"
+          },
+          {
+            "object": "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+            "from": "SUB_S_START",
+            "to": "SUB_S_END"
+          },
+          {
+            "object": "KHUFU_ASCENDING_PASSAGE",
+            "from": "ASC_START",
+            "to": "ASC_END"
+          }
+        ],
+        "markers": [
+          "GG_VIRTUAL_END",
+          "GG_STEP"
+        ],
+        "model_objects": [
+          "KHUFU_DESCENDING_CORRIDOR",
+          "KHUFU_SUBTERRANEAN_HORIZONTAL_PASSAGE",
+          "KHUFU_ASCENDING_PASSAGE",
+          "KHUFU_SUBTERRANEAN_CHAMBER",
+          "KHUFU_GRAND_GALLERY",
+          "KHUFU_KINGS_CHAMBER"
+        ]
+      },
+      "scope": "Historical positions, conditional display only. Not current scan, registered object locations or measured physical links. Missing E coordinates remain null; Queen model unplaced. Source transcription uncertainty unresolved for SUB_S_END north error (.3 in in online text)."
     }
   }
 }
