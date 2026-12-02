@@ -66,6 +66,23 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
   // Keep the existing canvases' DOM positions, ids and CSS. Disconnect only legacy rendering listeners.
   const replaceCanvas=old=>{const fresh=old.cloneNode(false);old.replaceWith(fresh);return fresh;};
   const plan=replaceCanvas(oldPlan),space=replaceCanvas(old3D);
+  // Native columns are nested inside the desktop's center column. The old
+  // viewport breakpoint cannot detect a narrow *inner* spatial grid: at
+  // 1440px the added buttons may consume every pixel of canvas height.
+  const layout=document.createElement('style');layout.id='giza-gpmp-layout';
+  layout.textContent='#view-spatial .spatial-grid{grid-template-columns:270px minmax(0,1fr) 320px;}'
+    +'#view-spatial #sp-center{min-width:0;overflow-y:auto;overflow-x:hidden;}'
+    +'#view-spatial .sp-canvas-panel{flex:1 0 auto;min-height:320px;}'
+    +'#view-spatial #spatial-canvas{flex:1 0 240px;height:auto;min-height:240px;min-width:0;}'
+    +'#view-spatial.giza-gpmp-compact .spatial-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;overflow-y:auto;overflow-x:hidden;}'
+    +'#view-spatial.giza-gpmp-compact .sp-col{overflow:visible;}'
+    +'#view-spatial.giza-gpmp-compact #sp-center{overflow:visible;}';
+  document.head.appendChild(layout);
+  const spatialGrid=sv.querySelector('.spatial-grid');
+  function layoutSpatial(){
+    const width=spatialGrid.clientWidth;
+    if(width>0)sv.classList.toggle('giza-gpmp-compact',width<900);
+  }
   let screens={PLAN:[],SPACE:[]};
   const controls=[],rows=[];
   function button(host,text,action,active,cls='camp-chip'){
@@ -120,7 +137,9 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
   function label(ctx,t,x,y,color='#b9b5aa'){ctx.font='10px Consolas, monospace';ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(t,x,y);}
   function render(canvas,mode){
     const pane=mode==='PLAN'?cv:sv;if(pane.classList.contains('hidden'))return;
-    const w=canvas.offsetWidth,h=canvas.offsetHeight;if(w<10||h<10)return;
+    const w=canvas.offsetWidth,h=canvas.offsetHeight;
+    if(w<10||h<10){canvas.dataset.gpmpRenderStatus='LAYOUT_PENDING';delete canvas.dataset.rendered;delete canvas.dataset.unknownZ;return;}
+    canvas.dataset.gpmpRenderStatus='DRAWING';
     canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),camera=mode==='PLAN'?cam2:cam3;
     const visible=model.visible(state.layers,state.year,state.role,state.main,state.secondary);
     const points=mode==='PLAN'?visible:visible.filter(p=>p.z!==null);
@@ -155,7 +174,7 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
     if(!points.length)label(ctx,visible.length?'NO KNOWN Z IN VISIBLE LAYERS':'NO MATCHING OBSERVATIONS — RESET FILTERS',8,54,'#ffcc44');
     const counter=q(mode==='PLAN'?'camp-count':'sp-count');text(counter,points.length+' / '+(mode==='PLAN'?12078:12010)+(mode==='PLAN'?' OBSERVATIONS':' HEIGHT RECORDS'));
     text(mode==='PLAN'?note:cap,mode==='PLAN'?'ЕДИНАЯ GPMP XY · '+visible.length+' наблюдений · '+unknown+' UNKNOWN Z · 41 опорная точка учтена в общем наборе один раз.':'ТА ЖЕ СЕТКА GPMP · '+points.length+' исходных высот · '+unknown+' UNKNOWN Z вне 3D · Z=0 — только плоскость сетки, не рельеф. Производные углы — контурные маркеры.');
-    canvas.dataset.gpmpFrame='GPMP_DOCUMENTED_XY';canvas.dataset.rendered=String(points.length);canvas.dataset.unknownZ=String(unknown);
+    canvas.dataset.gpmpFrame='GPMP_DOCUMENTED_XY';canvas.dataset.rendered=String(points.length);canvas.dataset.unknownZ=String(unknown);canvas.dataset.gpmpRenderStatus='DRAWN';
     canvas.setAttribute('aria-label','GPMP '+mode+', '+points.length+' displayed source records, '+unknown+' unknown heights');
   }
   function passport(p){
@@ -172,6 +191,7 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
     if(best){state.selected=best.id;passport(best);refresh();}
   }
   function refresh(){
+    layoutSpatial();
     for(const fn of controls)fn();
     for(const [c,row] of rows){const enabled=state.layers.has(c.id);row.classList.toggle('sel',enabled);row.setAttribute('aria-pressed',String(enabled));row.style.opacity=enabled?'1':'.45';}
     for(const b of sv.querySelectorAll('[data-toggle]')){const k=b.dataset.toggle;if(k in state)active(b,!!state[k]);}
@@ -194,8 +214,18 @@ CAMPAIGN_PLAN_SCRIPT = r"""(function mountSharedGPMP(){
   interact(plan,'PLAN',cam2);interact(space,'SPACE',cam3);
   const reset=button(src,'RESET PLAN',()=>{Object.assign(cam2,initial);refresh();},false);
   if(typeof campaignDraw==='function')campaignDraw=()=>render(plan,'PLAN');
-  for(const t of document.querySelectorAll('.ltab[data-layer]'))t.addEventListener('click',refresh);
-  window.addEventListener('resize',refresh);
+  let framePending=false;
+  function scheduleRefresh(){
+    if(framePending)return;
+    framePending=true;
+    requestAnimationFrame(()=>{framePending=false;refresh();});
+  }
+  for(const t of document.querySelectorAll('.ltab[data-layer]'))t.addEventListener('click',()=>{refresh();scheduleRefresh();});
+  window.addEventListener('resize',scheduleRefresh);
+  // Repaint when a hidden tab becomes measurable, or the real nested grid
+  // changes size. Do not observe the canvas bitmap (which we resize ourselves).
+  const observer=new ResizeObserver(scheduleRefresh);
+  observer.observe(spatialGrid);observer.observe(space.parentElement);observer.observe(plan.parentElement);
   document.documentElement.dataset.gizaSharedGrid='GPMP_DOCUMENTED_XY';
   refresh();
 })();"""
