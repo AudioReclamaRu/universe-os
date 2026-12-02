@@ -94,6 +94,33 @@ jobs:
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-zoom','64')
               page.locator('[data-act="reset"]').click()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-zoom','1')
+              canvas = page.locator('#spatial-canvas')
+              expect(page.get_by_role('button',name='Перемещение',exact=True)).to_have_attribute('aria-pressed','true')
+              page.get_by_role('button',name='Увеличить 3D').click()
+              canvas.scroll_into_view_if_needed()
+              rect=canvas.bounding_box()
+              x,y=rect['x']+rect['width']/2,rect['y']+rect['height']/2
+              yaw=canvas.get_attribute('data-yaw')
+              page.mouse.move(x,y)
+              page.mouse.down()
+              page.mouse.move(x+72,y+24,steps=4)
+              page.mouse.up()
+              assert abs(float(canvas.get_attribute('data-pan-x'))-72) < .02
+              assert abs(float(canvas.get_attribute('data-pan-y'))-24) < .02
+              assert canvas.get_attribute('data-yaw') == yaw
+              expect(canvas).to_have_attribute('data-zoom','1.5')
+              canvas.press('ArrowLeft')
+              assert abs(float(canvas.get_attribute('data-pan-x'))-24) < .02
+              page.get_by_role('button',name='Вращение',exact=True).click()
+              page.mouse.move(x,y)
+              page.mouse.down()
+              page.mouse.move(x+40,y+12,steps=4)
+              page.mouse.up()
+              assert abs(float(canvas.get_attribute('data-pan-x'))-24) < .02
+              assert canvas.get_attribute('data-yaw') != yaw
+              page.get_by_role('button',name='Перемещение',exact=True).click()
+              page.locator('[data-act="reset"]').click()
+              expect(canvas).to_have_attribute('data-pan-x','0')
               local = page.locator('#giza-khafre-local')
               local.locator('summary').click()
               assert local.locator('svg rect').count() == 3

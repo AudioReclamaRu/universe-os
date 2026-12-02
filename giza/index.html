@@ -122,6 +122,19 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
 .sp-canvas-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
 #spatial-canvas{display:block;width:100%;flex:1 1 auto;min-height:0;height:100%;cursor:grab;}
 #spatial-canvas.dragging{cursor:grabbing;}
+#sp-center{overflow-y:auto}
+#sp-center .sp-canvas-panel{flex:1 0 auto;overflow:visible}
+#spatial-canvas{touch-action:none;flex:1 0 auto;min-height:260px;height:clamp(260px,43vh,620px)}
+@media(max-width:1550px){
+  .spatial-grid{display:flex;flex-direction:column;overflow-y:auto}
+  .spatial-grid>.sp-col{flex:0 0 auto;min-height:auto;overflow:visible}
+  #sp-center{overflow:visible}
+  .sp-list{max-height:220px}
+}
+#spatial-canvas:focus-visible{outline:2px solid #67d5e9;outline-offset:-2px}
+#giza-camera-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:0 0 auto;margin:3px 0;color:#d8ae68;font-size:10px}
+#giza-camera-toolbar button{min-height:26px;color:#ffc976;border-color:#805a29}
+#giza-camera-toolbar button[aria-pressed=true]{color:#86e8fa;border-color:#53b6ca}
 .sp-cap{font-size:10px;letter-spacing:1px;color:var(--amber-d);text-align:center;
   margin-top:6px;line-height:1.5;}
 .sp-controls{flex:0 0 auto;}
@@ -304,7 +317,16 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
       <div class="sp-col" id="sp-center">
         <div class="pnl sp-canvas-panel">
           <div class="pnl-title">[ S2 ] <em id="giza-sp-title">GPMP CONTROL NETWORK — 3D PROJECTION</em><span id="sp-count">41 POINTS</span></div>
-          <canvas id="spatial-canvas"></canvas>
+          <div id="giza-camera-toolbar" role="group" aria-label="Управление 3D-камерой">
+            <button type="button" class="sp-btn on" id="giza-camera-pan" aria-pressed="true">Перемещение</button>
+            <button type="button" class="sp-btn" id="giza-camera-rotate" aria-pressed="false">Вращение</button>
+            <button type="button" class="sp-btn" data-act="zoom-out" aria-label="Уменьшить 3D">−</button>
+            <span class="sp-btn" id="giza-zoom-readout" title="Масштаб вида, не усиление по вертикали">ZOOM ×1</span>
+            <button type="button" class="sp-btn" data-act="zoom-in" aria-label="Увеличить 3D">+</button>
+            <button type="button" class="sp-btn" data-act="reset">RESET VIEW</button>
+            <span id="giza-camera-help">Перетаскивание: мышь / палец · стрелки: сдвиг · колесо: зум</span>
+          </div>
+          <canvas id="spatial-canvas" tabindex="0" aria-label="3D-сцена Гизы" aria-describedby="giza-camera-help"></canvas>
           <div class="sp-cap" id="giza-sp-caption">SOURCE POINTS / NOT A TERRAIN MODEL. GRID = GRAPHIC SUPPORT ONLY.</div>
         </div>
         <div class="pnl sp-controls">
@@ -319,10 +341,6 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
             <div class="sp-btn" data-act="ex-down">EX DOWN</div>
             <div class="sp-btn" id="ex-value">EX 1.0</div>
             <div class="sp-btn" data-act="ex-up">EX UP</div>
-            <button type="button" class="sp-btn" data-act="zoom-out" aria-label="Уменьшить 3D">−</button>
-            <span class="sp-btn" id="giza-zoom-readout" title="Масштаб вида, не усиление по вертикали">ZOOM ×1</span>
-            <button type="button" class="sp-btn" data-act="zoom-in" aria-label="Увеличить 3D">+</button>
-            <button type="button" class="sp-btn" data-act="reset">RESET VIEW</button>
           </div>
           <div class="axis-key">VERTICAL EXAGGERATION DEFAULT = 1.0 · SOURCE VALUES UNCHANGED</div>
           <div class="legend-row"><span class="legend-mark circle"></span>MAIN TRAVERSE — CIRCLE</div>
@@ -139657,7 +139675,7 @@ var campaignDraw=function(){};
   const initial = {yaw:-0.70, pitch:0.45, zoom:1.0, panX:0, panY:0, ex:1.0};
   const view = Object.assign({}, initial, {
     labels:true, grid:true, main:true, secondary:true, axes:false, hull:false,
-    selected:null, dragging:false, dragMode:'rotate', lastX:0, lastY:0, moved:0
+    selected:null, pointer:null, cameraMode:'pan'
   });
   const exaggerations = [0.5, 1.0, 1.5, 2.0, 3.0, 5.0];
   let width = 800, height = 500, scale = 1, baseRadius = 1, projected = [];
@@ -139975,7 +139993,7 @@ var campaignDraw=function(){};
     if(!canvas.offsetWidth||!frameMeta)return;
     width=canvas.width=canvas.offsetWidth;height=canvas.height=canvas.offsetHeight;
     scale=Math.min(width,height)*.40/baseRadius*view.zoom;context.clearRect(0,0,width,height);context.fillStyle="rgba(5,5,15,.45)";context.fillRect(0,0,width,height);
-    canvas.dataset.zoom=String(view.zoom);canvas.dataset.pixelsPerUnit=String(scale);
+    canvas.dataset.zoom=String(view.zoom);canvas.dataset.pixelsPerUnit=String(scale);canvas.dataset.panX=String(view.panX);canvas.dataset.panY=String(view.panY);canvas.dataset.yaw=String(view.yaw);canvas.dataset.pitch=String(view.pitch);
     $g("giza-zoom-readout").textContent=GIZA_VIEW_ZOOM.format(view.zoom);
     const plan=observerMode==="PLAN"||frameMeta.planOnly,reach=baseRadius*1.03;
     if(view.grid){const step=reach/5;for(let v=-reach;v<=reach+.001;v+=step){drawSegment([v,-reach,0],[v,reach,0],"rgba(0,212,255,.07)",1);drawSegment([-reach,v,0],[reach,v,0],"rgba(0,212,255,.07)",1);}}
@@ -140107,37 +140125,59 @@ var campaignDraw=function(){};
       draw();
     });
   });
-  canvas.addEventListener('mousedown', function(event){
+  const panButton = document.getElementById('giza-camera-pan');
+  const rotateButton = document.getElementById('giza-camera-rotate');
+  function setCameraMode(mode){
+    view.cameraMode = mode;
+    for(const [button, selected] of [[panButton,mode==='pan'],[rotateButton,mode==='rotate']]){
+      button.setAttribute('aria-pressed',String(selected));button.classList.toggle('on',selected);
+    }
+  }
+  panButton.addEventListener('click',()=>setCameraMode('pan'));
+  rotateButton.addEventListener('click',()=>setCameraMode('rotate'));
+  canvas.addEventListener('pointerdown', function(event){
+    if(view.pointer || ![0,1,2].includes(event.button))return;
     event.preventDefault();
-    view.dragging = true; view.moved = 0;
-    view.dragMode = (event.button === 2 || event.shiftKey) ? 'pan' : 'rotate';
-    view.lastX = event.clientX; view.lastY = event.clientY;
-    canvas.className = 'dragging';
+    canvas.focus({preventScroll:true});
+    const mode=event.button===1||event.button===2||event.shiftKey?'pan':view.cameraMode;
+    view.pointer={id:event.pointerId,x:event.clientX,y:event.clientY,moved:0,mode,select:event.button===0};
+    canvas.classList.add('dragging');
+    canvas.setPointerCapture(event.pointerId);
   });
-  window.addEventListener('mousemove', function(event){
-    if (!view.dragging){ return; }
-    const dx = event.clientX - view.lastX, dy = event.clientY - view.lastY;
-    view.moved += Math.abs(dx) + Math.abs(dy);
-    view.lastX = event.clientX; view.lastY = event.clientY;
-    if (view.dragMode === 'pan'){ view.panX += dx; view.panY += dy; }
-    else { view.yaw += dx*0.008; view.pitch += dy*0.008;
-           view.pitch = Math.max(-1.4, Math.min(1.4, view.pitch)); }
+  canvas.addEventListener('pointermove', function(event){
+    const p=view.pointer;
+    if(!p||p.id!==event.pointerId)return;
+    const dx=event.clientX-p.x,dy=event.clientY-p.y;
+    p.x=event.clientX;p.y=event.clientY;p.moved+=Math.abs(dx)+Math.abs(dy);
+    if(p.mode==='pan'){view.panX+=dx;view.panY+=dy;}
+    else{view.yaw+=dx*.008;view.pitch=Math.max(-1.4,Math.min(1.4,view.pitch+dy*.008));}
     draw();
   });
-  window.addEventListener('mouseup', function(event){
-    if (!view.dragging){ return; }
-    view.dragging = false; canvas.className = '';
-    if (view.moved < 4 && event.target === canvas){
-      const rect = canvas.getBoundingClientRect();
-      const mx = event.clientX - rect.left, my = event.clientY - rect.top;
-      let best = null, bestDistance = 14*14;
-      projected.forEach(function(item){
-        const d = (item.screen.x-mx)*(item.screen.x-mx) +
-                  (item.screen.y-my)*(item.screen.y-my);
-        if (d < bestDistance){ bestDistance = d; best = item.point; }
-      });
-      if (best){ showPassport(best); }
+  function stopPointer(event,select){
+    const p=view.pointer;
+    if(!p||p.id!==event.pointerId)return;
+    view.pointer=null;canvas.classList.remove('dragging');
+    if(select&&p.select&&p.moved<4){
+      const rect=canvas.getBoundingClientRect();
+      const mx=event.clientX-rect.left,my=event.clientY-rect.top;
+      if(mx<0||my<0||mx>rect.width||my>rect.height)return;
+      let best=null,bestDistance=14*14;
+      for(const item of projected){
+        const d=(item.screen.x-mx)**2+(item.screen.y-my)**2;
+        if(d<bestDistance){bestDistance=d;best=item.point;}
+      }
+      if(best)showPassport(best);
     }
+  }
+  canvas.addEventListener('pointerup',e=>stopPointer(e,true));
+  canvas.addEventListener('pointercancel',e=>stopPointer(e,false));
+  canvas.addEventListener('lostpointercapture',e=>stopPointer(e,false));
+  canvas.addEventListener('keydown', function(event){
+    const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+    if(!dir||event.ctrlKey||event.metaKey||event.altKey)return;
+    event.preventDefault();
+    const step=event.shiftKey?96:48;
+    view.panX+=dir[0]*step;view.panY+=dir[1]*step;draw();
   });
   canvas.addEventListener('contextmenu', function(event){ event.preventDefault(); });
   canvas.addEventListener('wheel', function(event){
