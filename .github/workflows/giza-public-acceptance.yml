@@ -29,6 +29,7 @@ jobs:
           python giza/check-plateau-browser.py
           node giza/check-human-evidence.cjs giza/registry.json
           python giza/check-human-browser.py
+          python giza/check-universe-scroll.py
           node giza/check-inner-ear.cjs giza/registry.json
           python giza/check-inner-ear-browser.py
           node giza/check-ear-3d.cjs giza/registry.json

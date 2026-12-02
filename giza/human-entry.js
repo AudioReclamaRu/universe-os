@@ -128,6 +128,27 @@ function query(){
 ui.search.addEventListener('input',query);
 ui.search.addEventListener('keydown',e=>{if(e.key==='Escape'){ui.results.hidden=true;return;}if(e.key==='Enter'){e.preventDefault();const bs=ui.results.querySelectorAll('button');if(bs.length===1)bs[0].click();else bs[0]?.focus();}});
 ui.scopes.addEventListener('change',()=>{ui.search.value='';openScope(ui.scopes.value);});
+function auHgPanel(id){
+ const panel=$('human-auhg');
+ if(id!=='KHUFU_W_RECTANGULAR_CUT'){panel?.remove();return;}
+ if(panel)return;
+ const d=el('details');d.id='human-auhg';d.className='human-disclosure';d.open=true;
+ d.append(el('summary','Au–Hg · Золотая форма: что остаётся при смене наблюдения'));
+ const paragraph=(title,body)=>{const p=el('p');p.append(el('strong',title+' '),document.createTextNode(body));d.append(p);};
+ paragraph('Что видно.', 'В съёмке GDFS‑2016, Feature 50573, есть три точки западнее Хуфу: GDFS‑2016:003340–003342. Они занимают участок около 0,2 × 0,9 м в плане; это разброс точек, а не размеры выемки. На карте видны и другие отдельные вырубки, возможный канал и дренаж. Соседство видно; соединение не заснято.');
+ paragraph('Чего не видно и почему.', 'Не измерено: полный край, поперечный профиль и непрерывность до других следов. Три точки из одной съёмки не дают независимой проверки. Название «прямоугольная» пришло из описания источника. Ни общего контура «радиатора», ни его назначения, ни присутствия Au–Hg эти данные не устанавливают.');
+ paragraph('Что за гипотеза.', 'Ртутное разбавление в гипотезе Au–Hg меняет состав. В геометрии Гизы проверяем аналог, а не состав породы: исчезнет ли рисунок «выемка → край → соседний след», если изменить границу, ракурс или плотность данных? Сохранять стоит сам порядок связей, а не красивую точность обвода. «Золотая форма» не значит золотое сечение.');
+ paragraph('Что может решить проверку.', 'До нового обмера фиксируем предполагаемый край и соседство. Сравниваем продольный и поперечный профили с независимой съёмкой, сводим их по общим реперам и оставляем один профиль вне построения. Контроль — отдельная вырубка или естественный уступ. Гипотезу не засчитываем, если ожидаемая непрерывность не видна там, где разрешение и покрытие достаточны, либо тот же рисунок получается на контроле. При плохом покрытии результат остаётся неизвестным.');
+ paragraph('Как это связано с Унивёрсом.', 'Персей устойчивее Комы при определении бассейнов, но это ещё не одна и та же геометрия на двух масштабах. В спектре HD 222925 золото видно, а для ртути мешают шум и наложение линий. Ни слепой канал, ни сходство формы не доказывают противофазу или квазикристалл.');
+ const links=el('p');[
+  ['Увидеть три точки в 3D','?ear=50573'],
+  ['Glen Dash Foundation: исходная съёмка','https://www.dashfoundation.org/Surveys-at-Giza.htm'],
+  ['Проверить Канал в «Дельфине»','dolphin/archive.html'],
+  ['Бассейны Ланиакеи','https://arxiv.org/html/2409.17261#Sx5.T1'],
+  ['УФ-спектр HD 222925','https://arxiv.org/html/2205.03426#S4.SS2']
+ ].forEach(([name,href],i)=>{if(i)links.append(document.createTextNode(' · '));const a=el('a',name);a.href=href;links.append(a);});
+ d.append(links);ui.insight.append(d);
+}
 function render(){
  if(!reg||!window.GizaEvidence)return;
  const o=object(selected);const summary=o&&window.GizaEvidence.summarize(reg,selected);
@@ -137,6 +158,7 @@ function render(){
  ui.indicator.textContent=changed?'Данные этого места изменились. Следующий шаг пересчитан.':live?'Обновлено: '+live.added.length+' новых объектов, '+live.changed.length+' изменились по данным источников.':'По данным текущего выпуска';
  ui.progress.textContent=reg.objects.length+' объектов · '+reg.relations.length+' связей. «Не измерено» не значит «не существует».';
  ui.actions.replaceChildren();
+ auHgPanel(summary?o.id:null);
  if(!summary)return;
  ui.place.textContent=o.name;
  $('human-state').textContent=stateText[summary.state]||summary.state;
@@ -187,4 +209,16 @@ fetch(new URL('human-directions.json',location.href),{cache:'no-cache'}).then(x=
  if(!Array.isArray(data))return;
  scopeBase=data;syncScopes();
 }).catch(()=>{ui.scopes.hidden=true;});
+})();
+;(()=>{
+const stage=document.getElementById('view-spatial');
+if(!stage||document.getElementById('universe-scroll'))return;
+const host=document.createElement('section');
+host.id='universe-scroll';host.setAttribute('aria-label','Продолжение 3D-атласа: наш участок Вселенной');
+host.style.minWidth='0';host.style.margin='18px 0';
+stage.after(host);
+import('./universe-scroll.js').catch(()=>{
+ const msg=document.createElement('p');msg.textContent='Не удалось открыть космический масштаб. Сцена Гизы доступна.';
+ host.replaceChildren(msg);
+});
 })();
