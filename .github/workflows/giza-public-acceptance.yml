@@ -27,6 +27,8 @@ jobs:
           python giza/check-evidence.py
           python giza/check-casing.py
           python giza/check-plateau-browser.py
+          node giza/check-human-evidence.cjs giza/registry.json
+          python giza/check-human-browser.py
           python - <<'PY'
           import json, pathlib, threading
           from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -50,12 +52,16 @@ jobs:
               def count(id, n):
                   expect(page.locator('#'+id)).to_have_attribute('data-rendered',str(n))
               tab('campaign')
+              page.locator('#human-campaign-rails > summary').click()
+              page.locator('#camp-source').get_by_role('button',name='ALL 7 LAYERS',exact=True).click()
               count('campaign-canvas',12078)
               page.locator('#camp-list .camp-row').filter(has_text='PETRIE').click()
               count('campaign-canvas',12010)
               page.locator('#camp-source').get_by_role('button',name='ALL 7 LAYERS',exact=True).click()
               count('campaign-canvas',12078)
               tab('spatial')
+              page.locator('#human-spatial-rails > summary').click()
+              page.locator('#human-spatial-controls > summary').click()
               count('spatial-canvas',12010)
               assert page.locator('#giza-frame').input_value() == 'GPMP'
               assert page.locator('#giza-frame option').count() == 3

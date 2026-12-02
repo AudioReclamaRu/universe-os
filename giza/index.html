@@ -227,7 +227,8 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
 #giza-evidence{flex:0 0 auto;max-height:36vh;overflow:auto;border-top:1px solid var(--border);padding:6px 0;color:var(--amber);font-size:10px}#giza-evidence summary{cursor:pointer;letter-spacing:1px}#giza-evidence table{width:100%;border-collapse:collapse;font-size:10px;color:var(--text);margin:7px 0 12px}#giza-evidence th,#giza-evidence td{border-bottom:1px solid var(--border);text-align:left;padding:4px;vertical-align:top;overflow-wrap:anywhere}#giza-evidence th{color:var(--amber)}#giza-evidence a,#giza-source-links a,#giza-object-detail a{color:var(--cyan);overflow-wrap:anywhere}#giza-evidence button{color:var(--amber);background:transparent;border:0;text-align:left;cursor:pointer;font:inherit;padding:0}#giza-evidence button:hover{text-decoration:underline}#giza-object-detail{flex:0 0 auto;max-height:12vh;overflow:auto;line-height:1.55;padding:4px 0}#map{height:0;min-height:100px;cursor:crosshair}#giza-source-links{font-size:10px;line-height:1.55}#giza-source-links div{margin-bottom:5px}#giza-local-profile{max-width:100%;height:auto;display:block;margin:6px 0} 
 </style><style>
 .giza-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:end;padding:5px 0;flex:0 0 auto}.giza-tools label{font-size:9px;color:var(--amber);display:flex;gap:3px;flex-direction:column;min-width:0}.giza-tools select,.giza-tools button{background:var(--panel);color:var(--amber);border:1px solid var(--border);font:10px Martian Mono,monospace;padding:4px;max-width:100%;min-width:0}.giza-tools select{max-width:165px}.giza-tools button,.giza-check{cursor:pointer}.giza-tools .giza-check{flex-direction:row;align-items:center;padding:4px 1px}.giza-tools input{accent-color:#00d4ff}.giza-tools button:disabled{opacity:.35}#giza-research-contract{border-top:1px solid var(--border);padding-top:7px;margin-top:8px;font-size:10px;overflow-wrap:anywhere;line-height:1.55}#giza-research-contract summary{cursor:pointer;color:var(--amber);font-size:10px}#giza-research-contract article{border-bottom:1px solid var(--border);padding:7px 0}#giza-research-contract a,#giza-sp-object-link a,#sp-passport a,#sp-models a,#sp-provenance a{color:var(--cyan);overflow-wrap:anywhere}#giza-pair-result{min-height:26px;white-space:normal;overflow-wrap:anywhere;color:var(--cyan)}#giza-object-detail button,#giza-sp-object-link button{background:transparent;color:var(--cyan);border:1px solid var(--border);cursor:pointer;padding:3px;font:10px monospace}#giza-sp-controls #giza-frame{max-width:240px}#giza-evidence-content td{white-space:normal}.giza-method-tag{color:var(--cyan);font-size:9px}#giza-sp-object-link{padding-top:6px} 
-</style></head>
+</style><link rel="stylesheet" href="human.css">
+</head>
 <body>
 
 <header>
@@ -291,6 +292,20 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
 </div>
 
 <div class="col" id="center-col">
+<section id="human-entry" aria-label="Начать исследование Гизы">
+  <div id="human-lead"><h1>Гиза: исследуйте плато</h1><p>Выберите место. Посмотрите, с чем оно связано и на каких данных это основано.</p></div>
+  <div id="human-tools">
+    <input id="human-search" type="search" aria-label="Найти место или объект" placeholder="Например: Сфинкс, Хуфу, радиатор" autocomplete="off">
+    <select id="human-directions" aria-label="Направление работы"><option value="">Направления работы</option></select>
+  </div>
+  <div id="human-results" hidden aria-live="polite"></div>
+  <section id="human-insight" hidden aria-label="Выбранное место">
+    <h2 id="human-place"></h2><strong id="human-state"></strong>
+    <p id="human-summary"></p><p id="human-next"></p><div id="human-actions"></div>
+  </section>
+  <div id="human-meta"><span id="human-progress"></span> <span id="giza-adapt-indicator" aria-live="polite"></span></div>
+</section>
+
   <div class="layer-tabs">
     <div class="ltab active" data-layer="relation">01 RELATION SKELETON</div>
     <div class="ltab" data-layer="spatial">02 SPATIAL 3D SKELETON</div>
@@ -139548,7 +139563,14 @@ function renderResearch(d){
  for(const item of research.projects){const article=mk("article");article.append(mk("strong",item.label),mk("div",item.documented),mk("div",item.method),mk("div","В атласе: "+item.atlas_transfer),mk("div","Предел: "+item.limit),mk("div","Runtime receipt: "+(item.runtime_receipt||"NOT_VERIFIED")));for(const e of item.evidence){const a=mk("a",e.title);a.href=e.url;a.target="_blank";a.rel="noopener noreferrer";const l=mk("div");l.append(a);article.append(l);}box.append(article);}
  box.append(mk("div","Методы изменяют выбор наблюдений, а не физику объекта. "+research.decision_gate.rule));
 }
-function accept(d){const k=validate(d),f=JSON.stringify(d);if(f!==fingerprint){render(d,k);fingerprint=f;}return k;}
+const acceptedRevisions=new Set();
+function accept(d){
+ const k=validate(d),f=JSON.stringify(d);
+ if(f===fingerprint)return k;
+ if(acceptedRevisions.has(d.revision))throw Error("REPLAYED_REVISION · предыдущая версия не заменила принятую");
+ render(d,k);fingerprint=f;acceptedRevisions.add(d.revision);
+ return k;
+}
 function status(msg){$("conn-lbl").textContent=msg;$("clock").textContent=current?"REV "+current.revision:"NO DATA";}
 async function refresh(){if(inFlight)return;inFlight=true;try{const url=new URL("registry.json",location.href);url.searchParams.set("t",Date.now());const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);accept(await r.json());status("LIVE · "+new Date().toLocaleTimeString());}catch(e){status(current?"SNAPSHOT / OFFLINE · "+e.message:"BLOCKED · "+e.message);}finally{inFlight=false;}}
 for(const [id,key] of [["giza-rel-class","class"],["giza-rel-source","source"],["giza-rel-evidence","evidence"],["giza-rel-object","object"]])$(id).addEventListener("change",()=>{state[key]=$(id).value;if(key==="object"&&state.object)selectObject(state.object);draw();});
@@ -140566,5 +140588,8 @@ window.addEventListener("giza-registry-update",render);render();
 })();
 </script>
 
+<script src="human-evidence.js"></script>
+<script src="human-shell.js"></script>
+<script src="human-entry.js"></script>
 </body>
 </html>
