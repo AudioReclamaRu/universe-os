@@ -9,3 +9,15 @@
 .ear-actions button{min-height:40px;padding:5px 8px;border:1px solid #8a795e;border-radius:4px;background:#fffcf5;color:#29241c;font:inherit;cursor:pointer}
 .ear-actions button:focus-visible,#giza-inner-ear summary:focus-visible{outline:2px solid #583708;outline-offset:2px}
 #ear-control-result{display:block;font-weight:600}
+
+#ear-spatial-bar{padding:4px 0;color:inherit;font:13px/1.35 system-ui,sans-serif}
+#ear-spatial-bar button,#ear-spatial-choice{min-height:36px;font:inherit;max-width:100%}
+#ear-spatial-toggle{border-color:#e776bd}
+#ear-spatial-tools:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+#ear-spatial-status{margin:4px 0 0;color:#ffb7ea;overflow-wrap:anywhere}
+.human-shell #ear-spatial-status{color:#7a2056}
+.ear-jump{margin:0 0 6px;min-height:36px;cursor:pointer}
+
+#ear-phase-tools:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0}
+#ear-phase-tools label{min-height:31px;display:inline-flex;align-items:center;gap:4px}
+#ear-phase-angle{width:clamp(82px,26vw,176px)}

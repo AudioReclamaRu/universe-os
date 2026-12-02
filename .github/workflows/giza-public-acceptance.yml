@@ -31,6 +31,8 @@ jobs:
           python giza/check-human-browser.py
           node giza/check-inner-ear.cjs giza/registry.json
           python giza/check-inner-ear-browser.py
+          node giza/check-ear-3d.cjs giza/registry.json
+          python giza/check-ear-3d-browser.py
           python - <<'PY'
           import json, pathlib, threading
           from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
