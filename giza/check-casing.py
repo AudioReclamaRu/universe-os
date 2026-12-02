@@ -29,5 +29,5 @@ class Casing(unittest.TestCase):
   r=next(r for r in d['relations'] if r['from']=='KHUFU_SOUTH_CASING_SEGMENT')
   self.assertEqual(r['to'],'KHUFU_PYRAMID')
   self.assertEqual(r['physical_energy_coupling'],'UNKNOWN')
-  self.assertEqual(len(d['observations']),268)
+  self.assertEqual(len(d['observations']),275)
 if __name__=='__main__':unittest.main()
