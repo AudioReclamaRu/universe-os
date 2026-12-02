@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const m=require('./model.js');
+const { amplitudes, point, projection, phases }=m;
+assert.deepEqual(amplitudes([0,0,0],true),{plus:[0,0,-.5],minus:[0,0,-.5]});
+assert.deepEqual(amplitudes(phases.plus,true).plus,[1,1,1]);
+assert.deepEqual(amplitudes(phases.minus,true).minus,[1,1,1]);
+assert.deepEqual(amplitudes([270,90,300],true).plus,[-1,-1,-1]);
+assert.deepEqual(amplitudes([4,212,90],false),{plus:[0,0,0],minus:[0,0,0]});
+assert.ok(point(1,1,[1,1,1])[0]>0 && point(-1,1,[1,1,1])[0]<0);
+assert.deepEqual(point(-1,0,[1,1,1]),[0,0,0]);
+assert.deepEqual(point(1,0,[1,1,1]),[0,0,0]);
+assert.notDeepEqual(projection([1,2,3],.3,.5),projection([1,2,3],.9,.8));
+assert.deepEqual(phases.minus,[-90,90,-120]);
+console.log('DOLPHIN MODEL PASS');

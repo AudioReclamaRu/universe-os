@@ -33,6 +33,8 @@ jobs:
           python giza/check-inner-ear-browser.py
           node giza/check-ear-3d.cjs giza/registry.json
           python giza/check-ear-3d-browser.py
+          node giza/dolphin/check.cjs
+          python giza/dolphin/check-browser.py
           python - <<'PY'
           import json, pathlib, threading
           from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler

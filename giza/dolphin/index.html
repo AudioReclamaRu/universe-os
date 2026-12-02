@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дельфин · Соседняя скрутка</title>
+<link rel="stylesheet" href="scene.css?v=1">
+<script src="model.js?v=1" defer></script><script src="scene.js?v=1" defer></script>
+</head><body>
+<header><a href="../">Гиза · к атласу</a><span>ДЕЛЬФИН / ФАЗОВАЯ МОДЕЛЬ</span></header>
+<main>
+<section class="intro"><span class="kicker">УСЛОВНЫЙ ЭКСПЕРИМЕНТ</span><h1>Соседняя скрутка</h1>
+<p>Один ноль. Две ветви. Поверни фазовый отсчёт по X, Y, Z и посмотри, какой отклик проявится.</p></section>
+<div class="layout">
+<section class="visual" aria-label="Пространственная модель">
+<div class="scene">
+<canvas id="space" tabindex="0" aria-label="Вращаемая 3D-модель двух фазовых ветвей" aria-describedby="hint"></canvas>
+<div class="viewbar"><button id="minus" type="button" aria-label="Уменьшить сцену">−</button><button id="plus" type="button" aria-label="Увеличить сцену">+</button><button id="reset" type="button">Сбросить вид</button></div>
+</div>
+<div class="legend"><span class="cyan">● Ветвь −</span><span class="amber">◆ Au–Hg · ноль отсчёта</span><span class="rose">● Ветвь +</span></div>
+<p class="hint" id="hint">Вращение: перетащи сцену или используй стрелки. Колесо и кнопки ± меняют масштаб. Пунктир показывает форму при согласованном отсчёте.</p>
+</section>
+<section class="controls" aria-label="Фазовый отсчёт">
+<h2>Куда слушаем</h2>
+<p class="note">Камера меняет ракурс, а три шкалы меняют сам отсчёт.</p>
+<div class="presets"><button data-preset="ours" type="button">Наша фаза</button><button data-preset="minus" type="button">Ветвь −</button><button data-preset="plus" type="button">Ветвь +</button></div>
+<div class="sliders">
+<label><span>Фаза X</span><input aria-label="Фаза X" id="axis-x" type="range" min="-180" max="180" value="0"><output id="axis-x-value" for="axis-x">0°</output></label>
+<label><span>Фаза Y</span><input aria-label="Фаза Y" id="axis-y" type="range" min="-180" max="180" value="0"><output id="axis-y-value" for="axis-y">0°</output></label>
+<label><span>Фаза Z</span><input aria-label="Фаза Z" id="axis-z" type="range" min="-180" max="180" value="0"><output id="axis-z-value" for="axis-z">0°</output></label>
+</div>
+<table><caption>Подписанный отклик</caption><thead><tr><th scope="col">Ветвь</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr></thead><tbody><tr class="cyan"><th scope="row">−</th><td id="m0">0</td><td id="m1">0</td><td id="m2">−0,5</td></tr><tr class="rose"><th scope="row">+</th><td id="p0">0</td><td id="p1">0</td><td id="p2">−0,5</td></tr></tbody></table>
+<label class="null"><input id="null-test" type="checkbox"> Нулевой контроль</label>
+<p id="reading" class="note" aria-live="polite"></p>
+</section>
+</div>
+<details><summary>Что здесь модель, а что наблюдение?</summary>
+<p>Золото-ртутный компаратор Au–Hg — название общего нуля в авторской гипотезе. Состав, свойства материалов и связь с физической антиматерией не выводятся из этой схемы. Обе ветви здесь заданы условно, а оси показывают три отдельные измерительные компоненты, не координаты космического объекта.</p>
+<p>Отклик каждой компоненты равен косинусу разницы между её фазой и фазой отсчёта. Ноль на шкале сигнала может означать, что выбрана слепая проекция. В нулевом контроле сигнал отключён: повороты ничего не возвращают. Данные солнечного ветра в этой модели не используются.</p>
+</details>
+</main></body></html>
