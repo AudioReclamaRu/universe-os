@@ -105,6 +105,19 @@
     {
       "name": "registry embedded equals published JSON",
       "pass": true
+    },
+    {
+      "name": "separate source frames count and archived Z availability",
+      "pass": true
+    },
+    {
+      "name": "initial registry fallback validates or remains empty",
+      "pass": true
+    },
+    {
+      "name": "same-frame refresh remaps selected point IDs",
+      "pass": true,
+      "scope": "Static source check; browser refresh interaction still untested."
     }
   ],
   "counts": {
@@ -143,5 +156,9 @@
       "nominal_height": 65
     }
   ],
-  "source_frame_policy": "No cross-frame overlay; PLAN withholding distinguished from NOT_OBSERVED; idealized envelope separate."
+  "source_frame_policy": "No cross-frame overlay; PLAN withholding distinguished from NOT_OBSERVED; idealized envelope separate.",
+  "frame_count": 8,
+  "archived_observations": 12078,
+  "archived_height_bearing": 12010,
+  "archived_height_not_observed": 68
 }

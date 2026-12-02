@@ -228,7 +228,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
     <div class="kpi"><div class="kpi-v">30</div><div class="kpi-l">RELATIONS</div></div>
     <div class="kpi"><div class="kpi-v" style="color:var(--cyan)">41</div><div class="kpi-l">GPMP PTS</div></div>
     <div class="kpi"><div class="kpi-v">14</div><div class="kpi-l">SLOTS</div></div>
-    <div class="kpi"><div class="kpi-v" style="color:var(--violet)">SYMBOLIC</div><div class="kpi-l">TIER</div></div>
+    <div class="kpi"><div class="kpi-v" style="font-size:12px;color:var(--violet)">ESTIMATE / MODEL</div><div class="kpi-l">TIER</div></div>
     <div class="kpi"><div class="kpi-v" style="font-size:12px;color:var(--red)">NOT_EVALUABLE</div><div class="kpi-l">CROSS CASES</div></div>
   </div>
   <div class="hdr-r">
@@ -288,7 +288,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
     <div class="pnl map-panel">
       <div class="pnl-title">[ 05 ] <em>RELATION MAP — SCHEMATIC</em><span id="map-count">30 relations</span></div>
       <div class="giza-tools" id="giza-rel-controls"><label>КЛАСС<select id="giza-rel-class"><option value="">ALL</option></select></label><label>ИСТОЧНИК<select id="giza-rel-source"><option value="">ALL</option></select></label><label>СТАТУС<select id="giza-rel-evidence"><option value="">ALL</option><option value="established_documented">DOCUMENTED</option><option value="derived_from_published_estimates">DERIVED</option></select></label><label>ОБЪЕКТ<select id="giza-rel-object"><option value="">ALL</option></select></label><label class="giza-check"><input id="giza-rel-ego" type="checkbox">EGO</label><label class="giza-check"><input id="giza-rel-labels" type="checkbox">LABELS</label><button id="giza-rel-reset" type="button">RESET</button></div><canvas id="map" aria-label="Сеть документированных и вычисленных отношений"></canvas><div id="giza-object-detail" class="mono-line" aria-live="polite">Выбери узел или объект в реестре.</div><details id="giza-evidence"><summary>РЕЕСТР ОБЪЕКТОВ / СВЯЗЕЙ / ИЗМЕРЕНИЙ</summary><div id="giza-evidence-content"></div></details>
-      <div class="map-cap">РАСПОЛОЖЕНИЕ УЗЛОВ НЕ ГЕОГРАФИЧЕСКОЕ. ЛИНИИ — ДОКУМЕНТИРОВАННЫЕ ОТНОШЕНИЯ, НЕ ЭНЕРГЕТИЧЕСКИЕ КАНАЛЫ.</div>
+      <div class="map-cap">РАСПОЛОЖЕНИЕ УЗЛОВ НЕ ГЕОГРАФИЧЕСКОЕ. СПЛОШНЫЕ ЛИНИИ — ДОКУМЕНТИРОВАННЫЕ СВЯЗИ, ПУНКТИР — ВЫЧИСЛЕННЫЕ ИЗ ОЦЕНОК. НЕ ЭНЕРГЕТИЧЕСКИЕ КАНАЛЫ.</div>
     </div>
   </div>
   <div class="layer-view hidden" id="view-spatial">
@@ -52176,8 +52176,8 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
     <div class="row"><span class="lbl">ATLAS</span><span class="val w">GIZA_RELATION_FIRST_ATLAS_SCHEMATIC</span></div>
     <div class="row"><span class="lbl">EXTERNAL CITATIONS</span><span class="val r">false</span></div>
     <div class="row"><span class="lbl">COORDINATE CLAIMS</span><span class="val r">false</span></div>
-    <div class="row"><span class="lbl">SOURCE SHA</span><span class="val c">af4de26760c1</span></div>
-    <div class="row"><span class="lbl">LIVE ADAPTERS</span><span class="val r">0</span></div>
+    <div class="row"><span class="lbl">REGISTRY REVISION</span><span class="val c">20261202-04</span></div>
+    <div class="row"><span class="lbl">RESEARCH ADAPTERS</span><span class="val r">0</span></div>
     <div class="row"><span class="lbl">PROMOTABLE CLAIMS</span><span class="val r">0</span></div>
     <div class="mono-line" style="margin-top:8px">Это средство отображения состояния доказательной базы. Оно не заменяет исследование Гизы.</div><details id="giza-research-contract" open><summary>СОГЛАСОВАННОСТЬ ИССЛЕДОВАНИЙ</summary><div id="giza-research-content"></div></details>
   </div>
@@ -139401,7 +139401,7 @@ function draw(){
 function render(d,k){
  current=d;window.GIZA_LIVE_REGISTRY=d;const bySource=new Map(d.sources.map(s=>[s.id,s])),byObject=new Map(d.objects.map(o=>[o.id,o])),name=id=>byObject.get(id)?.name||id;refreshFilters(d);
  for(const [label,val] of [["SRC VERIFIED",k.sources],["REAL OBJECTS",k.objects],["RELATIONS",k.relations],["SLOTS",d.slots.length]])setByLabel(".hdr-kpis .kpi",label,val);
- for(const [label,val] of [["VERIFIED SOURCES",k.sources],["REAL OBJECTS",k.objects],["NATURAL STRUCTURES",d.objects.filter(o=>o.natural).length],["RELATIONS",k.relations],["MODEL TIER","symbolic / source estimates / idealized"],["EXTERNAL CITATIONS",k.sources>0?"true":"false"],["SOURCE SHA","registry "+d.revision],["PROMOTABLE CLAIMS","not evaluated"]])setByLabel(".row",label,val);
+ for(const [label,val] of [["VERIFIED SOURCES",k.sources],["REAL OBJECTS",k.objects],["NATURAL STRUCTURES",d.objects.filter(o=>o.natural).length],["RELATIONS",k.relations],["MODEL TIER","symbolic / source estimates / idealized"],["EXTERNAL CITATIONS",k.sources>0?"true":"false"],["COORDINATE CLAIMS","published source estimates only"],["REGISTRY REVISION",d.revision],["PROMOTABLE CLAIMS","not evaluated"]])setByLabel(".row",label,val);
  gauge("SOURCE VERIFIED",k.sources,k.total);gauge("INVENTORIED",k.slots,d.slots.length);
  const slotPanel=panel("SLOT REGISTER");slotPanel.querySelector(".pnl-title span").textContent=k.slots+" / "+d.slots.length+" source-known";
  const slotCounts=new Map(d.slots.map(s=>[s.id,d.objects.filter(o=>o.slot===s.id).length]));
@@ -139928,7 +139928,7 @@ var campaignDraw = function(){};
   }
 
   const $g=id=>document.getElementById(id);
-  const registry=()=>window.GIZA_LIVE_REGISTRY||JSON.parse($g("giza-live-registry").textContent);
+  const registry=()=>{if(window.GIZA_LIVE_REGISTRY)return window.GIZA_LIVE_REGISTRY;const empty={points:[],objects:[],geometry_versions:[],sources:[]};try{const d=JSON.parse($g("giza-live-registry").textContent);GIZA_METHODS.validate(d);return d;}catch(e){return empty;}};
   const campaigns=JSON.parse($g("campaign-snapshot").textContent).campaigns;
   function textEl(tag,text){const e=document.createElement(tag);e.textContent=String(text);return e;}
   function sourceHref(id,label){const d=registry(),s=d.sources.find(x=>x.id===id);if(!s)return textEl("span",label||id);const a=textEl("a",label||s.title);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";return a;}
@@ -139958,6 +139958,7 @@ var campaignDraw = function(){};
   function switchFrame(id,reset=true){
     const f=frameMap.get(id);if(!f)return;const changed=activeFrame!==id;
     activeFrame=id;frameMeta=f;points=f.points;origin=id==="GPMP"?SP.derived_geometry.centering_origin:frameOrigin(points);
+    if(!changed&&!reset){const latest=new Map(points.map(p=>[p.id,p]));pairA=pairA?latest.get(pairA.id)||null:null;pairB=pairB?latest.get(pairB.id)||null:null;if(view.selected&&!latest.has(view.selected)){view.selected=null;$g("sp-passport").textContent="SELECT A SOURCE POINT.";}}
     if(changed||reset){view.selected=null;pairA=null;pairB=null;linkedObject=null;Object.assign(view,initial);$g("ex-value").textContent="EX 1.0";$g("sp-passport").textContent="SELECT A SOURCE POINT."; $g("giza-sp-object-link").textContent="";}
     if(f.planOnly){observerMode="PLAN";$g("giza-observer-mode").value="PLAN";}else if(changed&&reset){observerMode="XYZ";$g("giza-observer-mode").value="XYZ";}
     $g("giza-observer-mode").querySelector('option[value="XYZ"]').disabled=!!f.planOnly;
@@ -139970,7 +139971,7 @@ var campaignDraw = function(){};
     $g("giza-sp-caption").textContent=f.scope+" · "+(observerMode==="PLAN"?"PLAN: Z excluded from observer":"XYZ in source frame")+" · НЕ СОВМЕЩАТЬ С ДРУГИМИ СЕТКАМИ.";
     $g("giza-sp-index-note").textContent=f.planOnly?"HEIGHT NOT OBSERVED — NO Z=0 IMPUTATION":id==="GPMP"?"CONTROL STATIONS — NOT ARCHAEOLOGICAL OBJECTS":"SOURCE FRAME ONLY · see selected passport";
     $g("giza-point-index-count").textContent=points.length+" records";$g("sp-count").textContent=points.length+" POINTS";
-    renderList();updatePair();draw();
+    renderList();if(!changed&&!reset&&view.selected){const selected=points.find(p=>p.id===view.selected);if(selected)showPassport(selected);}updatePair();draw();
   }
   function renderFrameInfo(){
     const f=frameMeta,box=$g("sp-provenance");box.replaceChildren(textEl("div","FRAME: "+f.id),textEl("div","DATUM: "+f.datum),textEl("div","UNITS: "+f.unit));
@@ -140036,7 +140037,7 @@ var campaignDraw = function(){};
     const selected=points.find(p=>p.id===view.selected);$g("giza-set-a").disabled=!selected;$g("giza-set-b").disabled=!selected;
     $g("giza-set-a").textContent=pairA?"A: "+pairA.id:"A ← SELECTED";$g("giza-set-b").textContent=pairB?"B: "+pairB.id:"B ← SELECTED";
     const m=GIZA_METHODS.measure(pairA,pairB,observerMode),fmt=x=>x===null?"UNKNOWN":x.toFixed(3);
-    const unit=activeFrame==="GPMP"||campaigns.some(c=>c.campaign_id===activeFrame)?"source units":"m";
+    const unit=activeFrame==="GPMP"||campaigns.some(c=>c.campaign_id===activeFrame)?"source units":"m (published estimate)";
     $g("giza-pair-result").textContent=(!pairA||!pairB?"Выбери A и B в одной сетке.":m.status+" · PLAN "+fmt(m.dXY)+" "+unit+" · ΔZ "+fmt(m.dZ)+" · 3D "+fmt(m.d3D)+" · AZ "+fmt(m.az)+"° · uncertainty UNKNOWN");
   }
   function drawPairOverlay(){
