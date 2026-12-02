@@ -42,6 +42,10 @@ with sync_playwright() as pw:
   pg.get_by_role('link',name='Единый шум →',exact=True).click()
   expect(pg.locator('#giza-input')).to_contain_text('3 точки')
   assert not pg.get_by_role('button',name='180° · вычесть',exact=True).is_visible()
+  assert pg.locator('#giza-select option').count()==110
+  pg.locator('#giza-select').select_option('KKT_MONUMENT')
+  expect(pg.locator('#giza-title')).to_contain_text('Хенткаус')
+  expect(pg.locator('#giza-explore')).to_have_attribute('href','../?place=KKT_MONUMENT')
   pg.get_by_role('button',name='Kepler · транзит',exact=True).click()
   expect(pg.locator('#readout')).to_contain_text('6,63')
   before=pg.locator('#chart').evaluate('c=>c.toDataURL()')

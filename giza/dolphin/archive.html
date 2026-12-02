@@ -1,16 +1,17 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дельфин · Архив гашения</title>
 <style>
 :root{color-scheme:dark;--bg:#081721;--panel:#10242e;--ink:#eefafa;--muted:#aec4cb;--line:#35535c;--cyan:#84e1de;--gold:#ffda8f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.53 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:21px clamp(14px,4vw,36px)}a{color:var(--cyan)}h1{font:clamp(2rem,6vw,3.8rem)/1.07 Georgia,serif;margin:1.55rem 0 .45rem}h2{font-size:1.27rem}.muted{color:var(--muted)}nav,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.9rem 0}button{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;font:inherit;padding:.45rem .68rem;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--gold);color:#18242a;border-color:var(--gold)}canvas{width:100%;height:clamp(235px,43vh,380px);display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px}#readout{min-height:2.9em}strong{color:var(--gold)}details{border-top:1px solid var(--line);padding:.9rem 0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.53 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:21px clamp(14px,4vw,36px)}a{color:var(--cyan)}h1{font:clamp(2rem,6vw,3.8rem)/1.07 Georgia,serif;margin:1.55rem 0 .45rem}h2{font-size:1.27rem}.muted{color:var(--muted)}nav,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.9rem 0}button{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;font:inherit;padding:.45rem .68rem;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:var(--gold);color:#18242a;border-color:var(--gold)}canvas{width:100%;height:clamp(235px,43vh,380px);display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px}#readout{min-height:2.9em}strong{color:var(--gold)}select{max-width:100%;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;padding:.45rem}details{border-top:1px solid var(--line);padding:.9rem 0}
 </style>
 <main><a href="./">← К 3D «Дельфину»</a><h1>Единый шум</h1>
 <p>Один вход для того, что пока не знаем. Сравни способы наблюдения и их пределы. Накладывать противофазу можно только по измеримой опоре, а не между произвольными рядами.</p>
 <nav aria-label="Архив"><button data-case="giza" aria-pressed="true">Гиза · неизвестное</button><button data-case="kepler" aria-pressed="false">Kepler · транзит</button><button data-case="ligo" aria-pressed="false">LIGO · помеха</button></nav>
 <section id="giza-unknown" aria-labelledby="giza-title"><h2 id="giza-title">Выемка к западу от Хуфу</h2>
+<label for="giza-select">Объект Гизы</label><br><select id="giza-select" disabled><option>Загружаю реестр…</option></select>
 <p id="giza-input" aria-live="polite">Проверяю записи атласа…</p>
-<p><strong>Что неизвестно:</strong> полный контур и назначение выемки. Совместное положение с Хуфу не измеряет физическое взаимодействие.</p>
-<p><strong>Какие способы сравнить:</strong> исходная съёмка показывает отдельные точки; независимый поперечный профиль в том же датуме помог бы проверить форму. Для фазового гашения нужен отдельно измеренный временной отклик в двух сопоставимых каналах.</p>
-<p><a href="../?ear=50573">Открыть след, связи и наблюдения в 3D Гизе →</a></p>
+<p><strong>Что неизвестно:</strong> <span id="giza-gaps">полный контур и назначение выемки.</span></p>
+<p><strong>Как проверить:</strong> <span id="giza-method">независимый поперечный профиль в той же системе отсчёта помог бы проверить форму.</span> Фазовое гашение требует временного ряда и отдельно измеренной опоры в сопоставимых каналах.</p>
+<p><a id="giza-explore" href="../?ear=50573">Открыть след, связи и наблюдения в 3D Гизе →</a></p>
 </section>
 <section id="archive-case" aria-labelledby="case-title" hidden><h2 id="case-title"></h2>
 <div class="controls" aria-label="Фаза наложения"><button data-mode="raw" aria-pressed="true">Без наложения</button><button data-mode="inphase" aria-pressed="false">0° · прибавить</button><button data-mode="anti" aria-pressed="false">180° · вычесть</button></div>
@@ -63,9 +64,28 @@ function update(){
 document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{which=b.dataset.case;mode='raw';update();});
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update();});new ResizeObserver(draw).observe(c);update();
 fetch('../registry.json').then(r=>{if(!r.ok)throw Error('registry');return r.json();}).then(reg=>{
- const o=reg.plateau_survey_features.find(x=>x.feature==='50573');
- const rel=reg.relations.find(x=>x.from===o?.object&&x.to==='KHUFU_PYRAMID');
- if(!o||!rel)throw Error('records');
- get('giza-input').textContent='Что есть: '+o.records.length+' точки исходной съёмки '+o.campaign+'. Фазовой опоры для этого объекта нет.';
+ const select=get('giza-select');
+ const index=new Map(reg.objects.map(o=>[o.id,o]));
+ const initial='KHUFU_W_RECTANGULAR_CUT';
+ if(!index.has(initial))throw Error('records');
+ select.replaceChildren();
+ for(const o of [...index.values()].sort((a,b)=>a.name.localeCompare(b.name,'ru'))){
+  const item=document.createElement('option');item.value=o.id;item.textContent=o.name;select.append(item);
+ }
+ function show(id){
+  const o=index.get(id); if(!o)return;
+  get('giza-title').textContent=o.name;
+  const rows=(reg.plateau_survey_features||[]).filter(f=>f.object===id).flatMap(f=>f.records||[]);
+  const unique=new Set(rows).size;
+  const obs=reg.observations.filter(x=>x.object===id);
+  const links=reg.relations.filter(x=>x.from===id||x.to===id);
+  const witness=unique===3&&id===initial?'3 точки исходной съёмки GDFS-2016; ':unique?'Привязанных строк съёмки: '+unique+'; ':'';
+  get('giza-input').textContent='Что есть: '+witness+'наблюдений в реестре: '+obs.length+', связей: '+links.length+'. Здесь нет опоры для фазового гашения.';
+  const miss=[['координаты','coordinates'],['геометрия','geometry'],['система высот','datum'],['неопределённость','uncertainty']].filter(([,k])=>o[k]==null).map(([label])=>label);
+  get('giza-gaps').textContent=id===initial?'полный контур и назначение выемки; совместное положение с Хуфу не измеряет физическое взаимодействие.':miss.length?'не заполнено в карточке: '+miss.join(', ')+'. Проверь также первичные наблюдения: пустое поле не означает отсутствие съёмки.':'поля карточки заполнены; это ещё не независимая проверка формы, источника или физической связи.';
+  get('giza-method').textContent=id===initial?'независимый поперечный профиль в той же системе отсчёта помог бы проверить форму.':unique?'сверить точки с независимой съёмкой в общей системе отсчёта; открытые точки не считать контуром.':'открыть наблюдения и источник в 3D-атласе, затем выбрать независимый способ проверки того же признака.';
+  get('giza-explore').href=id===initial?'../?ear=50573':'../?place='+encodeURIComponent(id);
+ }
+ select.value=initial;select.onchange=()=>show(select.value);select.disabled=false;show(initial);
 }).catch(()=>{get('giza-input').textContent='Реестр сейчас недоступен. Это не отсутствие наблюдений.';});
 </script></html>
