@@ -1,0 +1,10 @@
+{
+  "repo": "vincentarelbundock/Rdatasets",
+  "path": "csv/MASS/crabs.csv",
+  "git_blob": "f4bc07474de1ce8dcb35dc40be3b9a996420ae06",
+  "url": "https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/MASS/crabs.csv",
+  "documentation": "https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/crabs.html",
+  "frozen_code_commit": "5e14780cebae485613347faa43b1b06da3883d13",
+  "code_blob": "051b813677e91f5fa66e1e211f5b1ebbfbda1507",
+  "execution": "exact connector-fetched source executed in V8; Git blob identities from connector, no local byte hash check"
+}
