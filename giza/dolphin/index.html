@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дельфин · Соседняя скрутка</title>
+<style>
+:root{color-scheme:dark;--bg:#06121a;--panel:#0d202a;--line:#29434d;--ink:#eef7f7;--muted:#a8c2c7;--cyan:#6fdfdf;--amber:#f5cd80;--rose:#feb0ca}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 system-ui,sans-serif}header{min-height:44px;padding:.55rem clamp(14px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:.77rem;letter-spacing:.045em}header a{color:var(--cyan)}header span{color:var(--muted);text-align:right}main{max-width:1390px;margin:auto;padding:clamp(12px,3vw,34px)}.kicker{color:var(--amber);font-size:.73rem;letter-spacing:.16em}.intro h1{font:clamp(2rem,4vw,3.8rem)/1.02 Georgia,serif;margin:.26rem 0 .50rem}.intro p{margin:0 0 1rem;color:#c1d9db;max-width:62ch}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:14px;align-items:start}.visual,.controls,details{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px}.scene{position:relative}canvas{display:block;width:100%;height:clamp(290px,49vh,540px);background:#091824;border-radius:13px 13px 0 0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.viewbar{position:absolute;bottom:10px;right:10px;display:flex;gap:5px}.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:10px 12px;color:var(--muted);font-size:.83rem}.hint{margin:0;padding:0 12px 10px;color:var(--muted);font-size:.80rem}.cyan{color:var(--cyan)}.amber{color:var(--amber)}.rose{color:var(--rose)}.controls{padding:14px}.controls h2{margin:0;font:1.55rem Georgia,serif}.note{font-size:.83rem;color:var(--muted);margin:.4rem 0}.presets{display:flex;flex-wrap:wrap;gap:6px;margin:.65rem 0}.presets button[aria-pressed=true]{color:#0a1922;background:var(--amber);border-color:var(--amber)}button{min-height:36px;border:1px solid #47636b;border-radius:7px;background:#102633;color:var(--ink);font:inherit;font-size:.81rem;padding:5px 9px;cursor:pointer}button:hover{border-color:var(--amber)}:focus-visible{outline:2px solid var(--amber);outline-offset:2px}.sliders label{display:grid;grid-template-columns:58px minmax(55px,1fr) 42px;gap:6px;min-height:36px;align-items:center;font-size:.84rem}.sliders input{width:100%;margin:0;accent-color:var(--amber)}output{text-align:right;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.5rem 0;font-size:.83rem;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:.26rem;text-align:center}caption{text-align:left;color:var(--muted);padding-bottom:4px}.null{display:flex;gap:.45rem;min-height:36px;align-items:center}.null input{accent-color:var(--amber)}details{padding:10px 14px;margin-top:14px;font-size:.88rem;color:#d0e1e2}details p{max-width:78ch;margin:.5rem 0}summary{cursor:pointer;color:var(--ink)}
+@media(max-width:720px){.layout{grid-template-columns:1fr}canvas{height:clamp(252px,42vh,410px)}.intro p{font-size:.93rem}.viewbar button{min-height:40px}}
+[hidden]{display:none!important}.intro .presets{margin:0 0 12px}.time-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:36px;font-size:.81rem}.time-row input{min-width:50px;flex:1;accent-color:var(--amber)}#phase-presets{margin:.5rem 0}#phase-presets button[data-phase="180"][aria-pressed="true"]{border-color:var(--rose);background:var(--rose);color:#18202a}#obs-tools>select{margin-left:7px;min-height:32px;background:var(--panel);color:var(--ink)}details a{color:var(--cyan)}@media(max-width:720px){canvas{height:clamp(230px,37vh,320px)}}
+.zoo-search{display:flex;gap:8px;flex-wrap:wrap}.zoo-search input,.zoo-search select{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;padding:.45rem .60rem;min-height:44px}.zoo-search input{flex:1;min-width:175px}.intro .zoo-short,.intro #zoo-results{margin:7px 0}.zoo-short button{min-height:33px}#zoo-result-count:empty,#zoo-results:empty{display:none}#zoo-card{margin:.8rem 0;border-top:1px solid var(--line);padding-top:.65rem;overflow-wrap:anywhere}#zoo-card h3,#zoo-card h4,#zoo-card p{margin:.3rem 0}#zoo-card a{color:var(--cyan)}
+.archive-link{color:var(--cyan);align-self:center;padding:.3rem .6rem}
+</style>
+
+</head><body>
+<header><a href="../">В атлас Гизы</a><span>ДЕЛЬФИН / ФАЗОВАЯ МОДЕЛЬ</span></header>
+<main>
+<section class="intro"><span class="kicker" id="mode-label">ИЗМЕРЕНИЯ · PARKER SOLAR PROBE</span><h1 id="page-title">Дельфин: частицы и атомы</h1>
+<p id="lead">Выбери объект и сдвинь Au–Hg. В 3D бирюзовым показаны связи из справочников; они не зависят от фазы модели.</p>
+<div class="presets" role="group" aria-label="Режим сцены"><button id="zoo-mode" type="button" aria-pressed="true">Частицы и атомы</button><button id="data-mode" type="button" aria-pressed="true">Au–Hg на фоне Parker</button><button id="model-mode" type="button" aria-pressed="false">Модель Au–Hg</button><a class="archive-link" href="archive.html">Единый шум →</a></div>
+<div id="zoo-tools">
+<div class="zoo-search"><input type="search" id="zoo-find" aria-label="Найти объект" placeholder="Например: Hg, 197Au или позитрон"><select id="zoo-kind" aria-label="Тип объекта"><option value="">Все</option><option value="a">Элементы</option><option value="n">Нуклиды</option><option value="p">Частицы</option></select></div>
+<div class="presets zoo-short"><button type="button" data-zoo-object="a79">Au</button><button type="button" data-zoo-object="a80">Hg</button><button type="button" data-zoo-object="p11">Электрон</button><button type="button" data-zoo-object="anti-h">Антиводород</button></div>
+<p class="note" id="zoo-result-count" aria-live="polite"></p><div id="zoo-results" class="presets"></div>
+</div></section>
+<div class="layout">
+<section class="visual" aria-label="Пространственная модель">
+<div class="scene">
+<canvas id="space" tabindex="0" aria-label="Вращаемая 3D-модель двух фазовых ветвей" aria-describedby="hint"></canvas>
+<div class="viewbar"><button id="minus" type="button" aria-label="Уменьшить сцену">−</button><button id="plus" type="button" aria-label="Увеличить сцену">+</button><button id="reset" type="button">Сбросить вид</button></div>
+</div>
+<div class="legend" id="model-legend" hidden><span class="cyan">● Ветвь −</span><span class="amber">◆ Au–Hg · ноль отсчёта</span><span class="rose">● Ветвь +</span></div>
+<div id="phase-presets" class="presets" role="group" aria-label="Общий сдвиг Au–Hg">
+<button type="button" data-phase="0">Вместе 0°</button><button type="button" data-phase="90">Четверть 90°</button><button type="button" data-phase="180">Противофаза 180°</button><button type="button" id="play-phase">Показать переход</button></div>
+<div class="legend" id="data-legend"><span id="data-track" class="cyan">● Связи объекта</span><span class="amber">━ Au–Hg: опора 0°</span><span class="rose">━ Au–Hg: со сдвигом</span></div>
+<p class="hint" id="hint">Вращение: перетащи сцену или используй стрелки. Колесо и кнопки ± меняют масштаб. </p>
+</section>
+<section class="controls" aria-label="Фазовый отсчёт">
+<h2 id="control-title">Фаза компаратора</h2>
+<p class="note">Камера меняет ракурс. Три шкалы сдвигают Au–Hg по осям независимо.</p>
+<div id="model-presets" class="presets" hidden><button data-preset="ours" type="button">Наша фаза</button><button data-preset="minus" type="button">Ветвь −</button><button data-preset="plus" type="button">Ветвь +</button></div>
+<div id="obs-tools">
+<label for="obs-window">Час UTC</label><select id="obs-window"></select>
+<label class="time-row"><span>Минута наблюдения</span><input id="obs-time" aria-label="Минута наблюдения" type="range" min="0" max="59" value="0"><output id="obs-time-label" for="obs-time"></output></label>
+<p id="obs-sample" class="note"></p>
+</div>
+<div class="sliders">
+<label><span>Фаза X</span><input aria-label="Фаза X" id="axis-x" type="range" min="-180" max="180" value="0"><output id="axis-x-value" for="axis-x">0°</output></label>
+<label><span>Фаза Y</span><input aria-label="Фаза Y" id="axis-y" type="range" min="-180" max="180" value="0"><output id="axis-y-value" for="axis-y">0°</output></label>
+<label><span>Фаза Z</span><input aria-label="Фаза Z" id="axis-z" type="range" min="-180" max="180" value="0"><output id="axis-z-value" for="axis-z">0°</output></label>
+</div>
+<table><caption id="table-caption">Подписанный отклик</caption><thead><tr><th scope="col">Ветвь</th><th id="c0" scope="col">X</th><th id="c1" scope="col">Y</th><th id="c2" scope="col">Z</th></tr></thead><tbody><tr class="cyan"><th id="m-title" scope="row">−</th><td id="m0">0</td><td id="m1">0</td><td id="m2">−0,5</td></tr><tr class="rose"><th id="p-title" scope="row">+</th><td id="p0">0</td><td id="p1">0</td><td id="p2">−0,5</td></tr></tbody></table>
+<label class="null" id="model-null" hidden><input id="null-test" type="checkbox"> Нулевой контроль</label>
+<div id="park-raw" class="note"></div>
+<section id="zoo-card"><p class="note" id="zoo-type"></p><h3 id="zoo-title" tabindex="-1"></h3>
+<h4>Наблюдения и справочные данные</h4><p id="zoo-facts"></p><a id="zoo-source" href="https://pubchem.ncbi.nlm.nih.gov/periodic-table">Источник</a>
+<h4>Связи</h4><div class="presets" id="zoo-links"></div><p class="note" id="zoo-relation-note" hidden>Для этой записи связи пока не размечены.</p></section>
+<p id="reading" class="note"></p><p id="phase-outcome" class="note" aria-live="polite"></p>
+</section>
+</div>
+<details id="zoo-rules" class="zoo-rules"><summary>Что зафиксировали: константы и паттерны</summary>
+<dl>
+<dt>Справочные инварианты</dt>
+<dd>Элемент определяется числом протонов Z: Au = 79, Hg = 80. Для записи об изотопе A = Z + N, где N — число нейтронов. Это не координаты и не фазы. Электрический заряд — отдельный признак: электрон и позитрон различаются зарядом, а не положением фазовой шкалы.</dd>
+<dt>Правило компаратора</dt>
+<dd>Один ноль и два направления сдвига. При ±180° по каждой оси вектор модели меняет знак, а его сумма с опорой равна нулю. Гашение суммы не означает, что каждого из двух откликов по отдельности нет. Это проверяемое правило этой модели, не измеренная константа Au или Hg.</dd>
+<dt>Правила из снимка Гизы</dt>
+<dd>Неизвестное поле остаётся пустым, а не становится нулём. Положение узлов схематическое: смежность, совместная съёмка и прохождение проверки не подтверждают механизм. Без общей системы отсчёта и независимого наблюдения связь не повышается до физической.</dd>
+<dt>Два реальных примера для сверки</dt>
+<dd><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.81.1562">Super-Kamiokande</a> измерил зависимость числа мюонных нейтрино от направления прихода, согласующуюся с осцилляциями. Это реальный процесс со своим способом проверки, не фазовая шкала Au–Hg. <a href="https://alpha.web.cern.ch/characterization-1s-2s-transition-antihydrogen-2/">ALPHA</a> измерила спектральный переход антиводорода. В этой карте антиводород связан с водородом как антиатом, но переключатель 180° не превращает один в другой.</dd>
+<dt>Что наш «дельфин» должен заметить</dt>
+<dd>Смена канала может выявить то, что скрыла прежняя проекция. Проверка: один и тот же отклик должен воспроизводиться в независимой записи; контроль без сигнала не должен порождать такой же след. Ни «соседняя скрутка», ни связь войдов с Au–Hg из этого каталога не следуют. «Ртутное разбавление» и «перекрёсток семи дорог» оставлены как исследовательские идеи, без чисел и фаз, которых мы не измерили.</dd>
+</dl>
+
+</details>
+<details><summary>Что здесь модель, а что наблюдение?</summary>
+<p>Каталог: 118 элементов PubChem; 3 383 записи основных состояний нуклидов LiveChart с Z ≥ 1; все 322 кода из таблицы масс и ширин PDG 2026 плюс 5 сопряжённых записей и антиводород ALPHA. Это охват перечисленных массивов, а не исчерпывающий список всех резонансов, возбуждений, изомеров, ионов и антиатомов. Некоторые оценки в исходных каталогах не являются прямыми измерениями. Положение узлов показывает связи, а не форму атома, орбиталь или траекторию. Абсолютная фаза частиц из справочников не следует.</p>
+<p>Архив NASA CDAWeb, Parker Solar Probe, 30 апреля 2021 года. <a href="https://cdaweb.gsfc.nasa.gov/cgi-bin/eval2.cgi?dataset=PSP_FLD_L2_MAG_RTN_1MIN&amp;index=sp_phys">Магнитное поле FIELDS, минутный ряд RTN</a> · <a href="https://cdaweb.gsfc.nasa.gov/cgi-bin/eval2.cgi?dataset=PSP_SWP_SPC_L3I&amp;index=sp_phys">Скорость протонов SWEAP/SPC</a>. R направлена от Солнца, T поперечна, N дополняет правую систему. Это путь конца вектора поля во времени, не траектория зонда. Для рисунка записи вычтено среднее первого часа; числа под таблицей показывают исходные значения в нТл. Модельный Au–Hg совмещён с записью только визуально: условный масштаб и общий центр не означают, что прибор зарегистрировал какой-либо Au–Hg.</p>
+<p>Оба вектора Au–Hg построены из одних условных колебаний. Время сцены задаёт положение на цикле, а сдвиг меняет момент, который показывает модель, по каждой оси. При +180° по всем трём осям второй вектор равен первому с обратным знаком в любой момент. Нулевая сумма относится только к двум модельным векторам, не к записи Parker. Период и амплитуда не выведены из данных. Это сдвиг фазы, а не поворот камеры или подмена записи.</p>
+<p>Золото-ртутный компаратор Au–Hg — название общего нуля в авторской гипотезе. Состав, свойства материалов и связь с физической антиматерией не выводятся из этой схемы. Обе ветви здесь заданы условно, а оси показывают три отдельные измерительные компоненты, не координаты космического объекта.</p>
+<p>Отклик каждой компоненты равен косинусу разницы между её фазой и фазой отсчёта. Ноль на шкале сигнала может означать, что выбрана слепая проекция. В нулевом контроле сигнал отключён: повороты ничего не возвращают. Данные солнечного ветра в этой модели не используются.</p>
+</details>
+</main>
+<script>
+(function(root,factory){
+ 'use strict';const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.DolphinModel=m;
+})(globalThis,()=>{
+ 'use strict';
+ const phases=Object.freeze({plus:Object.freeze([90,-90,120]),minus:Object.freeze([-90,90,-120])});
+ const rad=x=>x*Math.PI/180;
+ const quant=x=>Math.abs(x)<1e-10?0:Number(x.toFixed(5));
+ function amplitudes(reference,enabled){
+  return Object.fromEntries(Object.entries(phases).map(([k,p])=>[k,p.map((x,i)=>enabled?quant(Math.cos(rad(x-reference[i]))):0)]));
+ }
+ function point(sign,t,a){
+  if(t===0)return [0,0,0];
+  const w=t*Math.PI*5,q=Math.min(t*6,1);
+  // A branch coordinate spreads the two sides. The displayed per-axis oscillations retain sign.
+  return [sign*2.7*t+.40*q*a[0]*Math.sin(w),.82*q*a[1]*Math.sin(w+Math.PI/2),.82*q*a[2]*Math.sin(w)];
+ }
+ function projection([x,y,z],yaw,pitch){
+  const u=Math.cos(yaw)*x-Math.sin(yaw)*z,d=Math.sin(yaw)*x+Math.cos(yaw)*z;
+  return [u,Math.cos(pitch)*y-Math.sin(pitch)*d,Math.sin(pitch)*y+Math.cos(pitch)*d];
+ }
+ return Object.freeze({phases,amplitudes,point,projection});
+});
+(async()=>{
+'use strict';
+const $=id=>document.getElementById(id), m=window.DolphinModel;
+const c=$('space'),ctx=c.getContext('2d'),control=$('null-test');
+const sliders=['x','y','z'].map(k=>$('axis-'+k));
+const colours={minus:'#6fdfdf',plus:'#feb0ca'};
+const cam={yaw:-.34,pitch:.42,zoom:1};
+const observed={"provenance":{"date":"2021-04-30","files":{"mag.csv":"790c36aee3e93fa9f208daf955df4e8e6596beb19dc218a142b844734c086201","plasma.csv":"00cb5b9a81328017e27524675e09bd78c395bab7b5b9ffc021bf02c9034da343"},"rawGood":[540,15],"instruments":["FIELDS","SWEAP/SPC"],"time":"UTC"},"result":null,"blocks":[{"hour":10,"part":"train","coverage":0,"b":[[190.0,-181.0,36.4],[189.0,-170.0,53.5],[183.0,-168.0,32.4],[187.0,-177.0,16.0],[189.0,-185.0,20.1],[191.0,-189.0,22.6],[189.0,-185.0,17.5],[196.0,-177.0,14.2],[185.0,-191.0,46.4],[195.0,-189.0,33.5],[210.0,-172.0,12.6],[184.0,-188.0,53.3],[177.0,-197.0,55.6],[191.0,-187.0,40.9],[213.0,-164.0,27.7],[221.0,-148.0,38.1],[205.0,-171.0,33.7],[198.0,-175.0,48.9],[187.0,-186.0,54.2],[198.0,-178.0,20.1],[199.0,-181.0,18.6],[198.0,-183.0,13.7],[197.0,-183.0,22.7],[195.0,-189.0,15.2],[206.0,-182.0,7.05],[212.0,-174.0,-8.25],[209.0,-171.0,-22.6],[210.0,-166.0,-26.2],[199.0,-179.0,-29.0],[204.0,-164.0,-48.9],[190.0,-196.0,50.9],[196.0,-195.0,34.6],[192.0,-200.0,23.8],[196.0,-196.0,-1.03],[192.0,-199.0,0.105],[194.0,-186.0,40.9],[204.0,-165.0,19.6],[214.0,-153.0,1.45],[215.0,-154.0,-8.25],[214.0,-151.0,-30.3],[202.0,-156.0,-47.3],[163.0,-198.0,-68.5],[192.0,-183.0,-57.8],[190.0,-193.0,-41.1],[201.0,-179.0,-53.2],[171.0,-201.0,-38.5],[176.0,-204.0,-33.7],[179.0,-196.0,-50.2],[173.0,-206.0,-5.98],[189.0,-181.0,-55.6],[206.0,-178.0,6.56],[193.0,-181.0,-28.1],[200.0,-149.0,-82.5],[192.0,-131.0,-118.0],[187.0,-139.0,-112.0],[194.0,-137.0,-59.9],[216.0,-146.0,-28.0],[218.0,-136.0,-53.1],[212.0,-150.0,-45.4],[228.0,-124.0,-48.4]],"v":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[3.409089,5.506631],[7.797836,10.436315],[-2.20697,14.954483]],"v20":null},{"hour":11,"part":"train","coverage":3,"b":[[217.0,-143.0,-33.4],[211.0,-156.0,-12.3],[223.0,-132.0,-31.5],[229.0,-127.0,-33.9],[231.0,-122.0,-41.1],[236.0,-113.0,-39.1],[233.0,-110.0,-46.9],[205.0,-148.0,-55.7],[142.0,-203.0,-60.4],[151.0,-207.0,-33.3],[170.0,-182.0,-54.4],[186.0,-161.0,-63.8],[203.0,-137.0,-72.7],[216.0,-119.0,-59.7],[212.0,-152.0,1.24],[223.0,-132.0,-5.57],[237.0,-93.3,-37.2],[197.0,-129.0,-88.5],[202.0,-129.0,-89.1],[177.0,-171.0,-72.2],[202.0,-140.0,-70.3],[150.0,-196.0,-70.5],[170.0,-172.0,-86.9],[212.0,-137.0,-81.9],[220.0,-115.0,-103.0],[221.0,-82.7,-128.0],[233.0,-35.3,-133.0],[194.0,-87.5,-112.0],[195.0,-115.0,-104.0],[256.0,21.1,-75.4],[235.0,-87.3,-63.1],[246.0,-53.2,-68.7],[256.0,-11.1,-65.2],[259.0,-24.2,-42.5],[243.0,-20.6,-65.6],[219.0,-44.0,-123.0],[233.0,-32.6,-105.0],[254.0,-54.2,-44.7],[255.0,-37.4,-35.8],[256.0,-37.5,-11.7],[258.0,-38.6,-1.78],[256.0,-48.6,-24.1],[241.0,-51.3,-75.4],[248.0,-55.3,-57.5],[244.0,-84.4,-39.5],[241.0,-77.6,-57.2],[244.0,-72.5,-47.9],[248.0,-68.5,-34.8],[245.0,-81.8,-38.5],[232.0,-109.0,-38.0],[241.0,-75.7,-54.8],[221.0,-109.0,-67.5],[224.0,-106.0,-59.2],[243.0,-53.9,-16.8],[254.0,-21.7,4.37],[256.0,12.0,1.86],[252.0,-17.8,-37.8],[251.0,-20.5,-35.3],[236.0,-79.5,-47.4],[233.0,-90.2,-40.3]],"v":[null,null,null,null,null,null,null,null,[298.0,92.4,1.78],null,null,null,null,null,null,null,null,null,null,null,null,[293.0,97.3,3.13],null,null,null,null,null,[289.0,95.5,3.04],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[3.844172,0.967568],[0.648595,9.172006],[5.758774,10.047944]],"v20":null},{"hour":12,"part":"train","coverage":0,"b":[[240.0,-47.7,-13.9],[199.0,-88.4,-113.0],[222.0,-70.6,-77.1],[224.0,-92.5,-57.3],[212.0,-82.2,-76.2],[220.0,-74.3,-83.9],[224.0,-58.5,-87.3],[237.0,-36.3,-42.8],[217.0,4.12,94.8],[208.0,-1.47,131.0],[208.0,8.55,124.0],[228.0,-39.9,89.0],[231.0,-31.5,85.9],[240.0,-38.9,59.2],[241.0,-54.5,25.3],[245.0,-29.6,17.4],[245.0,-30.5,16.8],[233.0,-21.9,64.3],[228.0,-53.4,-58.1],[236.0,-42.1,-43.5],[237.0,-33.3,45.1],[238.0,-34.3,33.8],[238.0,15.3,-1.4],[240.0,-25.1,7.83],[225.0,-61.4,79.8],[221.0,-60.4,94.5],[223.0,-67.9,79.4],[227.0,-68.5,64.5],[207.0,-65.4,114.0],[214.0,-74.1,98.7],[223.0,-67.5,82.1],[221.0,-75.4,79.6],[216.0,-51.6,102.0],[209.0,-79.7,98.7],[225.0,-51.7,81.3],[230.0,-36.2,73.2],[233.0,-25.6,67.7],[225.0,-45.8,76.7],[218.0,35.1,95.1],[217.0,35.1,94.4],[217.0,14.2,101.0],[230.0,-13.9,64.7],[232.0,-22.9,58.4],[231.0,-11.0,60.3],[221.0,-83.7,55.7],[225.0,-77.0,49.5],[231.0,-35.6,55.0],[231.0,-39.4,54.2],[231.0,-50.4,26.0],[231.0,-35.3,41.7],[231.0,-27.9,42.0],[228.0,-22.4,46.1],[217.0,-73.3,70.7],[230.0,-71.5,6.11],[232.0,-54.3,-16.1],[232.0,-55.1,-5.47],[222.0,-86.4,2.18],[189.0,-137.0,-34.6],[189.0,-128.0,-66.1],[205.0,-105.0,-61.3]],"v":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[0.171492,1.704394],[1.04216,2.340508],[-36.512398,4.620612]],"v20":null},{"hour":13,"part":"train","coverage":0,"b":[[208.0,-94.3,-67.3],[196.0,-122.0,-56.8],[205.0,-125.0,3.99],[224.0,-17.3,1.62],[213.0,1.03,84.3],[189.0,-20.4,143.0],[187.0,-1.93,146.0],[187.0,8.0,139.0],[226.0,9.42,46.7],[225.0,18.9,7.54],[188.0,-16.9,-135.0],[200.0,-3.75,-113.0],[219.0,12.0,-69.5],[218.0,53.0,-18.2],[227.0,27.4,-7.19],[232.0,-13.0,-4.05],[230.0,1.51,-8.54],[226.0,-12.1,2.3],[180.0,-17.8,8.16],[232.0,-24.1,-8.69],[230.0,-40.2,-0.476],[230.0,-42.4,16.3],[230.0,-39.9,25.3],[222.0,-56.2,30.4],[226.0,-55.1,-16.8],[227.0,-57.4,4.82],[220.0,-49.1,45.2],[228.0,-49.2,18.4],[228.0,-23.4,15.8],[225.0,-14.2,-30.5],[223.0,-50.6,-16.8],[214.0,-47.4,-70.1],[222.0,-53.6,-23.7],[226.0,-33.6,25.2],[224.0,-23.2,50.2],[226.0,1.09,45.9],[190.0,-107.0,35.6],[202.0,-94.4,-16.6],[210.0,-95.7,-13.1],[209.0,-98.2,-7.99],[226.0,-39.9,-34.3],[226.0,-50.5,-29.7],[225.0,-53.9,-32.9],[180.0,-124.0,-76.6],[171.0,-92.1,-99.8],[216.0,-66.3,-32.2],[211.0,-100.0,27.7],[218.0,-83.7,-3.6],[228.0,-9.15,-18.9],[220.0,-30.4,-33.9],[227.0,-36.7,-27.1],[216.0,-66.9,-42.8],[218.0,-73.1,-22.1],[219.0,-52.0,-52.5],[213.0,-78.8,-39.3],[211.0,-89.8,-24.6],[215.0,-80.7,-15.4],[218.0,-67.7,-26.9],[215.0,-87.0,-11.9],[208.0,-102.0,-17.4]],"v":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[-1.955592,2.565257],[-25.870226,11.2654],[2.598984,-14.35162]],"v20":null},{"hour":15,"part":"holdout","coverage":0,"b":[[210.0,-51.4,-19.6],[209.0,-54.5,-23.6],[209.0,-37.3,-35.1],[213.0,-13.1,-24.1],[209.0,2.24,-44.2],[209.0,7.97,-54.0],[199.0,25.8,-78.0],[187.0,29.9,-94.0],[196.0,4.98,-82.9],[198.0,-12.9,-84.5],[180.0,2.16,-105.0],[201.0,-51.6,29.9],[201.0,-34.4,31.1],[208.0,-25.6,-5.83],[206.0,-43.0,-4.18],[206.0,-42.0,-6.06],[206.0,-43.7,0.348],[205.0,-48.5,8.7],[205.0,-49.0,20.1],[204.0,-49.1,-17.8],[202.0,-45.3,-27.3],[195.0,-67.9,-34.1],[203.0,-21.6,8.0],[208.0,-23.7,-9.59],[206.0,-37.5,-2.52],[201.0,-51.0,-0.251],[202.0,-41.0,-17.5],[207.0,-10.8,2.21],[202.0,-35.0,-16.3],[200.0,-35.3,-36.4],[199.0,-48.7,4.71],[200.0,-27.5,-17.0],[201.0,-18.3,-31.8],[201.0,3.34,-35.0],[202.0,-23.0,9.19],[194.0,-30.2,54.2],[190.0,-69.3,-26.3],[191.0,-54.9,-43.6],[191.0,-50.1,-37.2],[191.0,-54.2,-34.3],[197.0,-46.4,-11.1],[199.0,-41.9,-10.5],[198.0,-31.6,35.7],[197.0,-43.2,33.9],[197.0,-35.3,45.5],[200.0,-49.1,30.5],[198.0,-56.8,33.5],[196.0,-60.3,38.3],[189.0,-62.0,51.3],[189.0,-42.9,66.8],[189.0,-42.7,63.8],[193.0,-54.0,11.0],[191.0,-52.1,40.4],[190.0,-68.9,5.3],[196.0,-69.0,-1.11],[194.0,-70.3,-9.74],[196.0,-58.1,-28.1],[192.0,-63.4,-10.2],[195.0,-43.2,4.98],[200.0,-26.4,25.7]],"v":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[2.603383,-0.502253],[-8.197284,-7.980744],[-0.543955,-3.250093]],"v20":null},{"hour":16,"part":"holdout","coverage":0,"b":[[203.0,-29.7,12.6],[204.0,-22.0,-0.252],[198.0,-20.3,46.9],[201.0,-42.8,-8.32],[198.0,-30.2,3.5],[199.0,-26.2,22.4],[200.0,-35.4,-18.6],[204.0,-26.1,-21.2],[202.0,-29.3,-25.4],[201.0,-21.8,-29.0],[197.0,-7.34,-57.5],[192.0,-46.0,-60.2],[200.0,-39.3,-15.4],[199.0,-45.8,32.8],[199.0,-57.9,-1.99],[195.0,-71.0,-4.46],[199.0,-50.6,11.7],[201.0,-40.9,-12.3],[203.0,-30.8,-3.14],[203.0,-41.2,9.91],[202.0,-47.4,4.36],[203.0,-18.7,15.5],[202.0,-0.681,28.2],[201.0,-0.381,34.3],[197.0,-13.5,29.7],[199.0,-24.1,18.5],[192.0,-52.7,-5.05],[191.0,-63.8,-2.3],[198.0,-47.0,11.2],[181.0,-60.8,-13.0],[160.0,-123.0,-25.4],[203.0,-20.9,13.3],[201.0,19.5,21.7],[203.0,5.64,24.5],[198.0,-47.6,-14.9],[192.0,-49.0,-36.0],[195.0,-35.7,-16.4],[180.0,-85.2,11.1],[181.0,-81.6,21.4],[187.0,-73.9,16.8],[171.0,-90.1,54.1],[167.0,-98.7,59.6],[194.0,-47.7,35.3],[203.0,-8.7,22.2],[193.0,28.4,43.2],[181.0,-25.8,85.6],[187.0,-42.6,10.9],[186.0,-43.2,49.7],[180.0,27.9,76.1],[193.0,-47.9,38.7],[190.0,-0.294,23.2],[193.0,12.9,34.4],[197.0,27.0,11.7],[200.0,-10.4,25.5],[177.0,-95.4,-15.8],[161.0,-122.0,6.03],[171.0,-105.0,19.0],[174.0,-92.6,35.6],[173.0,-85.7,-2.39],[187.0,-50.7,-23.3]],"v":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[-0.99059,-0.397094],[-11.784694,-15.018599],[10.269062,-15.362809]],"v20":null},{"hour":17,"part":"holdout","coverage":0,"b":[[181.0,-78.5,-16.7],[184.0,-71.7,11.9],[160.0,-116.0,-0.916],[148.0,-128.0,5.2],[176.0,-84.3,14.3],[177.0,-88.8,15.8],[158.0,-111.0,17.0],[181.0,-73.3,22.4],[161.0,-112.0,28.4],[166.0,-103.0,30.2],[182.0,-75.7,5.48],[185.0,-64.9,8.04],[189.0,-47.4,37.1],[192.0,-43.6,14.5],[195.0,-30.6,-3.64],[196.0,-1.92,8.53],[184.0,-74.6,6.25],[180.0,-87.9,17.7],[194.0,-17.6,48.4],[190.0,-16.9,-10.9],[186.0,-36.9,-54.6],[190.0,-41.9,-43.8],[195.0,17.9,-33.2],[200.0,-6.6,-23.7],[198.0,18.4,-18.8],[189.0,-5.92,-34.3],[191.0,7.68,-16.3],[192.0,9.94,-37.0],[194.0,8.39,-22.3],[185.0,-55.1,21.0],[193.0,-24.3,-7.99],[182.0,-22.5,-52.0],[186.0,-25.5,-25.3],[182.0,-23.5,69.2],[188.0,-6.76,30.1],[182.0,-34.8,60.3],[181.0,-45.6,3.12],[190.0,-46.5,-14.0],[189.0,-50.0,9.61],[186.0,-57.3,10.8],[180.0,-52.4,-57.1],[187.0,3.03,-66.1],[194.0,-12.2,-24.8],[181.0,-73.7,48.4],[201.0,-13.2,-6.93],[197.0,17.1,-19.2],[196.0,-33.7,-3.53],[179.0,-85.1,-19.6],[181.0,-79.8,3.62],[167.0,-104.0,4.94],[159.0,-111.0,-16.9],[178.0,-74.0,19.8],[184.0,-62.5,4.81],[183.0,-55.8,37.8],[183.0,-60.6,27.0],[185.0,-49.3,22.4],[185.0,6.3,13.2],[182.0,-19.7,32.0],[154.0,-110.0,-14.6],[169.0,-87.3,-15.5]],"v":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[1.193409,0.679352],[6.137279,-0.475878],[-10.464688,15.295522]],"v20":null},{"hour":18,"part":"holdout","coverage":0,"b":[[183.0,-41.6,30.7],[169.0,-81.6,34.8],[144.0,-123.0,21.7],[164.0,-94.9,7.29],[178.0,-52.3,28.3],[165.0,-94.1,-2.91],[164.0,-95.0,31.5],[149.0,-119.0,32.4],[155.0,-114.0,2.12],[170.0,-31.3,45.2],[189.0,-23.0,45.1],[185.0,-45.6,39.0],[157.0,-119.0,18.0],[162.0,-112.0,-3.49],[178.0,-78.0,0.628],[174.0,-78.5,-16.5],[165.0,-97.5,-7.09],[127.0,-141.0,-12.9],[150.0,-107.0,-60.0],[170.0,-78.3,-41.0],[185.0,-45.4,-14.7],[179.0,-64.7,-8.45],[181.0,-54.3,16.6],[170.0,-77.7,-11.4],[168.0,-74.1,-33.8],[180.0,-55.5,-5.55],[187.0,-27.0,20.9],[188.0,-20.6,-10.3],[183.0,-38.2,-30.0],[170.0,-79.5,-10.3],[177.0,-66.2,-14.9],[174.0,-67.5,-20.3],[178.0,-65.1,-15.0],[182.0,-55.3,1.56],[176.0,-72.8,-9.0],[171.0,-89.0,-6.5],[178.0,-72.9,-19.4],[180.0,-72.4,-5.96],[183.0,-63.9,-5.33],[188.0,-44.9,18.6],[175.0,-78.4,-5.78],[173.0,-82.5,-9.8],[184.0,-54.6,11.7],[171.0,-69.9,45.1],[179.0,-61.8,13.2],[178.0,-62.2,-3.91],[166.0,-87.8,25.2],[173.0,-70.9,25.8],[179.0,-57.1,1.89],[182.0,-45.6,-20.1],[179.0,-60.6,-13.9],[174.0,-78.0,16.0],[162.0,-95.9,-21.0],[176.0,29.3,-0.923],[181.0,17.0,23.6],[184.0,-36.4,-5.62],[186.0,-7.99,-16.2],[182.0,4.65,-36.5],[183.0,-15.8,-28.8],[182.0,15.5,-21.6]],"v":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"b20":[[0.026868,-1.050038],[0.512523,-0.24615],[-5.4575,-9.080566]],"v20":null}]};
+let isObserved=true;
+const obsWindow=$('obs-window'),obsCursor=$('obs-time');
+const first=observed.blocks[0].b.filter(Boolean);
+const origin=first[0].map((_,i)=>first.reduce((a,v)=>a+v[i],0)/first.length);
+const stretch=Math.max(...observed.blocks.flatMap(b=>b.b.filter(Boolean).flatMap(v=>v.map((x,i)=>Math.abs(x-origin[i])))))/2.75;
+for(const b of observed.blocks){const o=document.createElement('option');o.value=b.hour;o.textContent=b.hour+':00 · '+(b.part==='train'?'настройка':'отложенный отрезок');obsWindow.append(o);}
+const num=v=>v==null?'—':new Intl.NumberFormat('ru',{maximumFractionDigits:2}).format(v);
+const axes='RTN', hourData=()=>observed.blocks.find(b=>b.hour===Number(obsWindow.value));
+const phases=()=>sliders.map(sl=>Number(sl.value));
+const rad=Math.PI/180, zero=[0,0,0], offsets=[0,115,235], gains=[1,.85,.7];
+const vec=(t,shift)=>offsets.map((o,i)=>gains[i]*Math.cos((360*t+o+shift[i])*rad));
+const sum=(u,v)=>u.map((x,i)=>x+v[i]);
+const buttons=[...document.querySelectorAll('#phase-presets [data-phase]')];
+const play=$('play-phase');let animation=0;
+function stop(){if(animation)cancelAnimationFrame(animation);animation=0;play.textContent='Показать переход';}
+function phaseTo(d){sliders.forEach(sl=>sl.value=d);update();}
+buttons.forEach(btn=>btn.onclick=()=>{stop();phaseTo(Number(btn.dataset.phase));});
+play.onclick=()=>{
+ if(animation){stop();return;}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){phaseTo(180);return;}
+ phaseTo(0);play.textContent='Остановить переход';
+ const start=performance.now();
+ function frame(now){const step=Math.min(180,Math.floor((now-start)*180/2200));phaseTo(step);if(step<180)animation=requestAnimationFrame(frame);else stop();}
+ animation=requestAnimationFrame(frame);
+};
+function rawPoint(x){return x.map((v,i)=>(v-origin[i])/stretch);}
+function dot(pt,colour,r){const [x,y]=view(pt);ctx.fillStyle=colour;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();}
+function drawMeasured(){
+ const b=hourData(),points=b.b.map(v=>v?rawPoint(v):null);
+ c.dataset.observedHour=String(b.hour);c.dataset.observedCount=String(points.filter(Boolean).length);
+ const shift=phases(),t=Number(obsCursor.value)/60,u=vec(t,zero),v=vec(t,shift);
+ c.dataset.phaseShifts=JSON.stringify(shift);c.dataset.reference=JSON.stringify(u);c.dataset.shifted=JSON.stringify(v);c.dataset.modelSum=JSON.stringify(sum(u,v));
+ c.dataset.sample=JSON.stringify(b.b[+obsCursor.value]);c.dataset.fieldPath=JSON.stringify(b.b);
+ for(const [i,n] of [...axes].entries()){
+  const start=[0,0,0],end=[0,0,0];start[i]=-2.8;end[i]=2.8;poly([start,end],'#618192',1,i===0?[4,6]:[]);
+  label(end,n,'#c4dddf',[0,-8]);
+ }
+ if(showingZoo){drawZoo();}else{
+ for(let i=1;i<points.length;i++){
+  const p=points[i-1],q=points[i];if(p&&q)poly([p,q],i<30?'#367d89':'#6fdfdf',1.8);
+ }
+ if(points[0])dot(points[0],'#8aafbe',4);
+ const p=points[+obsCursor.value];
+ if(p){dot(p,'#ffdc96',6);label(p,b.hour+':'+String(obsCursor.value).padStart(2,'0'),'#ffdc96',[0,-12]);}
+ }
+ const scale=1.5, point=x=>x.map(n=>n*scale), ref=point(u), hit=point(v);
+ const path=Array.from({length:101},(_,i)=>point(vec(i/100,zero)));
+ poly(path,'#c7a86c',.75,[2,6]);
+ const activePath=Array.from({length:36},(_,i)=>point(vec(t-(35-i)/240,shift)));
+ poly(activePath,'#cb6d9d',1.45);
+ poly([zero,ref],'#ffd470',4);dot(ref,'#ffd470',6);
+ poly([zero,hit],'#feb0ca',2.7,[5,3]);dot(hit,'#feb0ca',4);
+ label(ref,shift.every(x=>x===0)?'Опора':'0°','#ffd470',[0,18]);
+ label(hit,shift.every(x=>x===shift[0])?shift[0]+'°':'Au–Hg','#feb0ca',[0,-12]);
+}
+function updateMeasured(){
+ const b=hourData(), t=+obsCursor.value, v=b.b[t], shift=phases(), u=vec(t/60,zero), a=vec(t/60,shift);
+ $('obs-time-label').textContent=showingZoo?Math.round(t*6)+'°':b.hour+':'+String(t).padStart(2,'0');
+ $('obs-sample').textContent='30.04.2021 · '+$('obs-time-label').textContent+' UTC';
+ sliders.forEach((s,i)=>$(s.id+'-value').textContent=s.value+'°');
+ for(let i=0;i<3;i++){ $('m'+i).textContent=num(u[i]);$('p'+i).textContent=num(a[i]); }
+ $('park-raw').textContent='Parker (R / T / N): '+(v?v.map(num).join(' / ')+' нТл':'нет отсчёта');
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(shift.every(x=>x===Number(btn.dataset.phase)))));
+ const anti=shift.every(x=>Math.abs(x)===180), aligned=shift.every(x=>x===0);
+ $('reading').textContent='Сумма двух векторов Au–Hg (R / T / N): '+sum(u,a).map(x=>num(Math.abs(x)<0.00001?0:x)).join(' / ');
+ const verdict=anti?'Противофаза: Au–Hg развернулся относительно опоры. Два модельных вектора взаимно погашаются.':aligned?'Синфаза: два модельных вектора совпадают.':'Сдвиг идёт по трём осям. Полная противофаза наступает при 180° на каждой.';
+ if($('phase-outcome').textContent!==verdict)$('phase-outcome').textContent=verdict;
+}
+function setMode(on,zoo=false){
+ showingZoo=on&&zoo;
+ $('zoo-mode').setAttribute('aria-pressed',String(showingZoo));
+ $('zoo-tools').hidden=!showingZoo;$('zoo-card').hidden=!showingZoo;
+ $('mode-label').textContent='';
+ $('data-track').textContent=showingZoo?'● Связи объекта':'● Запись Parker';
+ $('lead').textContent=showingZoo?'Выбери объект и сдвинь Au–Hg. В 3D бирюзовым показаны связи из справочников; они не зависят от фазы модели.':on?'Сдвиг Au–Hg на фоне неизменной записи Parker.':'Две условные ветви по разные стороны компаратора Au–Hg.';
+ stop();
+ isObserved=on;$('mode-label').textContent=showingZoo?'КАТАЛОГ · КОМПАРАТОР Au–Hg':on?'ИЗМЕРЕНИЯ · PARKER SOLAR PROBE':'УСЛОВНЫЙ ЭКСПЕРИМЕНТ · Au–Hg';
+ $('data-mode').setAttribute('aria-pressed',String(on&&!showingZoo));$('model-mode').setAttribute('aria-pressed',String(!on));
+ $('model-legend').hidden=on;$('data-legend').hidden=!on;$('model-presets').hidden=on;$('model-null').hidden=on;$('obs-tools').hidden=!on;$('phase-presets').hidden=!on;$('phase-outcome').hidden=!on;$('park-raw').hidden=!on||showingZoo;
+ obsWindow.hidden=showingZoo;document.querySelector('label[for=obs-window]').hidden=showingZoo;$('obs-sample').hidden=showingZoo;
+ document.querySelector('.time-row span').textContent=showingZoo?'Положение в цикле':'Минута наблюдения';obsCursor.setAttribute('aria-label',showingZoo?'Положение в цикле':'Минута наблюдения');
+ $('control-title').textContent=on?'Фаза компаратора':'Куда слушаем';
+ $('table-caption').textContent=on?'Векторы Au–Hg · условные единицы':'Подписанный отклик';
+ $('m-title').textContent=on?'Опора':'−';$('p-title').textContent=on?'Со сдвигом':'+';c.setAttribute('aria-label',showingZoo?'3D-связи объекта и модельная фаза Au–Hg':on?'Модельный сдвиг Au–Hg на фоне записи Parker по осям R, T и N':'Вращаемая 3D-модель двух фазовых ветвей');
+ sliders.forEach((s,i)=>{const n=(on?axes:'XYZ')[i];$('c'+i).textContent=n;const name=on?'Сдвиг Au–Hg по '+n:'Фаза '+n;s.setAttribute('aria-label',name);s.parentElement.querySelector('span').textContent=on?'Сдвиг по '+n:name;s.value=0;});
+ if(!on){delete c.dataset.observedCount;delete c.dataset.observedHour;['sample','phaseShifts','reference','shifted','modelSum','fieldPath'].forEach(x=>delete c.dataset[x]);}
+ if(!showingZoo){delete c.dataset.zooObject;delete c.dataset.zooGeometry;}
+ update();
+}
+obsWindow.onchange=()=>{obsCursor.value=0;update();};obsCursor.oninput=update;
+async function loadCatalog(){
+ const response=await fetch('./catalog.json.gz');if(!response.ok)throw Error('catalog '+response.status);
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ if(bytes[0]===31&&bytes[1]===139)return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+const zooData=await loadCatalog().catch(()=>{
+ const msg=document.createElement('p');msg.setAttribute('role','alert');msg.className='note';msg.textContent='Каталог не загрузился. Перезагрузите страницу. Архив проверки доступен отдельно.';$('zoo-tools').prepend(msg);
+ return {items:[['a79','a','Каталог недоступен','','Данные не загрузились',[],'e','Каталог недоступен']]};
+});
+const zooById=new Map(zooData.items.map(x=>[x[0],x]));
+const sourceLinks={
+ e:['PubChem · таблица элементов','https://pubchem.ncbi.nlm.nih.gov/periodic-table'],
+ n:['IAEA · LiveChart, основные состояния','https://nucleus.iaea.org/Pages/livechart-of-nuclides-av.aspx'],
+ p:['PDG 2026 · массы, ширины и коды','https://pdg.lbl.gov/2026/mcdata/mass_width_2026.txt'],
+ s:['PDG · схема обозначений','https://pdg.lbl.gov/2026/mcdata/mc_particle_id_contents.html'],
+ h:['ALPHA/CERN · спектроскопия антиводорода','https://alpha.web.cern.ch/characterization-1s-2s-transition-antihydrogen-2/']
+};
+const groups={a:'Элемент',n:'Нуклид',p:'Частица / система частиц'};
+let showingZoo=false, zooSelected=zooById.get('a79');
+const zooQuery=$('zoo-find'), zooResults=$('zoo-results'), zooKind=$('zoo-kind');
+const norm=x=>x.toLowerCase().replace(/ё/g,'е').trim();
+function showObject(id){
+ const obj=zooById.get(id);if(!obj)return;zooSelected=obj;
+ $('zoo-title').textContent=obj[2];
+ $('zoo-facts').textContent=obj[4];
+ $('zoo-type').textContent=groups[obj[1]];
+ const [linkTitle,url]=sourceLinks[obj[6]];
+ $('zoo-source').textContent=linkTitle;$('zoo-source').href=url;
+ const links=$('zoo-links');links.replaceChildren();
+ for(const [rel,target] of obj[5]){
+  const btn=document.createElement('button');btn.type='button';btn.textContent=rel;
+  btn.onclick=()=>{showObject(target);$('zoo-title').focus({preventScroll:true});};links.append(btn);
+ }
+ $('zoo-relation-note').hidden=obj[5].length>0;
+ if(showingZoo)update();
+}
+function updateSearch(){
+ const q=norm(zooQuery.value);
+ zooResults.replaceChildren();
+ if(!q&&!zooKind.value){$('zoo-result-count').textContent='';return;}
+ const category=zooKind.value;
+ const ranked=zooData.items.filter(x=>!category||x[1]===category).map(x=>{
+  const label=norm(x[2]), aliases=norm(x[3]), tokens=(label+' '+aliases).split(/\s+/);
+  const score=!q?1:label===q?100:tokens.includes(q)?95:(label.startsWith(q)||aliases.startsWith(q))?70:(label.includes(q)||aliases.includes(q))?40:0;
+  return [x,score];
+ }).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ $('zoo-result-count').textContent=ranked.length?(ranked.length>9?'Найдено: '+ranked.length+' · уточните запрос':'Найдено: '+ranked.length):'Нет записей по запросу';
+ for(const [x] of ranked.slice(0,9)){
+  const btn=document.createElement('button');btn.type='button';btn.textContent=x[2];btn.title=groups[x[1]];
+  btn.onclick=()=>{zooResults.replaceChildren();$('zoo-result-count').textContent='';showObject(x[0]);$('zoo-title').focus({preventScroll:true});};zooResults.append(btn);
+ }
+}
+zooQuery.oninput=updateSearch;zooKind.onchange=updateSearch;
+zooQuery.onkeydown=e=>{if(e.key==='Enter'&&zooResults.firstElementChild){e.preventDefault();zooResults.firstElementChild.click();}};
+document.querySelectorAll('[data-zoo-object]').forEach(x=>x.onclick=()=>{zooQuery.value='';zooKind.value='';updateSearch();showObject(x.dataset.zooObject);});
+function zooNodes(){
+ const x=zooSelected;
+ const pin=[0,-1.1,0];
+ const sites=[[-2.17,-1.1,-.92],[2.17,-1.1,-.92],[-1.95,-1.1,.70],[1.95,-1.1,.70]];
+ return [{p:pin,k:x[0],name:x[7]},...x[5].slice(0,4).map(([,id],i)=>({p:sites[i],k:id,name:zooById.get(id)[7]}))];
+}
+function drawZoo(){
+ const nodes=zooNodes(),base=nodes[0];
+ c.dataset.zooObject=zooSelected[0];
+ c.dataset.zooGeometry=JSON.stringify(nodes.map(n=>[n.k,n.p]));
+ for(const n of nodes.slice(1)){poly([base.p,n.p],'#438d99',1.35);dot(n.p,'#6fdfdf',4);label(n.p,n.name,'#b7e5e9',[0,-10]);}
+ dot(base.p,'#6fdfdf',6);label(base.p,base.name,'#b7e5e9',[0,18]);
+}
+showObject('a79');
+
+$('zoo-mode').onclick=()=>setMode(true,true);
+$('data-mode').onclick=()=>setMode(true);$('model-mode').onclick=()=>setMode(false);
+
+let w=0,h=0,k=1,drag=null;
+const view=p=>{const [u,v,z]=m.projection(p,cam.yaw,cam.pitch),perspective=13/(13-z);return [w*.5+k*u*perspective,h*.47-k*v*perspective];};
+function poly(points,stroke,width=1,dash=[]){
+ ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+ points.forEach((v,i)=>{const [x,y]=view(v);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();ctx.setLineDash([]);
+}
+function label(p,t,color,offset=[0,0]){
+ const [x,y]=view(p);ctx.fillStyle=color;ctx.font='600 13px system-ui';ctx.textAlign='center';
+ ctx.fillText(t,Math.min(w-42,Math.max(42,x+offset[0])),Math.min(h-45,Math.max(21,y+offset[1])));
+}
+function trace(side,a){const sign=side==='minus'?-1:1;return Array.from({length:145},(_,i)=>m.point(sign,i/144,a));}
+function draw(){
+ const bounds=c.getBoundingClientRect();w=bounds.width;h=bounds.height;
+ const d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(w*d);c.height=Math.round(h*d);
+ ctx.setTransform(d,0,0,d,0,0);
+ k=Math.min(w/6.7,h/3.6)*cam.zoom;
+ const fog=ctx.createRadialGradient(w*.5,h*.47,0,w*.5,h*.47,Math.max(w,h)*.61);
+ fog.addColorStop(0,'#1b3040');fog.addColorStop(1,'#091824');ctx.fillStyle=fog;ctx.fillRect(0,0,w,h);
+ for(let i=-6;i<=6;i++){const x=i*.5;poly([[x,-1.06,-1.58],[x,-1.06,1.58]],'#283f4d',1);}
+ for(let i=-3;i<=3;i++){const z=i*.50;poly([[-3,-1.06,z],[3,-1.06,z]],'#283f4d',1);}
+ if(isObserved){drawMeasured();return;}
+ poly([[-3,0,0],[3,0,0]],'#778d9e',1,[4,6]);poly([[0,-1.12,0],[0,1.25,0]],'#778d9e');poly([[0,0,-1.3],[0,0,1.3]],'#778d9e');
+ label([2.85,0,0],'X','#aeccd2',[8,-12]);label([0,1.25,0],'Y','#aeccd2',[0,-7]);label([0,0,1.38],'Z','#aeccd2',[10,9]);
+ const a=m.amplitudes(sliders.map(el=>Number(el.value)),!control.checked);
+ for(const side of ['minus','plus']){
+  c.dataset[side]=JSON.stringify(a[side]);
+  if(!control.checked){
+   poly(trace(side,[1,1,1]),side==='minus'?'#477279':'#7d6279',1,[4,5]);
+   poly(trace(side,a[side]),colours[side],2.65);
+   label([side==='minus'?-2.4:2.4,.95,0],side==='minus'?'Ветвь −':'Ветвь +',colours[side],[0,-3]);
+  }
+ }
+ const [x,y]=view([0,0,0]);
+ const halo=ctx.createRadialGradient(x,y,0,x,y,27);halo.addColorStop(0,'#ffcb71b7');halo.addColorStop(1,'#ffcb7100');ctx.fillStyle=halo;ctx.fillRect(x-28,y-28,56,56);
+ ctx.beginPath();ctx.moveTo(x,y-9);ctx.lineTo(x+7,y);ctx.lineTo(x,y+9);ctx.lineTo(x-7,y);ctx.closePath();ctx.fillStyle='#ffdc96';ctx.fill();
+ label([0,0,0],'Au–Hg','#ffdb93',[0,29]);
+}
+function update(){
+ if(isObserved){updateMeasured();draw();return;}
+ const angles=sliders.map(el=>Number(el.value));
+ const a=m.amplitudes(angles,!control.checked);
+ sliders.forEach((el,i)=>{$(el.id+'-value').textContent=angles[i]+'°';});
+ const pretty=v=>new Intl.NumberFormat('ru',{signDisplay:'exceptZero',maximumFractionDigits:2}).format(v);
+ a.plus.forEach((v,i)=>$('p'+i).textContent=pretty(v));a.minus.forEach((v,i)=>$('m'+i).textContent=pretty(v));
+ const description=control.checked?'Сигнал отключён. Остаётся только точка отсчёта.':
+  'Нулевой отклик на оси не означает, что ветвь исчезла.';
+ if($('reading').textContent!==description)$('reading').textContent=description;
+ document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String((m.phases[b.dataset.preset]||[0,0,0]).every((v,i)=>v===angles[i]))));
+ draw();
+}
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+ const preset=m.phases[b.dataset.preset]||[0,0,0];sliders.forEach((el,i)=>el.value=preset[i]);update();
+});
+for(const el of sliders)el.oninput=()=>{if(isObserved)stop();update();};control.onchange=update;
+const zoom=mul=>{cam.zoom=Math.min(3.2,Math.max(.5,cam.zoom*mul));draw();};
+$('minus').onclick=()=>zoom(1/1.18);$('plus').onclick=()=>zoom(1.18);
+const reset=()=>{Object.assign(cam,{yaw:-.34,pitch:.42,zoom:1});draw();};$('reset').onclick=reset;
+const turn=(x,y)=>{cam.yaw+=x;cam.pitch=Math.min(1.45,Math.max(-1.45,cam.pitch+y));draw();};
+c.addEventListener('keydown',e=>{const p={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(p){e.preventDefault();turn(...p);}else if(e.key==='Home'){e.preventDefault();reset();}});
+c.addEventListener('pointerdown',e=>{if(drag||e.button!==0)return;c.setPointerCapture(e.pointerId);drag=e;});
+c.addEventListener('pointermove',e=>{if(drag?.pointerId!==e.pointerId)return;turn((e.clientX-drag.clientX)*.013,(e.clientY-drag.clientY)*.012);drag=e;});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(name,e=>{if(drag?.pointerId===e.pointerId)drag=null;});
+c.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.13:1/1.13);},{passive:false});
+new ResizeObserver(draw).observe(c);setMode(true,true);
+})();
+</script>
+</body></html>
