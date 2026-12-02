@@ -1,0 +1,43 @@
+{
+  "revision": "20261202-functional-03",
+  "parent": "994766d529e3d7e3abe0a6289fea06bd9b20d941",
+  "scope": "Data gates and JS syntax; actual browser not executed.",
+  "checks": [
+    "actual_validator",
+    "120_observations_retained",
+    "no_duplicate_approach_region",
+    "4_approach_stations_preserved",
+    "inline_registry_matches",
+    "frozen_spatial-snapshot",
+    "frozen_atlas-snapshot",
+    "frozen_campaign-snapshot",
+    "frozen_r002-frf-data",
+    "reject_approach_object",
+    "reject_approach_mapping",
+    "reject_duplicate_station",
+    "reject_shifted_GCF1",
+    "reject_cross_frame_GCF1",
+    "reject_raw_claim",
+    "reject_conflict_erasure",
+    "reject_queen_global_placement",
+    "reject_physical_transfer",
+    "reject_NFC_absence",
+    "all_inline_js_syntax"
+  ],
+  "counts": {
+    "sources": 17,
+    "objects": 51,
+    "relations": 59,
+    "slots": 11,
+    "observations": 120,
+    "control_points": 41,
+    "geometries": 3,
+    "planned_tests": 6,
+    "established_physical_edges": 0
+  },
+  "decision": "One ambiguous measurement region removed from object KPI and two relations; all 8 station parameters retained, associated with King's Chamber without inside claim. Local preview buttons added in existing Relation Map.",
+  "local_atlas": "NOT_ACQUIRED",
+  "public_browser": "NOT_RUN",
+  "external_runtime": "NOT_VERIFIED",
+  "raw_field_data": "NOT_ACQUIRED"
+}

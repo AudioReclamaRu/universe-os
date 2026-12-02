@@ -1,0 +1,46 @@
+{
+  "revision": "20261202-petrie-interior-01",
+  "parent": "92e0b077b35f57b1b811aa60561d0e4b44d60b0d",
+  "checks": [
+    "preserved_spatial-snapshot",
+    "preserved_atlas-snapshot",
+    "preserved_campaign-snapshot",
+    "preserved_r002-frf-data",
+    "counts",
+    "inline",
+    "script_syntax_3",
+    "script_syntax_5",
+    "script_syntax_6",
+    "script_syntax_7",
+    "script_syntax_9",
+    "script_syntax_10",
+    "script_syntax_11",
+    "validator",
+    "king_dims",
+    "reject_registered",
+    "reject_missing_east_filled",
+    "reject_edges",
+    "reject_queen",
+    "reject_deleted_observation",
+    "reject_conflict_erasure"
+  ],
+  "counts": {
+    "sources": 17,
+    "objects": 51,
+    "relations": 59,
+    "observations": 201,
+    "added": 81,
+    "conditional_shapes": 8
+  },
+  "derived": {
+    "king_dimensions_m": {
+      "length": 10.48512,
+      "width": 5.242559999999999,
+      "height": 5.844539999999998
+    },
+    "king_floor_relative_m": 42.990770000000005,
+    "king_ceiling_relative_m": 48.83531
+  },
+  "scope": "Pure JS actual candidate validator and arithmetic; PDF screenshots unavailable; browser runtime not verified. Conditional display only.",
+  "local_R003": "NOT_VERIFIED"
+}

@@ -1,0 +1,68 @@
+{
+  "revision": "20261202-functional-02",
+  "parent": "4b3b467a577294b7b9af891d15e85c3eb9190531",
+  "scope": "Executable JS data validator and static JS syntax; no actual browser or field validation",
+  "checks": [
+    "frozen_spatial-snapshot",
+    "frozen_atlas-snapshot",
+    "frozen_campaign-snapshot",
+    "frozen_r002-frf-data",
+    "preserve_objects",
+    "preserve_relations",
+    "preserve_observations",
+    "preserve_points",
+    "preserve_geometry_versions",
+    "embedded_registry_exact",
+    "GCF1_no_new_control_point",
+    "GCF1_no_cross_frame",
+    "table_37_74",
+    "table_frequency_denominator",
+    "conflicts_preserved",
+    "queen_shape_not_placed",
+    "all_physical_edges_unknown",
+    "actual_validator",
+    "reject_shifted_GCF1",
+    "reject_cross_frame_GCF1",
+    "reject_duplicate_station",
+    "reject_raw_claim",
+    "reject_conflict_erasure",
+    "reject_queen_global_placement",
+    "reject_changed_queen_dimensions",
+    "reject_physical_transfer",
+    "reject_NFC_absence_promotion",
+    "all_inline_js_syntax"
+  ],
+  "counts": {
+    "sources": 17,
+    "objects": 52,
+    "relations": 61,
+    "slots": 11,
+    "observations": 120,
+    "added_observations": 86,
+    "control_points": 41,
+    "geometries": 3,
+    "planned_tests": 6,
+    "established_physical_edges": 0
+  },
+  "hvsr": {
+    "station_count": 37,
+    "table_conflicts": 4,
+    "in_band": 26,
+    "non_soil": 34
+  },
+  "gcf1": {
+    "archived_tuple": {
+      "E": 500120.037,
+      "N": 99388.414,
+      "Z": 43.02
+    },
+    "raw_kmz": "NOT_REACQUIRED",
+    "cross_frame": "NOT_VERIFIED",
+    "identity_pdf_screenshot": "BLOCKED_TEXT_AND_CAPTION_INSPECTED"
+  },
+  "local_atlas": "NOT_ACQUIRED",
+  "public_browser": "NOT_RUN",
+  "external_runtime": "NOT_VERIFIED",
+  "field_raw_data": "NOT_ACQUIRED",
+  "main_branch_changed": false
+}

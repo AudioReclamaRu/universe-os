@@ -1,0 +1,103 @@
+name: Giza public atlas browser acceptance
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'giza/**'
+      - '.github/workflows/giza-public-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser test dependencies
+        run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Check existing Giza page and all four tabs
+        run: |
+          python - <<'PY'
+          import json, pathlib, threading
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from playwright.sync_api import sync_playwright, expect
+          server = ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(headless=True)
+              page = browser.new_page(viewport={'width': 1440, 'height': 1000})
+              errors = []
+              page.on('pageerror', lambda e: (errors.append(str(e)), print('PAGEERROR:',e,flush=True)))
+              page.goto(f'http://127.0.0.1:{server.server_port}/giza/', wait_until='domcontentloaded')
+              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 17')
+              reg = page.evaluate('({sources:GIZA_LIVE_REGISTRY.sources.length,objects:GIZA_LIVE_REGISTRY.objects.length,relations:GIZA_LIVE_REGISTRY.relations.length})')
+              assert reg == {'sources':17,'objects':51,'relations':59}, reg
+              tabs = page.locator('.ltab[data-layer]')
+              assert tabs.count() == 4
+              def tab(name):
+                  page.locator(f'.ltab[data-layer="{name}"]').click()
+                  expect(page.locator(f'#view-{name}')).to_be_visible()
+              def count(id, n):
+                  expect(page.locator('#'+id)).to_have_attribute('data-rendered',str(n))
+              tab('campaign')
+              count('campaign-canvas',12078)
+              page.locator('#camp-list .camp-row').filter(has_text='PETRIE').click()
+              count('campaign-canvas',12010)
+              page.locator('#camp-source').get_by_role('button',name='ALL 7 LAYERS',exact=True).click()
+              count('campaign-canvas',12078)
+              tab('spatial')
+              count('spatial-canvas',12010)
+              assert page.locator('#giza-frame').input_value() == 'GPMP'
+              assert page.locator('#giza-frame option').count() == 2
+              page.locator('#giza-observer-mode').select_option('PLAN')
+              count('spatial-canvas',12078)
+              page.locator('#giza-observer-mode').select_option('XYZ')
+              count('spatial-canvas',12010)
+              page.locator('#giza-shared-layer-controls').get_by_role('button',name='GDFS-2016',exact=True).click()
+              count('spatial-canvas',7264)
+              tab('campaign')
+              count('campaign-canvas',7332)
+              page.locator('#camp-source').get_by_role('button',name='ALL 7 LAYERS',exact=True).click()
+              tab('spatial')
+              count('spatial-canvas',12010)
+              search=page.locator('#sp-search')
+              search.fill('GDFS-2012:000000')
+              page.locator('#sp-list .plist-row').first.click()
+              page.locator('#giza-set-a').click()
+              search.fill('GDFS-2015:000000')
+              page.locator('#sp-list .plist-row').first.click()
+              page.locator('#giza-set-b').click()
+              expect(page.locator('#giza-pair-result')).to_contain_text('CROSS_LAYER_VERTICAL_REFERENCE_UNVERIFIED')
+              page.locator('#giza-observer-mode').select_option('PLAN')
+              expect(page.locator('#giza-pair-result')).to_contain_text('Z_WITHHELD_BY_OBSERVER')
+              page.locator('#giza-frame').select_option('KKT_S182_SOURCE_FRAME')
+              count('spatial-canvas',2)
+              page.locator('#giza-frame').select_option('GPMP')
+              count('spatial-canvas',12010)
+              page.locator('#giza-interior-toggle').check()
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
+              count('spatial-canvas',12010)
+              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 201
+              assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.measurement_admission') is False
+              assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.verified_transform') is None
+              page.locator('#giza-interior-focus').click()
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
+              page.locator('#giza-interior-toggle').uncheck()
+              expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','0')
+              tab('relation')
+              expect(page.locator('#map')).to_be_visible()
+              assert page.locator('#map').evaluate('(c)=>c.width>0&&c.height>0')
+              tab('model')
+              expect(page.locator('#giza-functional-model')).to_be_visible()
+              assert page.evaluate('JSON.parse(document.getElementById("r002-frf-data").textContent).length') == 144
+              assert not errors, errors
+              print('BROWSER_ACCEPTANCE_PASS: live registry, four tabs, unified GPMP, layer filters, A/B, local section, functional model and FRF')
+              browser.close()
+          server.shutdown()
+          PY
