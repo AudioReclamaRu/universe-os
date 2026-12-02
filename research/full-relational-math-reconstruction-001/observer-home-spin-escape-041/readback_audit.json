@@ -1,0 +1,18 @@
+{
+  "status": "READBACK_CONSISTENCY_PASS",
+  "verified_head": "f94a1bec2089f0d00ca443ef55c45272d73a3275",
+  "assertions": 2669,
+  "relation_records": 59,
+  "observation_records": 201,
+  "planned_tests": 6,
+  "certificate_frontiers": 61,
+  "new_field_observations": 0,
+  "new_certification_samples": 0,
+  "source_blobs": {
+    "giza": "b4bc597b0576114a3b14bfa78638bdaaf616f00c",
+    "parent": "0ded4e8c9d24ebad0508f837fa4be9c3de3023ee",
+    "report": "1f9a8c6364a1385938c357564662fef6e1401356",
+    "code": "e74552c88f810b5f7117b3acc35a8e4ec0a8b8f5"
+  },
+  "scope": "independent recurrence for sample thresholds and first feasible power; registry identities and provenance cross-check, not source re-verification or live acceptance"
+}
