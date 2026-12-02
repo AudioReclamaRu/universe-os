@@ -1,0 +1,11 @@
+.human-shell #giza-inner-ear{flex:0 0 auto;color:#29241c;background:#f8f2e5;font:14px/1.45 system-ui,sans-serif;letter-spacing:0}
+#ear-place,#ear-control,#ear-methods{padding:0 12px 9px}
+#giza-inner-ear h3{margin:4px 0 7px;font-size:17px}
+#giza-inner-ear p{margin:2px 0 8px;overflow-wrap:anywhere}
+#giza-inner-ear ul{padding-left:19px;margin:6px 0 10px}
+#giza-inner-ear li{margin:5px 0;overflow-wrap:anywhere}
+#giza-inner-ear details summary{cursor:pointer;min-height:36px;font-weight:650}
+.ear-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ear-actions button{min-height:40px;padding:5px 8px;border:1px solid #8a795e;border-radius:4px;background:#fffcf5;color:#29241c;font:inherit;cursor:pointer}
+.ear-actions button:focus-visible,#giza-inner-ear summary:focus-visible{outline:2px solid #583708;outline-offset:2px}
+#ear-control-result{display:block;font-weight:600}
