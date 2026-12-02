@@ -1,0 +1,147 @@
+{
+  "revision": "20261202-04",
+  "scope": "Connector exact-source V8 validation and JS syntax; no actual browser or independent field validation; no external runtime integration",
+  "checks": [
+    {
+      "name": "counts 7 sources,32 object records,30 relations,11 partial slots",
+      "pass": true
+    },
+    {
+      "name": "3 distinct geometry versions",
+      "pass": true
+    },
+    {
+      "name": "all 15 names and rounded EN rows checked",
+      "pass": true
+    },
+    {
+      "name": "S182 exact within source frame",
+      "pass": true
+    },
+    {
+      "name": "plan observer cannot answer Z/3D",
+      "pass": true
+    },
+    {
+      "name": "missing Z not converted to zero",
+      "pass": true
+    },
+    {
+      "name": "cross-frame rejected",
+      "pass": true
+    },
+    {
+      "name": "measured zero distinct from unknown",
+      "pass": true
+    },
+    {
+      "name": "no direction for identical XY",
+      "pass": true
+    },
+    {
+      "name": "reject unknown source",
+      "pass": true
+    },
+    {
+      "name": "reject duplicate object",
+      "pass": true
+    },
+    {
+      "name": "reject invalid edge",
+      "pass": true
+    },
+    {
+      "name": "reject invented coupling",
+      "pass": true
+    },
+    {
+      "name": "reject corrupt point",
+      "pass": true
+    },
+    {
+      "name": "reject wrong table row",
+      "pass": true
+    },
+    {
+      "name": "reject unsupported height",
+      "pass": true
+    },
+    {
+      "name": "reject corrupt area",
+      "pass": true
+    },
+    {
+      "name": "reject mixed frame polygon",
+      "pass": true
+    },
+    {
+      "name": "reject corrupt relation distance",
+      "pass": true
+    },
+    {
+      "name": "reject false runtime admission",
+      "pass": true
+    },
+    {
+      "name": "all embedded executable scripts syntax",
+      "pass": true
+    },
+    {
+      "name": "unchanged spatial-snapshot",
+      "pass": true
+    },
+    {
+      "name": "unchanged campaign-snapshot",
+      "pass": true
+    },
+    {
+      "name": "unchanged r002-frf-data",
+      "pass": true
+    },
+    {
+      "name": "four original tabs, no iframe",
+      "pass": true
+    },
+    {
+      "name": "registry embedded equals published JSON",
+      "pass": true
+    }
+  ],
+  "counts": {
+    "sources": 7,
+    "total": 7,
+    "objects": 32,
+    "relations": 30,
+    "slots": 11,
+    "documented": 27,
+    "derived": 3,
+    "geometry": 3
+  },
+  "original_tabs": [
+    "relation",
+    "spatial",
+    "campaign",
+    "model"
+  ],
+  "public_browser": "NOT_RUN",
+  "external_runtime": "NOT_VERIFIED",
+  "local_dashboard": "NOT_ACQUIRED",
+  "derived_geometry": [
+    {
+      "id": "BASE_EST_KHUFU_PYRAMID",
+      "area": 53067.29187899931,
+      "nominal_height": 146.5
+    },
+    {
+      "id": "BASE_EST_KHAFRE_PYRAMID",
+      "area": 46355.283619496,
+      "nominal_height": 143.5
+    },
+    {
+      "id": "BASE_EST_MENKAURE_PYRAMID",
+      "area": 11140.709360501143,
+      "nominal_height": 65
+    }
+  ],
+  "source_frame_policy": "No cross-frame overlay; PLAN withholding distinguished from NOT_OBSERVED; idealized envelope separate."
+}
