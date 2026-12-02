@@ -324,10 +324,12 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
             <span class="sp-btn" id="giza-zoom-readout" title="Масштаб вида, не усиление по вертикали">ZOOM ×1</span>
             <button type="button" class="sp-btn" data-act="zoom-in" aria-label="Увеличить 3D">+</button>
             <button type="button" class="sp-btn" data-act="reset">RESET VIEW</button>
-            <span id="giza-camera-help">Перетаскивание: мышь / палец · стрелки: сдвиг · колесо: зум</span>
+            <button type="button" class="sp-btn" id="giza-fit-model" title="Вписать все показанные точки и контуры, сохранив ракурс">Вся модель</button>
+            <button type="button" class="sp-btn on" id="giza-grid-toggle" aria-pressed="true" aria-controls="spatial-canvas">Сетка E/N</button>
+            <span id="giza-camera-help">Перетаскивание: мышь / палец · стрелки: сдвиг · колесо: зум · Home: вся модель</span>
           </div>
           <canvas id="spatial-canvas" tabindex="0" aria-label="3D-сцена Гизы" aria-describedby="giza-camera-help"></canvas>
-          <div class="sp-cap" id="giza-sp-caption">SOURCE POINTS / NOT A TERRAIN MODEL. GRID = GRAPHIC SUPPORT ONLY.</div>
+          <div id="giza-grid-readout" class="mono-line" style="color:#8ed6e6;margin:4px 0"></div><div class="sp-cap" id="giza-sp-caption">SOURCE POINTS / NOT A TERRAIN MODEL. GRID = GRAPHIC SUPPORT ONLY.</div>
         </div>
         <div class="pnl sp-controls">
           <div class="pnl-title">[ S3 ] <em>VIEW CONTROL</em></div><div class="giza-tools" id="giza-sp-controls"><label>СЕТКА GPMP / ЛОКАЛЬНЫЙ РАЗРЕЗ<select id="giza-frame"><option value="GPMP">GPMP · 41 control points</option></select></label><label>НАБЛЮДАТЕЛЬ<select id="giza-observer-mode"><option value="XYZ">XYZ · 3D</option><option value="PLAN">EN · PLAN</option></select></label><label class="giza-check"><input id="giza-envelope" type="checkbox" checked>IDEALIZED ENVELOPE</label><label class="giza-check"><input id="giza-interior-toggle" type="checkbox">ХУФУ · PETRIE 1883 (условно)</label><button id="giza-interior-focus" type="button">ФОКУС ХУФУ</button><button id="giza-set-a" type="button">A ← SELECTED</button><button id="giza-set-b" type="button">B ← SELECTED</button><button id="giza-pair-clear" type="button">CLEAR A/B</button></div><div class="mono-line" id="giza-pair-result">Выбери две точки одной исходной сетки.</div>
@@ -139989,6 +139991,90 @@ var campaignDraw=function(){};
   $g("giza-interior-focus").addEventListener("click",()=>focusInterior());
   window.addEventListener("giza-interior-locate",e=>focusInterior(e.detail?.object));
 
+  function pointVisibleInFrame(p,plan){
+    return [p.x,p.y].every(Number.isFinite)&&(plan||Number.isFinite(p.z))
+      &&(activeFrame!=="GPMP"||(layerVisible(p.layer)&&(p.network!=="main_traverse"||view.main)&&(p.network!=="secondary_network"||view.secondary)));
+  }
+  function fitModel(){
+    if(!frameMeta||canvas.offsetWidth<80||canvas.offsetHeight<80)return;
+    const plan=observerMode==="PLAN"||frameMeta.planOnly;
+    const cs=points.filter(p=>pointVisibleInFrame(p,plan));
+    const byId=new Map(points.map(p=>[p.id,p]));
+    if(activeFrame!=="GPMP"||layerVisible("GIZA_CORNER")){
+      for(const g of frameMeta.geometries||[]){
+        for(const id of g.base_point_ids){const p=byId.get(id);if(p)cs.push(p);}
+        const c=byId.get(g.center_point_id);
+        if(c&&!plan&&envelope&&Number.isFinite(c.z))cs.push({...c,z:c.z+g.nominal_height_m});
+      }
+    }
+    if(activeFrame==="GPMP"&&$g("giza-interior-toggle").checked){
+      for(const s of GIZA_METHODS.interiorPreview(registry()).shapes)cs.push(...s.vertices);
+    }
+    if(!cs.length){Object.assign(view,{panX:0,panY:0,zoom:1});draw();return;}
+    let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+    for(const p of cs){
+      const [x,y]=rotate([p.x-origin.easting,p.y-origin.northing,plan||!Number.isFinite(p.z)?0:(p.z-origin.elevation)*view.ex]);
+      left=Math.min(left,x);right=Math.max(right,x);bottom=Math.min(bottom,y);top=Math.max(top,y);
+    }
+    const w=canvas.offsetWidth,h=canvas.offsetHeight,m=Math.min(36,Math.min(w,h)*.15);
+    const px=Math.min((w-2*m)/Math.max(right-left,.01),(h-2*m)/Math.max(top-bottom,.01));
+    const base=Math.min(w,h)*.40/baseRadius;
+    view.zoom=Math.min(64,px/base);
+    const actual=base*view.zoom;
+    view.panX=-(left+right)*actual/2;
+    view.panY=(bottom+top)*actual/2;
+    draw();
+  }
+  $g("giza-fit-model").addEventListener("click",fitModel);
+  $g("giza-grid-toggle").addEventListener("click",()=>{
+    view.grid=!view.grid;
+    $g("giza-grid-toggle").setAttribute("aria-pressed",String(view.grid));
+    const legacy=document.querySelector('[data-toggle="grid"]');
+    if(legacy)legacy.classList.toggle("on",view.grid);
+    draw();
+  });
+  function drawCoordinateGrid(plan){
+    canvas.dataset.gridStep="0";canvas.dataset.gridLines="0";canvas.dataset.gridLabels="0";
+    if(!view.grid||!Number.isFinite(scale)||scale<=0||width<80||height<80)return;
+    const c=Math.cos(view.yaw),s=Math.sin(view.yaw),p=plan?1:Math.cos(view.pitch);
+    // Invert the same model-to-screen projection on the E/N reference plane.
+    const corners=[[0,0],[width,0],[0,height],[width,height]].map(([x,y])=>{
+      const u=(x-width/2-view.panX)/scale,v=(height/2+view.panY-y)/(scale*p);
+      return [origin.easting+c*u+s*v,origin.northing-s*u+c*v];
+    });
+    const xs=corners.map(v=>v[0]),ys=corners.map(v=>v[1]);
+    const loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys);
+    const want=42/(scale*p),mag=10**Math.floor(Math.log10(want)),step=mag*([1,2,5,10].find(v=>v*mag>=want)||10);
+    if(![loX,hiX,loY,hiY,step].every(Number.isFinite)||step<=0)return;
+    const fmt=n=>String(Number(n.toFixed(Math.min(8,Math.max(0,Math.ceil(-Math.log10(step)))))));
+    const pixel=(x,y)=>projectVector([x-origin.easting,y-origin.northing,0]);
+    const occupied=[];
+    let lines=0,labels=0;
+    function tick(a,b,color,major,label){
+      const u=pixel(...a),v=pixel(...b),dx=v.x-u.x,dy=v.y-u.y;
+      let start=0,end=1;
+      for(const [k,q] of [[-dx,u.x],[dx,width-u.x],[-dy,u.y],[dy,height-u.y]]){
+        if(Math.abs(k)<1e-10){if(q<0)return;continue;}
+        const r=q/k;if(k<0)start=Math.max(start,r);else end=Math.min(end,r);
+        if(start>end)return;
+      }
+      context.strokeStyle=color;context.lineWidth=major?1.15:1;
+      context.beginPath();context.moveTo(u.x+dx*start,u.y+dy*start);context.lineTo(u.x+dx*end,u.y+dy*end);context.stroke();lines++;
+      if(!major)return;
+      const t=(start+end)/2;const rawX=u.x+dx*t,rawY=u.y+dy*t;
+      const w=context.measureText(label).width+8;
+      const x=Math.min(width-w-4,Math.max(4,rawX+4)),y=Math.min(height-26,Math.max(37,rawY-3));
+      if(x<0||occupied.some(([a,b,k])=>x<a+k+8&&x+w+8>a&&Math.abs(y-b)<16))return;
+      occupied.push([x,y,w]);context.fillStyle="rgba(5,12,24,.82)";context.fillRect(x-2,y-11,w,14);
+      context.fillStyle=label[0]==="E"?"#ffd287":"#8ae5ef";context.fillText(label,x+2,y);labels++;
+    }
+    context.save();context.font="10px monospace";context.textAlign="left";context.textBaseline="alphabetic";
+    for(let i=Math.ceil(loX/step),end=Math.floor(hiX/step);i<=end&&lines<95;i++){const m=i%5===0;tick([i*step,loY],[i*step,hiY],m?"rgba(232,169,74,.43)":"rgba(232,169,74,.17)",m,"E "+fmt(i*step));}
+    for(let i=Math.ceil(loY/step),end=Math.floor(hiY/step);i<=end&&lines<110;i++){const m=i%5===0;tick([loX,i*step],[hiX,i*step],m?"rgba(84,212,234,.45)":"rgba(84,212,234,.18)",m,"N "+fmt(i*step));}
+    context.restore();
+    canvas.dataset.gridStep=fmt(step);canvas.dataset.gridLines=String(lines);canvas.dataset.gridLabels=String(labels);
+  }
+
   function drawFrame(){
     if(!canvas.offsetWidth||!frameMeta)return;
     width=canvas.width=canvas.offsetWidth;height=canvas.height=canvas.offsetHeight;
@@ -139996,7 +140082,7 @@ var campaignDraw=function(){};
     canvas.dataset.zoom=String(view.zoom);canvas.dataset.pixelsPerUnit=String(scale);canvas.dataset.panX=String(view.panX);canvas.dataset.panY=String(view.panY);canvas.dataset.yaw=String(view.yaw);canvas.dataset.pitch=String(view.pitch);
     $g("giza-zoom-readout").textContent=GIZA_VIEW_ZOOM.format(view.zoom);
     const plan=observerMode==="PLAN"||frameMeta.planOnly,reach=baseRadius*1.03;
-    if(view.grid){const step=reach/5;for(let v=-reach;v<=reach+.001;v+=step){drawSegment([v,-reach,0],[v,reach,0],"rgba(0,212,255,.07)",1);drawSegment([-reach,v,0],[reach,v,0],"rgba(0,212,255,.07)",1);}}
+    drawCoordinateGrid(plan);
     drawSegment([0,0,0],[reach,0,0],"rgba(245,166,35,.65)",1.5);drawSegment([0,0,0],[0,reach,0],"rgba(0,212,255,.65)",1.5);
     if(!plan)drawSegment([0,0,0],[0,0,reach],"rgba(57,255,122,.65)",1.5);
     const vec=p=>[p.x-origin.easting,p.y-origin.northing,plan||!Number.isFinite(p.z)?0:(p.z-origin.elevation)*view.ex];
@@ -140015,13 +140101,16 @@ var campaignDraw=function(){};
     if(activeFrame==="KKT_S182_SOURCE_FRAME"&&points.length===2){context.setLineDash([5,4]);drawSegment(vec(points[0]),vec(points[1]),"#f5a623",1.5);context.setLineDash([]);}
     projected=[];
     for(const p of points){
-      if(activeFrame==="GPMP"&&(!layerVisible(p.layer)||(p.network==="main_traverse"&&!view.main)||(p.network==="secondary_network"&&!view.secondary)))continue;
-      if(![p.x,p.y].every(Number.isFinite)||(!plan&&!Number.isFinite(p.z)))continue;
+      if(!pointVisibleInFrame(p,plan))continue;
       projected.push({point:p,screen:projectPoint(p)});
     }
     projected.sort((a,b)=>a.screen.depth-b.screen.depth);
     const dense=projected.length>250;
     for(const item of projected){const p=item.point,s=item.screen,sel=view.selected===p.id||p.object&&p.object===linkedObject,marked=p.id===pairA?.id||p.id===pairB?.id,r=sel?5:marked?4:dense?1.6:3;context.beginPath();context.arc(s.x,s.y,r,0,Math.PI*2);context.fillStyle=sel?"#ffffff":marked?"#39ff7a":p.color||"#00d4ff";if(p.z===null||p.kind==="DERIVED"){context.strokeStyle=context.fillStyle;context.lineWidth=1;context.stroke();}else context.fill();if(view.labels&&(!dense||sel||marked||p.kind==="CONTROL"||p.role==="CENTER")){context.textAlign="left";context.font="9px monospace";context.fillStyle=sel?"#fff":"#c4a66c";context.fillText(p.role||p.id,s.x+5,s.y-5);}}
+    const inView=projected.filter(({screen:s})=>s.x>=0&&s.x<=width&&s.y>=0&&s.y<=height).length;
+    canvas.dataset.inViewport=String(inView);
+    const stepText=view.grid?" · сетка E/N "+canvas.dataset.gridStep+" м · "+(plan?"вид сверху, Z не используется":"плоскость отсчёта, не поверхность рельефа"):" · сетка выключена";
+    $g("giza-grid-readout").textContent=activeFrame+stepText+" · в кадре "+inView+" из "+projected.length;
     drawInterior();drawPairOverlay();
     context.textAlign="left";context.font="10px monospace";context.fillStyle="#00d4ff";context.fillText((activeFrame==="GPMP"?"COMMON GPMP":"LOCAL UNREGISTERED FRAME")+" · "+projected.length+" plotted · "+(plan?"PLAN / Z not used":"XYZ / EX "+view.ex.toFixed(1)),8,13);
     $g("sp-count").textContent=projected.length+" / "+(activeFrame==="GPMP"?(plan?12078:12010):points.length)+" POINTS";canvas.dataset.rendered=String(projected.length);canvas.dataset.gpmpFrame=activeFrame;
@@ -140103,6 +140192,7 @@ var campaignDraw=function(){};
       const key = button.getAttribute('data-toggle');
       view[key] = !view[key];
       button.className = 'sp-btn' + (view[key] ? ' on' : '');
+      if(key==='grid')$g('giza-grid-toggle').setAttribute('aria-pressed',String(view.grid));
       renderList(); draw();
     });
   });
@@ -140173,6 +140263,7 @@ var campaignDraw=function(){};
   canvas.addEventListener('pointercancel',e=>stopPointer(e,false));
   canvas.addEventListener('lostpointercapture',e=>stopPointer(e,false));
   canvas.addEventListener('keydown', function(event){
+    if(event.key==='Home'&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();fitModel();return;}
     const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
     if(!dir||event.ctrlKey||event.metaKey||event.altKey)return;
     event.preventDefault();

@@ -121,6 +121,23 @@ jobs:
               page.get_by_role('button',name='Перемещение',exact=True).click()
               page.locator('[data-act="reset"]').click()
               expect(canvas).to_have_attribute('data-pan-x','0')
+              fit=page.get_by_role('button',name='Вся модель',exact=True)
+              fit.click()
+              expect(canvas).to_have_attribute('data-in-viewport','12010')
+              step=float(canvas.get_attribute('data-grid-step'))
+              assert step>0 and int(canvas.get_attribute('data-grid-labels'))>0
+              for _ in range(15):
+                  page.get_by_role('button',name='Увеличить 3D').click()
+              expect(canvas).to_have_attribute('data-zoom','64')
+              assert float(canvas.get_attribute('data-grid-step'))<step
+              assert int(canvas.get_attribute('data-grid-lines'))<120
+              assert int(canvas.get_attribute('data-in-viewport'))<12010
+              canvas.press('Home')
+              expect(canvas).to_have_attribute('data-in-viewport','12010')
+              page.get_by_role('button',name='Сетка E/N',exact=True).click()
+              expect(canvas).to_have_attribute('data-grid-lines','0')
+              page.get_by_role('button',name='Сетка E/N',exact=True).click()
+              assert int(canvas.get_attribute('data-grid-lines'))>0
               local = page.locator('#giza-khafre-local')
               local.locator('summary').click()
               assert local.locator('svg rect').count() == 3
