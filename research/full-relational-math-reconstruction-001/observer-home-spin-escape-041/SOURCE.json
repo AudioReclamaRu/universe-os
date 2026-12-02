@@ -1,0 +1,12 @@
+{
+  "repo": "AudioReclamaRu/universe-os",
+  "giza_ref": "e7b9ab7a2bb60ec14fd5e2035ce64b9ca0ba769c",
+  "giza_path": "giza/registry.json",
+  "giza_blob": "b4bc597b0576114a3b14bfa78638bdaaf616f00c",
+  "parent_ref": "9f77ece724dad03fdc50273706c2ff8e2e1f5aab",
+  "parent_report_path": "research/full-relational-math-reconstruction-001/observer-home-spin-escape-040/authority_report.json",
+  "parent_report_blob": "0ded4e8c9d24ebad0508f837fa4be9c3de3023ee",
+  "code_blob": "e74552c88f810b5f7117b3acc35a8e4ec0a8b8f5",
+  "code_commit": "9df044ef8f4b2e03c79ef409a9030edad55f3242",
+  "execution": "exact connector-fetched core executed in V8 on pinned connector-fetched registry and report; inputs examined before design, not prospective preregistration; no independent raw byte hash"
+}
