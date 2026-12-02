@@ -1,6 +1,6 @@
 {
   "schema": "GIZA_LIVE_EVIDENCE_1",
-  "revision": "20261202-mersyankh-khafre-sphinx-01",
+  "revision": "20261202-khufu-point-correspondence-01",
   "historical_baseline": {
     "atlas": "R002",
     "commit": "90a688b7eff59c685d1436727642a24ff8231c74",
@@ -261,6 +261,18 @@
       "scope": "Primary field descriptions and figures. Observed exposures, interpolated contour and inferred continuation distinguished; no GPMP geometry.",
       "datum": null,
       "sha256": null
+    },
+    {
+      "id": "DASH_GDFS_2015_SOUTH_CASING_KMZ",
+      "title": "Glen Dash Foundation Survey 2015 · Khufu south casing",
+      "author": "Glen Dash Foundation",
+      "url": "https://www.dashfoundation.org/Surveys-at-Giza.htm",
+      "type": "primary_survey_archive",
+      "verification": "verified",
+      "checked": "2026-12-02",
+      "scope": "Primary frozen KMZ hash checked. 99 labelled southern casing points matched to the published atlas campaign by original index and exact E/N/Z. Source-specific frame; no verified cross-campaign vertical adjustment.",
+      "datum": null,
+      "sha256": "f2d331bd88c8b2555f3a2e9b9dbbd7dc3f327e08357707a5206e2eb2381eef5c"
     }
   ],
   "slots": [
@@ -1575,6 +1587,24 @@
       "evidence": "published_identity",
       "modeling_tier": "symbolic_partial",
       "natural": true
+    },
+    {
+      "id": "KHUFU_SOUTH_CASING_SEGMENT",
+      "name": "Хуфу · сохранившийся участок южной облицовки",
+      "type": "casing_segment",
+      "slot": "platforms_enclosures_walls",
+      "source": "DASH_GDFS_2015_SOUTH_CASING_KMZ",
+      "locator": "GDFS 2015 KMZ · placemark indices 0–98; original casing descriptions",
+      "material": null,
+      "coordinates": null,
+      "geometry": null,
+      "datum": null,
+      "uncertainty": null,
+      "preservation_state": null,
+      "temporal_intervals": null,
+      "evidence": "published_identity",
+      "modeling_tier": "bounded_idealized_patch",
+      "natural": false
     }
   ],
   "relations": [
@@ -2516,6 +2546,18 @@
       "locator": "§5.6, pp. 199–200",
       "evidence_url": "https://artiraq.org/static/opencontext/giza-sphinx/full/Archaeology-of-an-Image.pdf",
       "detail": "На груди Сфинкса между слоями 6ii и 7a, у верхних углов плеч.",
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_SOUTH_CASING_SEGMENT__part_of__KHUFU_PYRAMID",
+      "from": "KHUFU_SOUTH_CASING_SEGMENT",
+      "to": "KHUFU_PYRAMID",
+      "type": "part_of",
+      "class": "spatial",
+      "source": "DASH_GDFS_2015_SOUTH_CASING_KMZ",
+      "locator": "GDFS 2015 KMZ · placemark indices 0–98; original casing descriptions",
+      "detail": "Часть южной грани Хуфу по маркировке источника. Примыкание к соседним граням и углы не установлены.",
       "evidence": "established_documented",
       "physical_energy_coupling": "UNKNOWN"
     }
@@ -8217,5 +8259,202 @@
     "relative_placement": "UNKNOWN",
     "plan": "https://giza.fas.harvard.edu/mapsandplans/35493/full/",
     "section": "https://giza.fas.harvard.edu/mapsandplans/35501/full/"
+  },
+  "khufu_south_casing": {
+    "object": "KHUFU_SOUTH_CASING_SEGMENT",
+    "source": "DASH_GDFS_2015_SOUTH_CASING_KMZ",
+    "campaign": "GDFS-2015",
+    "scope": "BOUNDED_IDEALIZED_PATCH",
+    "verified_transform": null,
+    "neighbor_fit": null,
+    "point_ids": [
+      "GDFS-2015:000000",
+      "GDFS-2015:000001",
+      "GDFS-2015:000002",
+      "GDFS-2015:000003",
+      "GDFS-2015:000004",
+      "GDFS-2015:000005",
+      "GDFS-2015:000006",
+      "GDFS-2015:000007",
+      "GDFS-2015:000008",
+      "GDFS-2015:000009",
+      "GDFS-2015:000010",
+      "GDFS-2015:000011",
+      "GDFS-2015:000012",
+      "GDFS-2015:000013",
+      "GDFS-2015:000014",
+      "GDFS-2015:000015",
+      "GDFS-2015:000016",
+      "GDFS-2015:000017",
+      "GDFS-2015:000018",
+      "GDFS-2015:000019",
+      "GDFS-2015:000020",
+      "GDFS-2015:000021",
+      "GDFS-2015:000022",
+      "GDFS-2015:000023",
+      "GDFS-2015:000024",
+      "GDFS-2015:000025",
+      "GDFS-2015:000026",
+      "GDFS-2015:000027",
+      "GDFS-2015:000028",
+      "GDFS-2015:000029",
+      "GDFS-2015:000030",
+      "GDFS-2015:000031",
+      "GDFS-2015:000032",
+      "GDFS-2015:000033",
+      "GDFS-2015:000034",
+      "GDFS-2015:000035",
+      "GDFS-2015:000036",
+      "GDFS-2015:000037",
+      "GDFS-2015:000038",
+      "GDFS-2015:000039",
+      "GDFS-2015:000040",
+      "GDFS-2015:000041",
+      "GDFS-2015:000042",
+      "GDFS-2015:000043",
+      "GDFS-2015:000044",
+      "GDFS-2015:000045",
+      "GDFS-2015:000046",
+      "GDFS-2015:000047",
+      "GDFS-2015:000048",
+      "GDFS-2015:000049",
+      "GDFS-2015:000050",
+      "GDFS-2015:000051",
+      "GDFS-2015:000052",
+      "GDFS-2015:000053",
+      "GDFS-2015:000054",
+      "GDFS-2015:000055",
+      "GDFS-2015:000056",
+      "GDFS-2015:000057",
+      "GDFS-2015:000058",
+      "GDFS-2015:000059",
+      "GDFS-2015:000060",
+      "GDFS-2015:000061",
+      "GDFS-2015:000062",
+      "GDFS-2015:000063",
+      "GDFS-2015:000064",
+      "GDFS-2015:000065",
+      "GDFS-2015:000066",
+      "GDFS-2015:000067",
+      "GDFS-2015:000068",
+      "GDFS-2015:000069",
+      "GDFS-2015:000070",
+      "GDFS-2015:000071",
+      "GDFS-2015:000072",
+      "GDFS-2015:000073",
+      "GDFS-2015:000074",
+      "GDFS-2015:000075",
+      "GDFS-2015:000076",
+      "GDFS-2015:000077",
+      "GDFS-2015:000078",
+      "GDFS-2015:000079",
+      "GDFS-2015:000080",
+      "GDFS-2015:000081",
+      "GDFS-2015:000082",
+      "GDFS-2015:000083",
+      "GDFS-2015:000084",
+      "GDFS-2015:000085",
+      "GDFS-2015:000086",
+      "GDFS-2015:000087",
+      "GDFS-2015:000088",
+      "GDFS-2015:000089",
+      "GDFS-2015:000090",
+      "GDFS-2015:000091",
+      "GDFS-2015:000092",
+      "GDFS-2015:000093",
+      "GDFS-2015:000094",
+      "GDFS-2015:000095",
+      "GDFS-2015:000096",
+      "GDFS-2015:000097",
+      "GDFS-2015:000098"
+    ],
+    "kmz_sha256": "f2d331bd88c8b2555f3a2e9b9dbbd7dc3f327e08357707a5206e2eb2381eef5c",
+    "centroid_ENZ": [
+      499962.679434343,
+      99885.835979798,
+      61.790545455
+    ],
+    "normal_ENZ": [
+      0.0009429458699243281,
+      -0.7843401595304145,
+      0.6203302547844097
+    ],
+    "slope_from_horizontal_deg": 51.65974456002113,
+    "rms_normal_m": 0.0029945602212378426,
+    "max_abs_normal_m": 0.007767279100586701,
+    "easting_span_m": 38.52700000000186,
+    "elevation_span_m": 0.4939999999999998,
+    "hull_ENZ": [
+      [
+        499947.97200025,
+        99885.93979369,
+        61.94416317
+      ],
+      [
+        499947.97200015,
+        99885.89387251,
+        61.88610083
+      ],
+      [
+        499947.97300039,
+        99885.80067298,
+        61.76825864
+      ],
+      [
+        499951.47899927,
+        99885.74261127,
+        61.68951655
+      ],
+      [
+        499961.50200612,
+        99885.57790592,
+        61.46602888
+      ],
+      [
+        499971.04699268,
+        99885.62509219,
+        61.51118172
+      ],
+      [
+        499984.37400311,
+        99885.6924142,
+        61.57604509
+      ],
+      [
+        499986.49900001,
+        99885.89899016,
+        61.83400778
+      ],
+      [
+        499986.49900148,
+        99885.96777019,
+        61.92097265
+      ],
+      [
+        499984.35299871,
+        99885.97007543,
+        61.92714945
+      ],
+      [
+        499978.12099547,
+        99885.97276455,
+        61.94002264
+      ],
+      [
+        499974.61299995,
+        99885.97404032,
+        61.94696811
+      ],
+      [
+        499964.97300326,
+        99885.97128962,
+        61.95814362
+      ],
+      [
+        499950.83600467,
+        99885.94711789,
+        61.94907034
+      ]
+    ]
   }
 }

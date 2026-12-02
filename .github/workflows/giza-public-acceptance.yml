@@ -25,6 +25,7 @@ jobs:
         run: |
           python giza/check-khafre.py
           python giza/check-evidence.py
+          python giza/check-casing.py
           python - <<'PY'
           import json, pathlib, threading
           from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -37,9 +38,9 @@ jobs:
               errors = []
               page.on('pageerror', lambda e: (errors.append(str(e)), print('PAGEERROR:',e,flush=True)))
               page.goto(f'http://127.0.0.1:{server.server_port}/giza/', wait_until='domcontentloaded')
-              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 21')
+              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 22')
               reg = page.evaluate('({sources:GIZA_LIVE_REGISTRY.sources.length,objects:GIZA_LIVE_REGISTRY.objects.length,relations:GIZA_LIVE_REGISTRY.relations.length})')
-              assert reg == {'sources':21,'objects':65,'relations':75}, reg
+              assert reg == {'sources':22,'objects':66,'relations':76}, reg
               tabs = page.locator('.ltab[data-layer]')
               assert tabs.count() == 4
               def tab(name):
@@ -155,7 +156,19 @@ jobs:
               m.locator('summary').click()
               assert m.locator('[data-local-room] svg').count()==4
               expect(m).to_contain_text('5.13 м от пола B')
+              casing=page.locator('#giza-khufu-casing-local')
+              casing.locator('summary').click()
+              casing.get_by_role('button',name='Приблизить участок').click()
+              expect(canvas).to_have_attribute('data-casing-points','99')
+              expect(canvas).to_have_attribute('data-zoom','64')
+              page.locator('#giza-shared-layer-controls').get_by_role('button',name='GDFS-2015',exact=True).click()
+              expect(canvas).to_have_attribute('data-casing-points','0')
+              page.locator('#giza-shared-layer-controls').get_by_role('button',name='ALL 7 LAYERS',exact=True).click()
+              expect(canvas).to_have_attribute('data-casing-points','99')
               tab('campaign')
+              obs=page.locator('#giza-casing-observations')
+              obs.locator('summary').click()
+              expect(obs).to_contain_text('GDFS-2015:000098')
               docs=page.locator('#giza-document-observations')
               docs.locator('summary').click()
               expect(docs).to_contain_text('25 записей')
@@ -166,9 +179,9 @@ jobs:
               expect(docs).to_contain_text('3.15 m')
               tab('relation')
               page.locator('#giza-rel-source').select_option('DUNHAM_SIMPSON_1974_MERSYANKH')
-              expect(page.locator('#map-count')).to_contain_text('7 / 75')
+              expect(page.locator('#map-count')).to_contain_text('7 / 76')
               page.locator('#giza-rel-source').select_option('LEHNER_1991_SPHINX_CONTACT')
-              expect(page.locator('#map-count')).to_contain_text('4 / 75')
+              expect(page.locator('#map-count')).to_contain_text('4 / 76')
               expect(page.locator('#map')).to_be_visible()
               assert page.locator('#map').evaluate('(c)=>c.width>0&&c.height>0')
               tab('model')

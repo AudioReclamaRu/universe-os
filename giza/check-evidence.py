@@ -8,7 +8,7 @@ objs={o['id']:o for o in d['objects']}
 obs={o['id']:o for o in d['observations']}
 class Evidence(unittest.TestCase):
  def test_catalogue(self):
-  self.assertEqual((len(sm),len(objs),len(d['relations']),len(obs)),(21,65,75,268))
+  self.assertEqual((len(sm),len(objs),len(d['relations']),len(obs)),(22,66,76,268))
   self.assertEqual(len([s for s in d['slots'] if any(o['slot']==s['id'] for o in objs.values())]),12)
  def test_mersyankh_local(self):
   n=d['mersyankh_local_rooms']
