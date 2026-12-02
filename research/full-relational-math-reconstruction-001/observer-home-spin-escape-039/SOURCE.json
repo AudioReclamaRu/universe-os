@@ -1,0 +1,13 @@
+{
+  "repo": "sampepose/SpamClassifier",
+  "path": "data/spambase.data",
+  "git_blob": "b6dd6cc2d2288938bb76d12dbe8e639c4ef22862",
+  "url": "https://github.com/sampepose/SpamClassifier/blob/master/data/spambase.data",
+  "documentation": "https://doi.org/10.24432/C53G6X",
+  "frozen_code_commit": "165d3f9338308e40155d732aa4b4add6758c5780",
+  "code_blob": "5f1c7b0326010e6fb0f101fe8b9b8a2104d83778",
+  "source_amendment_commit": "454435ec7a985dca171de2994bee560431247aaa",
+  "adapter_blob": "c1bfcd20bbcfd13b2da9b395fa9dbca0299617e5",
+  "normalized_csv_git_blob": "fbfa7c9177cf150e3a997a2295504d1a3584350b",
+  "execution": "exact connector-fetched JS source run in V8; mirror raw Git blob and server-created normalized CSV blob, not independent local byte hash"
+}
