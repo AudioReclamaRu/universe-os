@@ -1,6 +1,6 @@
 {
   "schema": "GIZA_LIVE_EVIDENCE_1",
-  "revision": "20261202-04",
+  "revision": "20261202-functional-01",
   "historical_baseline": {
     "atlas": "R002",
     "commit": "90a688b7eff59c685d1436727642a24ff8231c74",
@@ -91,6 +91,66 @@
       "verification": "verified",
       "checked": "2026-12-02",
       "scope": "Institutional description: original height 65 m; three smaller pyramids, mortuary and valley temples; no geodetic coordinates or restoration claim.",
+      "datum": null,
+      "sha256": null
+    },
+    {
+      "id": "MORISHIMA_2017_BIG_VOID",
+      "title": "Discovery of a big void in Khufu’s Pyramid by observation of cosmic-ray muons",
+      "author": "Morishima et al.",
+      "url": "https://doi.org/10.1038/nature24647",
+      "type": "peer_reviewed_primary_publication",
+      "verification": "verified",
+      "checked": "2026-12-02",
+      "scope": "Nature 552, 386–390, abstract: minimum length 30 m above Grand Gallery, three detector technologies; intended purpose unknown; no registered atlas coordinates.",
+      "datum": null,
+      "sha256": null
+    },
+    {
+      "id": "PROCUREUR_2023_NFC",
+      "title": "Precise characterization of a corridor-shaped structure in Khufu’s Pyramid by observation of cosmic-ray muons",
+      "author": "Procureur et al.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9981702/",
+      "type": "peer_reviewed_primary_publication",
+      "verification": "verified",
+      "checked": "2026-12-02",
+      "scope": "Nature Communications 14:1144, Table 1 and Discussion: independent Nagoya and CEA estimates in publication-local frame; no transformation to atlas grid.",
+      "datum": null,
+      "sha256": null
+    },
+    {
+      "id": "SP_NFC_2025_FUSION",
+      "title": "Confirmation of the ScanPyramids North Face Corridor in the Great Pyramid of Giza using multi-modal image fusion from three non-destructive testing techniques",
+      "author": "ScanPyramids research team",
+      "url": "https://doi.org/10.1038/s41598-025-91115-8",
+      "type": "peer_reviewed_primary_publication",
+      "verification": "verified",
+      "checked": "2026-12-02",
+      "scope": "GPR, UST and ERT fusion corroborates NFC; not proof of function or registration to GPMP.",
+      "datum": null,
+      "sha256": null
+    },
+    {
+      "id": "ELGABRY_2026_HVSR",
+      "title": "Architectural and geotechnical aspects affecting earthquake resilience for the antique Egyptian Khufu pyramid",
+      "author": "ELGabry et al.",
+      "url": "https://doi.org/10.1038/s41598-026-49962-6",
+      "type": "peer_reviewed_primary_publication",
+      "verification": "verified",
+      "checked": "2026-12-02",
+      "scope": "37 ambient measurements; 76% of readings exhibit 2.0–2.6 Hz, mean about 2.3 Hz; adjacent soil about 0.6 Hz. HVSR not full modal identification; intentional optimization speculative; raw waveforms not acquired.",
+      "datum": null,
+      "sha256": null
+    },
+    {
+      "id": "CEA_2023_NFC_VISUAL",
+      "title": "Des télescopes à muons mettent à jour une pièce vieille de 4500 ans",
+      "author": "CEA/Irfu",
+      "url": "https://irfu.cea.fr/dedip/detecs/2023/03/des-telescopes-a-muons-mettent-a-jour-une-piece-vieille-de-4500-ans/",
+      "type": "institutional_primary_project_report",
+      "verification": "verified",
+      "checked": "2026-12-02",
+      "scope": "CEA institutional account, 2 March 2023: endoscopic exploration following muon localization; dimensional descriptions not merged with Table 1.",
       "datum": null,
       "sha256": null
     }
@@ -750,6 +810,93 @@
       "natural": false,
       "record_kind": "group",
       "documented_member_count": 3
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_BIG_VOID",
+      "name": "ScanPyramids Big Void — крупная полость Хуфу",
+      "type": "detected_void",
+      "slot": "boat_pits_shafts_wells_chambers_galleries",
+      "source": "MORISHIMA_2017_BIG_VOID",
+      "locator": "Abstract; Nature 552:386–390",
+      "material": null,
+      "coordinates": null,
+      "geometry": null,
+      "datum": null,
+      "uncertainty": null,
+      "preservation_state": null,
+      "temporal_intervals": null,
+      "evidence": "published_identity",
+      "modeling_tier": "symbolic_partial",
+      "natural": false,
+      "absence_kind": "STRUCTURAL_VOID",
+      "fill_state": "UNKNOWN",
+      "detection_kind": "MUOGRAPHIC_DENSITY_ANOMALY_THREE_TECHNOLOGIES",
+      "historical_function": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC",
+      "name": "ScanPyramids North Face Corridor — северный коридор Хуфу",
+      "type": "corridor",
+      "slot": "boat_pits_shafts_wells_chambers_galleries",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Discussion; Table 1",
+      "material": null,
+      "coordinates": null,
+      "geometry": null,
+      "datum": null,
+      "uncertainty": null,
+      "preservation_state": null,
+      "temporal_intervals": null,
+      "evidence": "published_identity",
+      "modeling_tier": "published_dimensions_local_model_unregistered",
+      "natural": false,
+      "absence_kind": "STRUCTURAL_VOID",
+      "fill_state": "AIR_SPACE_VISUALLY_CONFIRMED",
+      "detection_kind": "MULTIMODAL_AND_ENDOSCOPY",
+      "supporting_source_ids": [
+        "SP_NFC_2025_FUSION",
+        "CEA_2023_NFC_VISUAL"
+      ],
+      "historical_function": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_NORTH_CHEVRON",
+      "name": "Северный шеврон Хуфу",
+      "type": "architectural_element",
+      "slot": "large_pyramid_complexes",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Discussion; Table 1, definition of X",
+      "material": "limestone",
+      "coordinates": null,
+      "geometry": null,
+      "datum": null,
+      "uncertainty": null,
+      "preservation_state": null,
+      "temporal_intervals": null,
+      "evidence": "published_identity",
+      "modeling_tier": "symbolic_partial",
+      "natural": false,
+      "historical_function": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_DESCENDING_CORRIDOR",
+      "name": "Нисходящий коридор Хуфу",
+      "type": "corridor",
+      "slot": "boat_pits_shafts_wells_chambers_galleries",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Discussion; Table 1, definition of Y; Methods",
+      "material": null,
+      "coordinates": null,
+      "geometry": null,
+      "datum": null,
+      "uncertainty": null,
+      "preservation_state": null,
+      "temporal_intervals": null,
+      "evidence": "published_identity",
+      "modeling_tier": "symbolic_partial",
+      "natural": false,
+      "absence_kind": "STRUCTURAL_VOID",
+      "fill_state": "UNKNOWN"
     }
   ],
   "relations": [
@@ -1142,6 +1289,90 @@
       "plan_distance_m": 454.06291998576,
       "grid_azimuth_deg": 211.83919178839275,
       "uncertainty": null
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_BIG_VOID__inside__KHUFU_PYRAMID",
+      "from": "KHUFU_SCANPYRAMIDS_BIG_VOID",
+      "to": "KHUFU_PYRAMID",
+      "type": "inside",
+      "class": "spatial",
+      "source": "MORISHIMA_2017_BIG_VOID",
+      "locator": "Abstract",
+      "detail": null,
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_BIG_VOID__above__KHUFU_GRAND_GALLERY",
+      "from": "KHUFU_SCANPYRAMIDS_BIG_VOID",
+      "to": "KHUFU_GRAND_GALLERY",
+      "type": "above",
+      "class": "spatial",
+      "source": "MORISHIMA_2017_BIG_VOID",
+      "locator": "Abstract",
+      "detail": "Muon-inferred spatial relation, no physical channel",
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__inside__KHUFU_PYRAMID",
+      "from": "KHUFU_SCANPYRAMIDS_NFC",
+      "to": "KHUFU_PYRAMID",
+      "type": "inside",
+      "class": "spatial",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Discussion",
+      "detail": null,
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__behind__KHUFU_NORTH_CHEVRON",
+      "from": "KHUFU_SCANPYRAMIDS_NFC",
+      "to": "KHUFU_NORTH_CHEVRON",
+      "type": "behind",
+      "class": "spatial",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Discussion; Table 1",
+      "detail": "North end relative to Chevron; source-local frame",
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__above__KHUFU_DESCENDING_CORRIDOR",
+      "from": "KHUFU_SCANPYRAMIDS_NFC",
+      "to": "KHUFU_DESCENDING_CORRIDOR",
+      "type": "above",
+      "class": "spatial",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Results; discussion of Y",
+      "detail": "Published relative position; no global transform",
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_NORTH_CHEVRON__part_of__KHUFU_PYRAMID",
+      "from": "KHUFU_NORTH_CHEVRON",
+      "to": "KHUFU_PYRAMID",
+      "type": "part_of",
+      "class": "spatial",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "North Face Chevron description",
+      "detail": null,
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
+    },
+    {
+      "id": "KHUFU_DESCENDING_CORRIDOR__inside__KHUFU_PYRAMID",
+      "from": "KHUFU_DESCENDING_CORRIDOR",
+      "to": "KHUFU_PYRAMID",
+      "type": "inside",
+      "class": "spatial",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Methods: detectors in descending corridor",
+      "detail": null,
+      "evidence": "established_documented",
+      "physical_energy_coupling": "UNKNOWN"
     }
   ],
   "observations": [
@@ -1288,6 +1519,348 @@
       "locator": "institutional monument description",
       "evidence": "published_nominal_dimension",
       "uncertainty": null
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_BIG_VOID__minimum_length",
+      "object": "KHUFU_SCANPYRAMIDS_BIG_VOID",
+      "quantity": "minimum_length",
+      "value": 30,
+      "unit": "m",
+      "source": "MORISHIMA_2017_BIG_VOID",
+      "locator": "Abstract",
+      "evidence": "published_measurement",
+      "uncertainty": null,
+      "value_semantics": "LOWER_BOUND_NOT_POINT_ESTIMATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__Nagoya_width",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "Nagoya_width",
+      "value": 2.02,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, Nagoya estimate, width",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.06,
+        "minus": 0.06,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "Nagoya",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__CEA_width",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "CEA_width",
+      "value": 1.87,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, CEA estimate, width",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.11,
+        "minus": 0.11,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "CEA",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__Nagoya_height",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "Nagoya_height",
+      "value": 2.18,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, Nagoya estimate, height",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.17,
+        "minus": 0.17,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "Nagoya",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__CEA_height",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "CEA_height",
+      "value": 1.86,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, CEA estimate, height",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.12,
+        "minus": 0.12,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "CEA",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__Nagoya_length",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "Nagoya_length",
+      "value": 9.06,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, Nagoya estimate, length",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.07,
+        "minus": 0.07,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "Nagoya",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__CEA_length",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "CEA_length",
+      "value": 9.23,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, CEA estimate, length",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.48,
+        "minus": 0.48,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "CEA",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__Nagoya_north_south_X",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "Nagoya_north_south_X",
+      "value": 0.84,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, Nagoya estimate, north_south_X",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.05,
+        "minus": 0.05,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "Nagoya",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__CEA_north_south_X",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "CEA_north_south_X",
+      "value": 0.45,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, CEA estimate, north_south_X",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.22,
+        "minus": 0.22,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "CEA",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__Nagoya_east_west_Y",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "Nagoya_east_west_Y",
+      "value": 0.03,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, Nagoya estimate, east_west_Y",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.04,
+        "minus": 0.04,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "Nagoya",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__CEA_east_west_Y",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "CEA_east_west_Y",
+      "value": -0.07,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, CEA estimate, east_west_Y",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.11,
+        "minus": 0.11,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "CEA",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__Nagoya_altitude_Z",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "Nagoya_altitude_Z",
+      "value": 0.72,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, Nagoya estimate, altitude_Z",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.13,
+        "minus": 0.13,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "Nagoya",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__CEA_altitude_Z",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "CEA_altitude_Z",
+      "value": 1.34,
+      "unit": "m",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, CEA estimate, altitude_Z",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 0.53,
+        "minus": 0.53,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "CEA",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__Nagoya_slope_alpha",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "Nagoya_slope_alpha",
+      "value": -0.3,
+      "unit": "deg",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, Nagoya estimate, slope_alpha",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "plus": 1.5,
+        "minus": 1.5,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "Nagoya",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_SCANPYRAMIDS_NFC__CEA_slope_alpha",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "quantity": "CEA_slope_alpha",
+      "value": -1.9,
+      "unit": "deg",
+      "source": "PROCUREUR_2023_NFC",
+      "locator": "Table 1, CEA estimate, slope_alpha",
+      "evidence": "published_model_estimate_from_muography",
+      "uncertainty": {
+        "minus": 4.7,
+        "plus": 7.2,
+        "kind": "AS_PUBLISHED"
+      },
+      "source_frame": "NFC_PUBLICATION_LOCAL_UNREGISTERED",
+      "analysis_team": "CEA",
+      "value_semantics": "SOURCE_MODEL_PARAMETER_NOT_GLOBAL_COORDINATE"
+    },
+    {
+      "id": "KHUFU_PYRAMID__HVSR_measurement_count",
+      "object": "KHUFU_PYRAMID",
+      "quantity": "HVSR_measurement_count",
+      "value": 37,
+      "unit": "points",
+      "source": "ELGABRY_2026_HVSR",
+      "locator": "Abstract; Discussion",
+      "evidence": "published_aggregate_measurement",
+      "uncertainty": null,
+      "value_semantics": "PUBLICATION_AGGREGATE_NOT_RAW_WAVEFORM",
+      "raw_data_status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "KHUFU_PYRAMID__HVSR_readings_in_reported_band",
+      "object": "KHUFU_PYRAMID",
+      "quantity": "HVSR_readings_in_reported_band",
+      "value": 76,
+      "unit": "%",
+      "source": "ELGABRY_2026_HVSR",
+      "locator": "Abstract; Discussion",
+      "evidence": "published_aggregate_measurement",
+      "uncertainty": null,
+      "value_semantics": "PUBLICATION_AGGREGATE_NOT_RAW_WAVEFORM",
+      "raw_data_status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "KHUFU_PYRAMID__HVSR_majority_band_low",
+      "object": "KHUFU_PYRAMID",
+      "quantity": "HVSR_majority_band_low",
+      "value": 2,
+      "unit": "Hz",
+      "source": "ELGABRY_2026_HVSR",
+      "locator": "Abstract; Discussion",
+      "evidence": "published_aggregate_measurement",
+      "uncertainty": null,
+      "value_semantics": "PUBLICATION_AGGREGATE_NOT_RAW_WAVEFORM",
+      "raw_data_status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "KHUFU_PYRAMID__HVSR_majority_band_high",
+      "object": "KHUFU_PYRAMID",
+      "quantity": "HVSR_majority_band_high",
+      "value": 2.6,
+      "unit": "Hz",
+      "source": "ELGABRY_2026_HVSR",
+      "locator": "Abstract; Discussion",
+      "evidence": "published_aggregate_measurement",
+      "uncertainty": null,
+      "value_semantics": "PUBLICATION_AGGREGATE_NOT_RAW_WAVEFORM",
+      "raw_data_status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "KHUFU_PYRAMID__HVSR_approx_mean",
+      "object": "KHUFU_PYRAMID",
+      "quantity": "HVSR_approx_mean",
+      "value": 2.3,
+      "unit": "Hz",
+      "source": "ELGABRY_2026_HVSR",
+      "locator": "Abstract; Discussion",
+      "evidence": "published_aggregate_measurement",
+      "uncertainty": null,
+      "value_semantics": "PUBLICATION_AGGREGATE_NOT_RAW_WAVEFORM",
+      "raw_data_status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "KHUFU_PYRAMID__HVSR_adjacent_soil_approx",
+      "object": "KHUFU_PYRAMID",
+      "quantity": "HVSR_adjacent_soil_approx",
+      "value": 0.6,
+      "unit": "Hz",
+      "source": "ELGABRY_2026_HVSR",
+      "locator": "Abstract; Discussion",
+      "evidence": "published_aggregate_measurement",
+      "uncertainty": null,
+      "value_semantics": "PUBLICATION_AGGREGATE_NOT_RAW_WAVEFORM",
+      "raw_data_status": "NOT_ACQUIRED"
     }
   ],
   "points": [
@@ -1933,5 +2506,216 @@
       "cross_runtime_consistency": "NOT_VERIFIED",
       "external_research_coverage": "PARTIAL_NOT_EXHAUSTIVE"
     }
+  },
+  "functional_experiment": {
+    "schema": "GIZA_FUNCTIONAL_DISCRIMINATION_1",
+    "id": "GIZA-LAD-FUNC-001",
+    "base_commit": "cb98c2d21a4ff3002ff7e35798c90c4a2e45346f",
+    "scope": "RESEARCH_ONLY_NO_FIELD_OBSERVATION",
+    "historical_axis": {
+      "status": "SEPARATE_FROM_PHYSICAL_MODELS",
+      "claim": "Historical function not inferred from physical properties."
+    },
+    "physical_models": [
+      {
+        "id": "F0_COMMON_FORCING",
+        "description": "Shared external driver and passive substrate; no pair-specific path required."
+      },
+      {
+        "id": "F1_PAIR_TRANSFER",
+        "description": "Candidate pair-specific transfer after conditioning; no established historical function."
+      },
+      {
+        "id": "F2_LOCAL_MODAL",
+        "description": "Local structure response, without requiring cross-monument transfer."
+      },
+      {
+        "id": "F3_DENSITY_STRUCTURE",
+        "description": "Material contrasts and cavities constrain structural response."
+      },
+      {
+        "id": "F4_EM",
+        "description": "Exploratory; no calibrated site-specific field data."
+      }
+    ],
+    "planned_tests": [
+      {
+        "id": "KHUFU_PYRAMID__TEST__SPHINX_OUTLIER",
+        "from": "KHUFU_PYRAMID",
+        "target": "SPHINX_OUTLIER",
+        "target_atlas_id": null,
+        "region_reference_id": "GREAT_SPHINX",
+        "mapping_status": "REGION_REFERENCE_ONLY_NOT_OUTLIER_IDENTITY",
+        "topological_role": "PLANNED_TEST",
+        "directionality_status": "HYPOTHESIZED_TEST_DIRECTION",
+        "physical_interaction_status": "UNESTABLISHED",
+        "observation_status": "NOT_ACQUIRED",
+        "station_coordinates": null,
+        "coordinate_frame_id": null,
+        "transfer_function": null,
+        "uncertainty": null,
+        "detection_limit": null,
+        "raw_data_ref": null
+      },
+      {
+        "id": "KHUFU_PYRAMID__TEST__KHENTKAUS_I",
+        "from": "KHUFU_PYRAMID",
+        "target": "KHENTKAUS_I",
+        "target_atlas_id": "KKT_MONUMENT",
+        "region_reference_id": null,
+        "mapping_status": "MONUMENT_IDENTITY_ONLY_STATION_UNRESOLVED",
+        "topological_role": "PLANNED_TEST",
+        "directionality_status": "HYPOTHESIZED_TEST_DIRECTION",
+        "physical_interaction_status": "UNESTABLISHED",
+        "observation_status": "NOT_ACQUIRED",
+        "station_coordinates": null,
+        "coordinate_frame_id": null,
+        "transfer_function": null,
+        "uncertainty": null,
+        "detection_limit": null,
+        "raw_data_ref": null
+      },
+      {
+        "id": "KHAFRE_PYRAMID__TEST__SPHINX_OUTLIER",
+        "from": "KHAFRE_PYRAMID",
+        "target": "SPHINX_OUTLIER",
+        "target_atlas_id": null,
+        "region_reference_id": "GREAT_SPHINX",
+        "mapping_status": "REGION_REFERENCE_ONLY_NOT_OUTLIER_IDENTITY",
+        "topological_role": "PLANNED_TEST",
+        "directionality_status": "HYPOTHESIZED_TEST_DIRECTION",
+        "physical_interaction_status": "UNESTABLISHED",
+        "observation_status": "NOT_ACQUIRED",
+        "station_coordinates": null,
+        "coordinate_frame_id": null,
+        "transfer_function": null,
+        "uncertainty": null,
+        "detection_limit": null,
+        "raw_data_ref": null
+      },
+      {
+        "id": "KHAFRE_PYRAMID__TEST__KHENTKAUS_I",
+        "from": "KHAFRE_PYRAMID",
+        "target": "KHENTKAUS_I",
+        "target_atlas_id": "KKT_MONUMENT",
+        "region_reference_id": null,
+        "mapping_status": "MONUMENT_IDENTITY_ONLY_STATION_UNRESOLVED",
+        "topological_role": "PLANNED_TEST",
+        "directionality_status": "HYPOTHESIZED_TEST_DIRECTION",
+        "physical_interaction_status": "UNESTABLISHED",
+        "observation_status": "NOT_ACQUIRED",
+        "station_coordinates": null,
+        "coordinate_frame_id": null,
+        "transfer_function": null,
+        "uncertainty": null,
+        "detection_limit": null,
+        "raw_data_ref": null
+      },
+      {
+        "id": "MENKAURE_PYRAMID__TEST__SPHINX_OUTLIER",
+        "from": "MENKAURE_PYRAMID",
+        "target": "SPHINX_OUTLIER",
+        "target_atlas_id": null,
+        "region_reference_id": "GREAT_SPHINX",
+        "mapping_status": "REGION_REFERENCE_ONLY_NOT_OUTLIER_IDENTITY",
+        "topological_role": "PLANNED_TEST",
+        "directionality_status": "HYPOTHESIZED_TEST_DIRECTION",
+        "physical_interaction_status": "UNESTABLISHED",
+        "observation_status": "NOT_ACQUIRED",
+        "station_coordinates": null,
+        "coordinate_frame_id": null,
+        "transfer_function": null,
+        "uncertainty": null,
+        "detection_limit": null,
+        "raw_data_ref": null
+      },
+      {
+        "id": "MENKAURE_PYRAMID__TEST__KHENTKAUS_I",
+        "from": "MENKAURE_PYRAMID",
+        "target": "KHENTKAUS_I",
+        "target_atlas_id": "KKT_MONUMENT",
+        "region_reference_id": null,
+        "mapping_status": "MONUMENT_IDENTITY_ONLY_STATION_UNRESOLVED",
+        "topological_role": "PLANNED_TEST",
+        "directionality_status": "HYPOTHESIZED_TEST_DIRECTION",
+        "physical_interaction_status": "UNESTABLISHED",
+        "observation_status": "NOT_ACQUIRED",
+        "station_coordinates": null,
+        "coordinate_frame_id": null,
+        "transfer_function": null,
+        "uncertainty": null,
+        "detection_limit": null,
+        "raw_data_ref": null
+      }
+    ],
+    "gcf1": {
+      "id": "GCF1",
+      "role": "COMPARATIVE_CONTROL_C",
+      "coordinates": null,
+      "frame": null,
+      "used_in_spatial_analysis": false
+    },
+    "matched_controls": [],
+    "pre_registration": {
+      "status": "DRAFT_NOT_FROZEN",
+      "predictions_registered_before_data": false,
+      "frequency_band_hz": null,
+      "minimum_effect": null,
+      "multiplicity_method": null,
+      "calibration": null
+    },
+    "observer": {
+      "status": "NOT_ACQUIRED",
+      "required": [
+        "synchronous_3C_vibration",
+        "bedrock_reference",
+        "acoustic_environment",
+        "common_frame",
+        "clock_quality",
+        "matched_controls"
+      ],
+      "model_selection_score": "I(M;Y|design), not parameter-only EIG",
+      "field_model_scores": null
+    },
+    "benchmark": {
+      "status": "SIMULATED_ANALYTIC",
+      "scope": "Gaussian counterexample; equal bivariate covariance, distinguishable only with exact reference U; no field inference",
+      "variance_U": 4,
+      "variance_eX": 1,
+      "variance_eY_F0": 1,
+      "transfer_F1": 0.8,
+      "variance_eY_F1": 1.8,
+      "expected_var_X": 5,
+      "expected_var_Y": 5,
+      "expected_cov_XY": 4
+    },
+    "nfc_local_shape": {
+      "status": "MODEL_DERIVED_UNREGISTERED",
+      "object": "KHUFU_SCANPYRAMIDS_NFC",
+      "frame": "OBJECT_LOCAL_CENTERED_SHAPE_ONLY",
+      "transform_to_atlas": null,
+      "dimensions": [
+        {
+          "analysis": "Nagoya",
+          "width_m": 2.02,
+          "height_m": 2.18,
+          "length_m": 9.06,
+          "source": "PROCUREUR_2023_NFC"
+        },
+        {
+          "analysis": "CEA",
+          "width_m": 1.87,
+          "height_m": 1.86,
+          "length_m": 9.23,
+          "source": "PROCUREUR_2023_NFC"
+        }
+      ]
+    },
+    "runtime": {
+      "astraea": "NOT_VERIFIED",
+      "megabrain": "NOT_VERIFIED",
+      "local_atlas": "NOT_ACQUIRED"
+    },
+    "source_data_status": "PUBLISHED_SUMMARIES_ONLY_RAW_NOT_ACQUIRED"
   }
 }
