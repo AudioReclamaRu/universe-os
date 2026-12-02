@@ -1,0 +1,10 @@
+{
+  "repo": "vincentarelbundock/Rdatasets",
+  "path": "csv/MASS/biopsy.csv",
+  "git_blob": "75aa9e84cff11503a8fced0cf74dcf54618ec10b",
+  "url": "https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/MASS/biopsy.csv",
+  "documentation": "https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/biopsy.html",
+  "frozen_code_commit": "716d98316c1cc1cbd70b4ed47facc9b1a83b38a6",
+  "code_blob": "b282a080d5300811f719fc3a423e2a2dde6463d5",
+  "execution": "exact connector-fetched source executed in V8; Git blob identities from connector, no local byte hash check"
+}
