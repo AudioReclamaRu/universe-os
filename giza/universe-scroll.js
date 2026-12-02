@@ -114,9 +114,11 @@ cv.addEventListener('pointercancel',()=>drag=null);
 cv.addEventListener('keydown',e=>{const deltas={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},u=deltas[e.key];if(u){e.preventDefault();if(e.shiftKey){tx+=u[0]*22;ty+=u[1]*22;}else{yaw+=u[0]*.15;pitch+=u[1]*.15;}schedule()} else if(e.key==='+'||e.key==='-'){e.preventDefault();rotate(e.key==='+'?1.25:.8)}});
 new ResizeObserver(resize).observe(cv);
 async function boot(){
- const response=await fetch('https://biswajit1999.github.io/cosmic-expansion-lab/data/catalogs/cf4.csv',{credentials:'omit'});
- if(!response.ok)throw Error('CF4_HTTP_'+response.status);
- const bytes=await response.arrayBuffer();
+ const files=await Promise.all(Array.from({length:9},(_,i)=>fetch(new URL('cf4/catalog-'+String(i).padStart(2,'0')+'.bin',import.meta.url),{credentials:'omit'})));
+ if(files.some(r=>!r.ok))throw Error('CF4_HTTP');
+ const gz=await Promise.all(files.map(r=>r.arrayBuffer()));
+ if(gz.reduce((n,x)=>n+x.byteLength,0)!==1569124)throw Error('CF4_PACK_SIZE');
+ const bytes=await new Response(new Blob(gz).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
  if(digest!=='3cb2499eb2b8562a66d4e2f24dc3b79f5973ac4be74e3cde7b422981409408f1')throw Error('CF4_CHECKSUM');
  const rows=new TextDecoder().decode(bytes).trim().split(/\r?\n/).slice(1).map(line=>line.split(',').map(Number)).map(([pgc,group,_,...r])=>[pgc,group,...r]);
