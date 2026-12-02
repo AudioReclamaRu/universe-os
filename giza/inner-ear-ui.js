@@ -6,7 +6,7 @@ function open(){
  const ref=$('giza-object-detail');
  if(!ref||!window.GizaEar)return;
  const panel=make('details');panel.id='giza-inner-ear';panel.className='human-disclosure';
- panel.append(make('summary','Внутреннее ухо · как объект оставляет след'));
+ panel.append(make('summary','Внутреннее ухо · что стало видно другим способом'));
  const place=make('div');place.id='ear-place';place.setAttribute('aria-live','polite');
  const control=make('details');control.id='ear-control';
  control.append(make('summary','Проверка канала: куда делся отклик?'));
@@ -44,6 +44,11 @@ function open(){
   if(!o){place.append(make('p','Выберите место, чтобы сравнить способы наблюдения. Пока нет выбранной цели, а не данных о её отсутствии.'));return;}
   const a=window.GizaEar.probe(reg,o.id);
   place.append(make('h3',o.name));
+  const spatialKey=['50573','casing'].find(k=>window.GizaEar.spatialSet(reg,k)?.object===o.id);
+  if(spatialKey){
+   const b=make('button','Увидеть сигнал в 3D');b.type='button';b.className='ear-jump';
+   b.onclick=()=>window.dispatchEvent(new CustomEvent('giza-ear-locate',{detail:spatialKey}));place.append(b);
+  }
   const channels=make('ul');
   for(const c of a.channels){
    const item=make('li');item.append(make('strong',c.label),make('span',' '+c.text));channels.append(item);

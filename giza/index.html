@@ -228,7 +228,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
 </style><style>
 .giza-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:end;padding:5px 0;flex:0 0 auto}.giza-tools label{font-size:9px;color:var(--amber);display:flex;gap:3px;flex-direction:column;min-width:0}.giza-tools select,.giza-tools button{background:var(--panel);color:var(--amber);border:1px solid var(--border);font:10px Martian Mono,monospace;padding:4px;max-width:100%;min-width:0}.giza-tools select{max-width:165px}.giza-tools button,.giza-check{cursor:pointer}.giza-tools .giza-check{flex-direction:row;align-items:center;padding:4px 1px}.giza-tools input{accent-color:#00d4ff}.giza-tools button:disabled{opacity:.35}#giza-research-contract{border-top:1px solid var(--border);padding-top:7px;margin-top:8px;font-size:10px;overflow-wrap:anywhere;line-height:1.55}#giza-research-contract summary{cursor:pointer;color:var(--amber);font-size:10px}#giza-research-contract article{border-bottom:1px solid var(--border);padding:7px 0}#giza-research-contract a,#giza-sp-object-link a,#sp-passport a,#sp-models a,#sp-provenance a{color:var(--cyan);overflow-wrap:anywhere}#giza-pair-result{min-height:26px;white-space:normal;overflow-wrap:anywhere;color:var(--cyan)}#giza-object-detail button,#giza-sp-object-link button{background:transparent;color:var(--cyan);border:1px solid var(--border);cursor:pointer;padding:3px;font:10px monospace}#giza-sp-controls #giza-frame{max-width:240px}#giza-evidence-content td{white-space:normal}.giza-method-tag{color:var(--cyan);font-size:9px}#giza-sp-object-link{padding-top:6px} 
 </style><link rel="stylesheet" href="human.css">
-<link rel="stylesheet" href="inner-ear.css">
+<link rel="stylesheet" href="inner-ear.css?v=3d-2">
 </head>
 <body>
 
@@ -343,6 +343,20 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:0 1
             <button type="button" class="sp-btn" id="giza-fit-model" title="Вписать все показанные точки и контуры, сохранив ракурс">Вся модель</button>
             <button type="button" class="sp-btn on" id="giza-grid-toggle" aria-pressed="true" aria-controls="spatial-canvas">Сетка E/N</button>
             <span id="giza-camera-help">Мышь: вращение · Shift + перетаскивание: сдвиг · колесо: зум · Home: вся модель</span>
+          </div>
+          <div id="ear-spatial-bar" role="group" aria-label="Внутреннее ухо: смена канала наблюдения">
+            <button type="button" class="sp-btn" id="ear-spatial-toggle" aria-pressed="false" aria-controls="spatial-canvas">Внутреннее ухо · сигналы в 3D</button>
+            <div id="ear-spatial-tools" hidden>
+              <select id="ear-spatial-choice" aria-label="Какой след показать"><option value="50573">Выемка к западу от Хуфу</option><option value="casing">Южная облицовка Хуфу</option><option value="phase">Учебная модель фазы</option></select>
+              <button type="button" class="sp-btn" id="ear-spatial-focus">Приблизить след</button>
+              <button type="button" class="sp-btn" id="ear-spatial-links">Связи следа</button>
+              <button type="button" class="sp-btn" id="ear-spatial-observations">Исходные наблюдения</button>
+            </div>
+            <div id="ear-phase-tools" hidden>
+              <label>Фаза наблюдателя <input id="ear-phase-angle" type="range" min="0" max="360" step="1" value="0"> <output id="ear-phase-angle-label" for="ear-phase-angle">0°</output></label>
+              <label><input id="ear-phase-null" type="checkbox"> Нулевой контроль</label>
+            </div>
+            <p id="ear-spatial-status" aria-live="polite" hidden></p>
           </div>
           <canvas id="spatial-canvas" tabindex="0" aria-label="3D-сцена Гизы" aria-describedby="giza-camera-help"></canvas>
           <div id="giza-grid-readout" class="mono-line" style="color:#8ed6e6;margin:4px 0"></div><div class="sp-cap" id="giza-sp-caption">SOURCE POINTS / NOT A TERRAIN MODEL. GRID = GRAPHIC SUPPORT ONLY.</div>
@@ -139739,6 +139753,8 @@ var campaignDraw=function(){};
     selected:null, pointer:null, cameraMode:'rotate'
   });
   const exaggerations = [0.5, 1.0, 1.5, 2.0, 3.0, 5.0];
+  let earOn=false,earMarkers=[],earCache={},earSavedCamera=null;
+  const phaseCamera=()=>earOn&&earChoice?.value==='phase'&&!!earSavedCamera;
   let width = 800, height = 500, scale = 1, baseRadius = 1, projected = [];
 
   function escapeText(value){
@@ -139758,7 +139774,7 @@ var campaignDraw=function(){};
   }
   function rotate(vector){
     const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw);
-    const pitch=observerMode==="PLAN"||frameMeta?.planOnly?0:view.pitch;const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const pitch=(!phaseCamera()&&(observerMode==="PLAN"||frameMeta?.planOnly))?0:view.pitch;const cp = Math.cos(pitch), sp = Math.sin(pitch);
     const x1 = cy*vector[0] - sy*vector[1];
     const y1 = sy*vector[0] + cy*vector[1];
     return [x1, cp*y1 - sp*vector[2], sp*y1 + cp*vector[2]];
@@ -140055,6 +140071,7 @@ var campaignDraw=function(){};
       &&(activeFrame!=="GPMP"||(layerVisible(p.layer)&&(p.network!=="main_traverse"||view.main)&&(p.network!=="secondary_network"||view.secondary)));
   }
   function fitModel(){
+    if(phaseCamera()){Object.assign(view,initial);draw();return;}
     if(!frameMeta||canvas.offsetWidth<80||canvas.offsetHeight<80)return;
     const plan=observerMode==="PLAN"||frameMeta.planOnly;
     const cs=points.filter(p=>pointVisibleInFrame(p,plan));
@@ -140166,12 +140183,150 @@ var campaignDraw=function(){};
     context.restore();canvas.dataset.casingPoints=String(count);
   }
 
+  const earChoice=$g('ear-spatial-choice'),earToggle=$g('ear-spatial-toggle'),earStatus=$g('ear-spatial-status');
+  const earSet=()=>window.GizaEar?.spatialSet(registry(),earChoice.value);
+  const earRows=()=>{
+    const reg=registry(),key=earChoice.value;
+    if(earCache.reg!==reg||earCache.points!==points||earCache.key!==key)
+      earCache={reg,points,key,rows:window.GizaEar?.spatialRows(earSet(),points)||[]};
+    return earCache.rows;
+  };
+  function sayEar(msg){if(earStatus.textContent!==msg)earStatus.textContent=msg;}
+  function drawEar(plan){
+    earMarkers=[];delete canvas.dataset.earPhase;
+    let rows=[];
+    if(earOn){
+      if(plan||activeFrame!=='GPMP')sayEar('Этот канал требует GPMP / XYZ. В плане и других сетках не дорисовываем отметки.');
+      else{
+        rows=earRows();
+        sayEar(rows.length?(earChoice.value==='50573'?
+          'Сигнал: 3 полевые отметки GDFS-2016 у выемки 50573; не контур и не весь «радиатор».':
+          'Сигнал: 99 промеров сохранившегося участка южной облицовки из GDFS-2015; не вся грань.')+
+          ' Розовые отметки можно выбрать в сцене. Смена съёмки здесь не измерение физической фазы.':
+          'В доступной съёмке нет полного набора исходных XYZ для следа. Это не означает, что следа нет.');
+      }
+    }
+    $g('ear-spatial-focus').disabled=rows.length===0;
+    $g('ear-spatial-links').disabled=!earOn||!earSet();
+    $g('ear-spatial-observations').disabled=!earOn||!earSet();
+    context.save();
+    context.strokeStyle='#ff84dc';context.fillStyle='#ffb7ea';context.lineWidth=2;
+    for(const point of rows){
+      const screen=projectPoint(point),s=rows.length>40?3.5:8;
+      if(screen.x<0||screen.x>=width||screen.y<0||screen.y>=height)continue;
+      earMarkers.push({point,screen});
+      context.beginPath();context.moveTo(screen.x,screen.y-s);context.lineTo(screen.x+s,screen.y);
+      context.lineTo(screen.x,screen.y+s);context.lineTo(screen.x-s,screen.y);context.closePath();context.stroke();
+    }
+    if(earMarkers.length&&rows.length<=3){
+      const {x,y}=earMarkers.at(-1).screen;
+      context.font='bold 11px system-ui';context.textAlign='left';context.textBaseline='middle';
+      context.fillText('50573',Math.min(width-38,x+10),Math.max(14,y-13));
+    }
+    context.restore();
+    canvas.dataset.earCount=String(rows.length);
+    canvas.dataset.earVisible=String(earMarkers.length);
+    canvas.dataset.earMarkers=JSON.stringify(earMarkers.map(({screen:{x,y}})=>({x,y})));
+  }
+  function syncEarMode(){
+    const phase=earOn&&earChoice.value==='phase';
+    if(phase&&!earSavedCamera){
+      earSavedCamera=Object.fromEntries(Object.keys(initial).map(k=>[k,view[k]]));Object.assign(view,initial);
+    }else if(!phase&&earSavedCamera){Object.assign(view,earSavedCamera);earSavedCamera=null;}
+    $g('ear-phase-tools').hidden=!phase;
+    for(const id of ['ear-spatial-focus','ear-spatial-links','ear-spatial-observations'])$g(id).hidden=phase;
+  }
+  function drawPhase(){
+    projected=[];earMarkers=[];
+    canvas.dataset.earCount='0';canvas.dataset.earVisible='0';canvas.dataset.earMarkers='[]';
+    canvas.dataset.rendered='0';canvas.dataset.inViewport='0';
+    $g('sp-count').textContent='УЧЕБНАЯ МОДЕЛЬ · НЕ ГИЗА';
+    $g('giza-grid-readout').textContent='Нормированные оси: время · cos · sin. Здесь нет географических координат.';
+    const angle=Number($g('ear-phase-angle').value),hasSignal=!$g('ear-phase-null').checked;
+    const m=window.GizaEar?.phaseProbe(angle,hasSignal);
+    if(!m)return;
+    const v=Math.abs(m.response)<1e-10?0:Number(m.response.toFixed(3));
+    $g('ear-phase-angle-label').textContent=angle+'°';
+    canvas.dataset.earPhase=String(v);
+    sayEar('Синтетическая модель. Отклик в выбранной фазе: '+v.toLocaleString('ru')+'. '+
+      (hasSignal?'На 0° сигнала не видно, на 90° он различим.':'Сигнал отключён: поворот фазы не открывает отклик.'));
+    const R=baseRadius*.73,L=R*.41;
+    const ez=[[-R,0,0],[R,0,0],[0,R*.65,0],[0,0,R*.65]];
+    drawSegment(ez[0],ez[1],'rgba(145,201,218,.65)',1.5);
+    drawSegment([0,0,0],ez[2],'rgba(145,201,218,.4)',1);
+    drawSegment([0,0,0],ez[3],'rgba(145,201,218,.4)',1);
+    context.save();context.font='11px system-ui';context.textAlign='left';context.fillStyle='#8cd3e9';
+    for(const [i,t] of [[1,'время'],[2,'cos'],[3,'sin']]){
+      const p=projectVector(ez[i]);context.fillText(t,p.x+4,p.y-4);
+    }
+    const [a,b]=m.axis;
+    const dir=[0,L*a,L*b];
+    drawSegment([0,0,0],dir,'#ffb858',2);
+    const q=projectVector(dir);context.fillStyle='#ffb858';context.fillText('фаза '+angle+'°',q.x+5,q.y+15);
+    let prev=null;
+    for(let i=0;i<=72;i++){
+      const t=i*Math.PI/18,p=[-R+2*R*i/72,L*v*a*Math.sin(t),L*v*b*Math.sin(t)];
+      if(prev)drawSegment(prev,p,v===0?'#aaa8a0':'#ff84dc',v===0?1:3.3);
+      prev=p;
+    }
+    context.restore();
+  }
+  function toggleEar(on){
+    earOn=on;earToggle.classList.toggle('on',on);earToggle.setAttribute('aria-pressed',String(on));
+    $g('ear-spatial-tools').hidden=!on;earStatus.hidden=!on;syncEarMode();draw();
+  }
+  function focusEar(){
+    const rows=earRows();if(!rows.length||observerMode==='PLAN'||activeFrame!=='GPMP')return;
+    const mean=k=>rows.reduce((s,p)=>s+p[k],0)/rows.length;
+    if(view.zoom<(earChoice.value==='50573'?12:30))view.zoom=earChoice.value==='50573'?12:30;
+    view.panX=0;view.panY=0;draw();
+    const p=projectPoint({x:mean('x'),y:mean('y'),z:mean('z')});
+    view.panX=width/2-p.x;view.panY=height/2-p.y;draw();
+  }
+  function showEarPoint(row){
+    const set=earSet();if(!set)return;
+    const n=registry().objects.find(o=>o.id===set.object)?.name||set.object;
+    showSourcePassport({...row,name:n+' · '+row.id,source:set.source,object:set.object,
+      locator:set.layer+' · '+(earChoice.value==='50573'?'Feature 50573':'Южная облицовка Хуфу')+' · '+row.id});
+    $g('sp-passport').closest('details')?.setAttribute('open','');
+  }
+  earToggle.onclick=()=>toggleEar(!earOn);
+  earChoice.onchange=()=>{syncEarMode();draw();};
+  $g('ear-phase-angle').oninput=draw;
+  $g('ear-phase-null').onchange=draw;
+  $g('ear-spatial-focus').onclick=focusEar;
+  $g('ear-spatial-links').onclick=()=>{
+    const set=earSet();if(!set)return;
+    document.querySelector('.ltab[data-layer="relation"]').click();
+    const ego=$g('giza-rel-ego');if(!ego.checked){ego.checked=true;ego.dispatchEvent(new Event('change'));}
+    $g('giza-rel-object').value=set.object;$g('giza-rel-object').dispatchEvent(new Event('change'));
+    window.dispatchEvent(new CustomEvent('giza-spatial-selection',{detail:{object:set.object}}));
+  };
+  $g('ear-spatial-observations').onclick=()=>{
+    const set=earSet();if(!set)return;
+    document.querySelector('.ltab[data-layer="campaign"]').click();
+    if(earChoice.value==='casing'){
+      $g('giza-casing-observations').open=true;$g('giza-casing-observations').scrollIntoView({block:'nearest'});
+    }else window.dispatchEvent(new CustomEvent('giza-campaign-locate',{detail:{object:set.object}}));
+  };
+  window.addEventListener('giza-ear-locate',e=>{
+    if(!['50573','casing'].includes(e.detail))return;
+    document.querySelector('.ltab[data-layer="spatial"]').click();
+    if(activeFrame!=='GPMP')switchFrame('GPMP');
+    if(observerMode==='PLAN'){$g('giza-observer-mode').value='XYZ';$g('giza-observer-mode').dispatchEvent(new Event('change'));}
+    earChoice.value=e.detail;toggleEar(true);focusEar();
+  });
+  const earDeep=new URLSearchParams(location.search).get('ear');
+  if(['50573','casing'].includes(earDeep))window.addEventListener('load',()=>{
+    requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent('giza-ear-locate',{detail:earDeep})));
+  },{once:true});
   function drawFrame(){
     if(!canvas.offsetWidth||!frameMeta)return;
     width=canvas.width=canvas.offsetWidth;height=canvas.height=canvas.offsetHeight;
     scale=Math.min(width,height)*.40/baseRadius*view.zoom;context.clearRect(0,0,width,height);context.fillStyle="rgba(5,5,15,.45)";context.fillRect(0,0,width,height);
     canvas.dataset.zoom=String(view.zoom);canvas.dataset.pixelsPerUnit=String(scale);canvas.dataset.panX=String(view.panX);canvas.dataset.panY=String(view.panY);canvas.dataset.yaw=String(view.yaw);canvas.dataset.pitch=String(view.pitch);
     $g("giza-zoom-readout").textContent=GIZA_VIEW_ZOOM.format(view.zoom);
+    if(phaseCamera()){drawPhase();return;}
     const plan=observerMode==="PLAN"||frameMeta.planOnly,reach=baseRadius*1.03;
     drawCoordinateGrid(plan);
     drawSegment([0,0,0],[reach,0,0],"rgba(245,166,35,.65)",1.5);drawSegment([0,0,0],[0,reach,0],"rgba(0,212,255,.65)",1.5);
@@ -140202,7 +140357,7 @@ var campaignDraw=function(){};
     canvas.dataset.inViewport=String(inView);
     const stepText=view.grid?" · сетка E/N "+canvas.dataset.gridStep+" м · "+(plan?"вид сверху, Z не используется":"плоскость отсчёта, не поверхность рельефа"):" · сетка выключена";
     $g("giza-grid-readout").textContent=activeFrame+stepText+" · в кадре "+inView+" из "+projected.length;
-    drawCasing(plan);drawInterior();drawPairOverlay();
+    drawCasing(plan);drawInterior();drawPairOverlay();drawEar(plan);
     context.textAlign="left";context.font="10px monospace";context.fillStyle="#00d4ff";context.fillText((activeFrame==="GPMP"?"COMMON GPMP":"LOCAL UNREGISTERED FRAME")+" · "+projected.length+" plotted · "+(plan?"PLAN / Z not used":"XYZ / EX "+view.ex.toFixed(1)),8,13);
     $g("sp-count").textContent=projected.length+" / "+(activeFrame==="GPMP"?(plan?12078:12010):points.length)+" POINTS";canvas.dataset.rendered=String(projected.length);canvas.dataset.gpmpFrame=activeFrame;
     context.fillStyle="#f5a623";context.fillText((frameMeta.geometries?.length?"CYAN: estimated bases / DASHED AMBER: conditional idealization":frameMeta.planOnly?"Z NOT OBSERVED":"POINTS ONLY / NO TERRAIN MESH"),8,height-9);
@@ -140349,6 +140504,12 @@ var campaignDraw=function(){};
       const rect=canvas.getBoundingClientRect();
       const mx=event.clientX-rect.left,my=event.clientY-rect.top;
       if(mx<0||my<0||mx>rect.width||my>rect.height)return;
+      let earHit=null,earDist=12*12;
+      for(const {point,screen} of earMarkers){
+        const d=(screen.x-mx)**2+(screen.y-my)**2;
+        if(d<earDist){earDist=d;earHit=point;}
+      }
+      if(earHit){showEarPoint(earHit);return;}
       let best=null,bestDistance=14*14;
       for(const item of projected){
         const d=(item.screen.x-mx)**2+(item.screen.y-my)**2;
@@ -140592,7 +140753,7 @@ window.addEventListener("giza-registry-update",render);render();
 <script src="human-evidence.js"></script>
 <script src="human-shell.js"></script>
 <script src="human-entry.js"></script>
-<script src="inner-ear.js"></script>
-<script src="inner-ear-ui.js"></script>
+<script src="inner-ear.js?v=3d-2"></script>
+<script src="inner-ear-ui.js?v=3d-1"></script>
 </body>
 </html>

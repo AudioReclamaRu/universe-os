@@ -135,5 +135,34 @@
     }
     return example?{channels,blind,next,example}:{channels,blind,next};
   }
-  return Object.freeze({probe});
+  // An observation layer, not a reconstruction: use only the source-pinned membership.
+  function spatialSet(reg,key){
+    const group=key==='50573'?arr(reg?.plateau_survey_features).find(a=>a.feature==='50573'&&a.object==='KHUFU_W_RECTANGULAR_CUT'):
+      key==='casing'&&reg?.khufu_south_casing?.scope==='BOUNDED_IDEALIZED_PATCH'?reg.khufu_south_casing:null;
+    const ids=key==='50573'?group?.records:group?.point_ids;
+    const layer=key==='50573'?'GDFS-2016':'GDFS-2015';
+    if(!group||group.campaign!==layer||!pin(group.raw_rows_sha256??group.kmz_sha256)||
+      !Array.isArray(ids)||ids.length!==(key==='50573'?3:99)||new Set(ids).size!==ids.length||
+      !ids.every(id=>str(id)&&id.startsWith(layer+':'))||
+      !arr(reg?.sources).some(s=>s.id===group.source&&s.verification==='verified'))return null;
+    return {ids:[...ids],layer,object:group.object,source:group.source};
+  }
+  function spatialRows(set,points){
+    if(!set)return [];
+    const ids=new Set(set.ids),seen=new Set(),rows=[];
+    for(const p of points)if(ids.has(p.id)){
+      if(p.layer!==set.layer||!finite(p.x)||!finite(p.y)||!finite(p.z)||seen.has(p.id))return [];
+      seen.add(p.id);rows.push(p);
+    }
+    // A duplicate is rejected even if all expected IDs were also present.
+    if(seen.size!==ids.size)return [];
+    return rows;
+  }
+  function phaseProbe(angle,hasSignal=true){
+    const phi=(finite(angle)?angle:0)*Math.PI/180;
+    const axis=[Math.cos(phi),Math.sin(phi)];
+    // The test signal is sin(t). Dot product with the observer reference gives its signed component.
+    return {axis,response:hasSignal?axis[1]:0};
+  }
+  return Object.freeze({probe,spatialSet,spatialRows,phaseProbe});
 });
