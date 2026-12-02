@@ -1,6 +1,7 @@
 name: Giza public atlas browser acceptance
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'giza/**'
       - '.github/workflows/giza-public-acceptance.yml'
