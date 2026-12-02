@@ -1,0 +1,6813 @@
+{
+  "status": "FROZEN_MODEL_REVISION_EMPIRICAL_CHALLENGE",
+  "tests": {
+    "checks": 13
+  },
+  "protocol": {
+    "seed": 360036,
+    "penalty": 0.005,
+    "alpha": 0.1,
+    "partitions": {
+      "train": [
+        134,
+        44,
+        152,
+        129,
+        85,
+        143,
+        58,
+        118,
+        189,
+        35,
+        113,
+        61,
+        40,
+        117,
+        164,
+        66,
+        72,
+        193,
+        78,
+        24,
+        91,
+        137,
+        84,
+        73,
+        168,
+        33,
+        60,
+        187,
+        102,
+        197,
+        141,
+        67,
+        63,
+        151,
+        190,
+        15,
+        183,
+        7,
+        167,
+        26,
+        175,
+        142,
+        157,
+        127,
+        163,
+        23,
+        194,
+        144,
+        120,
+        86,
+        192,
+        191,
+        177,
+        22,
+        188,
+        111,
+        170,
+        125,
+        28,
+        36,
+        10,
+        76,
+        94,
+        171,
+        105,
+        90,
+        97,
+        112,
+        196,
+        65,
+        71,
+        17,
+        92,
+        160,
+        42,
+        19,
+        110,
+        50,
+        200,
+        96
+      ],
+      "validation": [
+        153,
+        13,
+        159,
+        148,
+        25,
+        31,
+        162,
+        100,
+        149,
+        99,
+        131,
+        173,
+        126,
+        5,
+        180,
+        185,
+        75,
+        18,
+        30,
+        20,
+        4,
+        139,
+        104,
+        184,
+        195,
+        8,
+        59,
+        79,
+        6,
+        199,
+        98,
+        166,
+        161,
+        55,
+        132,
+        123,
+        62,
+        158,
+        64,
+        56
+      ],
+      "calibration": [
+        124,
+        81,
+        3,
+        165,
+        11,
+        181,
+        109,
+        147,
+        37,
+        122,
+        103,
+        101,
+        43,
+        47,
+        48,
+        135,
+        140,
+        69,
+        169,
+        172,
+        1,
+        68,
+        80,
+        114,
+        116,
+        119,
+        2,
+        138,
+        77,
+        53,
+        106,
+        150,
+        9,
+        87,
+        41,
+        57,
+        95,
+        32,
+        174,
+        16
+      ],
+      "test": [
+        12,
+        27,
+        45,
+        14,
+        83,
+        186,
+        182,
+        88,
+        108,
+        145,
+        128,
+        121,
+        51,
+        49,
+        29,
+        74,
+        39,
+        54,
+        34,
+        130,
+        115,
+        82,
+        178,
+        136,
+        107,
+        155,
+        93,
+        156,
+        146,
+        70,
+        21,
+        52,
+        133,
+        38,
+        198,
+        46,
+        176,
+        89,
+        179,
+        154
+      ]
+    },
+    "label_counts": {
+      "train": [
+        35,
+        45
+      ],
+      "validation": [
+        18,
+        22
+      ],
+      "calibration": [
+        26,
+        14
+      ],
+      "test": [
+        21,
+        19
+      ]
+    },
+    "candidate_count": 61
+  },
+  "validation": [
+    {
+      "id": "adaptive_logistic_ratio_t0.8",
+      "adaptive": true,
+      "brier": 0.029740654753076957,
+      "cost": 5,
+      "J": 0.05474065475307696,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_ratio_t1",
+      "adaptive": true,
+      "brier": 0.029740654753076957,
+      "cost": 5,
+      "J": 0.05474065475307696,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "logistic_ratio",
+      "adaptive": false,
+      "brier": 0.029740654753076957,
+      "cost": 5,
+      "J": 0.05474065475307696,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_ratio_t0.6",
+      "adaptive": true,
+      "brier": 0.04713776283548167,
+      "cost": 4.1,
+      "J": 0.06763776283548167,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_ratio_t0.4",
+      "adaptive": true,
+      "brier": 0.05576129287447214,
+      "cost": 3.575,
+      "J": 0.07363629287447214,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_7_t0.8",
+      "adaptive": true,
+      "brier": 0.0506172839506173,
+      "cost": 5,
+      "J": 0.0756172839506173,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_7_t1",
+      "adaptive": true,
+      "brier": 0.0506172839506173,
+      "cost": 5,
+      "J": 0.0756172839506173,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_ratio_7",
+      "adaptive": false,
+      "brier": 0.0506172839506173,
+      "cost": 5,
+      "J": 0.0756172839506173,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_15_t0.8",
+      "adaptive": true,
+      "brier": 0.05250865051903113,
+      "cost": 5,
+      "J": 0.07750865051903114,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_15_t1",
+      "adaptive": true,
+      "brier": 0.05250865051903113,
+      "cost": 5,
+      "J": 0.07750865051903114,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_ratio_15",
+      "adaptive": false,
+      "brier": 0.05250865051903113,
+      "cost": 5,
+      "J": 0.07750865051903114,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_15_t0.6",
+      "adaptive": true,
+      "brier": 0.061306146233003,
+      "cost": 4.1,
+      "J": 0.081806146233003,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_15_t0.4",
+      "adaptive": true,
+      "brier": 0.06566881924338362,
+      "cost": 3.575,
+      "J": 0.08354381924338362,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_7_t0.6",
+      "adaptive": true,
+      "brier": 0.06546693909045101,
+      "cost": 4.1,
+      "J": 0.085966939090451,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "logistic_pair",
+      "adaptive": false,
+      "brier": 0.07686416311373964,
+      "cost": 2,
+      "J": 0.08686416311373964,
+      "accuracy": 0.95,
+      "cost_max": 2
+    },
+    {
+      "id": "adaptive_knn_ratio_7_t0.4",
+      "adaptive": true,
+      "brier": 0.06972388353489545,
+      "cost": 3.575,
+      "J": 0.08759888353489545,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_3_t0.8",
+      "adaptive": true,
+      "brier": 0.06600000000000003,
+      "cost": 5,
+      "J": 0.09100000000000003,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_3_t1",
+      "adaptive": true,
+      "brier": 0.06600000000000003,
+      "cost": 5,
+      "J": 0.09100000000000003,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_ratio_3",
+      "adaptive": false,
+      "brier": 0.06600000000000003,
+      "cost": 5,
+      "J": 0.09100000000000003,
+      "accuracy": 0.975,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_3_t0.4",
+      "adaptive": true,
+      "brier": 0.07792141439909298,
+      "cost": 3.575,
+      "J": 0.09579641439909298,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_raw_t0.8",
+      "adaptive": true,
+      "brier": 0.07131668326504867,
+      "cost": 5,
+      "J": 0.09631668326504866,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_raw_t1",
+      "adaptive": true,
+      "brier": 0.07131668326504867,
+      "cost": 5,
+      "J": 0.09631668326504866,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "logistic_raw",
+      "adaptive": false,
+      "brier": 0.07131668326504867,
+      "cost": 5,
+      "J": 0.09631668326504866,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_raw_t0.6",
+      "adaptive": true,
+      "brier": 0.07665425623097824,
+      "cost": 4.1,
+      "J": 0.09715425623097823,
+      "accuracy": 0.925,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_3_t0.6",
+      "adaptive": true,
+      "brier": 0.07810891439909298,
+      "cost": 4.1,
+      "J": 0.09860891439909297,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_ratio_t0.2",
+      "adaptive": true,
+      "brier": 0.08557970649831868,
+      "cost": 2.975,
+      "J": 0.10045470649831868,
+      "accuracy": 0.925,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_raw_t0.4",
+      "adaptive": true,
+      "brier": 0.08305891447542313,
+      "cost": 3.575,
+      "J": 0.10093391447542313,
+      "accuracy": 0.925,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_15_t0.2",
+      "adaptive": true,
+      "brier": 0.08913094919340284,
+      "cost": 2.975,
+      "J": 0.10400594919340284,
+      "accuracy": 0.95,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_7_t0.2",
+      "adaptive": true,
+      "brier": 0.09441524155958678,
+      "cost": 2.975,
+      "J": 0.10929024155958678,
+      "accuracy": 0.925,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_pair_3",
+      "adaptive": false,
+      "brier": 0.10300000000000002,
+      "cost": 2,
+      "J": 0.11300000000000002,
+      "accuracy": 0.85,
+      "cost_max": 2
+    },
+    {
+      "id": "adaptive_logistic_raw_t0.2",
+      "adaptive": true,
+      "brier": 0.09919620318520615,
+      "cost": 2.975,
+      "J": 0.11407120318520615,
+      "accuracy": 0.9,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_3_t0.2",
+      "adaptive": true,
+      "brier": 0.10047696995464853,
+      "cost": 2.975,
+      "J": 0.11535196995464853,
+      "accuracy": 0.925,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_ratio_t0",
+      "adaptive": true,
+      "brier": 0.10470817066112344,
+      "cost": 2.675,
+      "J": 0.11808317066112343,
+      "accuracy": 0.9,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_15_t0",
+      "adaptive": true,
+      "brier": 0.10668535919269666,
+      "cost": 2.675,
+      "J": 0.12006035919269666,
+      "accuracy": 0.925,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_logistic_raw_t0",
+      "adaptive": true,
+      "brier": 0.10748836524903979,
+      "cost": 2.675,
+      "J": 0.12086336524903979,
+      "accuracy": 0.9,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_ratio_7_t0",
+      "adaptive": true,
+      "brier": 0.11146663989669939,
+      "cost": 2.675,
+      "J": 0.12484163989669939,
+      "accuracy": 0.9,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_pair_7",
+      "adaptive": false,
+      "brier": 0.11574074074074074,
+      "cost": 2,
+      "J": 0.12574074074074074,
+      "accuracy": 0.85,
+      "cost_max": 2
+    },
+    {
+      "id": "adaptive_knn_ratio_3_t0",
+      "adaptive": true,
+      "brier": 0.11423207199546484,
+      "cost": 2.675,
+      "J": 0.12760707199546484,
+      "accuracy": 0.9,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_3_t0",
+      "adaptive": true,
+      "brier": 0.13423207199546483,
+      "cost": 2.675,
+      "J": 0.14760707199546483,
+      "accuracy": 0.85,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_pair_15",
+      "adaptive": false,
+      "brier": 0.13788927335640136,
+      "cost": 2,
+      "J": 0.14788927335640137,
+      "accuracy": 0.8,
+      "cost_max": 2
+    },
+    {
+      "id": "adaptive_knn_raw_3_t0.4",
+      "adaptive": true,
+      "brier": 0.13092141439909297,
+      "cost": 3.575,
+      "J": 0.14879641439909297,
+      "accuracy": 0.825,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_3_t0.2",
+      "adaptive": true,
+      "brier": 0.13647696995464847,
+      "cost": 2.975,
+      "J": 0.15135196995464847,
+      "accuracy": 0.825,
+      "cost_max": 5
+    },
+    {
+      "id": "base",
+      "adaptive": false,
+      "brier": 0.1414820719954648,
+      "cost": 2,
+      "J": 0.15148207199546482,
+      "accuracy": 0.825,
+      "cost_max": 2
+    },
+    {
+      "id": "adaptive_knn_raw_3_t0.6",
+      "adaptive": true,
+      "brier": 0.13110891439909297,
+      "cost": 4.1,
+      "J": 0.15160891439909296,
+      "accuracy": 0.825,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_3_t0.8",
+      "adaptive": true,
+      "brier": 0.13000000000000006,
+      "cost": 5,
+      "J": 0.15500000000000005,
+      "accuracy": 0.825,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_3_t1",
+      "adaptive": true,
+      "brier": 0.13000000000000006,
+      "cost": 5,
+      "J": 0.15500000000000005,
+      "accuracy": 0.825,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_raw_3",
+      "adaptive": false,
+      "brier": 0.13000000000000006,
+      "cost": 5,
+      "J": 0.15500000000000005,
+      "accuracy": 0.825,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_15_t0",
+      "adaptive": true,
+      "brier": 0.14535317926190078,
+      "cost": 2.675,
+      "J": 0.15872817926190078,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_7_t0.4",
+      "adaptive": true,
+      "brier": 0.1410201798311917,
+      "cost": 3.575,
+      "J": 0.1588951798311917,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_7_t0.2",
+      "adaptive": true,
+      "brier": 0.14441524155958674,
+      "cost": 2.975,
+      "J": 0.15929024155958674,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_15_t0.2",
+      "adaptive": true,
+      "brier": 0.14561883846675922,
+      "cost": 2.975,
+      "J": 0.16049383846675921,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_7_t0",
+      "adaptive": true,
+      "brier": 0.14757775100781048,
+      "cost": 2.675,
+      "J": 0.16095275100781048,
+      "accuracy": 0.775,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_7_t0.6",
+      "adaptive": true,
+      "brier": 0.1429360748929201,
+      "cost": 4.1,
+      "J": 0.16343607489292009,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_7_t0.8",
+      "adaptive": true,
+      "brier": 0.14320987654320988,
+      "cost": 5,
+      "J": 0.16820987654320987,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_7_t1",
+      "adaptive": true,
+      "brier": 0.14320987654320988,
+      "cost": 5,
+      "J": 0.16820987654320987,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_raw_7",
+      "adaptive": false,
+      "brier": 0.14320987654320988,
+      "cost": 5,
+      "J": 0.16820987654320987,
+      "accuracy": 0.8,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_15_t0.4",
+      "adaptive": true,
+      "brier": 0.1597864663022071,
+      "cost": 3.575,
+      "J": 0.1776614663022071,
+      "accuracy": 0.775,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_15_t0.6",
+      "adaptive": true,
+      "brier": 0.1731573573056673,
+      "cost": 4.1,
+      "J": 0.1936573573056673,
+      "accuracy": 0.725,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_15_t0.8",
+      "adaptive": true,
+      "brier": 0.1848615916955017,
+      "cost": 5,
+      "J": 0.2098615916955017,
+      "accuracy": 0.725,
+      "cost_max": 5
+    },
+    {
+      "id": "adaptive_knn_raw_15_t1",
+      "adaptive": true,
+      "brier": 0.1848615916955017,
+      "cost": 5,
+      "J": 0.2098615916955017,
+      "accuracy": 0.725,
+      "cost_max": 5
+    },
+    {
+      "id": "knn_raw_15",
+      "adaptive": false,
+      "brier": 0.1848615916955017,
+      "cost": 5,
+      "J": 0.2098615916955017,
+      "accuracy": 0.725,
+      "cost_max": 5
+    }
+  ],
+  "selected": {
+    "revision": "adaptive_logistic_ratio_t0.8",
+    "fixed": "logistic_ratio",
+    "best_adaptive": "adaptive_logistic_ratio_t0.8",
+    "base": "base",
+    "logistic_raw": "logistic_raw"
+  },
+  "base_audit": {
+    "validation": {
+      "OUTSIDE": 7,
+      "MIXED": 9,
+      "PURE": 24,
+      "pure_correct": 23,
+      "pure_wrong": 1
+    },
+    "test": {
+      "OUTSIDE": 5,
+      "MIXED": 10,
+      "PURE": 25,
+      "pure_correct": 25,
+      "pure_wrong": 0
+    }
+  },
+  "calibration": {
+    "adaptive_logistic_ratio_t0.8": {
+      "threshold": {
+        "n": 40,
+        "k": 37,
+        "q": 0.7845484277989763,
+        "unbounded": false
+      },
+      "ledger": [
+        {
+          "id": 124,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.020879275917565065,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 81,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9779027247395852,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 3,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7878256873466695,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 165,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9554877363790791,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 11,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.19177905676916862,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        },
+        {
+          "id": 181,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8807245609446094,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 109,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.11448748089724793,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        },
+        {
+          "id": 147,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.01045453406058421,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 37,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.008475661336410622,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          }
+        },
+        {
+          "id": 122,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.04554406975692177,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.16666666666666666,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 4
+          }
+        },
+        {
+          "id": 103,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6087166986695189,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6666666666666666,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 4
+          }
+        },
+        {
+          "id": 101,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7845484277989763,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 43,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.003911118252908187,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 47,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.04979672440926384,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 48,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.0018847759591638692,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          }
+        },
+        {
+          "id": 135,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.013039931366871056,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          }
+        },
+        {
+          "id": 140,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.021166418240335237,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 69,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9503782292337413,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          }
+        },
+        {
+          "id": 169,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9899080790757987,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          }
+        },
+        {
+          "id": 172,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8824386488944111,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 1,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9445474839512532,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 68,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9771393356790876,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          }
+        },
+        {
+          "id": 80,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7565191357881329,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 114,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.06969723647363041,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          }
+        },
+        {
+          "id": 116,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.19737545377470017,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        },
+        {
+          "id": 119,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.12770181848545295,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          }
+        },
+        {
+          "id": 2,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8401940767602016,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 138,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.007363620387136359,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 77,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6758504640079918,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          }
+        },
+        {
+          "id": 53,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9727663213083539,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 106,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.325257248305637,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 150,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.001431379318709494,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 9,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.29159671282848537,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 87,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6941942985776294,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          }
+        },
+        {
+          "id": 41,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.00792017991601034,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 57,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9753269921400004,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6666666666666666,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 4
+          }
+        },
+        {
+          "id": 95,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9489475338175998,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 32,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.054466450993974666,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          }
+        },
+        {
+          "id": 174,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8474089121484579,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 16,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7006160137808995,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        }
+      ]
+    },
+    "logistic_ratio": {
+      "threshold": {
+        "n": 40,
+        "k": 37,
+        "q": 0.7845484277989763,
+        "unbounded": false
+      },
+      "ledger": [
+        {
+          "id": 124,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.020879275917565065,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 81,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9779027247395852,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 3,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7878256873466695,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 165,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9554877363790791,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 11,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.19177905676916862,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 181,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8807245609446094,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 109,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.11448748089724793,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 147,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.01045453406058421,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 37,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.008475661336410622,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 122,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.04554406975692177,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 103,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6087166986695189,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 101,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7845484277989763,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 43,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.003911118252908187,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 47,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.04979672440926384,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 48,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.0018847759591638692,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 135,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.013039931366871056,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 140,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.021166418240335237,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 69,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9503782292337413,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 169,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9899080790757987,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 172,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8824386488944111,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 1,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9445474839512532,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 68,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9771393356790876,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 80,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7565191357881329,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 114,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.06969723647363041,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 116,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.19737545377470017,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 119,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.12770181848545295,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 2,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8401940767602016,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 138,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.007363620387136359,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 77,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6758504640079918,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 53,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9727663213083539,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 106,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.325257248305637,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 150,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.001431379318709494,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 9,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.29159671282848537,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 87,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6941942985776294,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 41,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.00792017991601034,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 57,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9753269921400004,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 95,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9489475338175998,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 32,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.054466450993974666,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 174,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8474089121484579,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 16,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7006160137808995,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        }
+      ]
+    },
+    "base": {
+      "threshold": {
+        "n": 40,
+        "k": 37,
+        "q": 0.5,
+        "unbounded": false
+      },
+      "ledger": [
+        {
+          "id": 124,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 81,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 3,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 165,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 11,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        },
+        {
+          "id": 181,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 109,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        },
+        {
+          "id": 147,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 37,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.14285714285714285,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          }
+        },
+        {
+          "id": 122,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.16666666666666666,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.16666666666666666,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 4
+          }
+        },
+        {
+          "id": 103,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6666666666666666,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6666666666666666,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 4
+          }
+        },
+        {
+          "id": 101,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 43,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 47,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 48,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          }
+        },
+        {
+          "id": 135,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.14285714285714285,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          }
+        },
+        {
+          "id": 140,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 69,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          }
+        },
+        {
+          "id": 169,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.75,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          }
+        },
+        {
+          "id": 172,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 1,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 68,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          }
+        },
+        {
+          "id": 80,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 114,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.125,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          }
+        },
+        {
+          "id": 116,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        },
+        {
+          "id": 119,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.125,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          }
+        },
+        {
+          "id": 2,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 138,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 77,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.125,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          }
+        },
+        {
+          "id": 53,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 106,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 150,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 9,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          }
+        },
+        {
+          "id": 87,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.75,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          }
+        },
+        {
+          "id": 41,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          }
+        },
+        {
+          "id": 57,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6666666666666666,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6666666666666666,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 4
+          }
+        },
+        {
+          "id": 95,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 32,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.14285714285714285,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          }
+        },
+        {
+          "id": 174,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          }
+        },
+        {
+          "id": 16,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          }
+        }
+      ]
+    },
+    "logistic_raw": {
+      "threshold": {
+        "n": 40,
+        "k": 37,
+        "q": 0.3932580283463462,
+        "unbounded": false
+      },
+      "ledger": [
+        {
+          "id": 124,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.16293296901768325,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 81,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8757840567086058,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 3,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3085921489912621,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 165,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8718525000361902,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 11,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.44056600330015205,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 181,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7975096480636665,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 109,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2081384120315222,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 147,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.06276470475092079,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 37,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.13851418251019648,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 122,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.16085604369395665,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 103,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.38161194457881636,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 101,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2452142570858556,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 43,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.1268661987526687,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 47,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.24944356367912054,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 48,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.027370634271209116,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 135,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.10713247043059403,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 140,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.17995533237755743,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 69,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7271748738177677,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 169,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8930508204791001,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 172,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7464486111226627,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 1,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.23426913332380545,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 68,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6697220398183932,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 80,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6927855637924443,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 114,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.16985593567348672,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 116,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2543144281141578,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 119,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2658688080797701,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 2,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3932580283463462,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 138,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.10214878822908219,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 77,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6592977552362614,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 53,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.47581614723963256,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 106,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2184888175020391,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 150,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.024927875860133775,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 9,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3606901419867883,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 87,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8389120597515213,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 41,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.12868831013185586,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 57,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6552035384152907,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 95,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9488915288434484,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 32,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.24316381034799958,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 174,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6783244063140967,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        },
+        {
+          "id": 16,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5246755896039403,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null
+        }
+      ]
+    }
+  },
+  "test": {
+    "adaptive_logistic_ratio_t0.8": {
+      "metrics": {
+        "brier": 0.04218809238011488,
+        "cost": 5,
+        "J": 0.06718809238011489,
+        "accuracy": 0.95,
+        "cost_max": 5,
+        "n": 40,
+        "covered": 40,
+        "singleton_correct": 33,
+        "singleton_wrong": 0,
+        "both": 7,
+        "empty": 0,
+        "challenge": 40,
+        "challenge_corrected": 7,
+        "challenge_harmed": 2,
+        "coverage": 1,
+        "abstention": 0.175
+      },
+      "ledger": [
+        {
+          "id": 12,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7697779949882867,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 27,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.009545798119797055,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 45,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.0009562433730464777,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 14,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.09126659279753847,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 83,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8686462491823991,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 186,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6057142305565864,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8333333333333334,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 4
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 182,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9503566306104791,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 88,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9677238025445715,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 108,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5261168177647487,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 145,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.0009296968112364386,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 128,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.003642034579105617,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 121,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.032853760023719966,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.16666666666666666,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 4
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 51,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.976421967527977,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 49,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.005003047766333588,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 29,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.05126154549471167,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 74,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8146374823279112,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 39,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.005897694763205633,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 54,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8372980411708303,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 34,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.059975333086728935,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 130,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.007854480039976183,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 115,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.03306774957492548,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 82,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9709953965211897,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 178,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9545337397473231,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 136,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.023076686442145472,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 107,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3826290829869945,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 155,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9579155912794682,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 93,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6215892446033574,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 156,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9950479682864142,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 146,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.005809652478027014,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 70,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9995039494145294,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.8,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 21,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.018711280600589977,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.16666666666666666,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 4
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 52,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9617713504984724,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 133,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.004281044265112274,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 38,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.007536688389387903,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 198,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5680235117576421,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 46,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.001967787196343932,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 176,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9169246842990268,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 89,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7335225542496083,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 179,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9520900357153741,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 154,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.994371455077136,
+          "trace": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "challenged": true,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        }
+      ]
+    },
+    "logistic_ratio": {
+      "metrics": {
+        "brier": 0.04218809238011488,
+        "cost": 5,
+        "J": 0.06718809238011489,
+        "accuracy": 0.95,
+        "cost_max": 5,
+        "n": 40,
+        "covered": 40,
+        "singleton_correct": 33,
+        "singleton_wrong": 0,
+        "both": 7,
+        "empty": 0,
+        "challenge": 0,
+        "challenge_corrected": 0,
+        "challenge_harmed": 0,
+        "coverage": 1,
+        "abstention": 0.175
+      },
+      "ledger": [
+        {
+          "id": 12,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7697779949882867,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 27,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.009545798119797055,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 45,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.0009562433730464777,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 14,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.09126659279753847,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 83,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8686462491823991,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 186,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6057142305565864,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 182,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9503566306104791,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 88,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9677238025445715,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 108,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5261168177647487,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 145,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.0009296968112364386,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 128,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.003642034579105617,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 121,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.032853760023719966,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 51,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.976421967527977,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 49,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.005003047766333588,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 29,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.05126154549471167,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 74,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8146374823279112,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 39,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.005897694763205633,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 54,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8372980411708303,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 34,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.059975333086728935,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 130,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.007854480039976183,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 115,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.03306774957492548,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 82,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9709953965211897,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 178,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9545337397473231,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 136,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.023076686442145472,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 107,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3826290829869945,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 155,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9579155912794682,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 93,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6215892446033574,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 156,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9950479682864142,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 146,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.005809652478027014,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 70,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9995039494145294,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 21,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.018711280600589977,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 52,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9617713504984724,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 133,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.004281044265112274,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 38,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.007536688389387903,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 198,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5680235117576421,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 46,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.001967787196343932,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 176,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9169246842990268,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 89,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7335225542496083,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 179,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9520900357153741,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 154,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.994371455077136,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        }
+      ]
+    },
+    "base": {
+      "metrics": {
+        "brier": 0.1125656533446712,
+        "cost": 2,
+        "J": 0.12256565334467119,
+        "accuracy": 0.825,
+        "cost_max": 2,
+        "n": 40,
+        "covered": 38,
+        "singleton_correct": 33,
+        "singleton_wrong": 2,
+        "both": 5,
+        "empty": 0,
+        "challenge": 0,
+        "challenge_corrected": 0,
+        "challenge_harmed": 0,
+        "coverage": 0.95,
+        "abstention": 0.125
+      },
+      "ledger": [
+        {
+          "id": 12,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 27,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 45,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 14,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 83,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.75,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 186,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8333333333333334,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8333333333333334,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 4
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 182,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 88,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.75,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 108,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 145,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 128,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 121,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.16666666666666666,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.16666666666666666,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 4
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 51,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 49,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 29,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 74,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 39,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.14285714285714285,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 54,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 34,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 130,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.14285714285714285,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 115,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.125,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.125,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 6
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 82,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 178,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8571428571428571,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8571428571428571,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 5
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 136,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.14285714285714285,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 107,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 155,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 93,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 156,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.42857142857142855,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.42857142857142855,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 146,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.2,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 3
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 70,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.8,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 21,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.16666666666666666,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.16666666666666666,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 4
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 52,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 133,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 38,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.14285714285714285,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.14285714285714285,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 5
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 198,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 46,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3333333333333333,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.3333333333333333,
+            "support": "PURE",
+            "consensus": 0,
+            "n": 1
+          },
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 176,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.75,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.75,
+            "support": "PURE",
+            "consensus": 1,
+            "n": 2
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 89,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 179,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.5,
+            "support": "OUTSIDE",
+            "consensus": null,
+            "n": 0
+          },
+          "set": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": 154,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6,
+          "trace": [
+            1,
+            2
+          ],
+          "challenged": false,
+          "base": {
+            "p": 0.6,
+            "support": "MIXED",
+            "consensus": null,
+            "n": 3
+          },
+          "set": [
+            1
+          ]
+        }
+      ]
+    },
+    "logistic_raw": {
+      "metrics": {
+        "brier": 0.06474941634142582,
+        "cost": 5,
+        "J": 0.08974941634142583,
+        "accuracy": 0.925,
+        "cost_max": 5,
+        "n": 40,
+        "covered": 35,
+        "singleton_correct": 35,
+        "singleton_wrong": 1,
+        "both": 0,
+        "empty": 4,
+        "challenge": 0,
+        "challenge_corrected": 0,
+        "challenge_harmed": 0,
+        "coverage": 0.875,
+        "abstention": 0.1
+      },
+      "ledger": [
+        {
+          "id": 12,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5135756670863946,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": []
+        },
+        {
+          "id": 27,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.15230298558599295,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 45,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.022873548092925074,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 14,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.22353092037699265,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 83,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8915950646675374,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 186,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8953593079774056,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 182,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8335642895289268,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 88,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.888070134201586,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 108,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.4607369700551806,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": []
+        },
+        {
+          "id": 145,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.051651625392685564,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 128,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.08961189153098972,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 121,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.2106056750354016,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 51,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.3521836954145561,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 49,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.046021449420281975,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 29,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.29027934796830385,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 74,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6296489205858439,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 39,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.08316069462172103,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 54,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.4562837126666865,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": []
+        },
+        {
+          "id": 34,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.1799674789729417,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 130,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.06604450892378386,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 115,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.16692738173106345,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 82,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8556834550234365,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 178,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9197677084319758,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 136,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.19205191867423793,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 107,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.35513711795778014,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 155,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6773274540226926,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 93,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7724530083263776,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 156,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.7327599149871721,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 146,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.04724351708001089,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 70,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8974659022894419,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 21,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.25957230975373885,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 52,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.5554914195533113,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": []
+        },
+        {
+          "id": 133,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.1281156686209647,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 38,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.08641623792418948,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 198,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.786555445264987,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 46,
+          "y": 0,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.06327467733650628,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            0
+          ]
+        },
+        {
+          "id": 176,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.9196766946896073,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 89,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.6808799394479961,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 179,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8995365713243594,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        },
+        {
+          "id": 154,
+          "y": 1,
+          "status": "CONDITIONAL_SCORE",
+          "p": 0.8425669004609221,
+          "trace": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "challenged": false,
+          "base": null,
+          "set": [
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "historical single split, no established exchangeability or prospective calibration",
+    "candidate grid and costs chosen by author",
+    "conditional score and singleton are not verified truth",
+    "no runtime or physical causal claim"
+  ],
+  "source": {
+    "repo": "vincentarelbundock/Rdatasets",
+    "path": "csv/MASS/crabs.csv",
+    "git_blob": "f4bc07474de1ce8dcb35dc40be3b9a996420ae06",
+    "url": "https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/MASS/crabs.csv",
+    "documentation": "https://stat.ethz.ch/R-manual/R-devel/library/MASS/html/crabs.html",
+    "frozen_code_commit": "5e14780cebae485613347faa43b1b06da3883d13",
+    "code_blob": "051b813677e91f5fa66e1e211f5b1ebbfbda1507",
+    "execution": "exact connector-fetched source executed in V8; Git blob identities from connector, no local byte hash check"
+  }
+}
