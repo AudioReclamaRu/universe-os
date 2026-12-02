@@ -1,0 +1,177 @@
+{
+  "status": "READBACK_CONSISTENCY_PASS",
+  "verified_head": "5c47b66c4492d7b9b4661ac48efd8c472fb3b513",
+  "source_identities": {
+    "code": "5f1c7b0326010e6fb0f101fe8b9b8a2104d83778",
+    "adapter": "c1bfcd20bbcfd13b2da9b395fa9dbca0299617e5",
+    "raw": "b6dd6cc2d2288938bb76d12dbe8e639c4ef22862",
+    "report": "f9531005a9e8cc1fbb5dcee5da59dcc74a22d573",
+    "primary_ledger": "1a4940c138907cfc8f9a96b8d3c78d757a3d7f40",
+    "sensitivity_ledger": "6f805ad1d322bae7141145f97b6b359e6b5f6c1d"
+  },
+  "counted_assertions": 84989,
+  "ledger_records": 9814,
+  "duplicate_audit": {
+    "unique_signatures": 4207,
+    "repeated_signatures": 183,
+    "rows_in_repeated_signatures": 577,
+    "conflicting_label_signatures": 3,
+    "rows_in_conflicting_signatures": 6,
+    "test_rows": 701,
+    "test_rows_with_exact_feature_match": {
+      "fit": 57,
+      "law": 43,
+      "selection": 40,
+      "any_prior": 75
+    }
+  },
+  "posthoc_descriptive_stratification": {
+    "note": "No retraining or selection. Existing test outcomes stratified by exact feature match with prior partitions. This is post hoc and does not establish group-independent testing; near duplicates/sender dependence remain.",
+    "policies": {
+      "exact": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 0.3290666666666667,
+          "mean_acquisition": 0.16906666666666653,
+          "holds": 6,
+          "deleted": 22,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 0.6744089456868984,
+          "mean_acquisition": 0.17361022364217235,
+          "holds": 85,
+          "deleted": 148,
+          "deleted_nonspam": 5
+        }
+      },
+      "fixed_7": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 0.42000000000000043,
+          "mean_acquisition": 0.2800000000000001,
+          "holds": 7,
+          "deleted": 22,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 0.7831948881788999,
+          "mean_acquisition": 0.280000000000001,
+          "holds": 116,
+          "deleted": 137,
+          "deleted_nonspam": 5
+        }
+      },
+      "order_012": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 0.4127999999999997,
+          "mean_acquisition": 0.13279999999999992,
+          "holds": 6,
+          "deleted": 19,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 0.6746325878594236,
+          "mean_acquisition": 0.15706070287540053,
+          "holds": 94,
+          "deleted": 128,
+          "deleted_nonspam": 3
+        }
+      },
+      "greedy": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 0.4210666666666663,
+          "mean_acquisition": 0.12106666666666661,
+          "holds": 5,
+          "deleted": 19,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 0.6493290734824271,
+          "mean_acquisition": 0.14134185303514488,
+          "holds": 80,
+          "deleted": 136,
+          "deleted_nonspam": 3
+        }
+      },
+      "fixed_0": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 1.16,
+          "mean_acquisition": 0,
+          "holds": 0,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 1.2412140575079873,
+          "mean_acquisition": 0,
+          "holds": 0,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        }
+      },
+      "hold": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 1.5,
+          "mean_acquisition": 0,
+          "holds": 75,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 1.5,
+          "mean_acquisition": 0,
+          "holds": 626,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        }
+      },
+      "ignore_inaction": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 1.5,
+          "mean_acquisition": 0,
+          "holds": 75,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 1.5,
+          "mean_acquisition": 0,
+          "holds": 626,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        }
+      },
+      "no_authorization": {
+        "prior_feature_match": {
+          "n": 75,
+          "mean_total": 0.7973333333333328,
+          "mean_acquisition": 0.07733333333333338,
+          "holds": 26,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        },
+        "no_exact_prior_feature_match": {
+          "n": 626,
+          "mean_total": 0.8698402555910563,
+          "mean_acquisition": 0.09827476038338605,
+          "holds": 216,
+          "deleted": 0,
+          "deleted_nonspam": 0
+        }
+      }
+    }
+  }
+}
