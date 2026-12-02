@@ -24,6 +24,7 @@ jobs:
       - name: Check existing Giza page and all four tabs
         run: |
           python giza/check-khafre.py
+          python giza/check-evidence.py
           python - <<'PY'
           import json, pathlib, threading
           from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -36,9 +37,9 @@ jobs:
               errors = []
               page.on('pageerror', lambda e: (errors.append(str(e)), print('PAGEERROR:',e,flush=True)))
               page.goto(f'http://127.0.0.1:{server.server_port}/giza/', wait_until='domcontentloaded')
-              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 18')
+              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 21')
               reg = page.evaluate('({sources:GIZA_LIVE_REGISTRY.sources.length,objects:GIZA_LIVE_REGISTRY.objects.length,relations:GIZA_LIVE_REGISTRY.relations.length})')
-              assert reg == {'sources':18,'objects':56,'relations':64}, reg
+              assert reg == {'sources':21,'objects':65,'relations':75}, reg
               tabs = page.locator('.ltab[data-layer]')
               assert tabs.count() == 4
               def tab(name):
@@ -84,7 +85,7 @@ jobs:
               page.locator('#giza-interior-toggle').check()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
               count('spatial-canvas',12010)
-              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 222
+              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 268
               assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.measurement_admission') is False
               assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.verified_transform') is None
               page.locator('#giza-interior-focus').click()
@@ -95,16 +96,18 @@ jobs:
               page.locator('[data-act="reset"]').click()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-zoom','1')
               canvas = page.locator('#spatial-canvas')
-              expect(page.get_by_role('button',name='Перемещение',exact=True)).to_have_attribute('aria-pressed','true')
+              expect(page.get_by_role('button',name='Вращение',exact=True)).to_have_attribute('aria-pressed','true')
               page.get_by_role('button',name='Увеличить 3D').click()
               canvas.scroll_into_view_if_needed()
               rect=canvas.bounding_box()
               x,y=rect['x']+rect['width']/2,rect['y']+rect['height']/2
               yaw=canvas.get_attribute('data-yaw')
+              page.keyboard.down('Shift')
               page.mouse.move(x,y)
               page.mouse.down()
               page.mouse.move(x+72,y+24,steps=4)
               page.mouse.up()
+              page.keyboard.up('Shift')
               assert abs(float(canvas.get_attribute('data-pan-x'))-72) < .02
               assert abs(float(canvas.get_attribute('data-pan-y'))-24) < .02
               assert canvas.get_attribute('data-yaw') == yaw
@@ -148,7 +151,24 @@ jobs:
               assert page.evaluate('GIZA_LIVE_REGISTRY.khafre_comparison.gpmp_transform') is None
               page.locator('#giza-interior-toggle').uncheck()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','0')
+              m=page.locator('#giza-mersyankh-local')
+              m.locator('summary').click()
+              assert m.locator('[data-local-room] svg').count()==4
+              expect(m).to_contain_text('5.13 м от пола B')
+              tab('campaign')
+              docs=page.locator('#giza-document-observations')
+              docs.locator('summary').click()
+              expect(docs).to_contain_text('25 записей')
+              docs.locator('select').select_option('VYSE_PERRING_1840_SECOND_PYRAMID')
+              expect(docs).to_contain_text('19 ft 3 in')
+              expect(docs).to_contain_text('20 записей')
+              docs.locator('select').select_option('LEHNER_1991_SPHINX_CONTACT')
+              expect(docs).to_contain_text('3.15 m')
               tab('relation')
+              page.locator('#giza-rel-source').select_option('DUNHAM_SIMPSON_1974_MERSYANKH')
+              expect(page.locator('#map-count')).to_contain_text('7 / 75')
+              page.locator('#giza-rel-source').select_option('LEHNER_1991_SPHINX_CONTACT')
+              expect(page.locator('#map-count')).to_contain_text('4 / 75')
               expect(page.locator('#map')).to_be_visible()
               assert page.locator('#map').evaluate('(c)=>c.width>0&&c.height>0')
               tab('model')
