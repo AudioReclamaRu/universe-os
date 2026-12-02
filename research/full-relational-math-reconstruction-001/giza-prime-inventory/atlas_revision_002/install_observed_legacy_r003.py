@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 
 TARGET = Path(r'C:\Users\Muzey\Downloads\atlas_schematic_R003.html')
-PAYLOAD_BLOB = '374bb736e4ff93d6dc8ad87d489835bc82898f65'
+PAYLOAD_BLOB = '501078118e95dfa05320bffc446b11df61ffc3b9'
 EXPECTED_BEFORE = '694dc91bf0d4c33b9c340df44a2bace3170f67e14f2fe07aa18f6d4030638d8b'
 RUNTIME = Path(r'F:\MEGABRAIN\TOOLS\OPENHANDS\workspace\megabrain\.runtime')
 EXTERNAL = 'GIZA-ATLAS-R003-INPLACE-20261202-001'
@@ -189,15 +189,27 @@ CHECK = r"""(async (integrated) => {
   ok([r4('map'),r5('map'),r5('profile')].every(c=>c&&c.width>0&&c.height>0),'research canvases');
   ok(document.documentElement.dataset.gizaSharedGrid==='GPMP_DOCUMENTED_XY','common GPMP frame');
   const plan=q('#campaign-canvas'),space=q('#spatial-canvas');
-  await tab('campaign');ok(plan&&plan.dataset.rendered==='12078'&&plan.dataset.unknownZ==='68','all plan source records');
-  await tab('spatial');ok(space&&space.dataset.rendered==='12010'&&space.dataset.unknownZ==='68','all known spatial records');
+  async function drawn(canvas,count,unknown,label){
+    const ready=()=>canvas&&canvas.offsetWidth>=10&&canvas.offsetHeight>=10&&canvas.width===canvas.offsetWidth&&canvas.height===canvas.offsetHeight&&canvas.dataset.gpmpRenderStatus==='DRAWN'&&canvas.dataset.rendered===String(count)&&canvas.dataset.unknownZ===String(unknown);
+    const deadline=performance.now()+2500;
+    while(!ready()&&performance.now()<deadline)await new Promise(r=>setTimeout(r,40));
+    if(!ready()){
+      const detail=canvas?' w'+canvas.offsetWidth+' h'+canvas.offsetHeight+' n'+(canvas.dataset.rendered||'NA')+' z'+(canvas.dataset.unknownZ||'NA'):' missing';
+      throw Error(label+detail);
+    }
+    const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    ok(pixels.some((v,i)=>i%4===3&&v>0),label+' blank bitmap');
+  }
+  await tab('campaign');await drawn(plan,12078,68,'all plan source records');
+  await tab('spatial');await drawn(space,12010,68,'all known spatial records');
+  ok(space.offsetHeight>=240,'spatial minimum drawable height');
   ok(plan.dataset.gpmpFrame===space.dataset.gpmpFrame&&plan.dataset.gpmpFrame==='GPMP_DOCUMENTED_XY','same coordinate system');
   await tab('campaign');
   const petrie=q('#camp-list [data-layer="PETRIE"]');ok(petrie,'Petrie layer');
-  petrie.click();ok(plan.dataset.rendered==='12010'&&plan.dataset.unknownZ==='0','Petrie removal');
-  await tab('spatial');ok(space.dataset.rendered==='12010'&&space.dataset.unknownZ==='0','cross-tab filter');
-  await tab('campaign');petrie.click();ok(plan.dataset.rendered==='12078','plan restoration');
-  await tab('spatial');ok(space.dataset.rendered==='12010'&&space.dataset.unknownZ==='68','spatial restoration');
+  petrie.click();await drawn(plan,12010,0,'Petrie removal');
+  await tab('spatial');await drawn(space,12010,0,'cross-tab filter');
+  await tab('campaign');petrie.click();await drawn(plan,12078,68,'plan restoration');
+  await tab('spatial');await drawn(space,12010,68,'spatial restoration');
   await tab('model');
  }
  return signature;
