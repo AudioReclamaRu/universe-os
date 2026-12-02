@@ -1,0 +1,2229 @@
+{
+  "status": "CONDITIONAL_WEIGHTED_ADAPTIVE_EXPERIMENT",
+  "checks": 3574,
+  "oracleComparisons": 2551,
+  "oracle_budget_limits": {
+    "adaptive": 10,
+    "static": 6
+  },
+  "previousMenuComparisons": 960,
+  "controls": {
+    "selective": {
+      "adaptive": 4,
+      "fixed_after_initial_reading": 7,
+      "fixed_upfront": 7,
+      "static_menus": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        7
+      ],
+      "first": [
+        {
+          "origins": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "value": 4,
+          "first": {
+            "kind": "acquire",
+            "id": "split"
+          }
+        }
+      ],
+      "beliefs": 20,
+      "edges": 14
+    },
+    "destructive": {
+      "adaptive": 3,
+      "fixed_after_initial_reading": 3,
+      "fixed_upfront": 3,
+      "static_menus": [
+        null,
+        3,
+        4,
+        5
+      ],
+      "first": [
+        {
+          "origins": [
+            0,
+            1,
+            2
+          ],
+          "value": 3,
+          "first": {
+            "kind": "acquire",
+            "id": "separate_c"
+          }
+        },
+        {
+          "origins": [
+            3
+          ],
+          "value": 0,
+          "first": null
+        },
+        {
+          "origins": [
+            4
+          ],
+          "value": 0,
+          "first": null
+        }
+      ],
+      "beliefs": 32,
+      "edges": 40
+    },
+    "weighted": {
+      "adaptive": 2,
+      "fixed_after_initial_reading": 2,
+      "fixed_upfront": 2,
+      "static_menus": [
+        2
+      ],
+      "first": [
+        {
+          "origins": [
+            0,
+            1
+          ],
+          "value": 2,
+          "first": {
+            "kind": "step",
+            "id": "cheap"
+          }
+        },
+        {
+          "origins": [
+            2
+          ],
+          "value": 0,
+          "first": null
+        }
+      ],
+      "beliefs": 4,
+      "edges": 2
+    },
+    "blind": {
+      "adaptive": null,
+      "fixed_after_initial_reading": null,
+      "fixed_upfront": null,
+      "static_menus": [
+        null
+      ],
+      "first": [
+        {
+          "origins": [
+            0,
+            1
+          ],
+          "value": null,
+          "first": null
+        }
+      ],
+      "beliefs": 1,
+      "edges": 1
+    },
+    "trivial": {
+      "adaptive": 0,
+      "fixed_after_initial_reading": 0,
+      "fixed_upfront": 0,
+      "static_menus": [
+        0,
+        1,
+        3,
+        4,
+        3,
+        4,
+        6,
+        7
+      ],
+      "first": [
+        {
+          "origins": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "value": 0,
+          "first": null
+        }
+      ],
+      "beliefs": 20,
+      "edges": 0
+    }
+  },
+  "generated": {
+    "models": 64,
+    "strict_vs_conditioned": 0,
+    "strict_vs_upfront": 1,
+    "adaptive_feasible": 59
+  },
+  "archive": {
+    "source": "033 pinned report 0638befc7a29fec051eaedb1def6a98946625d55; reused virtual tiles",
+    "by": {
+      "initial_position": {
+        "tiles": 15,
+        "feasible": 12,
+        "strict_vs_conditioned": 1,
+        "strict_vs_upfront": 1,
+        "adaptive_cost_sum": 57,
+        "conditioned_cost_sum": 58,
+        "upfront_cost_sum": 58
+      },
+      "initial_archived_height": {
+        "tiles": 15,
+        "feasible": 15,
+        "strict_vs_conditioned": 0,
+        "strict_vs_upfront": 0,
+        "adaptive_cost_sum": 28,
+        "conditioned_cost_sum": 28,
+        "upfront_cost_sum": 28
+      }
+    },
+    "tiles": [
+      {
+        "row_start": 1,
+        "column_start": 1,
+        "heights": [
+          100,
+          100,
+          101,
+          101,
+          101,
+          102
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 5,
+            "fixed_after_initial_reading": 5,
+            "fixed_upfront": 5,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              5,
+              null,
+              6,
+              null,
+              6,
+              null,
+              7,
+              null,
+              6,
+              null,
+              7,
+              null,
+              7,
+              null,
+              8
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 5,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 640,
+            "edges": 2800
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 524,
+            "edges": 2220
+          }
+        }
+      },
+      {
+        "row_start": 1,
+        "column_start": 30,
+        "heights": [
+          107,
+          108,
+          108,
+          110,
+          110,
+          110
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 6,
+            "fixed_after_initial_reading": 6,
+            "fixed_upfront": 6,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              6,
+              7,
+              null,
+              null,
+              7,
+              8
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  3,
+                  4,
+                  5
+                ],
+                "value": 6,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 485,
+            "edges": 2365
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  3,
+                  4,
+                  5
+                ],
+                "value": 0,
+                "first": null
+              }
+            ],
+            "beliefs": 252,
+            "edges": 970
+          }
+        }
+      },
+      {
+        "row_start": 1,
+        "column_start": 59,
+        "heights": [
+          104,
+          104,
+          103,
+          105,
+          104,
+          104
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": null,
+            "fixed_after_initial_reading": null,
+            "fixed_upfront": null,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": null,
+                "first": null
+              }
+            ],
+            "beliefs": 738,
+            "edges": 3330
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 572,
+            "edges": 2360
+          }
+        }
+      },
+      {
+        "row_start": 21,
+        "column_start": 1,
+        "heights": [
+          122,
+          125,
+          127,
+          122,
+          125,
+          128
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 5,
+            "fixed_after_initial_reading": 5,
+            "fixed_upfront": 5,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              5,
+              null,
+              6,
+              null,
+              6,
+              null,
+              7,
+              null,
+              6,
+              null,
+              7,
+              null,
+              7,
+              null,
+              8
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 5,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 560,
+            "edges": 2600
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 496,
+            "edges": 2040
+          }
+        }
+      },
+      {
+        "row_start": 21,
+        "column_start": 30,
+        "heights": [
+          191,
+          190,
+          189,
+          184,
+          184,
+          183
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 4,
+            "fixed_after_initial_reading": 4,
+            "fixed_upfront": 4,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              4,
+              null,
+              5,
+              null,
+              5,
+              null,
+              6,
+              4,
+              5,
+              5,
+              6,
+              5,
+              6,
+              6,
+              7
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 610,
+            "edges": 2592
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              6,
+              null,
+              null,
+              null,
+              7,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 548,
+            "edges": 2214
+          }
+        }
+      },
+      {
+        "row_start": 21,
+        "column_start": 59,
+        "heights": [
+          110,
+          108,
+          107,
+          110,
+          108,
+          106
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 5,
+            "fixed_after_initial_reading": 5,
+            "fixed_upfront": 5,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              5,
+              null,
+              6,
+              null,
+              6,
+              null,
+              7,
+              null,
+              6,
+              null,
+              7,
+              null,
+              7,
+              null,
+              8
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  3
+                ],
+                "value": 5,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 496,
+            "edges": 2360
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  3
+                ],
+                "value": 0,
+                "first": null
+              },
+              {
+                "origins": [
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 336,
+            "edges": 1224
+          }
+        }
+      },
+      {
+        "row_start": 41,
+        "column_start": 1,
+        "heights": [
+          107,
+          108,
+          109,
+          108,
+          109,
+          110
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 4,
+            "fixed_after_initial_reading": 4,
+            "fixed_upfront": 4,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              5,
+              5,
+              5,
+              4,
+              5,
+              5,
+              6,
+              4,
+              5,
+              5,
+              6,
+              5,
+              6,
+              6,
+              7
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  5
+                ],
+                "value": 0,
+                "first": null
+              }
+            ],
+            "beliefs": 772,
+            "edges": 2974
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  5
+                ],
+                "value": 0,
+                "first": null
+              }
+            ],
+            "beliefs": 662,
+            "edges": 2734
+          }
+        }
+      },
+      {
+        "row_start": 41,
+        "column_start": 30,
+        "heights": [
+          172,
+          172,
+          171,
+          168,
+          167,
+          168
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 4,
+            "fixed_after_initial_reading": 4,
+            "fixed_upfront": 4,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              4,
+              null,
+              5,
+              null,
+              5,
+              5,
+              6,
+              null,
+              5,
+              null,
+              6,
+              5,
+              6,
+              6,
+              7
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  3,
+                  4,
+                  5
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 540,
+            "edges": 2190
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              },
+              {
+                "origins": [
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 499,
+            "edges": 1910
+          }
+        }
+      },
+      {
+        "row_start": 41,
+        "column_start": 59,
+        "heights": [
+          109,
+          108,
+          107,
+          108,
+          107,
+          107
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 5,
+            "fixed_after_initial_reading": 5,
+            "fixed_upfront": 5,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              5,
+              6,
+              null,
+              null,
+              6,
+              7,
+              null,
+              null,
+              6,
+              7,
+              null,
+              null,
+              7,
+              8
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 5,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 793,
+            "edges": 3415
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 600,
+            "edges": 2530
+          }
+        }
+      },
+      {
+        "row_start": 61,
+        "column_start": 1,
+        "heights": [
+          113,
+          114,
+          115,
+          114,
+          115,
+          115
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 5,
+            "fixed_after_initial_reading": 5,
+            "fixed_upfront": 5,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              5,
+              6,
+              null,
+              null,
+              6,
+              7,
+              null,
+              null,
+              6,
+              7,
+              null,
+              null,
+              7,
+              8
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 5,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 793,
+            "edges": 3415
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 600,
+            "edges": 2530
+          }
+        }
+      },
+      {
+        "row_start": 61,
+        "column_start": 30,
+        "heights": [
+          141,
+          139,
+          137,
+          139,
+          138,
+          136
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 4,
+            "fixed_after_initial_reading": 4,
+            "fixed_upfront": 4,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6,
+              4,
+              5,
+              5,
+              6,
+              5,
+              6,
+              6,
+              7
+            ],
+            "first": [
+              {
+                "origins": [
+                  0
+                ],
+                "value": 0,
+                "first": null
+              },
+              {
+                "origins": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 696,
+            "edges": 2754
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0
+                ],
+                "value": 0,
+                "first": null
+              },
+              {
+                "origins": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 656,
+            "edges": 2674
+          }
+        }
+      },
+      {
+        "row_start": 61,
+        "column_start": 59,
+        "heights": [
+          102,
+          102,
+          101,
+          102,
+          101,
+          101
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 6,
+            "fixed_after_initial_reading": 7,
+            "fixed_upfront": 7,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              7,
+              null,
+              null,
+              null,
+              8,
+              null,
+              null,
+              null,
+              8,
+              null,
+              null,
+              null,
+              8
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 6,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 842,
+            "edges": 3990
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 592,
+            "edges": 2580
+          }
+        }
+      },
+      {
+        "row_start": 86,
+        "column_start": 1,
+        "heights": [
+          97,
+          98,
+          98,
+          97,
+          97,
+          97
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": null,
+            "fixed_after_initial_reading": null,
+            "fixed_upfront": null,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": null,
+                "first": null
+              }
+            ],
+            "beliefs": 638,
+            "edges": 3120
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 432,
+            "edges": 1840
+          }
+        }
+      },
+      {
+        "row_start": 86,
+        "column_start": 30,
+        "heights": [
+          105,
+          104,
+          101,
+          100,
+          100,
+          100
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": 4,
+            "fixed_after_initial_reading": 4,
+            "fixed_upfront": 4,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              4,
+              5,
+              5,
+              6,
+              5,
+              6,
+              6,
+              7
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 4,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 524,
+            "edges": 2260
+          },
+          "initial_archived_height": {
+            "adaptive": 2,
+            "fixed_after_initial_reading": 2,
+            "fixed_upfront": 2,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 2,
+                "first": {
+                  "kind": "acquire",
+                  "id": "height_remainder"
+                }
+              }
+            ],
+            "beliefs": 458,
+            "edges": 1790
+          }
+        }
+      },
+      {
+        "row_start": 86,
+        "column_start": 59,
+        "heights": [
+          94,
+          94,
+          94,
+          94,
+          94,
+          94
+        ],
+        "targets": {
+          "initial_position": {
+            "adaptive": null,
+            "fixed_after_initial_reading": null,
+            "fixed_upfront": null,
+            "static_menus": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": null,
+                "first": null
+              }
+            ],
+            "beliefs": 240,
+            "edges": 1320
+          },
+          "initial_archived_height": {
+            "adaptive": 0,
+            "fixed_after_initial_reading": 0,
+            "fixed_upfront": 0,
+            "static_menus": [
+              0,
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              3,
+              1,
+              2,
+              2,
+              3,
+              2,
+              3,
+              3,
+              4,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              5,
+              3,
+              4,
+              4,
+              5,
+              4,
+              5,
+              5,
+              6
+            ],
+            "first": [
+              {
+                "origins": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "value": 0,
+                "first": null
+              }
+            ],
+            "beliefs": 32,
+            "edges": 0
+          }
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "finite deterministic known model; exact readings; positive integer costs; acquisitions preserve state and are permanent",
+    "costs illustrative; no live host, field measurement, stochastic model, unknown-reading imputation or production admission",
+    "baseline fixed upfront and fixed after initial free observation; no claim to outperform classical adaptive optimum",
+    "bounded independent recursion is not unbounded independent proof; Bellman closure checked on finite graph"
+  ]
+}
