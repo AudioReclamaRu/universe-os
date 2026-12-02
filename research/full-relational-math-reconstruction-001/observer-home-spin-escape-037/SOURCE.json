@@ -1,0 +1,13 @@
+{
+  "repo": "datasets/openml-datasets",
+  "path": "data/vehicle/vehicle.arff",
+  "git_blob": "f981ad9060e137872cb6a8f265c2a7eea8987c1c",
+  "url": "https://github.com/datasets/openml-datasets/blob/main/data/vehicle/vehicle.arff",
+  "documentation": "https://search.r-project.org/CRAN/refmans/mlbench/html/Vehicle.html",
+  "frozen_code_commit": "df4dcf99b53a6120f065262fabc66d919599baea",
+  "code_blob": "ad04248421a825258c2364895e8a5102954a38c9",
+  "source_amendment_commit": "21ecc276647403af701901bba461eb0ac832ce58",
+  "converter_blob": "b52e8f9c3c9fb22d16a2959a70a4aeb5ef6a4249",
+  "normalized_csv_git_blob": "f524df981cc3071d6ff19de1883fb028ca624867",
+  "execution": "exact connector-fetched JS source run in V8; raw ARFF connector blob identity and server-created normalized CSV blob; raw byte hash not independently checked"
+}
