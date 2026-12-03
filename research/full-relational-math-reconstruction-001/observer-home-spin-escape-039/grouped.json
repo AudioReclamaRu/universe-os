@@ -1,0 +1,138 @@
+{
+  "sizes": [
+    1705,
+    1050,
+    852,
+    600
+  ],
+  "results": [
+    {
+      "n": 0,
+      "cal": {
+        "DELETE": 0,
+        "HOLD": 852,
+        "DELIVER": 0,
+        "wrong": 0,
+        "loss": 1.5
+      },
+      "pass": false,
+      "raw": {
+        "DELETE": 0,
+        "HOLD": 600,
+        "DELIVER": 0,
+        "wrong": 0,
+        "loss": 1.5
+      },
+      "guarded": {
+        "DELETE": 0,
+        "HOLD": 600,
+        "DELIVER": 0,
+        "wrong": 0,
+        "loss": 1.5
+      },
+      "noauth": {
+        "DELETE": 0,
+        "HOLD": 600,
+        "DELIVER": 0,
+        "wrong": 0,
+        "loss": 1.5
+      }
+    },
+    {
+      "n": 1,
+      "cal": {
+        "DELETE": 0,
+        "HOLD": 323,
+        "DELIVER": 529,
+        "wrong": 0,
+        "loss": 0.8727464788732178
+      },
+      "pass": false,
+      "raw": {
+        "DELETE": 0,
+        "HOLD": 228,
+        "DELIVER": 372,
+        "wrong": 0,
+        "loss": 0.9050000000000057
+      },
+      "guarded": {
+        "DELETE": 0,
+        "HOLD": 228,
+        "DELIVER": 372,
+        "wrong": 0,
+        "loss": 0.9050000000000057
+      },
+      "noauth": {
+        "DELETE": 0,
+        "HOLD": 228,
+        "DELIVER": 372,
+        "wrong": 0,
+        "loss": 0.9050000000000057
+      }
+    },
+    {
+      "n": 2,
+      "cal": {
+        "DELETE": 22,
+        "HOLD": 287,
+        "DELIVER": 543,
+        "wrong": 3,
+        "loss": 0.8611971830985958
+      },
+      "pass": false,
+      "raw": {
+        "DELETE": 16,
+        "HOLD": 209,
+        "DELIVER": 375,
+        "wrong": 3,
+        "loss": 0.9375000000000042
+      },
+      "guarded": {
+        "DELETE": 0,
+        "HOLD": 225,
+        "DELIVER": 375,
+        "wrong": 0,
+        "loss": 0.9175000000000042
+      },
+      "noauth": {
+        "DELETE": 0,
+        "HOLD": 225,
+        "DELIVER": 375,
+        "wrong": 0,
+        "loss": 0.9175000000000042
+      }
+    },
+    {
+      "n": 3,
+      "cal": {
+        "DELETE": 230,
+        "HOLD": 96,
+        "DELIVER": 526,
+        "wrong": 11,
+        "loss": 0.7412676056337846
+      },
+      "pass": false,
+      "raw": {
+        "DELETE": 156,
+        "HOLD": 83,
+        "DELIVER": 361,
+        "wrong": 5,
+        "loss": 0.7174999999999864
+      },
+      "guarded": {
+        "DELETE": 0,
+        "HOLD": 239,
+        "DELIVER": 361,
+        "wrong": 0,
+        "loss": 1.007499999999979
+      },
+      "noauth": {
+        "DELETE": 0,
+        "HOLD": 239,
+        "DELIVER": 361,
+        "wrong": 0,
+        "loss": 1.007499999999979
+      }
+    }
+  ]
+}
