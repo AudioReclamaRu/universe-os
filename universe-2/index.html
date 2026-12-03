@@ -1,13 +1,20 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>УНИВЁРС 2.0 · Единая карта</title>
 <meta name="description" content="Единая исследовательская 3D-карта от точек Гизы до границы наблюдаемого.">
 <style>
-:root{color-scheme:dark;--bg:#081319;--fg:#e9eee7;--muted:#a9bfbd;--line:#28434c;--gold:#edc181;--mint:#89e5cd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}main{max-width:1760px;margin:auto;padding:16px 24px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 16px}.eyebrow{letter-spacing:.18em;color:var(--mint);font-size:11px;font-weight:700}h1{font-size:clamp(28px,5vw,54px);line-height:1;margin:7px 0;color:#f0e2c6;letter-spacing:-.04em}p{line-height:1.55;margin:.6em 0}header p,.hint{color:var(--muted);max-width:66ch}button,select{background:#10232b;color:inherit;border:1px solid #41616a;border-radius:8px;padding:8px;max-width:100%;font:inherit}button{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}a{color:var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,335px);gap:12px}.map,aside{border:1px solid var(--line);border-radius:16px;background:#0b1a21;min-width:0}.map{overflow:hidden}.canvasbox{position:relative;background:radial-gradient(ellipse at 42% 45%,#152c36,#070f16 75%)}canvas{display:block;width:100%;height:clamp(320px,64vh,880px);touch-action:none;cursor:grab}.hud{position:absolute;top:14px;left:15px;pointer-events:none;color:var(--gold);font-variant-numeric:tabular-nums}.hud small{color:var(--muted);display:block}.keys{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.controls,aside{padding:12px}.controls>label{display:flex;gap:8px;align-items:center;font-size:.88rem}.controls input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}.layers{display:flex;gap:10px;flex-wrap:wrap;font-size:.88rem}aside{max-height:calc(64vh + 118px);overflow:auto;scrollbar-color:#466570 #10232b}aside h2{margin:.65em 0 .4em;font-size:1.15rem}aside select{width:100%}summary{cursor:pointer;color:var(--gold)}details{border-top:1px solid var(--line);padding:9px 0;margin-top:8px}#modelReadout{color:var(--mint);font-variant-numeric:tabular-nums;font-size:.87rem}.probe{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:9px}.probe label{font-size:.85em}#load-status{color:var(--gold)}.hint,footer{font-size:.84rem}footer{margin-top:8px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:900px){main{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}aside{max-height:none}canvas{height:clamp(270px,53vh,620px)}header{display:block}}
+:root{color-scheme:dark;--bg:#081319;--fg:#e9eee7;--muted:#a9bfbd;--line:#28434c;--gold:#edc181;--mint:#89e5cd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}main{max-width:1760px;margin:auto;padding:16px 24px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 16px}.eyebrow{letter-spacing:.18em;color:var(--mint);font-size:11px;font-weight:700}h1{font-size:clamp(28px,5vw,54px);line-height:1;margin:7px 0;color:#f0e2c6;letter-spacing:-.04em}p{line-height:1.55;margin:.6em 0}header p,.hint{color:var(--muted);max-width:66ch}button,select{background:#10232b;color:inherit;border:1px solid #41616a;border-radius:8px;padding:8px;max-width:100%;font:inherit}button{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}a{color:var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,335px);gap:12px}.map,aside{border:1px solid var(--line);border-radius:16px;background:#0b1a21;min-width:0}.map{overflow:hidden}.canvasbox{position:relative;background:radial-gradient(ellipse at 42% 45%,#152c36,#070f16 75%)}canvas{display:block;width:100%;height:clamp(320px,64vh,880px);touch-action:none;cursor:grab}.hud{position:absolute;top:14px;left:15px;pointer-events:none;color:var(--gold);font-variant-numeric:tabular-nums}.hud small{color:var(--muted);display:block}.keys{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.controls,aside{padding:12px}.obl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.45em 0}.obl label{display:flex;align-items:center;gap:4px;font-size:.86em}.obl input[type=range]{width:clamp(64px,12vw,145px);accent-color:var(--gold)}.obl output{min-width:3ch;color:var(--mint)}#viewReadout{color:var(--mint);font-size:.84em}.controls>label{display:flex;gap:8px;align-items:center;font-size:.88rem}.controls input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}.layers{display:flex;gap:10px;flex-wrap:wrap;font-size:.88rem}aside{max-height:calc(64vh + 118px);overflow:auto;scrollbar-color:#466570 #10232b}aside h2{margin:.65em 0 .4em;font-size:1.15rem}aside select{width:100%}summary{cursor:pointer;color:var(--gold)}details{border-top:1px solid var(--line);padding:9px 0;margin-top:8px}#modelReadout{color:var(--mint);font-variant-numeric:tabular-nums;font-size:.87rem}.probe{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:9px}.probe label{font-size:.85em}#load-status{color:var(--gold)}.hint,footer{font-size:.84rem}footer{margin-top:8px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:900px){main{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}aside{max-height:none}canvas{height:clamp(270px,53vh,620px)}header{display:block}}
 </style>
 <main><header><div><div class="eyebrow">ЕДИНАЯ КАРТА · НАБЛЮДАТЕЛЬ ВНУТРИ</div><h1>УНИВЁРС 2.0</h1><p>От золота и ртути до всей аналитической УНИВЁРС 2.0. Исходные данные, реконструкции и гипотезы в одном пространстве навигации.</p></div><div id="load-status" role="status">Загружаю закреплённые съёмки Гизы и каталог CF4…</div></header>
 <div id="app" class="layout" hidden><div class="map"><div class="canvasbox"><canvas id="scene" tabindex="0" aria-label="Пространственная карта, стрелки вращают, плюс и минус приближают"></canvas><div class="hud"><b id="metric"></b><small id="seen"></small></div></div><div class="controls">
 <label>Масштаб <input id="scale" type="range" min="-10" max="28" step=".01" value="3.1"></label>
 <div class="keys"><button id="micro">Флуктуации Au/Hg</button><button id="near">В Гизу</button><button id="out">Вся модель</button><button id="home">Сброс вида</button><button id="jump" title="Поставить выбранную точку в центр карты">К выбранному</button></div>
-<div class="layers"><label><input id="obs" type="checkbox" checked> Наблюдения</label><label><input id="ideal" type="checkbox" checked> Построения</label><label><input id="relations" type="checkbox" checked> Связи</label><label><input id="dolphin" type="checkbox"> Дельфин</label></div>
+<div class="probe" id="obsObserver"><b>Наблюдатель Au/Hg</b>
+<div class="obl"><label>Вид <select id="obsmode"><option value="reference">Исходный</option><option value="phase">Фазовая проекция</option><option value="remainder">Дополнительный вид</option></select></label>
+<label>Δφ <input id="obsphase" aria-label="Разность фаз Au и Hg" type="range" min="0" max="360" step="1" value="0"> <output id="num-phase">0°</output></label><button id="obs-reset">Исходный вид</button></div>
+<details><summary>Поворот оси наблюдения X / Y / Z</summary><div class="obl">
+<label>X <input id="obs-x" aria-label="Поворот X" type="range" min="-180" max="180" step="1" value="0"><output id="num-x">0°</output></label>
+<label>Y <input id="obs-y" aria-label="Поворот Y" type="range" min="-180" max="180" step="1" value="0"><output id="num-y">0°</output></label>
+<label>Z <input id="obs-z" aria-label="Поворот Z" type="range" min="-180" max="180" step="1" value="0"><output id="num-z">0°</output></label></div></details>
+<p id="viewReadout"></p><div class="hint">Один оператор для всех масштабов. Это геометрическая маска направлений, не измерение фазы галактик, камней или реликтового фона. 180° меняют выделяемую и подавляемую доли местами; исходные данные остаются.</div></div><div class="layers"><label><input id="obs" type="checkbox" checked> Наблюдения</label><label><input id="ideal" type="checkbox" checked> Построения</label><label><input id="relations" type="checkbox" checked> Связи</label><label><input id="dolphin" type="checkbox"> Дельфин</label></div>
 <div class="hint">Колесо или ползунок — дальность. Перетаскивание — вращение, Shift — сдвиг. Выбор точки не меняет масштаб.</div></div></div>
 <aside aria-label="Знания, наблюдения и связи"><label for="objectPicker">Что рассматриваем</label><select id="objectPicker"></select><div id="objectDetail"></div><details id="consistency"><summary>Проверить согласованность</summary><p id="consistencyReadout"></p><label><input id="paired" type="checkbox"> Показать две контрольные половины CF4</label><p class="hint">Фиксированная сетка 10 Мпк; отбор в радиусе 100 Мпк от начала CF4. Половины по чётности номера строки. Общая селекция и ошибки каталога остаются: это внутренняя проверка, не независимое подтверждение.</p></details>
 
@@ -207,16 +214,24 @@ function project(p){if(!p||p.some(x=>x===null||!Number.isFinite(x)))return null;
  const x=px*co-py*sa,y=px*sa+py*co,z=y*sp+pz*cp;
  return [W/2+pan[0]+mag*x,H/2+pan[1]+mag*(y*cp-pz*sp),z];
 }
-function line(a,b,col,w=1,dash=[]){const x=project(a),y=project(b);if(!x||!y)return;c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.beginPath();c.moveTo(...x.slice(0,2));c.lineTo(...y.slice(0,2));c.stroke();c.setLineDash([])}
+function line(a,b,col,w=1,dash=[]){const x=project(a),y=project(b);if(!x||!y)return;const av=c.globalAlpha;c.globalAlpha=av*(.12+.88*visibility(add(a,b)));c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.beginPath();c.moveTo(...x.slice(0,2));c.lineTo(...y.slice(0,2));c.stroke();c.setLineDash([]);c.globalAlpha=av}
 function loop(origin,rad,col,plane=0,dash=[]){
  if(rad/S>3||rad/S<.012)return;const m=56;let last;
  for(let i=0;i<=m;i++){const a=i*TAU/m,x=rad*Math.cos(a),y=rad*Math.sin(a),p=add(origin,plane===1?[x,0,y]:plane===2?[0,x,y]:[x,y,0]);if(last)line(last,p,col,1,dash);last=p}
 }
 function orb(o,rad,col,dash=[]){for(let j=0;j<3;j++)loop(o,rad,col,j,dash)}
 function dots(list,alpha,color,size){
- if(alpha<=.005)return;c.fillStyle=color;c.globalAlpha=alpha;c.beginPath();
- for(const p of list){const q=project(p);if(!q||q[0]<0||q[0]>W||q[1]<0||q[1]>H)continue;c.rect(q[0],q[1],size,size)}
- c.fill();c.globalAlpha=1;
+ if(alpha<=.005)return;c.fillStyle=color;
+ const points=Array.from({length:obsCtl.mode==='reference'?1:12},()=>[]);
+ for(const p of list){const q=project(p);if(!q||q[0]<0||q[0]>W||q[1]<0||q[1]>H)continue;
+  const w=visibility(p,true);
+  points[Math.round(w*(points.length-1))].push(q);
+ }
+ for(let i=0;i<points.length;i++){
+  c.globalAlpha=alpha*(points.length===1?1:i/(points.length-1));if(c.globalAlpha<.005)continue;
+  c.beginPath();for(const q of points[i])c.rect(q[0],q[1],size,size);c.fill();
+ }
+ c.globalAlpha=1;
 }
 const fade=(lo,hi)=>Math.max(0,Math.min(1,Math.min((lg-lo)*2,(hi-lg)*2)));
 const campaignPts=new Map(D.giza.map(g=>[g.id,g.points.map(gx)]));
@@ -236,7 +251,7 @@ const anchors=new Map([['giza',3.1],['planet',7.4],['sun',12.9],['oort',16.6],['
 const visible=(n)=>n.id==='giza'||((anchors.has(n.id)?Math.abs(lg-anchors.get(n.id))<1.6:gmarks.includes(n)?lg<4.2:lg>22.4&&lg<26.2));
 function tag(n,k=1){
  const q=project(n.p);if(!q||q[0]<12||q[0]>W-24||q[1]<12||q[1]>H-14)return;
- const on=focus===n.id;c.globalAlpha=k;c.fillStyle=KOL[n.kind];c.beginPath();c.arc(q[0],q[1],on?5.5:3.2,0,TAU);c.fill();
+ const on=focus===n.id;c.globalAlpha=k*(.32+.68*visibility(n.p));c.fillStyle=KOL[n.kind];c.beginPath();c.arc(q[0],q[1],on?5.5:3.2,0,TAU);c.fill();
  c.font=(on?'600 ':'')+(W>500?13:11)+'px system-ui';
  let title=n.name.length>28&&W<520?n.name.slice(0,25)+'…':n.name;
  let xx=q[0]+8;if(xx+c.measureText(title).width>W-7)xx=Math.max(3,q[0]-c.measureText(title).width-8);
@@ -248,9 +263,9 @@ function pyramids(alpha){
  for(const d of solids){const o=d.center,top=[o[0],o[1],o[2]+d.nominal_height_m];
  for(let j=0;j<4;j++){const a=d.base[j],b=d.base[(j+1)%4],mid=a.map((t,i)=>(t+b[i])/2);
   mid[0]+=(o[0]-mid[0])*.028;mid[1]+=(o[1]-mid[1])*.028;
-  for(const [t,col] of [[[a,mid,top],'#dba564'],[[mid,b,top],'#8e6239']]){const q=t.map(project);if(q.every(Boolean))faces.push([q,col,q.reduce((acc,p)=>acc+p[2],0)])}
+  for(const [t,col] of [[[a,mid,top],'#dba564'],[[mid,b,top],'#8e6239']]){const q=t.map(project);if(q.every(Boolean))faces.push([q,col,q.reduce((acc,p)=>acc+p[2],0),visibility(t.reduce(add,O),false)])}
  }}
- for(const [q,col] of faces.sort((a,b)=>a[2]-b[2])){c.globalAlpha=alpha*.62;c.fillStyle=col;c.strokeStyle='#efd09b';c.lineWidth=.8;c.beginPath();c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);c.lineTo(q[2][0],q[2][1]);c.closePath();c.fill();c.stroke()}c.globalAlpha=1;
+ for(const [q,col,,w] of faces.sort((a,b)=>a[2]-b[2])){c.globalAlpha=alpha*.62*(.20+.80*w);c.fillStyle=col;c.strokeStyle='#efd09b';c.lineWidth=.8;c.beginPath();c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);c.lineTo(q[2][0],q[2][1]);c.closePath();c.fill();c.stroke()}c.globalAlpha=1;
 }
 function readout(){
  const key=$('signal').value, q=$('channel').checked;
@@ -264,7 +279,7 @@ function readout(){
  c.font='11px system-ui';c.fillText('I'+(q?' / Q':''),x-13,y+54);
 }
 function draw(){
- if(!W||!H)return;S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];
+ if(!W||!H)return;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];
  const gfade=fade(.5,5),cfade=fade(20.8,26.7);
  const nice=lg<5?'м':lg<8?'км':lg<17?'а. е.':lg<23?'св. лет':'Мпк';
  const sz=S/({м:1,км:1000,'а. е.':AU,'св. лет':LY,'Мпк':M}[nice]);
@@ -292,7 +307,7 @@ function draw(){
  drawExpansion();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
- readout();
+ readout();observerEnd();
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
@@ -527,9 +542,9 @@ function drawExpansion(){
   const aa=normFit(lg,15.9,19.75);if(aa>.005)dots(stars.map(x=>x.p),aa*.71,'#a4e7e5',1.8);
   const a=normFit(lg,24.7,27.23);
   if(a>.005&&rcmb/S<2.35&&rcmb/S>.04){
-   const list=pixelsCmb.map(x=>[project(mul(x.v,rcmb)),x.temp]).sort((a,b)=>a[0][2]-b[0][2]);
+   const list=pixelsCmb.map(x=>[project(mul(x.v,rcmb)),x.temp,x.v]).sort((a,b)=>a[0][2]-b[0][2]);
    const radius=Math.min(W,H)*.65*rcmb/S/32;
-   for(const [p,t] of list){const f=Math.min(1,Math.abs(t)/155);c.globalAlpha=a*(.17+.59*f);c.fillStyle=t>=0?'#f6ae57':'#63a6f2';c.beginPath();c.arc(p[0],p[1],Math.max(1.35,radius),0,TAU);c.fill()}
+   for(const [p,t,v] of list){const w=visibility(v,p[0]>=0&&p[0]<=W&&p[1]>=0&&p[1]<=H);const f=Math.min(1,Math.abs(t)/155);c.globalAlpha=a*(.17+.59*f)*w;c.fillStyle=t>=0?'#f6ae57':'#63a6f2';c.beginPath();c.arc(p[0],p[1],Math.max(1.35,radius),0,TAU);c.fill()}
    c.globalAlpha=1;
   }
  }
@@ -560,10 +575,11 @@ function atomic(){
  const delta=+$('min-phase').value, anti=Math.cos(delta*r), sig=$('atomicBlank').checked?0:1;
  $('atomicReadout').textContent='Δφ = '+delta+'° · I = '+(sig?(anti<0?'−':'+')+Math.abs(anti).toFixed(3):'0.000')+' · '+(sig?'условная корреляция':'нулевой контроль; нет сигнала');
  if(!show.ideal)return;
- const span=1.5e-10,base=1.8e-11;
+ const span=1.5e-10,base=1.8e-11; if(sig)for(let i=0;i<64;i++){const t=i*TAU/64;visibility([Math.cos(t),Math.sin(t),0],true);}
  for(const [col,phase,dir] of [['#f0bc65',0,1],['#a4d6e0',delta*r,-1]]){
   const ps=Array.from({length:97},(_,i)=>{const t=(i/96-.5)*span,a=i*TAU/48+phase;return [t,base*dir+sig*base*.76*Math.cos(a),sig*base*.76*Math.sin(a)]});
-  shape(ps,col);
+  for(let i=1;i<ps.length;i++){c.globalAlpha=(.12+.88*visibility(ps[i],false));line(ps[i-1],ps[i],col)}
+  c.globalAlpha=1;
  }
  c.fillStyle='#edc181';c.font='12px system-ui';c.fillText('Au / Hg · условные фазовые траектории',16,H-18);
 }
@@ -577,13 +593,15 @@ function wholeModel(){
  if(go==='volume'){
   const pos=[],neg=[];
   for(const x of TernaryPoints)(x.h*(flip?-1:1)>0?pos:neg).push(world(x.p));
-  for(const [list,col] of [[pos,'#e8ded6'],[neg,'#765b76']]){c.fillStyle=col;c.beginPath();for(const p of list){const v=project(p);c.rect(v[0],v[1],1.7,1.7)}c.fill()}
+  for(const [list,col] of [[pos,'#e8ded6'],[neg,'#765b76']]){c.fillStyle=col;c.beginPath();for(const p of list){const v=project(p),w=visibility(p,true);c.globalAlpha=a*(.08+.92*w);c.fillRect(v[0],v[1],1.7,1.7)}}
   orb(O,theoryNorm,'#b6adba62');
   const ts=Array.from({length:65},(_,i)=>i*PI/64);
   for(const s of [-1,1])shape(ts.map(t=>world([s*.5*Math.sin(t),s*.5+.5*Math.cos(t),0])),'#d9bce983');
  }else{
   const P3=Array.from({length:128},(_,i)=>qPos(i,t)).map(world);
-  if(show.relations)for(const [i,j] of edges){const alpha=String(Math.round(34+Math.min(1,(F.stress[i]+F.stress[j])/1.5)*105).toString(16)).padStart(2,'0');line(P3[i],P3[j],(i<64!==flip?'#edb75f':'#7edbdc')+alpha,.85)}
+  for(const p of P3)visibility(p,true);
+  if(show.relations)for(const [i,j] of edges){c.globalAlpha=a*(.06+.94*visibility(add(P3[i],P3[j])));const alpha=String(Math.round(34+Math.min(1,(F.stress[i]+F.stress[j])/1.5)*105).toString(16)).padStart(2,'0');line(P3[i],P3[j],(i<64!==flip?'#edb75f':'#7edbdc')+alpha,.85)}
+  c.globalAlpha=a;
   for(const i of [1,26,42,79,80,85,118]){const p=project(P3[i]);const name=({1:'H',26:'Fe',42:'42',79:'Au',80:'Hg',85:'85',118:'Og'})[i];c.fillStyle=i===79?'#f0bc65':i===80?'#a4d6e0':'#ded6e0';c.beginPath();c.arc(p[0],p[1],3.7,0,TAU);c.fill();c.font='12px system-ui';c.fillText(name,p[0]+6,p[1]-5);}
  }
  c.globalAlpha=1;
@@ -617,8 +635,48 @@ function scrollbarEndpoints(){
  const b=group($('sourceList').parentElement,'Происхождение новых слоёв');b.append(elem('p','CNS5: численные строки cns5.main, координаты с шагом 10⁻⁶°, параллакс 0,02 mas; идентификаторы сохранены. WMAP ILC: исходный NESTED NSIDE 512 → среднее дочерних в NSIDE 16, квантование 1 μK; нули не маркируют потерю сигнала. Из-за обработки и остаточных foreground карта не используется для вывода о физической антифазе.'));
 }
 
+const obsCtl={phase:0,x:0,y:0,z:0,dir:[1,0,0],mode:'reference',ready:false,sum:0,count:0,mean:null,renderScale:null};
+const obsPanel=$('obsObserver');
+const fmt=x=>Number(x).toFixed(2);
+function ry([x,y,z],a){return [x*Math.cos(a)+z*Math.sin(a),y,-x*Math.sin(a)+z*Math.cos(a)]}
+function observerBegin(){
+ obsCtl.phase=+$('obsphase').value;obsCtl.x=+$('obs-x').value;obsCtl.y=+$('obs-y').value;obsCtl.z=+$('obs-z').value;
+ const p=obsCtl.phase*r,dir=rz(ry(rx([Math.cos(p),Math.sin(p),0],obsCtl.x*r),obsCtl.y*r),obsCtl.z*r);
+ obsCtl.dir=dir;obsCtl.mode=$('obsmode').value;obsCtl.sum=0;obsCtl.count=0;obsCtl.mean=null;
+}
+function visibility(p,measure=false){
+ const x=norm(p);if(!x||!Number.isFinite(x))return 1;
+ const d=obsCtl.dir;
+ const w=Math.min(1,Math.max(0,.5+.5*(p[0]*d[0]+p[1]*d[1]+p[2]*d[2])/x));
+ if(measure){obsCtl.sum+=w;obsCtl.count++}
+ if(obsCtl.mode==='reference')return 1;
+ if(obsCtl.mode==='remainder')return 1-w;
+ return w;
+}
+function observerEnd(){
+ obsCtl.mean=obsCtl.count?obsCtl.sum/obsCtl.count:null;obsCtl.renderScale=lg;obsCtl.ready=true;
+ const {phase,x,y,z,mode,dir,count,mean}=obsCtl;
+ const suffix=count?' · средний вес кадра '+fmt(mode==='remainder'?1-mean:mean)+' (при отборе текущим масштабом)':' · в кадре нет поддержанных отсчётов для сравнения';
+ $('viewReadout').textContent='Δ '+phase+'° · '+(mode==='reference'?'исходный вид, веса не применены':mode==='phase'?'проекция'+suffix:'дополнительный вид'+suffix);
+ for(const [id,value] of [['phase',phase],['x',x],['y',y],['z',z]])$('num-'+id).textContent=value+'°';
+ $('viewReadout').title='Ось проекции: '+dir.map(fmt).join(', ');
+}
+for(const id of ['obsmode','obsphase','obs-x','obs-y','obs-z']){
+ $(id).oninput=()=>{
+  if(id==='obsphase')$('min-phase').value=$('obsphase').value;
+  if(id!=='obsmode'&&$('obsmode').value==='reference')$('obsmode').value='phase';
+  request();
+ };
+}
+$('min-phase').oninput=()=>{$('obsphase').value=$('min-phase').value;if($('obsmode').value==='reference')$('obsmode').value='phase';request()};
+$('obs-reset').onclick=()=>{
+ $('obsmode').value='reference';
+ for(const id of ['obsphase','obs-x','obs-y','obs-z','min-phase'])$(id).value=0;
+ request();
+};
+
 const initial=featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|');
-window.universeModel={state:()=>({loaded:true,focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
+window.universeModel={state:()=>({loaded:true,focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
 detail(start);$('load-status').textContent='';
 }
 loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textContent='Данные не открылись: '+e.message+'. Карта не подменяет их рисунком.';console.error(e)});
