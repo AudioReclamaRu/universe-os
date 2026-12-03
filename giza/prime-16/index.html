@@ -4973,7 +4973,34 @@ const GizaExcavationGeometry=(()=>{
    ]
   };
  }
- return Object.freeze({profiles,limits,build});
+ function samplePlan(witnesses){
+  const narrow=build(witnesses,0),broad=build(witnesses,1);
+  if(!narrow||!broad)return null;
+  const n=narrow.scenario,b=broad.scenario,f=broad.frame,o=f.meanWitness,u=f.axisAlong,v=f.axisAcross;
+  const put=(x,y,z)=>[o[0]+u[0]*x+v[0]*y,o[1]+u[1]*x+v[1]*y,z];
+  const halfSpan=b.lengthM/2+.6,innerAcross=Math.min(.4,n.widthM/2),between=(n.widthM+b.widthM)/2;
+  const lines=[
+   {axis:'cross',x:0,domain:[-.7,b.widthM+.6]},
+   {axis:'along',y:innerAcross,domain:[-halfSpan,halfSpan]}
+  ].map(l=>{
+   const [start,end]=l.domain,d=end-start,cross=l.axis==='cross';
+   const xyz=l.domain.map(t=>put(cross?l.x:t,cross?t:l.y,f.surfaceZ));
+   const crossings=[n,b].map(p=>{
+    const [a,z]=cross?[0,p.widthM]:[-p.lengthM/2,p.lengthM/2];
+    return {scenario:p.id,enterT:(a-start)/d,exitT:(z-start)/d};
+   });
+   return {axis:l.axis,xyz,domain:l.domain,crossings};
+  });
+  const point=put(0,between,f.surfaceZ);
+  const forecasts=[n,b].map(p=>{
+   const floor=between<p.widthM;
+   const zone=floor?'floor':between<p.widthM+p.apronM?'apron':'outside_scenario';
+   return {scenario:p.id,zone,xyz:zone==='outside_scenario'?null:put(0,between,f.surfaceZ-(floor?p.depthM:0))};
+  });
+  if(forecasts.some(x=>!x.xyz)||lines.some(l=>l.crossings.some(c=>!(c.enterT>0&&c.exitT<1&&c.enterT<c.exitT))))return null;
+  return {feature:broad.sourceFeature,campaign:broad.campaign,measurementStatus:'NOT_SURVEYED',lines,probe:{xy:point.slice(0,2),forecasts,deltaZ:Math.abs(forecasts[0].xyz[2]-forecasts[1].xyz[2])}};
+ }
+ return Object.freeze({profiles,limits,build,samplePlan});
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=GizaExcavationGeometry;
 
@@ -5984,9 +6011,20 @@ function unityControls(){
     for(const x of box.querySelectorAll('button[data-action^="unity-form-"]'))x.setAttribute('aria-pressed',String(x===b));
    },'unity-form-'+i);
   }
-  labBtn(box,'Профили для будущего обмера',()=>{
-   unityControlOpen('forms');labState.active='gizalab';labState.survey=!labState.survey;request();
-  },'unity-survey');
+  const plan=GizaExcavationGeometry.samplePlan(excavWitness);
+  if(plan){
+   const b=labBtn(box,'Будущий обмер · два профиля',()=>{
+    unityControlOpen('forms');labState.active='gizalab';labState.survey=!labState.survey;b.setAttribute('aria-pressed',String(labState.survey));request();
+   },'unity-survey');
+   b.setAttribute('aria-pressed',String(labState.survey));
+   const absZ=p=>Lnum(35+p[2]);
+   const exact=new Intl.NumberFormat('ru',{maximumFractionDigits:3});
+   const xy=p=>'E '+exact.format(500000+p[0])+' / N '+exact.format(99650-p[1]);
+   const rows=group(d,'Где один замер различит формы');
+   labNote(rows,'Пробная точка',xy(plan.probe.xy)+'. Условная отметка A '+absZ(plan.probe.forecasts[0].xyz)+' м, B '+absZ(plan.probe.forecasts[1].xyz)+' м. Разность '+Lnum(plan.probe.deltaZ)+' м.');
+   for(const l of plan.lines)labNote(rows,l.axis==='cross'?'Поперёк':'Вдоль',l.xyz.map(xy).join(' → '));
+   labNote(rows,'Ограничение','Линии пересекают обе предполагаемые бровки. Отметки вычислены по условным формам на одной плоскости уровня; это не измерение глубины. Обмер на общем репере может отвергнуть обе формы.');
+  }
  }
  if(focus==='gravity-field'){
   const d=group(labBody,'Проверить, когда «Дельфин» видит ложный объём');
@@ -6099,17 +6137,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!labPanel.hidden){c
 function drawAtlasLabMap(){
  labState.drawnProfiles=0;
  if(labState.active!=='gizalab'||!labState.survey||focus!==labGizaId||activeStudy!=='map'||!excavWitness)return;
- const frame=GizaExcavationGeometry.build(excavWitness,Math.max(0,excavIndex))?.frame;
- if(!frame)return;
- const o=add(frame.meanWitness,[0,0,.12]),u=frame.axisAlong,v=frame.axisAcross;
- const s=1.35;
+ const plan=GizaExcavationGeometry.samplePlan(excavWitness);
+ if(!plan)return;
  c.save();
- for(const [j,dir] of [v,portraitUnit(add(u,mul(v,.35)))].entries()){
-  const a=add(o,mul(dir,-s)),b=add(o,mul(dir,s));
+ for(const [j,l] of plan.lines.entries()){
+  const [a,b]=l.xyz.map(p=>add(p,[0,0,.12]));
   const q=project(a)||[];
   wire([a,b],[[0,1]],project,j?'#f7dca3':'#fcaa90',2,[5,4]);
-  if(q[0]>=12&&q[0]<W-95&&q[1]>40&&q[1]<H-75){c.fillStyle=j?'#f7dca3':'#fcaa90';c.font='600 11px system-ui';c.fillText('Профиль '+(j+1)+' · план',q[0]+3,q[1]-3);}
+  if(q[0]>=12&&q[0]<W-95&&q[1]>40&&q[1]<H-75){c.fillStyle=j?'#f7dca3':'#fcaa90';c.font='600 11px system-ui';c.fillText(j?'Вдоль · план':'Поперёк · план',q[0]+3,q[1]-3);}
   labState.drawnProfiles++;
+ }
+ const pair=plan.probe.forecasts.map(x=>x.xyz);
+ wire(pair,[[0,1]],project,'#eae6d1',1.8,[3,3]);
+ for(const [i,p] of pair.entries()){
+  const q=project(p);if(!q)continue;
+  c.beginPath();c.arc(q[0],q[1],5,0,TAU);c.strokeStyle=i?'#cfafeb':'#ffc390';c.lineWidth=1.6;c.stroke();
  }
  c.restore();
 }
