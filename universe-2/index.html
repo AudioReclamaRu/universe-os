@@ -1,24 +1,29 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>УНИВЁРС 2.0 · Единая карта</title>
 <meta name="description" content="Единая исследовательская 3D-карта от точек Гизы до границы наблюдаемого.">
 <style>
-:root{color-scheme:dark;--bg:#081319;--fg:#e9eee7;--muted:#a9bfbd;--line:#28434c;--gold:#edc181;--mint:#89e5cd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}main{max-width:1760px;margin:auto;padding:16px 24px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 16px}.eyebrow{letter-spacing:.18em;color:var(--mint);font-size:11px;font-weight:700}h1{font-size:clamp(28px,5vw,54px);line-height:1;margin:7px 0;color:#f0e2c6;letter-spacing:-.04em}p{line-height:1.55;margin:.6em 0}header p,.hint{color:var(--muted);max-width:66ch}button,select{background:#10232b;color:inherit;border:1px solid #41616a;border-radius:8px;padding:8px;max-width:100%;font:inherit}button{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}a{color:var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,335px);gap:12px}.map,aside{border:1px solid var(--line);border-radius:16px;background:#0b1a21;min-width:0}.map{overflow:hidden}.canvasbox{position:relative;background:radial-gradient(ellipse at 42% 45%,#152c36,#070f16 75%)}canvas{display:block;width:100%;height:clamp(320px,64vh,880px);touch-action:none;cursor:grab}.hud{position:absolute;top:14px;left:15px;pointer-events:none;color:var(--gold);font-variant-numeric:tabular-nums}.hud small{color:var(--muted);display:block}.keys{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.controls,aside{padding:12px}.obl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.45em 0}.obl label{display:flex;align-items:center;gap:4px;font-size:.86em}.obl input[type=range]{width:clamp(64px,12vw,145px);accent-color:var(--gold)}.obl output{min-width:3ch;color:var(--mint)}#viewReadout{color:var(--mint);font-size:.84em}.controls>label{display:flex;gap:8px;align-items:center;font-size:.88rem}.controls input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}.layers{display:flex;gap:10px;flex-wrap:wrap;font-size:.88rem}aside{max-height:calc(64vh + 118px);overflow:auto;scrollbar-color:#466570 #10232b}aside h2{margin:.65em 0 .4em;font-size:1.15rem}aside select{width:100%}summary{cursor:pointer;color:var(--gold)}details{border-top:1px solid var(--line);padding:9px 0;margin-top:8px}#modelReadout{color:var(--mint);font-variant-numeric:tabular-nums;font-size:.87rem}.probe{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:9px}.probe label{font-size:.85em}#load-status{color:var(--gold)}.hint,footer{font-size:.84rem}footer{margin-top:8px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:900px){main{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}aside{max-height:none}canvas{height:clamp(270px,53vh,620px)}header{display:block}}
+:root{color-scheme:dark;--bg:#081319;--fg:#e9eee7;--muted:#a9bfbd;--line:#28434c;--gold:#edc181;--mint:#89e5cd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}main{max-width:1760px;margin:auto;padding:16px 24px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 16px}.eyebrow{letter-spacing:.18em;color:var(--mint);font-size:11px;font-weight:700}h1{font-size:clamp(28px,5vw,54px);line-height:1;margin:7px 0;color:#f0e2c6;letter-spacing:-.04em}p{line-height:1.55;margin:.6em 0}header p,.hint{color:var(--muted);max-width:66ch}button,select{background:#10232b;color:inherit;border:1px solid #41616a;border-radius:8px;padding:8px;max-width:100%;font:inherit}button{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}a{color:var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,335px);gap:12px}.map,aside{border:1px solid var(--line);border-radius:16px;background:#0b1a21;min-width:0}.map{overflow:hidden}.canvasbox{position:relative;background:radial-gradient(ellipse at 42% 45%,#152c36,#070f16 75%)}canvas{display:block;width:100%;height:clamp(305px,48vh,760px);touch-action:none;cursor:grab}.hud{position:absolute;top:14px;left:15px;pointer-events:none;color:var(--gold);font-variant-numeric:tabular-nums}.hud small{color:var(--muted);display:block}.keys{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.controls,aside{padding:12px}.obl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.45em 0}.obl label{display:flex;align-items:center;gap:4px;font-size:.86em}.obl input[type=range]{width:clamp(64px,12vw,145px);accent-color:var(--gold)}.phase-road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.phase-road label{display:grid;grid-template-columns:auto minmax(0,1fr) 4ch;align-items:center;font-size:.86em;gap:4px}.phase-road input{width:100%;margin:0;accent-color:var(--gold)}.phase-road output{color:var(--mint);text-align:right}.wayrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.88em}.pathchip{font-size:.77em;padding:6px;border-color:#446c74}@media(max-width:500px){.phase-road{grid-template-columns:1fr}.phase-road label{grid-template-columns:3ch minmax(0,1fr) 4ch}}.obl output{min-width:3ch;color:var(--mint)}#viewReadout{color:var(--mint);font-size:.84em}.controls>label{display:flex;gap:8px;align-items:center;font-size:.88rem}.controls input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}.layers{display:flex;gap:10px;flex-wrap:wrap;font-size:.88rem}aside{max-height:calc(48vh + 256px);overflow:auto;scrollbar-color:#466570 #10232b}aside h2{margin:.65em 0 .4em;font-size:1.15rem}aside select{width:100%}summary{cursor:pointer;color:var(--gold)}details{border-top:1px solid var(--line);padding:9px 0;margin-top:8px}#modelReadout{color:var(--mint);font-variant-numeric:tabular-nums;font-size:.87rem}.probe{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:9px}.probe label{font-size:.85em}#load-status{color:var(--gold)}.hint,footer{font-size:.84rem}footer{margin-top:8px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:900px){main{padding:10px}.layout{grid-template-columns:minmax(0,1fr)}aside{max-height:none}canvas{height:clamp(245px,40vh,590px)}header{display:block}}
 </style>
 <main><header><div><div class="eyebrow">ЕДИНАЯ КАРТА · НАБЛЮДАТЕЛЬ ВНУТРИ</div><h1>УНИВЁРС 2.0</h1><p>От золота и ртути до всей аналитической УНИВЁРС 2.0. Исходные данные, реконструкции и гипотезы в одном пространстве навигации.</p></div><div id="load-status" role="status">Загружаю закреплённые съёмки Гизы и каталог CF4…</div></header>
 <div id="app" class="layout" hidden><div class="map"><div class="canvasbox"><canvas id="scene" tabindex="0" aria-label="Пространственная карта, стрелки вращают, плюс и минус приближают"></canvas><div class="hud"><b id="metric"></b><small id="seen"></small></div></div><div class="controls">
 <label>Масштаб <input id="scale" type="range" min="-10" max="28" step=".01" value="3.1"></label>
 <div class="keys"><button id="micro">Флуктуации Au/Hg</button><button id="near">В Гизу</button><button id="out">Вся модель</button><button id="home">Сброс вида</button><button id="jump" title="Поставить выбранную точку в центр карты">К выбранному</button></div>
-<div class="probe" id="obsObserver"><b>Наблюдатель Au/Hg</b>
-<div class="obl"><label>Вид <select id="obsmode"><option value="reference">Исходный</option><option value="phase">Фазовая проекция</option><option value="remainder">Дополнительный вид</option></select></label>
-<label>Δφ <input id="obsphase" aria-label="Разность фаз Au и Hg" type="range" min="0" max="360" step="1" value="0"> <output id="num-phase">0°</output></label><button id="obs-reset">Исходный вид</button></div>
-<details><summary>Поворот оси наблюдения X / Y / Z</summary><div class="obl">
+<div class="probe" id="obsObserver"><b>Пространственный наблюдатель Au / Hg</b>
+<div class="obl"><label>Вид <select id="obsmode"><option value="reference">Исходный</option><option value="phase">Синфазная проекция I</option><option value="remainder">Дополнительный вид</option><option value="quad">Квадратура Q</option></select></label>
+<button class="pathchip" id="ref-au">Au · синфаза</button><button class="pathchip" id="ref-anti">Чёрные дыры и войды · антифаза</button><button class="pathchip" id="ref-flip">Всем осям +180°</button><button class="pathchip" id="obs-reset">Исходный вид</button></div>
+<div class="phase-road">
+<label>ΔX <input id="ph-x" aria-label="Разность фаз по X" type="range" min="0" max="359" step="1" value="0"> <output id="num-phase-x">0°</output></label>
+<label>ΔY <input id="ph-y" aria-label="Разность фаз по Y" type="range" min="0" max="359" step="1" value="90"> <output id="num-phase-y">90°</output></label>
+<label>ΔZ <input id="ph-z" aria-label="Разность фаз по Z" type="range" min="0" max="359" step="1" value="180"> <output id="num-phase-z">180°</output></label></div>
+<details><summary>Ориентация всей тройки осей X / Y / Z</summary><div class="obl">
 <label>X <input id="obs-x" aria-label="Поворот X" type="range" min="-180" max="180" step="1" value="0"><output id="num-x">0°</output></label>
 <label>Y <input id="obs-y" aria-label="Поворот Y" type="range" min="-180" max="180" step="1" value="0"><output id="num-y">0°</output></label>
 <label>Z <input id="obs-z" aria-label="Поворот Z" type="range" min="-180" max="180" step="1" value="0"><output id="num-z">0°</output></label></div></details>
-<p id="viewReadout"></p><div class="hint">Один оператор для всех масштабов. Это геометрическая маска направлений, не измерение фазы галактик, камней или реликтового фона. 180° меняют выделяемую и подавляемую доли местами; исходные данные остаются.</div></div><div class="layers"><label><input id="obs" type="checkbox" checked> Наблюдения</label><label><input id="ideal" type="checkbox" checked> Построения</label><label><input id="relations" type="checkbox" checked> Связи</label><label><input id="dolphin" type="checkbox"> Дельфин</label></div>
+<p id="viewReadout"></p><div id="phaseIQ" class="hint"></div><div class="hint">Au — нулевая синфаза наблюдателя; Hg сравнивается по трём гармоникам. Чёрные дыры и войды — эталоны антифазы в нашей гипотезе. Геометрическая проекция не измеряет физические фазы источников.</div>
+</div><div class="wayrow"><label for="waypoint">Точка пролёта</label><select id="waypoint"><option value="">Выбрать ориентир</option></select></div><div class="layers"><label><input id="obs" type="checkbox" checked> Наблюдения</label><label><input id="ideal" type="checkbox" checked> Построения</label><label><input id="relations" type="checkbox" checked> Связи</label><label><input id="dolphin" type="checkbox"> Дельфин</label></div>
 <div class="hint">Колесо или ползунок — дальность. Перетаскивание — вращение, Shift — сдвиг. Выбор точки не меняет масштаб.</div></div></div>
 <aside aria-label="Знания, наблюдения и связи"><label for="objectPicker">Что рассматриваем</label><select id="objectPicker"></select><div id="objectDetail"></div><details id="consistency"><summary>Проверить согласованность</summary><p id="consistencyReadout"></p><label><input id="paired" type="checkbox"> Показать две контрольные половины CF4</label><p class="hint">Фиксированная сетка 10 Мпк; отбор в радиусе 100 Мпк от начала CF4. Половины по чётности номера строки. Общая селекция и ошибки каталога остаются: это внутренняя проверка, не независимое подтверждение.</p></details>
 
-<details id="atomicBox" open hidden><summary>Au/Hg · измеренное и построенное</summary><p>Золото Z=79 и ртуть Z=80. Это центр сравнения в модели, не физический центр Вселенной.</p><label>Сдвиг Hg относительно Au <input id="min-phase" type="range" min="0" max="360" value="0" step="1"></label><label><input id="atomicBlank" type="checkbox"> Пустой вход</label><p id="atomicReadout"></p><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/goldtable3.htm">Au I</a> · <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/mercurytable3.htm">Hg I</a> · <a href="https://www.ciaaw.org/isotopic-abundances.htm">Изотопы</a></details>
+<details id="atomicBox" open hidden><summary>Au/Hg · измеренное и построенное</summary><p>Золото Z=79 и ртуть Z=80. Золото задаёт нулевую синфазу. Две траектории построены на трёх независимых гармониках. Это калибровка модели, не физический центр Вселенной и не траектории атомов.</p><label>Ход колебания t <input id="waveTime" type="range" min="0" max="360" value="0" step="1"></label><label><input id="atomicBlank" type="checkbox"> Пустой вход</label><p id="atomicReadout"></p><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/goldtable3.htm">Au I</a> · <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/mercurytable3.htm">Hg I</a> · <a href="https://www.ciaaw.org/isotopic-abundances.htm">Изотопы</a></details>
 <details id="totalBox" open hidden><summary>Формулы УНИВЁРС 2.0</summary><label>Представление <select id="whole-view"><option value="q7">Граф Q₇ · двойная кривая</option><option value="volume">Объём Инь–Ян · 2187 состояний</option></select></label><label>Шаг TORV <input id="torv-step" type="range" min="0" max="300" step="1" value="75"></label><label><input id="invert-theory" type="checkbox"> Инверсия наблюдателя</label><p id="totalReadout"></p><p class="hint">2187 → 128: знак сворачиваем в признак присутствия, 0 остаётся 0. Цвет объёма — геометрическая иллюстрация, а не физическая классификация состояний. Au/Hg в Q₇ разделены пятью битами; прямого ребра нет.</p><a href="https://github.com/AudioReclamaRu/universe-os/blob/74f989986278ac37d73920109119181d240c3ff7/build/UNIVERSE_2.0.py">Исходная модель</a> · <a href="https://github.com/AudioReclamaRu/universe-os/blob/74f989986278ac37d73920109119181d240c3ff7/UNIVERSE_2_0_GRAPH_AUDIT.md">Аудит и допущения</a></details>
 <div id="testBox" class="probe" hidden><b>Дельфин · контроль фаз</b><label>Вход<select id="signal"><option value="positive">+60°</option><option value="negative">−60°</option><option value="blank">Пустой вход</option></select></label><div class="keys"><label><input id="channel" type="checkbox" checked> Добавить канал Q</label></div><div id="modelReadout"></div><p class="hint">Учебный сигнал с известным входом, не преобразование космических данных. I не различает знак фазы. Q должен различить его, но не создать сигнал из пустого входа.</p></div>
 <details><summary>Как устроена согласованность</summary><p>Гиза: удерживаем исходные точки и системы отсчёта. Пустота: различаем непокрытое, проверенное отсутствие и недостаточный отклик. Дельфин: ищем различимость в другом канале. Астрея: сравниваем модели при одинаковых данных и бюджете, решающий признак оставляем для слепой проверки. УНИВЁРС: связываем результаты, но не приписываем разным явлениям общий физический механизм без проверки.</p><p>Для Гизы проверка — независимый поперечный профиль грани; для CF4 — другая выборка и учёт маски обзора; для Дельфина — контроль с нулевым входом и заранее известным знаком фазы. Одинаковая процедура не делает эти сигналы одним явлением.</p></details>
@@ -47,7 +52,15 @@ const readStars=async()=>{
  if(out.byteLength!==14*extra.spatialCns||await sha(out)!==extra.starHash)throw Error('CNS5 checksum');
  return out;
 };
-const [raw,csv,starArray]=await Promise.all([gload(local).catch(()=>gload(pin)),cfload(local).catch(()=>cfload(pin)),readStars()]);
+const spatialMeta={"len":126042,"sha":"67d4d5ca678c2249d01318790a00f4412b95184a7d5c04b280b8ecf07cd1eb62","parts":3};
+const readSpatial=async()=>{
+ const parts=await Promise.all(Array.from({length:spatialMeta.parts},(_,i)=>get('spatial-'+i+'.txt',new URL('./',location.href).href)));
+ const zip=Uint8Array.from(atob(parts.map(x=>new TextDecoder().decode(x)).join('')),x=>x.charCodeAt(0));
+ const out=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ if(out.byteLength!==spatialMeta.len||await sha(out)!==spatialMeta.sha)throw Error('spatial checksum');
+ return JSON.parse(new TextDecoder().decode(out));
+};
+const [raw,csv,starArray,spatial]=await Promise.all([gload(local).catch(()=>gload(pin)),cfload(local).catch(()=>cfload(pin)),readStars(),readSpatial()]);
 function extract(id){const m=new RegExp('<script id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>').exec(raw);if(!m)throw Error('Missing '+id);return JSON.parse(m[1]);}
 const giza=extract('campaign-snapshot').campaigns.map(x=>({id:x.campaign_id,crs:x.crs,points:x.points}));
 const rs=extract('giza-live-registry');const fields=['revision','sources','objects','relations','observations','geometry_versions','plateau_survey_features','plateau_control_anchors'];
@@ -62,9 +75,26 @@ for(let i=0;i<lines.length;i++){
 if(ids.size!==55877||lines.length!==55877||giza.reduce((a,b)=>a+b.points.length,0)!==12078)throw Error('Data count');
 const bytes=new Uint8Array(arr.buffer);let bin='';for(let i=0;i<bytes.length;i+=16000)bin+=String.fromCharCode(...bytes.subarray(i,i+16000));
 document.getElementById('data-pack').textContent=JSON.stringify({giza,registry,cf4:btoa(bin),cosmicN:ids.size});
-return {...extra,starArray};
+return {...extra,starArray,spatial};
 }
 function bootApp(extra){
+const Phase3=(()=>{
+ const pi=Math.PI;
+ const modes=Object.freeze([1,2,3]), offsets=Object.freeze([0,pi/5,-pi/7]);
+ const degrees=d=>d.map(x=>+x*pi/180);
+ function trajectory(element,t,delta){
+  return modes.map((m,i)=>Math.cos(m*t+offsets[i]+(element==='Hg'?delta[i]:0)));
+ }
+ function coherence(v,d){
+  const n=Math.hypot(...v);if(!n||!Number.isFinite(n))return null;
+  let I=0,Q=0;
+  for(let i=0;i<3;i++){const w=(v[i]/n)**2;I+=w*Math.cos(d[i]);Q+=w*Math.sin(d[i])}
+  return {I,Q,w:.5+.5*I};
+ }
+ return Object.freeze({modes,degrees,trajectory,coherence});
+})();
+if(typeof module!=='undefined')module.exports=Phase3;
+
 const $=id=>document.getElementById(id), D=JSON.parse($('data-pack').textContent), R=D.registry, cv=$('scene'), c=cv.getContext('2d');
 const PI=Math.PI, TAU=2*PI, r=PI/180, V=(x,y,z)=>[x,y,z], O=V(0,0,0);
 const Src={
@@ -184,6 +214,7 @@ function detail(n,select=true){
  focus=n.id;const t=$('objectDetail');t.replaceChildren(elem('h2',n.name),elem('div',labels[n.kind]),elem('p',n.desc));
  if(select)picker.value=n.id;
  const assoc=R.observations.filter(x=>x.object===n.id),rel=R.relations.filter(x=>x.from===n.id||x.to===n.id), links=chain.filter(x=>x.slice(0,2).includes(n.id));
+ localSketch(t,n);
  if(n.id==='giza')t.append(elem('p',R.objects.length+' объектов · '+R.relations.length+' связей · '+R.observations.length+' наблюдений; '+allG.length.toLocaleString('ru')+' исходных точек.'));
  const candidate=n.id==='m31'||n.id==='virgo'||n.id==='norma'||n.id==='lacerta'||n.id==='aqui'||n.id==='lana'||n.id.startsWith('pgc-');
  $('consistencyReadout').textContent=candidate&&norm(n.p)<=100*M?compareCounts(bins.get(cellOf(n.p))) :
@@ -195,7 +226,7 @@ function detail(n,select=true){
  const what=requirements.get(n.id)||((gmarks.some(x=>x.id===n.id))?requirements.get('giza'):null);
  if(what){const g=group(t,'Что изменит вывод');g.append(elem('p',what))}
  for(const source of n.src||[])if(Src[source])srcLink(t,...Src[source]);
- $('jump').disabled=!n.p&&!Object.hasOwn(keyScale,n.id)&&!n.id.startsWith('bao-');request();
+ $('jump').disabled=!n.p&&!Object.hasOwn(keyScale,n.id)&&!sAnchors.has(n.id)&&!n.id.startsWith('bao-');request();
 }
 function request(){if(!next)next=requestAnimationFrame(()=>{next=0;draw()})}
 function scale(v){const cl=Math.max(-10,Math.min(28,+v));lg=cl;$('scale').value=cl;request()}
@@ -304,7 +335,7 @@ function draw(){
   for(const [a,b] of chain){const x=by.get(a),y=by.get(b);if(!x.p||!y.p||norm(sub(x.p,y.p))>3*S||norm(sub(x.p,y.p))<S*.018)continue;line(x.p,y.p,'#ecc181a8',.8,[4,4])}
   if(gfade>.05)for(const l of R.relations){const a=by.get(l.from),b=by.get(l.to);if(a?.p&&b?.p&&l.class==='spatial')line(a.p,b.p,'#f3c88a95',1,l.evidence==='established_documented'?[]:[4,3])}
  }
- drawExpansion();atomic();wholeModel();expansionHUD();
+ drawExpansion();renderSpatialLayers();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
  readout();observerEnd();
@@ -313,7 +344,7 @@ function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.cl
 function pick(x,y){
  let a=hits.reduce((best,h)=>Math.hypot(h.x-x,h.y-y)<(best?Math.hypot(best.x-x,best.y-y):15)?h:best,null);
  if(a){detail(a.n);return}
- if(chooseStar(x,y))return;
+ if(chooseStar(x,y)||selectSpatial(x,y))return;
  if(!show.obs||lg<21.4||lg>26.7)return;
  let index=-1,d=8;
  for(let i=0;i<cfPoints.length;i++){const q=project(cfPoints[i]),dist=Math.hypot(q[0]-x,q[1]-y);if(dist<d){d=dist;index=i}}
@@ -469,7 +500,7 @@ function hp(i,n=16){
 const pixelsCmb=Array.from({length:3072},(_,i)=>({v:hp(i),temp:CMB.getInt16(2*i,true)}));
 const au=put(node('au','Золото · ¹⁹⁷Au',null,'obs','Z=79; природное золото моноизотопно. Линии Au I из NIST: 242,795 и 267,5954 нм. Линии опорные, они не показывают фазовое сопряжение с Hg.',['au','isotope']));
 const hg=put(node('hg','Ртуть · семь природных изотопов',null,'obs','Z=80; массовые числа 196, 198, 199, 200, 201, 202, 204. Линии Hg I из NIST: 253,6517 и 546,0735 нм. Знак условной фазовой разности не измерен этими таблицами.',['hg','isotope']));
-compass.desc='Нулевой смысловой репер. Сверяем проекции двух идеализированных нормированных колебаний, а не складываем пространственные координаты атомов. Δ=180° даёт антифазу в одинаковом условном канале. Спектральные линии Au/Hg измерены отдельно, но не образуют один когерентный осциллятор.';
+compass.desc='Au — нулевой репер синфазы. Для Hg по отдельности задаются ΔX, ΔY и ΔZ; три гармоники натягивают объём, а не одну плоскость. Две траектории являются испытательным сигналом. Чёрные дыры и войды используются как эталоны антифазы модели, а не как уже измеренная антифаза.';
 compass.src=['au','hg','isotope','universeAudit'];
 model.name='УНИВЁРС 2.0 · аналитическое целое';
 picker.options[0].textContent=model.name;
@@ -564,24 +595,10 @@ function drawExpansion(){
  }
  circleOrient(centerEarth,moonR,p=>ecl(rx(p,5.145*r)),0,.055,'#b3d5d798');
  for(const d of [2e3,1e5])orb(jSun,d*AU,'#d8b7ef85',[4,6]);
- for(const d of [25*PC,160*PC,1250*PC])orb(jSun,d,'#9bccc354',[3,5]);
+ for(const d of [25*PC,1250*PC])orb(jSun,d,'#9bccc354',[3,5]);
  for(const rad of [900,4500,15300])circleOrient(milky.p,rad*PC,galRot,0,0,'#e8c58475');
  if($('bao').checked)for(const {rad} of desiNodes)orb(O,rad,'#c7a2ef55',[2,6]);
  orb(O,rcmb,'#e7b767a2',[5,4]);orb(O,rparticle,'#a4cfde9c');
-}
-function atomic(){
- const f=normFit(lg,-10.65,-7.2);
- if(!f)return;
- const delta=+$('min-phase').value, anti=Math.cos(delta*r), sig=$('atomicBlank').checked?0:1;
- $('atomicReadout').textContent='Δφ = '+delta+'° · I = '+(sig?(anti<0?'−':'+')+Math.abs(anti).toFixed(3):'0.000')+' · '+(sig?'условная корреляция':'нулевой контроль; нет сигнала');
- if(!show.ideal)return;
- const span=1.5e-10,base=1.8e-11; if(sig)for(let i=0;i<64;i++){const t=i*TAU/64;visibility([Math.cos(t),Math.sin(t),0],true);}
- for(const [col,phase,dir] of [['#f0bc65',0,1],['#a4d6e0',delta*r,-1]]){
-  const ps=Array.from({length:97},(_,i)=>{const t=(i/96-.5)*span,a=i*TAU/48+phase;return [t,base*dir+sig*base*.76*Math.cos(a),sig*base*.76*Math.sin(a)]});
-  for(let i=1;i<ps.length;i++){c.globalAlpha=(.12+.88*visibility(ps[i],false));line(ps[i-1],ps[i],col)}
-  c.globalAlpha=1;
- }
- c.fillStyle='#edc181';c.font='12px system-ui';c.fillText('Au / Hg · условные фазовые траектории',16,H-18);
 }
 function wholeModel(){
  const a=Math.max(0,Math.min(1,(lg-26.77)*.95));if(a<=.005)return;
@@ -614,7 +631,7 @@ function expansionHUD(){
  if(lg<-8){$('metric').textContent='Au / Hg · нулевой репер модели';$('seen').textContent='Измеренные спектры и отдельная идеализированная фаза';}
  else if(lg>27.15){$('metric').textContent='УНИВЁРС 2.0 · аналитическое целое';$('seen').textContent='Безразмерное пространство состояний, не радиус всей Вселенной';}
  else if(lg<0){const u=lg<-6?['нм',1e-9]:lg<-3?['мкм',1e-6]:['мм',1e-3];$('metric').textContent='Поле порядка '+new Intl.NumberFormat('ru',{maximumSignificantDigits:2}).format(S/u[1])+' '+u[0];$('seen').textContent=lg<-7.5?'Эталонная ячейка кальцита':'Известняк Гизы · образцы известны, непрерывного микрообмера нет';}
- else if(lg>16&&lg<19.7)$('seen').textContent='CNS5 · звёзды и коричневые карлики';
+ else if(lg>18.35&&lg<19.7)$('seen').textContent='Пылевая оболочка O’Neill и звёздное соседство'; else if(lg>19.7&&lg<22)$('seen').textContent='VLBI-мазеры и реконструкция рукавов'; else if(lg>16&&lg<=18.35)$('seen').textContent='CNS5 · звёзды и коричневые карлики'; else if(lg>25&&lg<26.2)$('seen').textContent='DESI · подвыборка спектров, не полное покрытие';
  else if(lg>25.4&&lg<=27.15)$('seen').textContent='WMAP: измеренное небо · ΛCDM: расстояние в модели';
 }
 function chooseStar(x,y){
@@ -629,54 +646,300 @@ $('micro').onclick=()=>{detail(compass);fly(-10,O)};
 $('out').onclick=()=>fly(28);
 const oldJump=$('jump').onclick;
 $('jump').onclick=()=>{const v=keyScale[focus]??(focus.startsWith('bao-')?Math.log10(desiNodes.find(x=>x.n.id===focus).rad)+.1:undefined);if(v!==undefined){pan=[0,0];fly(v,v>0&&v<20&&focus==='moon'?mMoon.p:O)}else oldJump()};
-for(const k of ['min-phase','atomicBlank','torv-step','whole-view','invert-theory','bao'])$(k).oninput=request;
+for(const k of ['torv-step','whole-view','invert-theory','bao'])$(k).oninput=request;
 scrollbarEndpoints();
 function scrollbarEndpoints(){
  const b=group($('sourceList').parentElement,'Происхождение новых слоёв');b.append(elem('p','CNS5: численные строки cns5.main, координаты с шагом 10⁻⁶°, параллакс 0,02 mas; идентификаторы сохранены. WMAP ILC: исходный NESTED NSIDE 512 → среднее дочерних в NSIDE 16, квантование 1 μK; нули не маркируют потерю сигнала. Из-за обработки и остаточных foreground карта не используется для вывода о физической антифазе.'));
 }
 
-const obsCtl={phase:0,x:0,y:0,z:0,dir:[1,0,0],mode:'reference',ready:false,sum:0,count:0,mean:null,renderScale:null};
-const obsPanel=$('obsObserver');
+const obsCtl={phase:[0,0,0],rad:[0,0,0],x:0,y:0,z:0,dir:[1,0,0],mode:'reference',ready:false,sum:0,qsum:0,count:0,mean:null,renderScale:null};
+const phasesID=['ph-x','ph-y','ph-z'];
 const fmt=x=>Number(x).toFixed(2);
+const axisColor=['#f0ba67','#91dfc6','#bdb2f9'];
 function ry([x,y,z],a){return [x*Math.cos(a)+z*Math.sin(a),y,-x*Math.sin(a)+z*Math.cos(a)]}
+const aRot=p=>rz(ry(rx(p,obsCtl.x*r),obsCtl.y*r),obsCtl.z*r);
+const aInv=p=>rx(ry(rz(p,-obsCtl.z*r),-obsCtl.y*r),-obsCtl.x*r);
 function observerBegin(){
- obsCtl.phase=+$('obsphase').value;obsCtl.x=+$('obs-x').value;obsCtl.y=+$('obs-y').value;obsCtl.z=+$('obs-z').value;
- const p=obsCtl.phase*r,dir=rz(ry(rx([Math.cos(p),Math.sin(p),0],obsCtl.x*r),obsCtl.y*r),obsCtl.z*r);
- obsCtl.dir=dir;obsCtl.mode=$('obsmode').value;obsCtl.sum=0;obsCtl.count=0;obsCtl.mean=null;
+ obsCtl.phase=phasesID.map(id=>+$(id).value);obsCtl.rad=Phase3.degrees(obsCtl.phase);
+ obsCtl.x=+$('obs-x').value;obsCtl.y=+$('obs-y').value;obsCtl.z=+$('obs-z').value;
+ obsCtl.dir=aRot([1,0,0]);obsCtl.mode=$('obsmode').value;
+ obsCtl.sum=0;obsCtl.qsum=0;obsCtl.count=0;obsCtl.mean=null;
+ obsCtl.ii=obsCtl.rad.map(Math.cos);obsCtl.qq=obsCtl.rad.map(Math.sin);
 }
 function visibility(p,measure=false){
- const x=norm(p);if(!x||!Number.isFinite(x))return 1;
- const d=obsCtl.dir;
- const w=Math.min(1,Math.max(0,.5+.5*(p[0]*d[0]+p[1]*d[1]+p[2]*d[2])/x));
- if(measure){obsCtl.sum+=w;obsCtl.count++}
+ const v=aInv(p),n=Math.hypot(...v);if(!n||!Number.isFinite(n))return 1;
+ const [x,y,z]=v.map(x=>(x/n)**2),i=x*obsCtl.ii[0]+y*obsCtl.ii[1]+z*obsCtl.ii[2],q=x*obsCtl.qq[0]+y*obsCtl.qq[1]+z*obsCtl.qq[2];
+ const w=Math.min(1,Math.max(0,.5+.5*i));
+ if(measure){obsCtl.sum+=w;obsCtl.qsum+=q;obsCtl.count++}
  if(obsCtl.mode==='reference')return 1;
  if(obsCtl.mode==='remainder')return 1-w;
+ if(obsCtl.mode==='quad')return .5+.5*q;
  return w;
 }
 function observerEnd(){
  obsCtl.mean=obsCtl.count?obsCtl.sum/obsCtl.count:null;obsCtl.renderScale=lg;obsCtl.ready=true;
- const {phase,x,y,z,mode,dir,count,mean}=obsCtl;
- const suffix=count?' · средний вес кадра '+fmt(mode==='remainder'?1-mean:mean)+' (при отборе текущим масштабом)':' · в кадре нет поддержанных отсчётов для сравнения';
- $('viewReadout').textContent='Δ '+phase+'° · '+(mode==='reference'?'исходный вид, веса не применены':mode==='phase'?'проекция'+suffix:'дополнительный вид'+suffix);
- for(const [id,value] of [['phase',phase],['x',x],['y',y],['z',z]])$('num-'+id).textContent=value+'°';
- $('viewReadout').title='Ось проекции: '+dir.map(fmt).join(', ');
+ const {phase,x,y,z,mode,count,mean,qsum}=obsCtl;
+ const suffix=count?' · вес проекции '+fmt(mode==='remainder'?1-mean:mode==='quad'?.5+.5*qsum/count:mean):' · в кадре нет поддержанных отсчётов для сравнения';
+ const title={reference:'исходный вид, без маски',phase:'синфазная проекция I',remainder:'дополнительный вид 1−w',quad:'квадратура Q'};
+ $('viewReadout').textContent='Δφ = ('+phase.join('°, ')+'°) · '+title[mode]+(mode==='reference'?'':suffix);
+ for(const [id,value] of [['phase-x',phase[0]],['phase-y',phase[1]],['phase-z',phase[2]],['x',x],['y',y],['z',z]])$('num-'+id).textContent=value+'°';
+ $('phaseIQ').textContent='По осям: I = '+obsCtl.ii.map(fmt).join(' / ')+'; Q = '+obsCtl.qq.map(fmt).join(' / ')+'.';
 }
-for(const id of ['obsmode','obsphase','obs-x','obs-y','obs-z']){
+function preset(values,mode='phase'){
+ phasesID.forEach((id,i)=>$(id).value=((values[i]%360)+360)%360);
+ $('obsmode').value=mode;request();
+}
+for(const id of ['obsmode',...phasesID,'obs-x','obs-y','obs-z','waveTime','atomicBlank']){
  $(id).oninput=()=>{
-  if(id==='obsphase')$('min-phase').value=$('obsphase').value;
-  if(id!=='obsmode'&&$('obsmode').value==='reference')$('obsmode').value='phase';
+  if(phasesID.includes(id)&&$('obsmode').value==='reference')$('obsmode').value='phase';
   request();
  };
 }
-$('min-phase').oninput=()=>{$('obsphase').value=$('min-phase').value;if($('obsmode').value==='reference')$('obsmode').value='phase';request()};
 $('obs-reset').onclick=()=>{
  $('obsmode').value='reference';
- for(const id of ['obsphase','obs-x','obs-y','obs-z','min-phase'])$(id).value=0;
- request();
+ for(const id of ['obs-x','obs-y','obs-z'])$(id).value=0;
+ preset([0,90,180],'reference');
 };
+$('ref-au').onclick=()=>preset([0,0,0]);
+$('ref-anti').onclick=()=>preset([180,180,180]);
+$('ref-flip').onclick=()=>preset(phasesID.map(id=>+$(id).value+180));
+function atomic(){
+ const f=normFit(lg,-10.65,-7.2);if(!f)return;
+ const on=!$('atomicBlank').checked,phase=obsCtl.rad,when=+$('waveTime').value*r;
+ const au=Phase3.trajectory('Au',when,phase), hg=Phase3.trajectory('Hg',when,phase);
+ $('atomicReadout').textContent=on?'Au = ('+au.map(fmt).join(', ')+') · Hg = ('+hg.map(fmt).join(', ')+')':'Нулевой вход: векторы Au и Hg равны 0, фазовый отклик не измерен.';
+ if(!show.ideal)return;
+ const amp=4.2e-11,point3=(k,t)=>mul(aRot(Phase3.trajectory(k,t,phase)),amp);
+ for(let i=0;i<3;i++){
+  const p=Array.from({length:3},(_,k)=>i===k?amp*1.55:0),end=aRot(p),origin=project(end);
+  line(mul(end,-.78),end,axisColor[i],1,[3,5]);c.font='11px system-ui';c.fillStyle=axisColor[i];c.fillText('XYZ'[i],origin[0]+5,origin[1]);
+ }
+ if(on)for(const [k,col] of [['Au','#f5bd66'],['Hg','#9bcde8']]){
+  const curve=Array.from({length:193},(_,i)=>point3(k,i*TAU/192));
+  c.globalAlpha=k==='Au'?.83:.79;shape(curve,col);
+  const marker=point3(k,when),px=project(marker);line(O,marker,col,1.9);
+  c.fillStyle=col;c.beginPath();c.arc(px[0],px[1],5,0,TAU);c.fill();c.font='600 13px system-ui';c.fillText(k,px[0]+8,px[1]-8);
+  c.globalAlpha=1;
+ }
+ if(on)for(let i=0;i<3;i++){const u=Array(3).fill(0);u[i]=1;visibility(aRot(u),true)}
+ c.fillStyle='#edc181';c.font='12px system-ui';c.fillText('Au / Hg · пространственные траектории трёх гармоник',16,H-18);
+}
+
+Object.assign(Src,{
+ coast:['Natural Earth 1:110m · береговая линия','https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/'],
+ reid:['Reid et al. · VLBI-параллаксы и рукава','https://doi.org/10.3847/1538-4357/ab4a11'],
+ reidData:['CDS · 199 строк Reid et al.','https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/885/131'],
+ bubbleData:['O’Neill et al. · параметры пылевой оболочки','https://doi.org/10.7910/DVN/INB1RB'],
+ bubblePaper:['O’Neill et al. · геометрия пузыря','https://arxiv.org/html/2403.04961v2'],
+ hyades:['Röser et al. · центр Гиад','https://doi.org/10.1051/0004-6361/201116948'],
+ bgs:['DESI DR1 · публичный спектроскопический каталог','https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/'],
+ bgsDef:['DESI · BGS BRIGHT, красные смещения и область отбора','https://data.desi.lbl.gov/doc/releases/dr1/vac/full-shape-bao-clustering/'],
+ ehtM87:['EHT · угловой размер кольца M87*','https://doi.org/10.3847/2041-8213/ab0ec7'],
+ ehtSgr:['EHT · угловой размер кольца Sgr A*','https://doi.org/10.3847/2041-8213/ac6674'],
+ rings:['NASA NSSDC · радиусы колец Сатурна','https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html'],
+ solarNu:['NASA · размеры тел Солнечной системы','https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/'],
+ hassan:['Hassan · Khentkawes, Giza Excavations IV','https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hassan_giza_4.pdf#page=32'],
+ kawae:['Kawae · лазерные маркеры, таблица 10','https://www.academia.edu/671162/Giza_Laser_Scanning_Survey_2006'],
+ petrie:['Питри · Хефрен, глава IX','https://pdfs.petrieproject.com/cu31924012038927.pdf#page=143']
+});
+const sPack=extra.spatial;
+const sAnchors=new Map();
+function sObject(id,n,p,kind,desc,sources,key,parent,relation,aim=p){
+ const t=put(node(id,n,p,kind,desc,sources),key);
+ if(key!==undefined)sAnchors.set(id,{lg:key,p:aim});
+ if(parent)tie(parent,id,relation);
+ return t;
+}
+const neLongitude=31.1345*r,ee2=1-(bEarth/aEarth)**2;
+function lonlat(lon,lat){
+ const b=lat*r,a=lon*r-neLongitude,c=aEarth/Math.sqrt(1-ee2*Math.sin(b)**2);
+ return localEarth([c*Math.cos(b)*Math.cos(a),c*Math.cos(b)*Math.sin(a),c*(1-ee2)*Math.sin(b)]);
+}
+const earthCo=sPack.co.map(line=>{const out=[];for(let i=0;i<line.length;i+=2)out.push(lonlat(line[i]/100,line[i+1]/100));return out});
+const planetOrder=[['Mercury',2439.7],['Venus',6051.8],['Mars',3396.2],['Jupiter',71492,66854],['Saturn',60268,54364],['Uranus',25559,24973],['Neptune',24764,24341]];
+const globeSrc=['earthGeo','jpl'];
+const planets3=planetOrder.map(([n,x,z=x])=>{
+ const old=by.get('orbit-'+n),name=old.name;
+ const a=sObject('body-'+n,name+' · тело',old.p,'mod','Экваториальный радиус '+x+' км, полярный '+z+' км. Эллипсоид размера; без приписывания рельефа или точной ориентации на эпоху.',globeSrc,Math.log10(x*1e3)+.20,old.id,'Одно тело: опорная форма и орбитальный центр');
+ return {n:a,e:x*1000,z:z*1000,planet:n};
+});
+const sunBody=sObject('solar-body','Солнце · фотосферный радиус',jSun,'mod','Условная сферическая поверхность фотосферы с номинальным радиусом около 695 700 км. Не карта грануляции.',['solarNu'],8.98,'sun','Тело и связывающий орбиты центр');
+const moonBody=sObject('moon-body','Луна · тело',mMoon.p,'mod','Средний радиус около 1 737,4 км. Сфера масштаба, без рельефа; положение на орбите условно.',['moon'],6.51,'moon','Физический размер тела и орбитальный центр');
+const sat=planets3.find(p=>p.planet==='Saturn');
+const satRing=sObject('saturn-rings','Кольца Сатурна',sat.n.p,'mod','Радиусы колец C, B и A приведены по NASA. Наклон схематический, волны плотности и тонкие промежутки не восстановлены.',['rings'],8.37,sat.n.id,'Кольца окружают тело; масштаб указан независимо от эллипсоида');
+by.get('planet').desc+=' Береговая линия Natural Earth 1:110 млн спроецирована на эллипсоид; нет геополитических границ.';
+by.get('planet').src.push('coast');
+const hya=sObject('hyades','Гиады',mul(galRot([-43.1,.7,-17.3]),PC),'obs','Принятый центр из работы Röser: примерно 46,45 пк. Здесь он не подменён современной оценкой другой выборки и не обозначает границу скопления.',['hyades'],17.72,'cns5','Звёздный ориентир за номинальной границей CNS5');
+const bubRows=sPack.bubble.map(([l,b,di,dp,dd])=>{
+ const unit=galRot(polar(l*.01*r,b*.01*r));return {l:l/100,b:b/100,p:dp?mul(unit,PC*dp):null,inner:di?mul(unit,PC*di):null,outer:dd?mul(unit,PC*dd):null,ri:di,rp:dp,ro:dd};
+}).filter(x=>x.p);
+bubble.desc='Пылевая оболочка O’Neill et al., поверхность первого значимого пика экстинкции A′0.5. В карте '+bubRows.length+' равномерно отобранных строк исходного FITS: пик и, где есть, внутренний и внешний края. Ближе 69 пк эта реконструкция пыли не даёт покрытия. Оболочка не считается замкнутой.';
+bubble.src=['bubblePaper','bubbleData'];sAnchors.set('local-bubble',{lg:19.12,p:O});
+const masers=sPack.reid.filter(x=>x[4]>0).map(([id,name,a,d,v,err,arm])=>({id,name,a,d,v,err,arm,p:mul(eqToSG(polar(a*r,d*r)),1000*PC/v)}));
+const anchorsM=sObject('maser-vlbi','Рукава · VLBI-мазеры',null,'obs','199 строк с измеренными тригонометрическими параллаксами областей массивного звездообразования. 3D — расстояния 1/ϖ, не полный звёздный диск. Золотые линии двух рукавов — опубликованные аппроксимации в пределах приведённых углов.',['reid','reidData'],20.85,'mw','Мазеры трассируют некоторые рукава, а не все звёзды',O);
+const masCols={Loc:'#b5efde',Per:'#99bee9',Sgr:'#f1ba7e',Sct:'#cfb2f3'};
+const armFits=[{n:'Local',mi:-8,k:9,mx:34,R:8.26,p1:11.4,p2:11.4},{n:'Perseus',mi:-23,k:40,mx:115,R:8.87,p1:10.3,p2:8.7}];
+const armCurve=x=>Array.from({length:84},(_,i)=>{
+ const b=x.mi+(x.mx-x.mi)*i/83,t=b*r,rt=x.R*Math.exp(-(b-x.k)*r*Math.tan((b<x.k?x.p1:x.p2)*r));
+ return mul(galRot([8.15-rt*Math.cos(t),rt*Math.sin(t),0]),1000*PC);
+});
+const armCurves=armFits.map(armCurve);
+const bgPoints=sPack.desi.map(([a,b,z,cap])=>({a:a/100,b:b/100,z:z/1e5,cap,p:mul(eqToSG(polar(a*.01*r,b*.01*r)),distanceZ(z/1e5))}));
+const bg=sObject('desi-bgs-cloud','DESI · спектроскопическая выборка BGS',null,'obs','Показана воспроизводимая подвыборка '+bgPoints.length+' строк из NGC и SGC при z=0,10–0,40. Направление из каталога, расстояние после перевода красного смещения в ΛCDM; поле покрыто неравномерно, пустая область не войд. Изображение не предназначено для оценки плотности или BAO.',['bgs','bgsDef','planck'],25.85,'cmb','Другой канал: спектры галактик на фоне более раннего микроволнового неба',O);
+tie('desi-bgs-cloud','lana','Разные выборки и оцениваемые расстояния; точки не объединяются в единую статистику');
+const m87Ref=by.get('virgo').p,m87N=sObject('m87-black-hole','M87* · опорная антифаза',m87Ref,'obs','EHT измерил яркое кольцо размером 42 ± 3 микросекунды дуги. Оно окружает область пониженной яркости. В нашей гипотезе это эталон антифазы; EHT измеряет радиояркость, а не фазу относительно золота.',['ehtM87'],23.84,'virgo','Компактный радиоисточник в M87, не весь Virgo',O);
+const sgrRef=mul(galRot([1,0,0]),8150*PC),sgrN=sObject('sgr-black-hole','Sgr A* · опорная антифаза',sgrRef,'obs','EHT: 51,8 ± 2,3 микросекунды дуги для яркого кольца (68% интервал). Центр в схеме на 8,15 кпк. Эталон антифазы в нашей интерпретации; измеренное кольцо не доказывает эту интерпретацию.',['ehtSgr','reid'],20.63,'mw','Центральный компактный источник, независимо от положения видимой границы диска',O);
+const mas2rad=r/3600000;
+const ringWitness=[
+ {id:'m87-ring',origin:m87Ref,title:'M87* · размер яркого кольца',rad:norm(m87Ref)*42*mas2rad/2000,err:3/42,src:['ehtM87'],parent:m87N.id},
+ {id:'sgr-ring',origin:sgrRef,title:'Sgr A* · размер яркого кольца',rad:norm(sgrRef)*51.8*mas2rad/2000,err:2.3/51.8,src:['ehtSgr'],parent:sgrN.id}
+];
+for(const k of ringWitness)sObject(k.id,k.title,null,'mod','Проекция углового диаметра в плоскость, перпендикулярную лучу зрения: радиус около '+(k.rad/AU).toFixed(2)+' а.е. на принятом расстоянии. Внутренний и наружный штрихи показывают только угловой разброс; неопределённость дистанции отдельно. Это геометрия яркого кольца, не размер горизонта.',k.src,Math.log10(k.rad)+.28,k.parent,'Локальное увеличение источника; EHT даёт угловую, не метрическую величину',k.origin);
+const vRef=sObject('void-ref','Войды · опорная антифаза',null,'hyp','Войды здесь второй эталон антифазы в рабочей гипотезе. Реальные ориентиры Lacerta и Aquila — минимумы реконструкции CF3. Отсутствие каталожных точек само по себе не доказывает пустоту, противофазу или причину появления чёрных дыр.',['void','cf'],24.31,'aqui','Эталон гипотезы связан с модельным минимумом, а не измеренной фазой',O);
+tie('void-ref','lacerta','Отдельный минимум; нельзя считать одним и тем же центром');
+tie('au',m87N.id,'Смысловые полюса: Au — синфаза, M87* — эталон антифазы; не физическая связь');
+tie('au',sgrN.id,'Смысловые полюса. Измеряемое у EHT — угловая картина радиояркости');
+tie('au','void-ref','Смысловые полюса нашей модели, без утверждения о природе разреженности');
+const otherJump=$('jump').onclick;
+$('jump').onclick=()=>{const a=sAnchors.get(focus);if(a){pan=[0,0];fly(a.lg,a.p||O);}else otherJump()};
+function dotsAtScale(ps,a,b,col,alpha=.72,size=1.6){
+ const f=normFit(lg,a,b);if(f>.005)dots(ps,f*alpha,col,size);
+}
+const bp=bubRows.map(x=>x.p),bin=bubRows.map(x=>x.inner).filter(Boolean),bout=bubRows.map(x=>x.outer).filter(Boolean);
+const masColors=[...new Set(masers.map(x=>x.arm))].map(arm=>[masCols[arm]||'#e3d2c4',masers.filter(x=>x.arm===arm).map(x=>x.p)]);
+const BgsByCap=[0,1].map(cap=>bgPoints.filter(x=>x.cap===cap).map(x=>x.p));
+function renderSpatialLayers(){
+ if(show.obs){
+  if(RE/S>.08&&RE/S<4){
+   c.globalAlpha=.72;
+   for(const path of earthCo)shape(path,'#76d6c3b0');
+   c.globalAlpha=1;
+  }
+  dotsAtScale(bp,17.85,20.0,'#9ccde9',.62,1.9);
+  dotsAtScale(bin,18.3,19.7,'#a4d5bb',.33,1.1);dotsAtScale(bout,18.3,19.7,'#d7abdf',.31,1.1);
+  for(const [col,ps] of masColors)dotsAtScale(ps,19.2,22.0,col,.84,2);
+  dotsAtScale(BgsByCap[0],24.98,27.05,'#bfaeea',.74,2);dotsAtScale(BgsByCap[1],24.98,27.05,'#e1ba86',.74,2);
+ }
+ if(!show.ideal)return;
+ for(const {n,e,z} of [...planets3,{n:sunBody,e:695700e3,z:695700e3},{n:moonBody,e:1737400,z:1737400}]){
+  if(e/S>.014&&e/S<3){
+   circleOrient(n.p,e,x=>x,0,0,'#efc985a0');
+   circleOrient(n.p,e,([x,y])=>[x,0,y*z/e],0,0,'#efc98588');
+   circleOrient(n.p,e,([x,y])=>[0,x,y*z/e],0,0,'#efc98588');
+  }
+ }
+ for(const rr of [74658,91975,117507,122340,136780])circleOrient(sat.n.p,rr*1000,x=>ecl(rx(x,26.7*r)),0,0,'#e8c58596');
+ if(lg>19.65&&lg<22.6)for(const a of armCurves)shape(a,'#edc27494',[5,3]);
+ for(const x of ringWitness)if(x.rad/S>.012&&x.rad/S<3&&norm(sub(center,x.origin))<100*S){
+  const u=mul(x.origin,1/norm(x.origin)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const vv=cross(u,Math.abs(u[2])<.9?[0,0,1]:[0,1,0]),v=mul(vv,1/norm(vv)),w=cross(u,v);
+  const orient=([a,b])=>add(mul(v,a),mul(w,b));
+  for(const k of [1-x.err,1,1+x.err])circleOrient(x.origin,x.rad*k,orient,0,0,k===1?'#e4bc81dc':'#c3a9d37d',k===1?[]:[3,4]);
+ }
+}
+function selectSpatial(x,y){
+ let chosen=null,d0=10,callback=null;
+ const consider=(ps,fn)=>{for(const t of ps){const q=project(t.p),d=Math.hypot(q[0]-x,q[1]-y);if(d<d0){d0=d;chosen=t;callback=fn}}};
+ if(!show.obs)return false;
+ if(lg>=17.85&&lg<=20)consider(bubRows,h=>node('bubble-sample','Пылевая оболочка · отсчёт',h.p,'mod','l '+h.l.toFixed(2)+'°, b '+h.b.toFixed(2)+'°. Внутренний край / пик / внешний край: '+[h.ri,h.rp,h.ro].map(x=>x??'нет значения').join(' / ')+' пк. Это одна конкретная реализация реконструкции.',['bubblePaper','bubbleData']));
+ if(lg>=19.2&&lg<=22.0)consider(masers,h=>node('maser-'+h.id,h.id+(h.name?' / '+h.name:''),h.p,'obs','Параллакс '+h.v+' ± '+h.err+' мас; оценка 1/ϖ = '+(1/h.v).toFixed(3)+' кпк. Тег рукава в исходных данных: '+h.arm+'.',['reid','reidData']));
+ if(lg>=24.98&&lg<=27.05)consider(bgPoints,h=>node('desi-position','DESI BGS · спектр',h.p,'obs','RA '+h.a.toFixed(2)+'°, Dec '+h.b.toFixed(2)+'°, z '+h.z.toFixed(5)+'. Преобразование расстояния выполнено с параметрами Planck; не результат прямого измерения расстояния.',['bgs','planck']));
+ if(!chosen)return false;
+ const n=callback(chosen);put(n);sAnchors.set(n.id,{lg:lg,p:O});detail(n);return true;
+}
+const evidenceNav=[
+ ['au-hg','Au / Hg'],['calcite','Кальцит'],['giza','Гиза'],['planet','Земля'],['moon','Луна'],['sun','Орбиты'],
+ ['cns5','Соседние звёзды'],['local-bubble','Оболочка пыли'],['maser-vlbi','Рукава'],['sgr-black-hole','Sgr A*'],
+ ['virgo','Галактики'],['void-ref','Войды'],['desi-bgs-cloud','DESI'],['cmb','Реликтовое небо'],['whole','УНИВЁРС 2.0']
+];
+for(const [id,title] of evidenceNav)option($('waypoint'),id,title);
+$('waypoint').onchange=()=>{
+ const id=$('waypoint').value,n=by.get(id);if(!n)return;detail(n);
+ if(id==='planet'){pan=[0,0];fly(7.10,O);}else if(id==='virgo'){pan=[0,0];fly(24.05,O);}else $('jump').click();
+};
+for(const [key,title] of Object.entries({coast:'Береговая линия',reidData:'VLBI',bubbleData:'Пылевая оболочка',bgs:'Галактики DESI'})){
+ const l=elem('li');srcLink(l,title,Src[key][1]);$('sourceList').append(l);
+}
+
+const localMeshes=new Map();
+const inM=x=>x*.0254;
+const room=(name,x,y,z,l,w,h)=>({name,x,y,z,l,w,h});
+const chambersI=[
+ room('Входная камера',0,0,0,inM(124.85),inM(153.8),null),
+ room('Вторая камера',-9,0,0,inM(559.85),inM(152.1),inM(191.8)),
+ room('Гранитная камера',-15,0,-6,inM(103.655),inM(259.79),inM(135.05)),
+ room('Боковая нишевая камера',-13.6,-7.3,-4,inM(75.5),inM(208.05),inM(78.8))
+];
+const itm=sObject('menkaure-local','Менкаура · местная схема камер',null,'mod','Питри §§85–88: входная, вторая, гранитная и боковая камера с шестью нишами. В исходнике противоположные стены не равны. Прямоугольники показывают средние пролёты; расположения в этом эскизе разведены для читаемости, высоты между комнатами не подтверждены. Первая камера — только план.',['petrieMen'],2.95,'MENKAURE_PYRAMID','Камеры относятся к этому памятнику; глобальных реперов для совмещения нет',O);
+Src.petrieMen=['Питри · Менкаура, §§84–89','https://pdfs.petrieproject.com/cu31924012038927.pdf#page=156'];
+localMeshes.set(itm.id,{name:'Локальный топологический эскиз · не GPMP',boxes:chambersI,edges:[[0,1],[1,2],[1,3]],metric:'Первая камера: стены 125,5 / 124,2 / 153,7 / 153,9″. Вторая: 560,2 / 559,5″; ширина 151,6–152,6″, высота у входа 191,8″. Свод гранитной камеры 134,6–135,5″. Разводка и перепад уровней здесь не метрические.'});
+const itk=sObject('khafre-local','Хефрен · местная схема камер',null,'mod','Питри §73: верхний наклонный, горизонтальный и нижний ход образуют измеренные поперечные сечения разной высоты. Размеры перенесены в метры; длины участков и этажи не масштабированы без полной привязки. Кровля нижней камеры показана отдельно по Вайзу, не считается замером Питри.',['petrie'],2.95,'KHAFRE_PYRAMID','Локальные измерения без геодезического совмещения',O);
+localMeshes.set(itk.id,{name:'Хефрен · измеренные сечения, условные оси',boxes:[
+ room('Верхний ход',0,-2,2,2,1.048766,1.201166),room('Горизонтальный ход',-4,-2,1,3,1.056386,1.804924),
+ room('Нижняя камера',-5,4,-3,4.92802,5.02668,null)],edges:[[0,1]],metric:'Ход 1,0488 × 1,2012 м: высота нормальна к направлению прохода, не вертикальный ΔZ. Нижняя камера 4,928 × 5,027 м, высота Питри не дана; Вайз оценивал вершину свода в 2,59 м.'});
+const ms=sObject('mers-local','Мересанх III · местная схема',null,'mod','Dunham & Simpson: комнаты A, B, C и погребальная часть сохранены раздельно. Размеры основаны на публикации, а позиции коробок в эскизе топологические.',['mers'],2.95,'MERSYANKH_III_MASTABA','Внутренние помещения, не единая оболочка с GPMP',O);
+const msrc=srcBy[R.observations.find(x=>x.object==='MERSYANKH_III_MAIN_ROOM_A')?.source];
+Src.mers=[msrc?.title||'Dunham & Simpson · Мересанх III',msrc?.url||'https://giza.fas.harvard.edu/sites/8/full/'];
+localMeshes.set(ms.id,{name:'Мересанх III · местные размеры',boxes:[
+ room('A',1,0,0,3.35,7.10,2.60),room('B',-5,0,0,5.45,2.62,2.35),
+ room('C',-1,5,0,4.65,2.60,2.08),room('Погребальная',-5,0,-5.45,5.7,3.135,1.97)],edges:[[0,1],[0,2],[1,3]],metric:'Потолок B: 2,35 м на юге, 2,22 м перед стелой; эскиз показывает верхний размер. Погребальная: длина 5,70 м; ширина 2,97 м на юге / 3,30 м на севере (в эскизе средняя), высота 1,97 м.'});
+Src.kawae=['Kawae · лазерные маркеры, таблица 10','https://doi.org/10.2307/jj.766984.10'];
+const kktNode=by.get('KKT_MONUMENT');
+kktNode.desc='Хенткаус: 37 лазерных маркеров опубликованы в двух рамках. В GPMP известны E/N, но Z не следует из цилиндрической высоты. Ниже можно переключать чистый план GPMP и локальные высоты UTM36. Отдельно дана идеализированная референц-форма по Хассану, без пространственного совмещения.';
+kktNode.src=['kawae','hassan','gpmp'];
+const kForm=sObject('kkt-form','Хенткаус · скальный корпус',null,'mod','Хассан: основание 45,50 × 46,50 м, высота 10,0 м. Прямоугольный объём ниже передаёт габарит, не форму уступов; царская часовня и две половины нижней камеры не зарегистрированы в GPMP 3D.',['hassan'],2.96,'KKT_MONUMENT','Габариты Хассана — независимые размеры, не привязка облака маркеров',O);
+localMeshes.set(kForm.id,{name:'Хенткаус · габариты, местный кадр',boxes:[room('Скальное основание',0,0,0,45.50,46.50,10)],edges:[],metric:'Верхняя скальная часовня 11,80 × 4,50 м; нижняя восточная половина 2,70 × 7,85 × 3,70 м, западная 3,96 × 4,60 м. Они перечислены без выдуманного положения в корпусе.'});
+const basin=by.get('KKT_BASIN');if(basin)basin.desc+=' 30,28 м — условная ширина, если нераскрытая западная нижняя терраса равна измеренной восточной (3,36 м); не полевое измерение.';
+// Curated qualitative bounds; none are used as world registration.
+const kktPts=sPack.kkt?.points||[];
+const chamberEdges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+const xmlns='http://www.w3.org/2000/svg';
+function sv(name,attrs={}){
+ const x=document.createElementNS(xmlns,name);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);return x;
+}
+function localSketch(panel,n){
+ if(n.id==='KKT_MONUMENT'&&kktPts.length){
+  const g=group(panel,'Лазерные маркеры · 37 исходных точек');g.open=true;
+  const opts=elem('select');option(opts,'utm','Локальное 3D · UTM36 и исходная высота');option(opts,'gpmp','Исходный план GPMP E/N');
+  if(!sAnchors.has(n.id))sAnchors.set(n.id,{lg:2.9,p:[125,295,0]});
+  const svg=sv('svg',{viewBox:'0 0 278 174',width:'100%',role:'img','aria-label':'Опорные маркеры лазерной съёмки Хенткаус'});
+  const describe=elem('p','Точки не соединены линиями: группы не являются периметром стен.');
+  const colors={A:'#77d5c1',B:'#efc985',C:'#bdadf4',D:'#9fcce4'};
+  const ref=kktPts[0];
+  const render=()=>{
+   const loc=opts.value==='utm';
+   const dots=kktPts.map(x=>[(loc?x.utm36[0]-ref.utm36[0]:x.gpmp[0]-ref.gpmp[0]),(loc?x.utm36[1]-ref.utm36[1]:x.gpmp[1]-ref.gpmp[1]),loc?x.utm36[2]-ref.utm36[2]:0]);
+   svg.replaceChildren();
+   for(let i=0;i<dots.length;i++){
+    const [x,y,z]=dots[i],m=kktPts[i],col=colors[m.id[0]],p=loc?[140+(x-y*.38)*2.65,90-(y*.65+z)*2.65]:[139+(x+25)*2.9,88-y*2.7];
+    const c=sv('circle',{cx:p[0],cy:p[1],r:3.1,fill:col});
+    const v=sv('title');v.textContent=m.id+' · '+(loc?m.utm36.join(' / '):m.gpmp.slice(0,2).join(' / '));c.append(v);svg.append(c);
+   }
+   describe.textContent=loc?'Источник: UTM36 E, N и поле Elevation. Не GPMP Z. Цвета — группы A/B/C/D; цилиндрическая высота не используется.':'Показаны только опубликованные GPMP E/N. Отметки Z отсутствуют. Группы не образуют замкнутые стены.';
+  };
+  opts.onchange=render;render();g.append(opts,svg,describe);
+ }
+ const mesh=localMeshes.get(n.id);if(!mesh)return;
+ const g=group(panel,mesh.name);g.open=true;
+ const svg=sv('svg',{viewBox:'0 0 278 172',width:'100%',role:'img','aria-label':mesh.name});
+ const all=mesh.boxes;
+ const ext=Math.max(2,...all.map(b=>Math.max(Math.abs(b.x)+b.l/2,Math.abs(b.y)+b.w/2,Math.abs(b.z)+(b.h||0))));
+ const p=([x,y,z])=>[139+(x-y*.58)*57/ext,100-(x*.20+y*.43+z)*62/ext];
+ const edge=(a,b,col,dash)=>{const u=p(a),v=p(b);svg.append(sv('line',{x1:u[0],y1:u[1],x2:v[0],y2:v[1],stroke:col,'stroke-width':1,...(dash?{'stroke-dasharray':'4 3'}:{})}))};
+ for(const [i,j] of mesh.edges){const a=all[i],b=all[j];edge([a.x,a.y,a.z],[b.x,b.y,b.z],'#86cbbd',true)}
+ all.forEach((b,i)=>{
+  const {x,y,z,l,w,h}=b;
+  const ps=[[x-l/2,y-w/2,z],[x+l/2,y-w/2,z],[x+l/2,y+w/2,z],[x-l/2,y+w/2,z]];
+  if(h)ps.push(...ps.map(t=>[t[0],t[1],t[2]+h]));
+  for(const [u,v] of chamberEdges)if(ps[u]&&ps[v])edge(ps[u],ps[v],'#edc985',!h);
+  const c=p([x,y,z+(h||0)]),lab=sv('text',{x:c[0]+3,y:c[1]-5,fill:'#f2e7d4','font-size':'10'});lab.textContent=(i+1);svg.append(lab);
+ });
+ const legend=elem('p',all.map((x,i)=>(i+1)+'. '+x.name).join('  ·  '));
+ g.append(svg,legend,elem('p',mesh.metric));
+}
 
 const initial=featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|');
-window.universeModel={state:()=>({loaded:true,focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
+window.universeModel={state:()=>({loaded:true,focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), spatial:{coast:earthCo.length,masers:masers.length,bubble:bubRows.length,desi:bgPoints.length,kkt:kktPts.length,interiors:localMeshes.size,anti:['m87-black-hole','sgr-black-hole','void-ref']}, observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale,sample:[Phase3.trajectory('Au',+.44,obsCtl.rad),Phase3.trajectory('Hg',+.44,obsCtl.rad)],modes:Phase3.modes}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
 detail(start);$('load-status').textContent='';
 }
 loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textContent='Данные не открылись: '+e.message+'. Карта не подменяет их рисунком.';console.error(e)});
