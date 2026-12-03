@@ -1422,7 +1422,7 @@ function displayLab(){
    control==='masked'?'Нет ни I, ни Q: область не обследована. «Дельфин» не рисует сигнал.':'Канал Q снят: точная амплитуда не известна. I=0 одинаков для пустой области и скрытого тела. Без Q отличить их нельзя.';
  titleInside('Контрольный 3D-объём · не астрономические данные','В исходном канале I=0 скрытое тело полностью погашено.');
 }
-function displayNfc(){
+function displayNfc(){if(!atlasCanOpenKhufuEvidence())return;
  const pr=p=>localProject(p,Math.min(W,H)/(focus==='sp-big-void'?55:17));
  const big0=focus==='sp-big-void',paired=$('masterControl').value==='paired',ideal=$('masterPrior').checked;
  if(big0){
@@ -1481,7 +1481,7 @@ function drawMaster(){
 const studyState=new Map();
 let activeStudy='map';
 function chooseMaster(mode){
- if(mode==='giza'&&!['giza',zerokey,'petrie-khufu','sp-big-void','sp-north-face','sp-north-corridor'].includes(focus))return;
+ if(mode==='giza'&&!atlasCanOpenKhufuEvidence()){ $('masterMode').value=activeStudy;request();return;}
  if(mode==='map'&&mapCamera){returnToMap();return;}
  if(mode!=='map'){saveMapCamera();$('masterTools').open=true;}
  if(mode!==activeStudy){
@@ -5800,6 +5800,7 @@ const atlasPanels=[
  ['gizalab','ГизаЛаб','Я разделяю измеренное, достроенное и требуемый следующий замер. Согласованность формы не делает её единственно возможной.'],
  ['void','Информативность пустоты','Я спрашиваю, что именно исключает тишина. Необследованное, частично видимое и ограниченное сверху показываю как разные исходы.']
 ];
+function atlasCanOpenKhufuEvidence(){return ['giza',zerokey,'petrie-khufu','sp-big-void','sp-north-face','sp-north-corridor'].includes(focus);}
 const labGizaId='KHUFU_W_RECTANGULAR_CUT',labA1='MENKAURE_E_RESPONSE_A1';
 const labState={active:'observer',baseline:null,returnCam:null,cf4:null,reflection:'forward',frameCheck:false,survey:false,pins:[0,2],plan:false,voidCase:'paired',drawnProfiles:0,drawnFrames:0};
 const labButton=$('atlasFacilitate'),labPanel=$('atlasFacilitation'),labBody=$('atlasFacilitationBody'),labTabs=$('atlasFacilitationTabs');
