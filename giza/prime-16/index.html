@@ -241,6 +241,9 @@ body.observer-shell {
 #atlasFacilitation .unity-edge small{display:block;color:#a8d1d1}
 #atlasFacilitation button[aria-current=true]{outline:1px solid #eac37f}
 @media(max-width:520px){#atlasFacilitation{width:min(306px,calc(100vw - 74px));max-height:calc(100dvh - 265px);top:calc(var(--obs-top) + 95px)}}
+.unity-distinction{margin:8px 0;padding:7px;border:1px solid #477581;border-radius:8px}
+.unity-distinction .dis-tag{font-size:.77rem;padding:3px 4px;border-left:3px solid var(--swatch);color:#e5eff0}
+#atlasFacilitation .unity-distinction button[aria-pressed=true]{border-color:#f7d8a0;color:#ffe4b2}
 </style>
 <body class="observer-shell"><main><header><div><div class="eyebrow">ИССЛЕДОВАТЕЛЬСКИЙ ЧЕРНОВИК · НЕ ПРОД</div><h1>УНИВЁРС 2.0</h1><p>От золота и ртути до всей аналитической УНИВЁРС 2.0. Внефазный «Дельфин» отделяет исходное наблюдение, реконструкцию и условную достройку.</p></div><div id="load-status" role="status">Загружаю закреплённые съёмки Гизы и каталог CF4…</div></header>
 <div id="app" class="layout" hidden><div class="map"><div class="lensBar" role="group" aria-label="Как смотреть на карту"><button id="masterQuick" type="button" aria-pressed="false">Дельфин</button><button id="catalogLens" type="button" aria-pressed="true">Обычный обзор</button><button id="gravityLens" type="button" aria-pressed="false">Гравитация</button><button id="interiorQuick" type="button" hidden>Хуфу · камеры и Большая галерея</button><button id="mapReturnQuick" type="button" hidden>К карте</button><button id="interiorZoomOut" type="button" aria-label="Уменьшить разрез" hidden>−</button><button id="interiorZoomIn" type="button" aria-label="Увеличить разрез" hidden>+</button></div><div class="wayrow"><label for="waypoint">Куда летим</label><select id="waypoint"><option value="">Найти место или объект</option></select></div><div class="canvasbox"><canvas id="scene" tabindex="0" aria-label="Пространственная карта, стрелки вращают, плюс и минус приближают"></canvas><div class="hud"><b id="metric"></b><small id="seen"></small></div></div><p id="phaseViewNote" aria-live="polite"></p><div class="controls">
@@ -540,10 +543,10 @@ function readout(){
  c.font='11px system-ui';c.fillText('I'+(q?' / Q':''),x-13,y+54);
 }
 function draw(){
- if(!W||!H)return;portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;worldReported=[];worldHits=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
+ if(!W||!H)return;portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;worldReported=[];worldHits=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
  if(activeStudy!=='map'&&$('masterMode').value==='gravity'){
    $('metric').textContent='Дельфин · нативное поле CF4';$('seen').textContent='Черновик: куб вещества без наложения на каталог';
-   drawMaster();drawAtlasLabStudy();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
+   drawMaster();drawAtlasLabStudy();drawDistinctionCf4();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
  }
  if(activeStudy!=='map'&&!['map','gravity'].includes($('masterMode').value)){
    $('metric').textContent='Дельфин · '+masterModes[$('masterMode').value];$('seen').textContent='Исследовательский просмотр. Исходные данные не изменены.';
@@ -581,7 +584,7 @@ function draw(){
  drawExpansion();drawPlanetPortrait();renderSpatialLayers();if(!paleoGiza)drawCasing();if(typeof drawSky==='function')drawSky();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
- drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawMagnetic({labels:false});if(show.dolphin&&earthWorld.coreFaces>0)drawEarthContext();drawWorldGeometry();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawObserverObjectLabels();observerEnd();
+ drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawMagnetic({labels:false});if(show.dolphin&&earthWorld.coreFaces>0)drawEarthContext();drawWorldGeometry();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
@@ -5956,6 +5959,261 @@ const unityEdges=[
  ['MENKAURE_E_RESPONSE_A1','oort','Граница наблюдения','Отсутствие зарегистрированной дальней границы не отменяет ближние опоры.','Это сходство логики наблюдения, не утверждение об одинаковом сигнале.']
 ];
 
+/* Pair-wise discrimination. Prepared bounds are illustrative, not measured errors. */
+const DistinctionMath=(()=>{
+ const unavailable=()=>({kind:'UNAVAILABLE',a:null,b:null,delta:null});
+ function compare(a,b,u){
+  if(![a,b,u].every(Number.isFinite)||u<0)return unavailable();
+  const delta=Math.abs(a-b),eps=Number.EPSILON*8*Math.max(1,Math.abs(a),Math.abs(b),2*u);
+  return {a,b,delta,kind:delta<=eps?'SAME':delta>2*u+eps?'SEPARABLE':'OVERLAP'};
+ }
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+ function cut(a,b,u,channel){
+  if(!a||!b||!['plan','height'].includes(channel))return [];
+  const {meanWitness:o,axisAlong:i,axisAcross:j}=a.frame;
+  const local=(r,axis)=>r.map(p=>dot(p.map((q,i)=>q-o[i]),axis));
+  const box=r=>{
+   const x=local(r,i),y=local(r,j);
+   return [Math.min(...x),Math.max(...x),Math.min(...y),Math.max(...y)];
+  };
+  const rects=[a,b].map(m=>({inner:box(m.opening),outer:box(m.rimOuter),floor:m.floor[0][2],rim:m.frame.surfaceZ}));
+  const stops=axis=>rects.flatMap(r=>[...r.inner.slice(axis,axis+2),...r.outer.slice(axis,axis+2)]).sort((a,b)=>a-b).filter((x,i,arr)=>!i||x-arr[i-1]>1e-8);
+  const x=stops(0), y=stops(2), out=[];
+  const inside=([x0,x1,y0,y1],p,q)=>p>x0&&p<x1&&q>y0&&q<y1;
+  const on=(p,q,z)=>[o[0]+p*i[0]+q*j[0],o[1]+p*i[1]+q*j[1],z];
+  for(let m=1;m<x.length;m++)for(let n=1;n<y.length;n++){
+   const l=x[m-1],r=x[m],d=y[n-1],t=y[n],p=(l+r)/2,q=(d+t)/2;
+   const v=rects.map(k=>inside(k.outer,p,q)?channel==='plan'?0:inside(k.inner,p,q)?k.floor:k.rim:null);
+   if(v.every(z=>z===null))continue;
+   const z=a.frame.surfaceZ+.035;
+   out.push({clearance:Math.min(r-l,t-d)/2,corners:[on(l,d,z),on(r,d,z),on(r,t,z),on(l,t,z)],center:on(p,q,z),...compare(v[0],v[1],u)});
+  }
+  return out;
+ }
+ function reflection(x,channel,u){
+  if(!Array.isArray(x)||x.length!==3||!['plan','depth'].includes(channel)||
+     !x.slice(0,channel==='plan'?2:3).every(Number.isFinite))return unavailable();
+  return channel==='plan'?compare(0,0,u):compare(x[2],-x[2],u);
+ }
+ function chooseCut(cells,xyMargin=.05){
+  return cells.filter(x=>x.kind==='SEPARABLE'&&x.clearance>=xyMargin)
+    .sort((a,b)=>b.delta-a.delta||b.clearance-a.clearance||a.center[0]-b.center[0]||a.center[1]-b.center[1])[0]||null;
+ }
+ function discriminate(value,u,probe){
+  if(![value,u,probe?.a,probe?.b].every(Number.isFinite)||u<0)return null;
+  const accepted=[];
+  if(Math.abs(value-probe.a)<=u)accepted.push('A');
+  if(Math.abs(value-probe.b)<=u)accepted.push('B');
+  return accepted;
+ }
+ function chooseField(cells,halfStep){
+  if(!Array.isArray(cells)||!Number.isFinite(halfStep)||halfStep<=0)return null;
+  const map=new Map(cells.filter(x=>x.slice(0,4).every(Number.isFinite)).map(([x,y,z,v])=>[[x,y,z].join(','),v]));
+  const excluded=(x,y,z)=>{
+   const [a,b,c]=[x,y,z].map(v=>v*halfStep),r=Math.hypot(a,b,c);
+   return r<40||r>125||Math.abs(c)<25||
+      Math.min(Math.abs(.9939225904*b+.1100812622*c),Math.abs(.9939225904*b-.1100812622*c))<r*Math.sin(Math.PI/9);
+  };
+  const n=[[0,0,0],[2,0,0],[-2,0,0],[0,2,0],[0,-2,0],[0,0,2],[0,0,-2]];
+  let best=null;
+  for(const [x,y,z,a] of cells){
+   if(!(z>0)||excluded(x,y,z))continue;
+   const b=map.get([x,y,-z].join(','));
+   if(!Number.isFinite(a)||!Number.isFinite(b))continue;
+   const sign=Math.sign(a-b);if(!sign)continue;
+   const bounds=n.map(([i,j,k])=>{
+    const f=[x+i,y+j,z+k],g=[f[0],f[1],-f[2]];
+    if(excluded(...f))return NaN;
+    return sign*(map.get(f.join(','))-map.get(g.join(',')));
+   });
+   if(bounds.some(t=>!Number.isFinite(t)||t<=0))continue;
+   const robust=Math.min(...bounds);
+   if(!best||robust>best.robust)best={xyz:[x,y,z].map(v=>v*halfStep),a,b,robust,delta:Math.abs(a-b),controls:bounds.length};
+  }
+  return best;
+ }
+ return Object.freeze({compare,cut,reflection,chooseCut,discriminate,chooseField});
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=DistinctionMath;
+
+/* One analytic comparison, two spatial embodiments, no source promotion. */
+const dis={type:null,mode:'',u:0,at:0,drawn:0,counts:{},returnView:null,scout:false};
+const disKinds={SEPARABLE:['Различимо','#ffc17d'],OVERLAP:['Интервалы пересекаются','#a7a5eb'],SAME:['Одинаковый ответ','#83c9cb'],UNAVAILABLE:['Нет двух сравнимых ответов','#abb5b4']};
+const disType=()=>focus===labGizaId?'cut':focus==='gravity-field'?'cf4':null;
+const disExamples=()=>extra.master.reflection.external_examples;
+const disUnit=()=>dis.type==='cut'?'м':'h⁻¹ Мпк';
+function disData(){
+ if(dis.type==='cut'&&excavWitness)return DistinctionMath.cut(GizaExcavationGeometry.build(excavWitness,0),GizaExcavationGeometry.build(excavWitness,1),dis.u,dis.mode);
+ if(dis.type==='cf4')return disExamples().map(x=>({...x,...DistinctionMath.reflection(x.xyz,dis.mode,dis.u)}));
+ return [];
+}
+function disCounts(xs){const a={};for(const x of xs)a[x.kind]=(a[x.kind]||0)+1;return a;}
+let disFieldCache;
+function disProbe(){
+ if(!dis.scout)return null;
+ if(dis.type==='cut')return DistinctionMath.chooseCut(disData());
+ if(dis.type==='cf4'){
+  if(disFieldCache===undefined)disFieldCache=DistinctionMath.chooseField(fields.cell,fields.cellHalfOffset);
+  return disFieldCache;
+ }
+ return null;
+}
+function inspectDistinction(){
+ const items=disData();
+ return {target:dis.type,channel:dis.mode,bound:dis.u,drawn:dis.drawn,counts:disCounts(items),independentMeasurement:false,registration:dis.type==='cf4'?'HOLD':null,old2MRS:dis.type==='cf4'?'FAIL':null,scout:dis.scout,probe:disProbe()};
+}
+function disStop(restore=true){
+ if(!dis.type)return;
+ const cf=dis.type==='cf4',saved=dis.returnView;
+ dis.type=null;dis.drawn=0;dis.returnView=null;dis.scout=false;
+ if(cf&&restore&&saved)labRestore(saved);
+ request();
+}
+function disStart(type){
+ if(dis.type===type){disStop();renderUnity();return;}
+ disStop();
+ dis.type=type;dis.at=0;dis.scout=false;dis.mode=type==='cut'?'height':'plan';dis.u=type==='cut'?.05:5;
+ if(type==='cf4'){
+  dis.returnView=labCamera();labControlMode('gravity','paired');$('masterOnlyHold').checked=true;
+  labState.frameCheck=false;
+ }
+ renderUnity();request();
+}
+function disDetails(panel){
+ const items=disData(),counts=disCounts(items),tag=disUnit(),probe=disProbe();
+ panel.replaceChildren();
+ const legend=elem('div');legend.className='unity-actions';
+ for(const [k,[t,col]] of Object.entries(disKinds)){
+  if(!counts[k])continue;
+  const s=elem('span',t);s.className='dis-tag';s.style.setProperty('--swatch',col);legend.append(s);
+ }
+ panel.append(legend);
+ if(dis.scout&&dis.type==='cut'){
+  const loc=probe?.center;
+  const exact=new Intl.NumberFormat('ru',{maximumFractionDigits:3});
+  const label=loc?'E '+exact.format(500000+loc[0])+' · N '+exact.format(99650-loc[1]):'';
+  labNote(panel,'Дельфин · следующий замер',probe?label+'. Остаток между формами '+Lnum(probe.delta)+' м. Точка выбрана из участков с двумя прогнозами, сначала по разности отметок, затем по удалённости от условной бровки.':'При заданном допуске нет устойчивого разделителя. Дельфин не выдаёт следующий замер за решающий.');
+  if(probe)labNote(panel,'Что может опровергнуть обе','Измеренная отметка вне обоих интервалов не подтверждает ни одну форму. Здесь прогнозы '+Lnum(35+probe.a)+' и '+Lnum(35+probe.b)+' м.');
+ }
+ if(dis.scout&&dis.type==='cf4'){
+  labNote(panel,'Дельфин · место следующей проверки',probe?'SGX / SGY / |SGZ|: '+probe.xyz.map(Lnum).join(' / ')+' h⁻¹ Мпк. Контраст δ после вычитания общего ответа '+Lnum(probe.delta)+', минимум '+Lnum(probe.robust)+' в '+probe.controls+' соседних сравнениях. Показываем, где искать независимый след, не объявляем его найденным.':'В маске не найден устойчивый парный остаток.');
+  if(probe)labNote(panel,'Что измерить','Сравнить независимый прокси плотности в этой паре объёмов с одинаковой маской отбора. Результат с обратным знаком опровергнет рабочую ориентацию для этой проверки. Выбор точки основан на CF4, не является независимым подтверждением.');
+ }
+ if(dis.type==='cut'){
+  const p=GizaExcavationGeometry.samplePlan(excavWitness)?.probe;
+  if(p){
+   const d=dis.mode==='plan'?DistinctionMath.compare(0,0,dis.u):
+     DistinctionMath.compare(...p.forecasts.map(x=>x.xyz[2]+35),dis.u);
+   const coords=new Intl.NumberFormat('ru',{maximumFractionDigits:3});
+   labNote(panel,'Контрольная точка','E '+coords.format(500000+p.xy[0])+' · N '+coords.format(99650-p.xy[1])+'. '+
+    (dis.mode==='plan'?'XY относится к одной и той же точке; высота в этот канал не входит.':
+     'A: '+Lnum(d.a)+' м, B: '+Lnum(d.b)+' м, Δ '+Lnum(d.delta)+' м. '+disKinds[d.kind][0]+'.'));
+  }
+  labNote(panel,'Как читать карту','Цвет лежит на условном плане, не на измеренном дне. Серое: хотя бы у одной формы нет заданного ответа. Режим XY сравнивает координаты одних и тех же точек, а не планы бровок. Карта не заменяет полевые профили.');
+ }else{
+  const x=items[dis.at];
+  if(x)labNote(panel,x.name,dis.mode==='plan'?'Обе версии проецируют один XY. Глубина скрыта.':
+   'SGZ '+Lnum(x.a)+' / '+Lnum(x.b)+' '+tag+'; Δ '+Lnum(x.delta)+' '+tag+'. '+disKinds[x.kind][0]+'.');
+  if(x?.src)srcLink(panel,'Источник ориентира',x.src);
+  labNote(panel,'Что может различить','Независимая глубина на общей шкале и в заранее выбранной маске. A2319 и A754 вне ядра; на них зеркальный участок плотнее. Это геометрический тест, не подтверждение привязки. 2MRS: FAIL.');
+ }
+ labNote(panel,'Правило','При одинаковом допуске ±u два интервала не пересекаются только при Δ > 2u. Допуск в интерфейсе условный, не оценка погрешности источника.');
+}
+function renderDistinction(parent){
+ const type=disType();if(!type)return;
+ const box=elem('div');box.className='unity-distinction';parent.append(box);
+ const btn=labBtn(box,dis.type===type?'Скрыть карту различимости':'Карта различимости',()=>disStart(type),'distinction-toggle');
+ btn.setAttribute('aria-pressed',String(dis.type===type));
+ if(dis.type!==type)return;
+ const choices=elem('div');choices.className='unity-actions';box.append(choices);
+ const detail=elem('div');detail.id='distinctionDetails';
+ for(const [id,title] of type==='cut'?[['plan','Только XY опор'],['height','Снять высоту']]:[['plan','Плоскость XY'],['depth','Измерить глубину']]){
+  const b=labBtn(choices,title,()=>{
+   dis.mode=id;if(id==='plan')dis.scout=false;choices.querySelector('[data-action=distinction-scout]')?.setAttribute('aria-pressed',String(dis.scout));
+   for(const e of choices.querySelectorAll('[data-dis-channel]'))e.setAttribute('aria-pressed',String(e===b));
+   disDetails(detail);request();
+  },'distinction-'+id);
+  b.dataset.disChannel=id;b.setAttribute('aria-pressed',String(dis.mode===id));
+ }
+ if(type==='cf4')for(const [i,x] of disExamples().entries()){
+  const b=labBtn(choices,x.name,()=>{
+   dis.at=i;for(const e of choices.querySelectorAll('[data-dis-node]'))e.setAttribute('aria-pressed',String(e===b));
+   disDetails(detail);request();
+  },'distinction-node-'+i);b.dataset.disNode=x.name;b.setAttribute('aria-pressed',String(dis.at===i));
+ }
+ const scout=labBtn(choices,'Дельфин: найти след',()=>{
+  dis.scout=true;dis.mode=type==='cut'?'height':'depth';
+  for(const e of choices.querySelectorAll('[data-dis-channel]'))e.setAttribute('aria-pressed',String(e.dataset.disChannel===dis.mode));
+  scout.setAttribute('aria-pressed','true');disDetails(detail);request();
+ },'distinction-scout');
+ scout.setAttribute('aria-pressed',String(dis.scout));
+ const label=elem('label','Допуск для каждого прогноза ');label.htmlFor='distinctionTolerance';
+ const u=elem('select');u.id='distinctionTolerance';
+ for(const k of type==='cut'?[.05,.2,.4]:[5,80,150])option(u,String(k),'±'+Lnum(k)+' '+disUnit());
+ u.value=String(dis.u);u.onchange=()=>{dis.u=+u.value;disDetails(detail);request();};
+ label.append(u);box.append(label,detail);disDetails(detail);
+}
+function disPolygon(ps,fill,alpha){
+ const pp=ps.map(project);if(pp.some(p=>!p))return false;
+ if(pp.every(p=>p[0]<0)||pp.every(p=>p[0]>W)||pp.every(p=>p[1]<0)||pp.every(p=>p[1]>H))return false;
+ c.globalAlpha=alpha;c.fillStyle=fill;c.strokeStyle=fill;c.lineWidth=.85;
+ c.beginPath();pp.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();
+ c.fill();c.globalAlpha=Math.min(.86,alpha+.24);c.stroke();return true;
+}
+function drawDistinctionCut(){
+ if(dis.type!=='cut'||focus!==labGizaId||activeStudy!=='map')return;
+ const cells=disData();c.save();
+ for(const x of cells){
+  const col=disKinds[x.kind][1],a=x.kind==='SEPARABLE'?.47:x.kind==='OVERLAP'?.31:x.kind==='SAME'?.14:.07;
+  if(dis.scout&&x.kind==='SAME')continue;
+  if(disPolygon(x.corners,col,a))dis.drawn++;
+ }
+ c.globalAlpha=1;
+ const p=GizaExcavationGeometry.samplePlan(excavWitness)?.probe;
+ if(p){
+  const z=dis.mode==='height'?p.forecasts.map(x=>x.xyz):[[...p.xy,p.forecasts[0].xyz[2]]];
+  if(z.length===2)wire(z,[[0,1]],project,'#fff5cd',2,[3,3]);
+  for(const [i,a] of z.entries())disDot(a,i?'#c9b3ff':'#fff5cd',5);
+ }
+ const probe=disProbe();
+ if(probe?.center){
+  const [x,y]=probe.center,z=[probe.a,probe.b].map(h=>[x,y,h]);
+  wire(z,[[0,1]],project,'#a8ffcb',2.4,[4,3]);disDot(z[0],'#a8ffcb',7);disDot(z[1],'#a8ffcb',7);
+ }
+ c.restore();
+}
+function disDot(point,color,r=5){
+ const q=project(point);if(!q||q[0]<0||q[0]>W||q[1]<0||q[1]>H)return null;
+ c.beginPath();c.arc(q[0],q[1],r,0,TAU);c.strokeStyle=color;c.lineWidth=2;c.stroke();return q;
+}
+function drawDistinctionCf4(){
+ if(dis.type!=='cf4'||focus!=='gravity-field'||activeStudy!=='gravity')return;
+ const scaleUnit=fields.h>0?M/fields.h:M;
+ c.save();
+ const items=disData();
+ for(const [i,x] of items.entries()){
+  if(x.kind==='UNAVAILABLE')continue;
+  const [a,b,z]=x.xyz.map(v=>v*scaleUnit);
+  const col=disKinds[x.kind][1],p=[a,b,0];
+  const both=dis.mode==='plan'?[p]:[[a,b,z],[a,b,-z]];
+  c.globalAlpha=i===dis.at?1:.6;
+  if(both.length===2)wire(both,[[0,1]],project,col,2,[5,4]);
+  let label=null;
+  for(const [k,q] of both.entries())label=disDot(q,k?'#c9b3ff':col,i===dis.at?7:4)||label;
+  if(!label)continue;
+  if(label[0]<W-54&&label[1]>20){c.font='600 11px system-ui';c.fillStyle=col;c.fillText(x.name,label[0]+9,label[1]-7);}
+  dis.drawn++;
+ }
+ const probe=disProbe();
+ if(probe){
+  const [x,y,z]=probe.xyz.map(v=>v*scaleUnit),ps=[[x,y,z],[x,y,-z]];
+  c.globalAlpha=1;
+  wire(ps,[[0,1]],project,'#a8ffcb',2.4,[5,3]);
+  for(const p of ps)disDot(p,'#a8ffcb',7);
+ }
+ c.restore();
+}
+
 const unityBy=new Map(unityNodes.map(x=>[x[0],x]));
 const unityStatus={'MENKAURE_E_RESPONSE_A1':'Задняя граница отклика','oort':'Возвращённое эхо'};
 let unityKey='',unityIndex=false;
@@ -5971,7 +6229,7 @@ function unityLegacyControl(){
 function unityGo(id){
  if(!by.has(id))return;
  unityIndex=false;
- unityLegacyControl();
+ disStop();unityLegacyControl();
  toObject(id);
  renderUnity();
  const el=$('unitySelected');if(el){el.focus({preventScroll:true});labPanel.scrollTop=0;}
@@ -6031,7 +6289,7 @@ function unityControls(){
   labNote(d,'Одна отложенная выборка',fields.nTest+' клеток, RMSE среднего '+Lnum(fields.base)+', верной привязки '+Lnum(fields.actual)+', сдвинутой '+Lnum(fields.shift)+'. Внутренний тест на одной цепочке HMC, не независимое подтверждение. 2MRS: FAIL.');
   for(const [v,t] of [['paired','Связанный сигнал'],['shift','Ошибочная привязка'],['blank','Нет второго сигнала']]){
    const b=labBtn(d,t,()=>{
-    labBeginView();labState.cf4=v;labState.frameCheck=false;labControlMode('gravity',v);$('masterOnlyHold').checked=true;request();
+    disStop();labBeginView();labState.cf4=v;labState.frameCheck=false;labControlMode('gravity',v);$('masterOnlyHold').checked=true;request();
     for(const x of d.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));
    },'unity-cf-'+v);
   }
@@ -6057,6 +6315,7 @@ function renderUnity(){
   show.ideal=!show.ideal;const t=$('toggle-ideal')||$('ideal');if(t)t.checked=show.ideal;
   renderUnity();request();labBody.querySelector('[data-action=unity-ab]')?.focus();
  },'unity-ab');
+ renderDistinction(labBody);
  if(unityIndex){
   const route=elem('div');route.className='unity-route';route.setAttribute('aria-label','Узлы маршрута');labBody.append(route);
   for(const [id] of unityNodes)unityButton(route,id);
@@ -6120,7 +6379,7 @@ function renderUnity(){
   }
  }
 }
-function refreshUnity(){if(!labPanel.hidden&&unityKey!==focus+'|'+show.ideal)renderUnity();}
+function refreshUnity(){if(dis.type&&dis.type!==disType())disStop(false);if(!labPanel.hidden&&unityKey!==focus+'|'+show.ideal)renderUnity();}
 function closeAtlasLab(){
  if(labPanel.hidden)return;
  labPanel.hidden=true;labButton.setAttribute('aria-expanded','false');request();
@@ -6178,7 +6437,7 @@ function inspectAtlasLab(){
 }
 
 const initial=featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|');
-window.universeModel={screen:id=>{const p=sceneAnchor(by.get(id));return p?project(p):null},state:()=>({loaded:true,navigation:navInspect(),detailGiza:inspectGizaDetail(),planetPortrait:inspectPlanetPortrait(),objectLabels:inspectObserverObjectLabels(),facilitation:inspectAtlasLab(),unity:inspectUnity(),prime:{...inspectPrimePyramids(),inventory:inspectGizaPrimeInventory(),volumes:primeVolumesVisible,rock:{scenario:inspectPrimeRock().prime?.sceneYear,dated:inspectPrimeRock().prime?.sceneYearIsDating,skin:inspectPrimeRock().prime?.active.heightM,west:inspectPrimeRock().west.map(v=>[v.id,v.points.length])}},magnetic:inspectMagnetic(),focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), sky:inspectSky(),world:inspectWorld(),plateau:{...gizaReliefStatus},earth:{...earthWorld,placeCount:neWorldPlaces.length,placesInView:earthPlaceHits.length},terrain:typeof inspectTerrain==='function'?inspectTerrain():null,moons:typeof inspectMoonCatalog==='function'?inspectMoonCatalog():null,smallMoons:typeof inspectSmallMoonCatalog==='function'?inspectSmallMoonCatalog():null,surfaces:{visible:surfaceCount,total:[...surfacePoints.values()].reduce((s,a)=>s+a.length,0)},minor:{total:minorPoints.length,visible:{...minorVisible}},phaseview:{channel:mapChannel,camera:{lg,center:[...center],pan:[...pan],yaw,pitch},symbols:[...phaseSymbols],gravityFaces,phaseInterior,interiorFeatures:typeof nativeFeatures==='undefined'?0:nativeFeatures},master:{active:show.dolphin,mode:$('masterMode').value,visible:masterFrame.length,field:fields.nTest,gate:fields.gate,interior:histMap.size,dsm:surfacePrep?.count??0,cropped:surfacePrep?.added??0,q7:facesStats,signatures:MasterMath.phantom().truth},spatial:{coast:earthCo.length,masers:masers.length,bubble:bubRows.length,desi:bgPoints.length,kkt:kktPts.length,interiors:localMeshes.size,anti:['m87-black-hole','sgr-black-hole','void-ref']}, observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale,sample:[Phase3.trajectory('Au',+.44,obsCtl.rad),Phase3.trajectory('Hg',+.44,obsCtl.rad)],modes:Phase3.modes}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
+window.universeModel={screen:id=>{const p=sceneAnchor(by.get(id));return p?project(p):null},state:()=>({loaded:true,navigation:navInspect(),detailGiza:inspectGizaDetail(),planetPortrait:inspectPlanetPortrait(),objectLabels:inspectObserverObjectLabels(),facilitation:inspectAtlasLab(),unity:inspectUnity(),distinction:inspectDistinction(),prime:{...inspectPrimePyramids(),inventory:inspectGizaPrimeInventory(),volumes:primeVolumesVisible,rock:{scenario:inspectPrimeRock().prime?.sceneYear,dated:inspectPrimeRock().prime?.sceneYearIsDating,skin:inspectPrimeRock().prime?.active.heightM,west:inspectPrimeRock().west.map(v=>[v.id,v.points.length])}},magnetic:inspectMagnetic(),focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), sky:inspectSky(),world:inspectWorld(),plateau:{...gizaReliefStatus},earth:{...earthWorld,placeCount:neWorldPlaces.length,placesInView:earthPlaceHits.length},terrain:typeof inspectTerrain==='function'?inspectTerrain():null,moons:typeof inspectMoonCatalog==='function'?inspectMoonCatalog():null,smallMoons:typeof inspectSmallMoonCatalog==='function'?inspectSmallMoonCatalog():null,surfaces:{visible:surfaceCount,total:[...surfacePoints.values()].reduce((s,a)=>s+a.length,0)},minor:{total:minorPoints.length,visible:{...minorVisible}},phaseview:{channel:mapChannel,camera:{lg,center:[...center],pan:[...pan],yaw,pitch},symbols:[...phaseSymbols],gravityFaces,phaseInterior,interiorFeatures:typeof nativeFeatures==='undefined'?0:nativeFeatures},master:{active:show.dolphin,mode:$('masterMode').value,visible:masterFrame.length,field:fields.nTest,gate:fields.gate,interior:histMap.size,dsm:surfacePrep?.count??0,cropped:surfacePrep?.added??0,q7:facesStats,signatures:MasterMath.phantom().truth},spatial:{coast:earthCo.length,masers:masers.length,bubble:bubRows.length,desi:bgPoints.length,kkt:kktPts.length,interiors:localMeshes.size,anti:['m87-black-hole','sgr-black-hole','void-ref']}, observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale,sample:[Phase3.trajectory('Au',+.44,obsCtl.rad),Phase3.trajectory('Hg',+.44,obsCtl.rad)],modes:Phase3.modes}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
 detail(start);$('load-status').textContent='';
 }
 loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textContent='Данные не открылись: '+e.message+'. Карта не подменяет их рисунком.';console.error(e)});
