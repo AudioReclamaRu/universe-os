@@ -27,6 +27,7 @@ jobs:
           python giza/prime-16/check-consistency-map.py
           python giza/prime-16/check-giza-landscape.py
           python giza/prime-16/check-prime-earth.py
+          python giza/prime-16/check-ireland.py
           python giza/prime-16/check-context-orbits.py
           python giza/prime-16/check-cosmos.py
           python giza/prime-16/check-unified-phase.py
