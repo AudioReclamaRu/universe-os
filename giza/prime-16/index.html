@@ -214,6 +214,9 @@ body.observer-shell {
  #atlasObjectsMenu details{margin:8px 0;padding:5px;border:1px solid #37545a;border-radius:8px}#atlasObjectsMenu summary{cursor:pointer;min-height:34px;padding:5px}
  #atlasObjectsMenu .partButtons{display:flex;flex-wrap:wrap;gap:6px}#atlasObjectsMenu .partButtons button{min-height:44px;font-size:13px}
  @media(max-width:520px){#atlasObjectsMenu{width:min(310px,calc(100vw - 76px));top:calc(var(--obs-top) + 96px);max-height:calc(100dvh - 248px)}}
+ #patternPanel{z-index:24;top:calc(var(--obs-top) + 52px);left:var(--obs-x);right:auto;width:min(399px,calc(100vw - 120px));max-height:calc(100dvh - 156px)}
+ #patternPanel p,#patternSources{font-size:.85rem}#patternPanel select{width:100%}#patternScene{width:100%;height:auto;touch-action:none;border-radius:8px;cursor:grab}#patternPanel label{display:block}#patternSources a{display:block;margin:4px 0}
+ @media(max-width:520px){#patternPanel{width:min(310px,calc(100vw - 76px));top:calc(var(--obs-top) + 94px);max-height:calc(100dvh - 235px)}}
  .atlas-layer-tools{position:fixed;z-index:20;right:var(--obs-x);top:calc(var(--obs-top) + 52px);display:grid;gap:6px;max-width:45vw}
  .observer-shell .atlas-layer-tools button{border:1px solid #547579;border-radius:10px;font-size:12px;padding:4px 8px;min-height:44px;background:#14242b;color:#edf8fa}
  .observer-shell .atlas-layer-tools button[aria-expanded=true]{border-color:#f4d197}
@@ -272,11 +275,20 @@ body.observer-shell {
 <nav class="observer-dock" aria-label="Умный наблюдатель"><button type="button" id="zenZero" aria-label="Нулевой наблюдатель" title="Нулевой наблюдатель" aria-pressed="true"></button><button type="button" id="zenChannel" aria-label="Обычный обзор · включить гравитацию" title="Обычный обзор · включить гравитацию" aria-pressed="false"></button><button type="button" id="zenDolphin" aria-label="Дельфин" title="Дельфин" aria-pressed="false"></button><button type="button" id="zenCut" aria-label="Разрез" title="Разрез" aria-pressed="false"></button><button type="button" id="zenFind" aria-label="Поиск объектов" title="Поиск объектов" aria-expanded="false" aria-controls="zenFinder"></button><button type="button" id="zenEvidence" aria-label="Наблюдения, связи и источники" title="Наблюдения, связи и источники" aria-expanded="false" aria-controls="zenInspector"></button></nav>
 <div class="observer-focus"><span id="zenStatus" aria-hidden="true"></span><span id="zenName">Гиза</span></div>
 <button class="observer-compass" type="button" id="zenNorth" title="Вид сверху · север вверху" aria-label="Вид сверху, север вверху" aria-pressed="false" hidden></button><div class="observer-zoom" role="group" aria-label="Масштаб"><button type="button" id="zenPlus" aria-label="Приблизить" title="Приблизить" ></button><button type="button" id="zenMinus" aria-label="Отдалить" title="Отдалить" ></button><button type="button" id="zenFit" aria-label="Вписать выбранный объект" title="Вписать выбранный объект (двойной клик)" hidden></button></div>
-<div class="atlas-layer-tools"><button id="atlasLabels" type="button" aria-expanded="false" aria-controls="atlasLabelsMenu">Подписи</button><button id="atlasPlanets" type="button" aria-expanded="false" aria-controls="atlasPlanetMenu">Планеты</button><button type="button" id="atlasObjects" aria-expanded="false" aria-controls="atlasObjectsMenu">Объекты</button><button type="button" id="atlasFacilitate" aria-expanded="false" aria-controls="atlasFacilitation">Карта согласованностей</button></div>
+<div class="atlas-layer-tools"><button id="atlasLabels" type="button" aria-expanded="false" aria-controls="atlasLabelsMenu">Подписи</button><button id="atlasPlanets" type="button" aria-expanded="false" aria-controls="atlasPlanetMenu">Планеты</button><button type="button" id="atlasObjects" aria-expanded="false" aria-controls="atlasObjectsMenu">Объекты</button><button type="button" id="openPatterns" aria-expanded="false" aria-controls="patternPanel">Эталоны</button><button type="button" id="atlasFacilitate" aria-expanded="false" aria-controls="atlasFacilitation">Карта согласованностей</button></div>
  <section class="atlas-popover" id="atlasLabelsMenu" aria-label="Подписи объектов" hidden><div class="zen-panel-head"><strong>Подписи</strong><button id="atlasLabelsClose" type="button" aria-label="Закрыть подписи">×</button></div>
  <label for="observerLabelsMode">На 3D-карте</label><select id="observerLabelsMode"><option value="essential">Основные в кадре</option><option value="expanded">Больше подписей</option><option value="off">Скрыть подписи</option></select>
  <button id="observerLabelsReveal" type="button" aria-expanded="false" aria-controls="observerLabelsList">Имена объектов в кадре</button><div id="observerLabelsList" hidden></div></section>
- <section class="atlas-popover" id="atlasPlanetMenu" aria-label="Планеты Солнечной системы" hidden><div class="zen-panel-head"><strong>Планеты</strong><button id="atlasPlanetsClose" type="button" aria-label="Закрыть планеты">×</button></div><div class="partButtons" data-planet-list></div></section><section class="atlas-popover" id="atlasObjectsMenu" aria-label="Объекты Вселенной" hidden><div class="zen-panel-head"><strong>Объекты</strong><button type="button" id="atlasObjectsClose" aria-label="Закрыть объекты">×</button></div><div id="atlasObjectsBody"></div></section><section class="atlas-popover" id="atlasFacilitation" aria-label="Связи единой модели" hidden>
+ <section class="atlas-popover" id="atlasPlanetMenu" aria-label="Планеты Солнечной системы" hidden><div class="zen-panel-head"><strong>Планеты</strong><button id="atlasPlanetsClose" type="button" aria-label="Закрыть планеты">×</button></div><div class="partButtons" data-planet-list></div></section><section class="atlas-popover" id="patternPanel" aria-label="Константы и паттерны" hidden>
+<div class="zen-panel-head"><strong>Константы и паттерны</strong><button type="button" id="patternClose" aria-label="Закрыть эталоны">×</button></div>
+<label for="patternMode">Эталон</label> <select id="patternMode"></select>
+<p id="patternDescription"></p><canvas id="patternScene" width="370" height="185" tabindex="0" aria-label="Интерактивная геометрия эталона"></canvas>
+<label id="patternDepthRow" hidden>Шаг построения <input type="range" id="patternDepth" min="0" max="3" value="2"></label>
+<label id="patternNoiseRow" hidden><span id="patternNoiseLabel">Примесь форм</span> <input type="range" id="patternNoise" min="0" max="100" value="0"></label><label id="patternMixRow" hidden>Примесь <select id="patternMix"><option value="both">Треугольная + квадратная</option><option value="tri">Треугольная</option><option value="square">Квадратная</option></select></label>
+<label id="patternOverlayRow"><input type="checkbox" id="patternOverlay"> Наложить пропорции на Хуфу</label>
+<button type="button" id="patternGoWhole" hidden>Открыть Q₇ в 3D</button><button type="button" id="patternGoGold" hidden>Перейти к Au/Hg</button>
+<p id="patternReadout" role="status"></p><div id="patternSources"></div>
+</section><section class="atlas-popover" id="atlasObjectsMenu" aria-label="Объекты Вселенной" hidden><div class="zen-panel-head"><strong>Объекты</strong><button type="button" id="atlasObjectsClose" aria-label="Закрыть объекты">×</button></div><div id="atlasObjectsBody"></div></section><section class="atlas-popover" id="atlasFacilitation" aria-label="Связи единой модели" hidden>
  <div class="zen-panel-head"><strong>Карта согласованностей</strong><button id="atlasFacilitateClose" type="button" aria-label="Закрыть связи">×</button></div>
  <div class="unity-actions" role="group" aria-label="Режим карты"><button type="button" id="gizaRelationMode" aria-pressed="false">Связи Гизы</button><button type="button" id="gizaContextMode" aria-pressed="true">Текущий объект</button></div>
 <section id="gizaRelationMap" aria-label="Граф и точки Гизы" hidden>
@@ -609,7 +621,7 @@ function draw(){
  drawExpansion();drawPlanetPortrait();renderSpatialLayers();if(!paleoGiza)drawCasing();if(typeof drawSky==='function')drawSky();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||primeExteriorLiving()&&primeExteriorHistoricOnly(n.id)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
- if(!show.dolphin||focus!=='oort')drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();drawBlackHoleEvidence();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();if(show.dolphin&&focus==='oort')drawWorldIdeals();drawMagnetic({labels:false});if(show.dolphin&&earthWorld.coreFaces>0)drawEarthContext();drawWorldGeometry();drawGcfOutcrop();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
+ if(!show.dolphin||focus!=='oort')drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();drawBlackHoleEvidence();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();if(show.dolphin&&focus==='oort')drawWorldIdeals();drawMagnetic({labels:false});if(show.dolphin&&earthWorld.coreFaces>0)drawEarthContext();drawWorldGeometry();drawGcfOutcrop();drawPatternOverlay();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
@@ -7033,6 +7045,211 @@ window.inspectVisibleSky=()=>({
  visibleMinor:{...minorVisible},selectedOrbit:minorById.has(focus)&&minorTrack?.id===minorById.get(focus).id&&show.ideal,
  oort:skyVisibleFrame.oort,hasOortBodies:false
 });
+
+/* Reference overlays never write to survey, orbit, or evidence arrays. */
+const refPhi=(1+Math.sqrt(5))/2,refP=3**12/2**19,refAlpha=137.035999177;
+const refPanel=$('patternPanel'),refMode=$('patternMode'),refCanvas=$('patternScene'),refCtx=refCanvas.getContext('2d');
+const refRows={
+ compare:['Сопоставить объект','Одна и та же исходная величина сравнивается сразу с φ, π/2 и 3/2. Близость сама по себе не доказывает механизм.'],
+ constants:['Математические константы и подобие','π, e, φ, √2, √3 — разные математические эталоны. Числа подобия Re, Fr, St, Ma, Pe, Pr, Ra, Nu, Bi, We, Da требуют определения среды и измеренных входов. Их нельзя получить из одного совпадения размеров.'],
+ phi:['φ · золотой угол','φ=(1+√5)/2; φ²=φ+1. Золотой угол π(3−√5)≈137,508°. Рисунок размещает вычисленные точки, не изображает природный образец.'],
+ mandel:['Мандельброт','z₀=0; zₙ₊₁=zₙ²+c. Выход при |z|>2. Срез в плоскости c; ограниченное число итераций не доказывает принадлежность на границе.'],
+ julia:['Жюлиа · c=−0,8+0,156i','Та же итерация, но c фиксировано и меняется начальное z₀. Это контроль: не всякая похожая граница означает одно правило входа.'],
+ tetra:['Тетраэдр Серпинского','Четыре копии при каждом делении пополам: 4ⁿ, размерность 2, остаточная доля объёма 2⁻ⁿ. Чертёж полигонов показывает итерацию, не найденную геометрию Гизы.'],
+ menger:['Губка Менгера','20 копий масштаба ⅓, размерность ln(20)/ln(3). Каркас показывает рёбра оставшихся ячеек, включая общие рёбра.'],
+ hex:['Гексагон Серпинского · Au','Авторская гипотеза: шесть ветвей масштаба ⅓. Примесь трёх- и четырёхкратной симметрий искажает объём детерминированно. При нуле примеси возвращается базовая фигура. Au с Z=79 и спектром NIST служит именованной опорой. Шесть ветвей выбраны для эксперимента, не выведены из электронного строения золота.'],
+ logistic:['Бифуркации · логистическая карта','xₙ₊₁=rxₙ(1−xₙ). Удвоение периода начинается при r=3; предельное отношение интервалов δ≈4,6692. Это карта итераций, не регрессия и не доказательство такого перехода в природе.'],
+ wave:['Волны · сумма и разность','Два когерентных входа одинаковой амплитуды. При Δφ=π сумма исчезает, разность удваивается. При двух нулевых входах нулевы оба канала; не измеренный вход не равен нулю.'],
+ q7:['Q₇ · свёртка знака','128 вершин и 448 рёбер; 2187 тернарных состояний. У маски с k единицами 2ᵏ прообразов. Двойная инверсия возвращает состояние. У Au 79 и Hg 80 расстояние Хэмминга 5.'],
+ torv:['ТОРВ · числа и контроль','Пифагорова комма p=3¹²/2¹⁹; θ=ln p. Космологические оценки и 128p⁵ — авторская модель, не математические тождества природы.']
+};
+const refKeys=Object.keys(refRows);
+for(const [id,[name]] of Object.entries(refRows))option(refMode,id,name);
+const refSources={
+ compare:[['Питри · размеры и разрезы','https://pdfs.petrieproject.com/cu31924012038927.pdf'],['JPL SBDB · орбитальные элементы','https://ssd-api.jpl.nasa.gov/doc/sbdb.html']],
+ mandel:[['Мандельброт · первичная публикация','https://doi.org/10.1111/j.1749-6632.1980.tb29690.x']],
+ julia:[['Мандельброт · динамика квадратичных отображений','https://doi.org/10.1111/j.1749-6632.1980.tb29690.x']],
+ tetra:[['Хатчинсон · теория самоподобия','https://doi.org/10.1512/iumj.1981.30.30055']],
+ logistic:[['Фейгенбаум · количественная универсальность','https://sites.math.rutgers.edu/~zeilberg/Bio21/MF78.pdf#page=2']],
+ hex:[['NIST · спектр и уровни Au I','https://physics.nist.gov/PhysRefData/Handbook/Tables/goldtable3.htm']],
+ q7:[['Аудит графа УНИВЁРС','../../UNIVERSE_2_0_GRAPH_AUDIT.md']],
+ torv:[['ТОРВ · исходный код','https://github.com/AudioReclamaRu/universe-os/blob/965ee5414d0883cf76afd62f59d1490a82c4be27/app.py#L33-L63'],['CODATA 2022 · α⁻¹','https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf'],['Planck · ΛCDM','https://arxiv.org/abs/1807.06209'],['BIPM · точные определения СИ','https://www.bipm.org/en/measurement-units/']]
+};
+const refFmt=(v,n=6)=>v.toLocaleString('ru',{maximumFractionDigits:n});
+const refs=[['φ',refPhi],['π/2',Math.PI/2],['3/2',1.5]];
+let refYaw=-.48,refPitch=.62,refDrag=null,refDrawn=0,refGizaLines=0,refRms=0,refLast='';
+const refRaster=new Map();
+const refNorm3=(x,y,z)=>Math.hypot(x,y,z);
+const refBasis=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(x=>x*.76));
+const refRec=(dirs,scale,depth)=>{
+ let a=[[0,0,0]];
+ for(let i=0;i<depth;i++)a=a.flatMap(c=>dirs.map(d=>c.map((v,k)=>v+(1-scale)*scale**i*d[k])));
+ return a;
+};
+const refMid=(a,b)=>a.map((v,i)=>(v+b[i])/2);
+function refChiGiza(){
+ const d=solids.find(o=>o.object==='KHUFU_PYRAMID');
+ if(!d?.base||d.base.length!==4||!Number.isFinite(d.nominal_height_m))return null;
+ const sum=d.base.reduce((a,v,i)=>a+Math.hypot(v[0]-d.base[(i+1)%4][0],v[1]-d.base[(i+1)%4][1]),0);
+ const b=sum/4,H=d.nominal_height_m;
+ return {d,b,H,value:Math.hypot(H,b/2)/(b/2),targets:refs.map(([name,value])=>[name,value,b/2*Math.sqrt(value**2-1)])};
+}
+function atlasRefCompare(){
+ const minor=minorById.get(focus);
+ if(minor){
+  const [,e]=minor.els;
+  return {scope:'Эллиптическая орбита · афелий/перигелий',value:(1+e)/(1-e),note:'Отношение вычислено из e исходной орбиты, не расстояние в текущем кадре. Это описательное сравнение, не физический закон φ.'};
+ }
+ const body=planets3.find(x=>x.n.id===focus);
+ if(['planet','earth','body-Earth'].includes(focus))
+  return {scope:'Земля · экваториальный/полярный радиус',value:aEarth/bEarth,note:'Номинальный референц-эллипсоид, а не форма каждой точки поверхности.'};
+ if(['m33','m33-detail'].includes(focus))
+  return {scope:'M33 · большая/малая полуось R₂₅',value:1/Math.cos(skyM33Extent.inclination*r),note:'Отношение вычислено из опубликованного наклона диска. Это модель проекции оптической изофоты, не обмер 3D-границы галактики.'};
+ if(['au','hg','au-hg'].includes(focus))
+  return {scope:'Au/Hg · кратность основного электронного состояния',value:2,note:'2J+1: два магнитных подуровня Au при J=½ и один Hg при J=0. Не форма атома, не пространственный масштаб и не измерение фазы.'};
+
+ if(body?.z>0)return {scope:'Планетная форма · экваториальный/полярный радиус',value:body.e/body.z,note:'Номинальный эллипсоид, не измерение локального рельефа.'};
+ if(focus==='oort')return {scope:'Облако Оорта',value:null,note:'Две широкие оценки радиуса, измеренной поверхности нет. Не подгоняем φ к границам.'};
+ if(focus===gcfId||focus===gcfReliefId)return {scope:'GCF1',value:null,note:'Размеры целого останца не измерены. 24 ячейки показывают современный рельеф, не пропорции древней формы.'};
+ if(focus==='KHUFU_PYRAMID'||focus===zerokey||focus==='petrie-khufu'||focus==='giza'||$('patternOverlay').checked){
+  const a=refChiGiza();
+  if(a)return {scope:'Хуфу · апофема / половина стороны',value:a.value,note:'База '+refFmt(a.b,2)+' м и номинальная исходная высота '+refFmt(a.H,2)+' м из модели. Это не независимый обмер вершины. Три заранее показанные альтернативы; p-value и намерение не заявлены.'};
+ }
+ return {scope:by.get(focus)?.name||'Текущий масштаб',value:null,note:'В этом узле не задано проверяемое отношение. Нужны два однозначных размера в одной рамке или сопоставимые исходные наблюдения.'};
+}
+function refEscape(x,y,c=null,n=78){
+ let u=c?x:0,v=c?y:0,a=c?c[0]:x,b=c?c[1]:y;
+ for(let k=0;k<n;k++){let q=u*u-v*v+a;v=2*u*v+b;u=q;if(u*u+v*v>4)return k+1;}
+ return null;
+}
+function refFractal(mode){
+ if(refRaster.has(mode))return refRaster.get(mode);
+ const n=document.createElement('canvas');n.width=192;n.height=128;
+ const cx=n.getContext('2d'),img=cx.createImageData(n.width,n.height);
+ for(let y=0;y<n.height;y++)for(let x=0;x<n.width;x++){
+  const i=4*(y*n.width+x),e=refEscape((x/n.width-.5)*3.25-(mode==='mandel'?.55:0),(y/n.height-.5)*2.16,mode==='julia'?[-.8,.156]:null),g=e==null?0:Math.min(1,Math.sqrt(e/49));
+  img.data[i]=17+125*g;img.data[i+1]=24+196*g;img.data[i+2]=36+188*g;img.data[i+3]=255;
+ }
+ cx.putImageData(img,0,0);refRaster.set(mode,n);return n;
+}
+function refDraw(){
+ if(refPanel.hidden)return;
+ const m=refMode.value,C=refCtx,W=refCanvas.width,H=refCanvas.height;
+ C.clearRect(0,0,W,H);C.fillStyle='#0a141e';C.fillRect(0,0,W,H);refDrawn=0;refRms=0;
+ const stroke=(pts,color='#8af1d5')=>{if(pts.length<2)return;C.beginPath();C.moveTo(...pts[0].slice(0,2));for(const p of pts.slice(1))C.lineTo(...p.slice(0,2));C.strokeStyle=color;C.stroke();refDrawn+=pts.length-1;};
+ const proj=([x,y,z])=>{const a=x*Math.cos(refYaw)-y*Math.sin(refYaw),b=x*Math.sin(refYaw)+y*Math.cos(refYaw);return [W/2+68*a,H/2-68*(z*Math.cos(refPitch)+b*Math.sin(refPitch))];};
+ const pt=(x,y,k=1.5)=>C.fillRect(x-k,y-k,2*k,2*k);
+ if(m==='compare'){
+  const q=atlasRefCompare();
+  if(q.value!=null){
+   const vals=[q.value,...refs.map(r=>r[1])],lo=Math.min(...vals)-.04,hi=Math.max(...vals)+.04;
+   const x=v=>18+(W-36)*(v-lo)/(hi-lo);
+   stroke([[18,H*.42],[W-18,H*.42]],'#466269');
+   for(const [i,[name,v]] of [['объект',q.value],...refs].entries()){
+    const yy=H*.42+(i%2?34:-25);stroke([[x(v),H*.42],[x(v),yy]],i?'#ddbb80':'#90eacd');
+    C.fillStyle=i?'#ddbb80':'#90eacd';C.font='13px system-ui';C.fillText(name,Math.min(W-45,x(v)+3),yy+(i%2?12:-3));
+   }
+  }
+ }else if(m==='mandel'||m==='julia'){
+  C.drawImage(refFractal(m),0,0,W,H);refDrawn=192*128;
+ }else if(m==='phi'){
+  const gamma=Math.PI*(3-Math.sqrt(5)); C.fillStyle='#efc181';
+  for(let i=1;i<=240;i++){const a=i*gamma,h=5.1*Math.sqrt(i);pt(W/2+h*Math.cos(a),H/2+h*Math.sin(a),1.2);refDrawn++;}
+ }else if(m==='logistic'){
+  C.fillStyle='#8de8d9af';
+  for(let j=0;j<W;j++){const r=2.76+1.24*j/(W-1);let x=.31235;for(let i=0;i<450;i++){x=r*x*(1-x);if(i>=398){C.fillRect(j,12+(H-24)*(1-x),1,1);refDrawn++;}}}
+ }else if(m==='wave'){
+  const a=+$('patternNoise').value/100*Math.PI;
+  for(const [f,col] of [[(x)=>Math.sin(x)+Math.sin(x+a),'#78f0d0'],[(x)=>Math.sin(x)-Math.sin(x+a),'#edbf85']]){
+   const z=Array.from({length:220},(_,i)=>[i*W/219,H/2-31*f(i/219*4*Math.PI)]);
+   stroke(z,col);
+  }
+  $('patternReadout').textContent='Δφ '+refFmt(a*180/Math.PI,0)+'° · амплитуда суммы '+refFmt(2*Math.abs(Math.cos(a/2)),4)+' · разности '+refFmt(2*Math.abs(Math.sin(a/2)),4);
+ }else if(m==='tetra'||m==='menger'||m==='hex'){
+  const depth=+$('patternDepth').value,n=+$('patternNoise').value/100;
+  const six=Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3)*1.13,Math.sin(i*Math.PI/3)*1.13,0]);
+  const cube=[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>[x,y,z])));
+  const meng=[-1,0,1].flatMap(x=>[-1,0,1].flatMap(y=>[-1,0,1].map(z=>[x,y,z]))).filter(v=>v.filter(x=>x===0).length<2);
+  const a=m==='tetra'?refRec(refBasis,.5,depth):m==='menger'?refRec(meng,1/3,Math.min(depth,2)):refRec(six,1/3,depth);
+  const sz=m==='tetra'?.5**depth:1/3**(m==='menger'?Math.min(depth,2):depth);
+  const wire=m==='tetra'?refBasis:m==='menger'?cube:six.flatMap(([x,y])=>[[x,y,-.55],[x,y,.55]]);
+  let drift=0,nv=0;
+  for(const z of a){
+   const vs=wire.map(v=>v.map((q,i)=>z[i]+q*sz)),pr=vs.map(v=>{
+    const [x,y,z]=v,t=Math.atan2(y,x),h=Math.hypot(x,y);
+    const mix=$('patternMix').value;
+    const f=m==='hex'?n*((mix==='square'?0:.17*Math.sin(3*t))+(mix==='tri'?0:.12*Math.cos(4*t))):0, dz=m==='hex'?n*.22*h*Math.sin(2*t+.45):0;
+    drift+=refNorm3(x*f,y*f,dz)**2;nv++;
+    return proj([x*(1+f),y*(1+f),z+dz]);
+   });
+   for(let i=0;i<pr.length;i++)for(let j=i+1;j<pr.length;j++){
+    const edge=m==='tetra'||(m==='menger'?wire[i].filter((x,k)=>x!==wire[j][k]).length===1:(Math.floor(i/2)===Math.floor(j/2)||i%2===j%2&&[2,10].includes(j-i)));
+    if(edge)stroke([pr[i],pr[j]],m==='hex'?'#f4c783':'#92dced');
+   }
+  }
+  refRms=nv?Math.sqrt(drift/nv):0;
+  $('patternReadout').textContent=a.length+' элементов · '+(m==='hex'?'RMS деформации '+refFmt(refRms,5)+' в собственной шкале':m==='tetra'?'Размерность предела = 2':'Размерность предела ≈ 2,727');
+ }else{
+  C.fillStyle='#88e7cf';C.font='15px system-ui';
+  (m==='constants'?['π = '+refFmt(Math.PI,9),'e = '+refFmt(Math.E,9),'φ = '+refFmt(refPhi,9),'√2 = '+refFmt(Math.sqrt(2),9),'√3 = '+refFmt(Math.sqrt(3),9)]:m==='torv'?['p = '+refFmt(refP,12),'θ = '+refFmt(Math.log(refP),12),'128p⁵ = '+refFmt(128*refP**5,10),'CODATA: '+refFmt(refAlpha,9),'Разность '+refFmt((128*refP**5/refAlpha-1)*1e6,1)+' ppm']:['Q₇ · 128 вершин, 448 рёбер','2187 → 128, волокно 2ᵏ','T(T(s))=s; |−s|=|s|','Au ⊕ Hg = 31 · расстояние 5']).forEach((t,i)=>C.fillText(t,14,30+i*28));refDrawn=1;
+ }
+}
+function refUpdate(){
+ if(refPanel.hidden)return;
+ const m=refMode.value,q=atlasRefCompare(),d=$('patternDescription');
+ d.textContent=refRows[m][1];
+ const text=$('patternReadout');
+ if(m==='compare'){
+  const delta=q.value==null?'': ' '+refFmt(q.value,6)+'; остатки '+refs.map(([n,v])=>n+': '+refFmt(q.value-v,6)).join(' · ');
+  text.textContent=q.scope+' · '+q.note+delta;
+ }else if(m==='torv'){
+  text.textContent='128p⁵ расходится с CODATA; ΩΛ='+refFmt(1-refP**-85,7)+', ΩDM/ΩB='+refFmt(refP**125,7)+' в ТОРВ. В Planck базовый ΛCDM Ωc/Ωb≈5,364; для проверки значимости нужна совместная ковариация. Выбор показателя 124 после сравнения не независимая проверка.';
+ }else text.textContent='';
+ $('patternDepthRow').hidden=!['tetra','menger','hex'].includes(m);
+ $('patternNoiseRow').hidden=!['hex','wave'].includes(m);
+ $('patternMixRow').hidden=m!=='hex';
+ $('patternNoiseLabel').textContent=m==='wave'?'Фаза':'Примесь форм';
+ $('patternOverlayRow').hidden=m!=='compare';
+ $('patternGoWhole').hidden=m!=='q7';
+ $('patternGoGold').hidden=m!=='hex';
+ const sc=$('patternSources');sc.replaceChildren();for(const x of refSources[m]||[])srcLink(sc,...x);
+ refLast=m+'|'+focus;refDraw();request();
+}
+function drawPatternOverlay(){
+ refGizaLines=0;
+ if(refPanel.hidden)return;
+ if(refLast!==refMode.value+'|'+focus)refUpdate();
+ if(refMode.value!=='compare'||!$('patternOverlay').checked||lg>3.75||lg<.7||norm(center)>3400)return;
+ const a=refChiGiza();if(!a)return;
+ const b=a.d.base,p=a.d.center;
+ const paired=[refMid(b[0],b[1]),refMid(b[2],b[3])];
+ const top=h=>[p[0],p[1],paired.reduce((s,v)=>s+v[2]/2,0)+h];
+ for(const [i,h] of [a.H,...a.targets.map(r=>r[2])].entries()){
+  const col=['#c9e8e5','#ffd278','#bfa9f3','#78d7cb'][i],d=i?[i+1,3]:[];
+  for(const v of paired){line(v,top(h),col,i?1.4:2.1,d);refGizaLines++;}
+ }
+}
+function closeRefPanel(){refPanel.hidden=true;$('openPatterns').setAttribute('aria-expanded','false');request();}
+$('openPatterns').onclick=()=>{
+ if(!refPanel.hidden){closeRefPanel();return;}
+ closeObjectMenu();closeAtlasLab();closeDrawer();closeFinder();closeAtlasLabels();closePlanetPortraitMenu();
+ refPanel.hidden=false;$('openPatterns').setAttribute('aria-expanded','true');refUpdate();refMode.focus();
+};
+$('patternClose').onclick=()=>{closeRefPanel();$('openPatterns').focus();};
+for(const id of ['atlasObjects','atlasFacilitate','atlasLabels','atlasPlanets','zenFind','zenEvidence'])$(id).addEventListener('click',()=>{if(!refPanel.hidden)closeRefPanel();});
+for(const id of ['patternMode','patternDepth','patternNoise','patternMix'])$(id).addEventListener('input',refUpdate);
+$('patternOverlay').onchange=()=>{
+ if($('patternOverlay').checked){labMapAfterMode(false);toObject('KHUFU_PYRAMID');}
+ refUpdate();
+};
+$('patternGoWhole').onclick=()=>toObject('whole');
+$('patternGoGold').onclick=()=>toObject('au-hg');
+refCanvas.onpointerdown=e=>{refDrag=[e.clientX,e.clientY];refCanvas.setPointerCapture(e.pointerId);};
+refCanvas.onpointermove=e=>{if(!refDrag)return;refYaw+=(e.clientX-refDrag[0])*.009;refPitch+=(e.clientY-refDrag[1])*.009;refDrag=[e.clientX,e.clientY];refDraw();};
+refCanvas.onpointerup=refCanvas.onpointercancel=()=>{refDrag=null;};
+refCanvas.onkeydown=e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();refYaw+=e.key==='ArrowRight'?.12:e.key==='ArrowLeft'?-.12:0;refPitch+=e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0;refDraw();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!refPanel.hidden)closeRefPanel();});
+window.inspectPatternAtlas=()=>({mode:refMode.value,visible:!refPanel.hidden,drawn:refDrawn,overlayLines:refGizaLines,referenceCount:refKeys.length,rms:refRms,comparison:atlasRefCompare(),alphaDelta:128*refP**5-refAlpha,control:{minus2:refEscape(-2,0),one:refEscape(1,0)},writesObservedGeometry:false});
 
 function drawAtlasLabMap(){
  labState.drawnProfiles=0;
