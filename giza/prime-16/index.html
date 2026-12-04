@@ -7559,7 +7559,7 @@ function openPrimeMonument(id){
  if(mapCamera)returnToMap();
  if(m){
   yaw=Math.atan2(m.up[0],m.up[1]);
-  pitch=Math.atan2(Math.hypot(m.up[0],m.up[1]),m.up[2])-.58;
+  pitch=Math.atan2(Math.hypot(m.up[0],m.up[1]),m.up[2])+.58;
  }
  detail(m?m.obj:primeMonumentRoot);pan=[0,0];fly(m?m.z0:7.17,m?m.p:centerEarth);return true;
 }
@@ -7579,6 +7579,12 @@ function drawPrimeMonuments(){
  if(!show.ideal||lg>3.32)return;
  const m=primeMonumentBy.get(focus);
  if(!m||norm(sub(m.p,center))>S*4+m.extent)return;
+ // A neutral local sketch plane, not surveyed ground; leave the evidence in the stones.
+ const surface=Array.from({length:64},(_,i)=>{
+  const a=i*TAU/64,k=m.extent*1.35;
+  return project(add(add(add(m.p,mul(m.up,-.2)),mul(m.e,k*Math.cos(a))),mul(m.n,k*Math.sin(a))));
+ });
+ if(surface.every(Boolean))landPoly(surface,'#303a32','#596257');
  const all=m.shapes.flatMap(s=>s.map(f=>({...f,q:f.points.map(project)}))).filter(f=>f.q.every(Boolean));
  const mean=q=>q.reduce((s,v)=>s+v[2],0)/q.length;
  for(const f of all.sort((a,b)=>mean(a.q)-mean(b.q))){
