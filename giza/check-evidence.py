@@ -8,8 +8,19 @@ objs={o['id']:o for o in d['objects']}
 obs={o['id']:o for o in d['observations']}
 class Evidence(unittest.TestCase):
  def test_catalogue(self):
-  self.assertEqual((len(sm),len(objs),len(d['relations']),len(obs)),(39,110,122,275))
-  self.assertEqual(len([s for s in d['slots'] if any(o['slot']==s['id'] for o in objs.values())]),12)
+  self.assertEqual((len(sm),len(objs),len(d['relations']),len(obs)),(44,138,160,294))
+  self.assertEqual(len([s for s in d['slots'] if any(o['slot']==s['id'] for o in objs.values())]),14)
+ def test_new_evidence_scope(self):
+  self.assertEqual(len([o for o in objs.values() if o['type']=='natural_process']),5)
+  for key in ('NAZLET_BASALT_PAVEMENT','MENKAURE_FALLEN_GRANITE_CASING','HEG_EARLIER_SETTLEMENT_REMAINS'):
+   self.assertEqual(objs[key]['slot'],'destroyed_buried_ambiguous')
+   self.assertIsNone(objs[key]['coordinates'])
+  self.assertEqual(obs['KHUFU_CAUSEWAY__published_route_bend_north']['value'],32)
+  self.assertEqual(obs['NAZLET_SOUTH_MUDBRICK_WALL__possible_width_upper_estimate']['evidence'],'conditional_author_reconstruction')
+  self.assertEqual(obs['NAZLET_BASALT_PAVEMENT__reported_level_min']['unit'],'m ASL (source)')
+  self.assertTrue(all(r['physical_energy_coupling']=='UNKNOWN' for r in d['relations']))
+  self.assertEqual(len(d['research']['concordance']['records']),10)
+  self.assertTrue(all(x['runtime_receipt'] is None and x['physical_bridge']=='NOT_ESTABLISHED_ACROSS_DOMAINS' for x in d['research']['concordance']['records']))
  def test_mersyankh_local(self):
   n=d['mersyankh_local_rooms']
   self.assertIsNone(n['frame_transform'])
@@ -30,7 +41,7 @@ class Evidence(unittest.TestCase):
    self.assertEqual(len(rows),2)
    self.assertTrue(all(r['physical_energy_coupling']=='UNKNOWN' and r['to'] in objs for r in rows))
   expected=d['external_observation_sources']
-  self.assertEqual(len(expected),7)
+  self.assertEqual(len(expected),12)
   self.assertTrue(all((o.get('evidence_url') or sm[o['source']]['url']).startswith('https://') for o in obs.values() if o['source'] in expected))
   self.assertEqual(d,json.loads(re.search(r'id="giza-live-registry" type="application/json">\n([\s\S]*?)\n</script>',html)[1]))
   self.assertIn('giza-document-observations',html)

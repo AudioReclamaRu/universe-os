@@ -23,6 +23,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check existing Giza page and all four tabs
         run: |
+          python giza/sync-embedded-registry.py --output giza/index.html
           python giza/check-khafre.py
           python giza/check-evidence.py
           python giza/check-casing.py
@@ -49,9 +50,9 @@ jobs:
               errors = []
               page.on('pageerror', lambda e: (errors.append(str(e)), print('PAGEERROR:',e,flush=True)))
               page.goto(f'http://127.0.0.1:{server.server_port}/giza/', wait_until='domcontentloaded')
-              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 39')
+              page.wait_for_function('window.GIZA_LIVE_REGISTRY && window.GIZA_LIVE_REGISTRY.sources.length === 44')
               reg = page.evaluate('({sources:GIZA_LIVE_REGISTRY.sources.length,objects:GIZA_LIVE_REGISTRY.objects.length,relations:GIZA_LIVE_REGISTRY.relations.length})')
-              assert reg == {'sources':39,'objects':110,'relations':122}, reg
+              assert reg == {'sources':44,'objects':138,'relations':160}, reg
               tabs = page.locator('.ltab[data-layer]')
               assert tabs.count() == 4
               def tab(name):
@@ -101,7 +102,7 @@ jobs:
               page.locator('#giza-interior-toggle').check()
               expect(page.locator('#spatial-canvas')).to_have_attribute('data-interior-rendered','8')
               count('spatial-canvas',12010)
-              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 275
+              assert page.evaluate('GIZA_LIVE_REGISTRY.observations.length') == 294
               assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.measurement_admission') is False
               assert page.evaluate('GIZA_LIVE_REGISTRY.physical_archive.interior_layout.preview.verified_transform') is None
               page.locator('#giza-interior-focus').click()
@@ -194,9 +195,9 @@ jobs:
               expect(docs).to_contain_text('3.15 m')
               tab('relation')
               page.locator('#giza-rel-source').select_option('DUNHAM_SIMPSON_1974_MERSYANKH')
-              expect(page.locator('#map-count')).to_contain_text('7 / 122')
+              expect(page.locator('#map-count')).to_contain_text('7 / 160')
               page.locator('#giza-rel-source').select_option('LEHNER_1991_SPHINX_CONTACT')
-              expect(page.locator('#map-count')).to_contain_text('4 / 122')
+              expect(page.locator('#map-count')).to_contain_text('4 / 160')
               expect(page.locator('#map')).to_be_visible()
               assert page.locator('#map').evaluate('(c)=>c.width>0&&c.height>0')
               tab('model')

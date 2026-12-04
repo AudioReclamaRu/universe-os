@@ -64,7 +64,17 @@ const [raw,csv,starArray,spatial]=await Promise.all([gload(local).catch(()=>gloa
 function extract(id){const m=new RegExp('<script id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>').exec(raw);if(!m)throw Error('Missing '+id);return JSON.parse(m[1]);}
 const giza=extract('campaign-snapshot').campaigns.map(x=>({id:x.campaign_id,crs:x.crs,points:x.points}));
 const rs=extract('giza-live-registry');const fields=['revision','sources','objects','relations','observations','geometry_versions','plateau_survey_features','plateau_control_anchors'];
-const registry=Object.fromEntries(fields.map(k=>[k,rs[k]]));
+let current=rs;
+try {
+ const candidate=JSON.parse(new TextDecoder().decode(await get('registry.json',local)));
+ const lists=['sources','objects','relations','observations'];
+ if(candidate.schema!=='GIZA_LIVE_EVIDENCE_1'||!lists.every(k=>Array.isArray(candidate[k])&&new Set(candidate[k].map(x=>x.id)).size===candidate[k].length&&rs[k].every(x=>candidate[k].some(y=>y.id===x.id))))throw Error('registry provenance');
+ const ids=new Set(candidate.objects.map(x=>x.id)),sources=new Set(candidate.sources.filter(x=>x.verification==='verified').map(x=>x.id));
+ if(!candidate.objects.every(x=>sources.has(x.source))||!candidate.relations.every(x=>ids.has(x.from)&&ids.has(x.to)&&sources.has(x.source)&&x.physical_energy_coupling==='UNKNOWN')||!candidate.observations.every(x=>ids.has(x.object)&&sources.has(x.source)))throw Error('registry references');
+ current=candidate;
+} catch(e){console.warn('Live registry unavailable; pinned snapshot retained',e);}
+const registry=Object.fromEntries(fields.map(k=>[k,current[k]]));
+registry.concordance=current.research?.concordance||null;
 const lines=csv.trim().split(/\r?\n/).slice(1),ids=new Set();
 const arr=new Float32Array(lines.length*6);
 for(let i=0;i<lines.length;i++){
@@ -200,6 +210,16 @@ function elem(tag,txt){let e=document.createElement(tag);if(txt!==undefined)e.te
 function srcLink(target,title,url){if(!url||!/^https:\/\//.test(url))return;let a=elem('a',title);a.href=url;a.rel='noopener noreferrer';a.target='_blank';target.append(a,document.createTextNode('  '))}
 function group(target,title){const g=elem('details');g.append(elem('summary',title));target.append(g);return g}
 function option(target,val,label){let q=elem('option',label);q.value=val;target.append(q)}
+const concordance=R.concordance;
+if(concordance?.schema==='OPEN_SCALE_DEPENDENCY_COHERENCE_1'&&Array.isArray(concordance.records)){
+ const section=group($('consistency'),'Relation Skeleton · '+concordance.records.length+' паспортов согласованности');
+ section.append(elem('p','Источники, наблюдения, альтернативы и опровержения. Междоменные физические связи не установлены.'));
+ for(const rec of concordance.records){
+  const item=group(section,rec.id+' · '+rec.status);
+  for(const [label,value] of [['Участники',rec.participants?.join(' / ')],['Масштаб',rec.scale],['Тип',rec.kind],['Механизм',rec.mechanism],['Observation',rec.observation],['Альтернативы',rec.alternatives],['Опровержение',rec.falsifier],['Физическая связь',rec.physical_bridge]])item.append(elem('p',label+': '+(value||'UNKNOWN')));
+  for(const url of rec.evidence||[])srcLink(item,'Источник',url);
+ }
+}
 for(const [title,url] of Object.values(Src)) {let li=elem('li');srcLink(li,title,url);$('sourceList').append(li)}
 for(const g of D.giza)option($('campaign'),g.id,g.id+' · '+g.points.length+' точек');
 const picker=$('objectPicker');option(picker,model.id,model.name);
