@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'atlas-runtime-169.js'),'utf8');
 const read = (a,b)=>{const i=html.indexOf(a);assert(i>=0,a); const j=html.indexOf(b,i);assert(j>i,b);return html.slice(i,j);};
 const ctx={module:{exports:{}}};
 vm.runInNewContext(read('const PyramidInteriors=','/* Native-frame'),ctx);
