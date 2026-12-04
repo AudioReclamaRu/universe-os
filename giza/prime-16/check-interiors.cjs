@@ -14,8 +14,8 @@ const check=(id,want)=>{
 const K=check('khafre-local',4),Mc=check('menkaure-local',4);
 const span=(o,k)=>Math.max(...o.vertices.map(v=>v[k]))-Math.min(...o.vertices.map(v=>v[k]));
 const low=K.features.find(f=>f.id==='kf-lower-plan');
-assert(Math.abs(span(low,0)-4.92802)<1e-9);
-assert(Math.abs(span(low,1)-5.02668)<1e-9);
+assert(Math.abs(span(low,0)-10.45337)<1e-9);
+assert(Math.abs(span(low,1)-3.13309)<1e-9);
 assert.equal(span(low,2),0);
 assert(!K.features.some(f=>f.id==='kf-branch-room'));
 assert(!Mc.features.some(f=>f.id.startsWith('mk-niche-e')));
@@ -26,7 +26,19 @@ assert(hk.features.length>=6);
 assert(!hk.features.some(f=>f.evidence==='estimated-placement'));
 assert.equal(hk.features.find(f=>f.id==='subterranean').vertices.length,4);
 assert.equal(hk.features.find(f=>f.id==='subterranean').faces.length,0);
-console.log('PASS geometry: local isolated parts, verified dimensions, no invented volumes');
+const livingCtx={};
+vm.runInNewContext(read('const GizaLiving =', 'const khufuWorld=' )+';this.result=GizaLiving',livingCtx);
+const living=livingCtx.result;
+const ids=['GI_A','GI_B','GI_C','GI_D','GII_A','GIII_A','GIII_B','GIII_C'];
+const actual=[...living.khafre(107.5),...living.menkaure(52.5,65),...ids.flatMap(id=>living.minor(id,18))];
+assert(actual.length>=35);
+assert(actual.every(x=>x.phase==='ORIGINAL_CONSTRUCTION'&&x.faces.length===0&&x.source.startsWith('https://')));
+assert.deepEqual([...living.kTab.A],[-9.33,0]);
+assert.deepEqual([...living.kTab.L],[9.69,-12.92]);
+assert.equal(living.khafre(107.5).find(x=>x.id==='kf-lower-plan').vertices.length,4);
+assert.equal(living.minor('GIII_C',15).find(x=>x.id.endsWith('-room')).vertices.length,4);
+assert.equal(living.minor('GI_D',11).find(x=>x.id.endsWith('-room')).vertices.length,8);
+console.log('PASS sourced geometry: survey anchors, 8 distinct satellite interiors, no late interventions or face fills');
 
 async function browser(){
  const cdp=process.env.GIZA_CDP;if(!cdp)return;
@@ -53,6 +65,7 @@ async function browser(){
    const delay=ms=>new Promise(r=>setTimeout(r,ms));
    const until=async(e)=>{for(let i=0;i<80;i++){if(await js(e))return;await delay(200);}throw Error('timeout '+e);};
    await call('Runtime.enable');
+   if(process.env.GIZA_TEST_MOBILE)await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
    await call('Page.navigate',{url:process.env.GIZA_LIVE_URL||'http://127.0.0.1:'+web.address().port+'/giza/prime-16/'});
    await until('window.universeModel?.state().loaded');
    const go=async id=>{
@@ -61,30 +74,24 @@ async function browser(){
     assert.equal(ok,true,id+' / '+term);await delay(400);
    };
    const cut=()=>js('document.getElementById("zenCut").click();true');
-   for(const [id,mode] of [['KHAFRE_PYRAMID','khafre'],['MENKAURE_PYRAMID','menkaureInterior']]){
-    await go(id);await cut();
-    await until('universeModel.state().master.mode==='+JSON.stringify(mode)+'&&universeModel.state().phaseview.interiorFeatures===4');
-    assert.deepEqual(await js('universeModel.state().prime.cut'),[]);
-    assert.match(await js('document.getElementById("masterStatus").textContent'),/не являются ходами/);
-   }
-   for(const id of ['GI_A','GI_B','GI_C','GI_D','GII_A','GIII_A','GIII_B','GIII_C']){
-    await go(id);await cut();
-    await until('Boolean(document.querySelector("#minorInteriorEvidence a"))');
-    if(id==='GI_D'){
-     await until('document.querySelectorAll("#gidMeasuredWalls polygon[fill=none]").length===2');
-     assert.match(await js('document.getElementById("minorInteriorEvidence").textContent'),/5,25 м/);
-    }
-    assert.deepEqual(await js('universeModel.state().prime.cut'),[]);
-    await js('document.getElementById("zenClose").click();true');
-   }
-   await go('KKT_MONUMENT');await cut();
-   await until('Boolean(document.querySelector("#kktInteriorEvidence a"))');
-   assert.deepEqual(await js('universeModel.state().prime.cut'),[]);
-   await js('document.getElementById("zenClose").click();true');
-   await go('KHUFU_PYRAMID');await until('universeModel.state().world.cut && universeModel.state().world.features.includes("king")');
-   assert(!(await js('universeModel.state().world.features')).includes('queen'));
+   await go('KHUFU_PYRAMID');
+   await until('universeModel.state().world.cut && universeModel.state().world.owners.length===11');
+   const required=['KHUFU_PYRAMID','KHAFRE_PYRAMID','MENKAURE_PYRAMID',...ids];
+   const state=await js('universeModel.state()');
+   assert.deepEqual([...state.world.owners].sort(),required.sort());
+   const features=state.world.features;
+   for(const id of ['king','khufu-queen-guide','khufu-king-s','khufu-king-n','khufu-queen-s','khufu-queen-n','khufu-well','khufu-square-pit','kf-lower-plan','mk-granite','GI_D-room','GIII_C-access'])assert(features.includes(id),id);
+   assert.equal(state.prime.exterior.khafreBands.length,3,'living Khafre has no cap band');
+   assert.equal(state.prime.exterior.historicalOverlay,false);
+   assert.equal(await js('document.getElementById("zenCut").getAttribute("aria-pressed")'),'true');
+   await cut();
+   await until('!universeModel.state().world.cut && !universeModel.state().world.features.length');
+   await cut();
+   await until('universeModel.state().world.cut && universeModel.state().world.owners.length===11');
+   await js('(()=>{const w=document.getElementById("primeView");w.value="survey";w.dispatchEvent(new Event("change"));return true})()');
+   await until('universeModel.state().prime.exterior.historicalOverlay && universeModel.state().prime.exterior.khafreBands.length===4 && !universeModel.state().world.features.length');
    assert.deepEqual(errors,[]);
-   console.log('PASS browser: 3 main pyramids, 8 subsidiary cuts, Khentkaus; no JS exceptions');
+   console.log('PASS browser: one Khufu control paints all 11 same-scene interiors, then hides them; surveyed casing remains separate');
   }finally {ws.close();}
  }finally {web.close();}
 }
