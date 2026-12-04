@@ -649,7 +649,7 @@ function draw(){
    $('metric').textContent='Дельфин · '+masterModes[$('masterMode').value];$('seen').textContent='Исследовательский просмотр. Исходные данные не изменены.';
    drawMaster();setPhaseNote();syncObserverReport();navDraw();if(Object.hasOwn(interiorIds,activeStudy))drawObserverObjectLabels('interior');else clearObserverObjectLabels();observerEnd();return;
  }
- if(drawTimeNativeFlow()){if(primeWorldReady)syncPublicCut();setPhaseNote();navDraw();clearObserverObjectLabels();observerEnd();return;}
+ if(drawTimeGalactic()||drawTimeNativeFlow()){if(primeWorldReady)syncPublicCut();setPhaseNote();navDraw();clearObserverObjectLabels();observerEnd();return;}
  if(useNativeGravity()){drawNativeMapLens();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;}
  if($('campaign').value==='PETRIE'&&lg<5.4&&norm(center)<100000&&mapChannel==='catalog'&&!show.dolphin){
    $('metric').textContent='Петри · историческая рамка';$('seen').textContent='2D, высоты отсутствуют';
@@ -8755,7 +8755,7 @@ function drawTimeNativeFlow(){
 
 const timeModes={
  solar:{y:1,title:'Планеты',anchor:'sun',lg:12.85,frame:'J2000 · гелиоцентрическая модель',note:'8 планет: приближённые элементы JPL, не Horizons. Земля показана барицентром Земля–Луна. Малые тела и спутники остаются на своих архивных эпохах.',url:'https://ssd.jpl.nasa.gov/planets/approx_pos.html'},
- stars:{y:1e7,title:'Звёзды',anchor:'cns5',lg:19.2,frame:'CNS5 · опора каталога',note:'Проксима Центавра и звезда Барнарда: линейное продолжение собственных движений Gaia и лучевых скоростей SIMBAD. Миллионы лет — только демонстрация, не прогноз; ускорения не учтены.',url:'https://dc.g-vo.org/CNS5'},
+ stars:{y:1e7,title:'Звёзды',anchor:'cns5',lg:20.13,frame:'Млечный Путь · локальная орбитальная модель',note:'Солнце, Проксима и звезда Барнарда движутся в упрощённом осесимметричном потенциале. Старт: Gaia/CNS5, SIMBAD, движение Солнца. Дуги в физическом масштабе, не измеренные орбиты. Влияние спирали, бар и двойные системы не учтены.',url:'https://doi.org/10.3847/1538-4357/aaf648'},
  flow:{y:5e8,title:'Ланиакея',anchor:'lana',lg:24.63,frame:'CF4 · нативная сетка SG',note:'60 пробных точек движутся в замороженном поле скоростей CF4; не траектории галактик и не прогноз. Светлый след ×32, серый кружок в физическом масштабе. Бассейн выделен только на данных отдельных галактик, не на групповой реконструкции.',url:'https://doi.org/10.1051/0004-6361/202346802'}
 };
 const timeRates={
@@ -8802,14 +8802,70 @@ function timeMark(id,title,p,col,previous){
  c.font='600 11px system-ui';c.fillText(title,Math.min(q[0]+7,W-c.measureText(title).width-8),q[1]-8);c.restore();
  timeState.frame.push({id,p,screen:q.slice(0,2)});
 }
+/* Local axisymmetric toy potential, not a reconstruction of actual stellar orbits.
+ * Units: kpc, Myr. Galactic axes X toward centre, Y direction of rotation, Z north.
+ * The display keeps today's Solar position fixed on the map, not the moving Sun itself. */
+const timeGkpc=1000*PC;
+const timeGMyr=1e6;
+const timeGspeed=1000*tYear*timeGMyr/timeGkpc;
+const timeGR=8.122,timeGZ=.0208,timeGV0=229*timeGspeed;
+const timeGLocalSun=[-timeGR,0,timeGZ];
+const timeGVelSun=mul([11.1,229+12.24,7.25],timeGspeed);
+const timeGcore=.5,timeGsheet=.35,timeGNu=74*timeGspeed;
+const timeGv2=timeGV0**2*(1+(timeGcore/timeGR)**2);
+const timeGbase=[[1,0,0],[0,1,0],[0,0,1]].map(galRot);
+const timeGSgToGal=p=>timeGbase.map(b=>b.reduce((v,r,i)=>v+r*p[i],0));
+const timeGAcc=([x,y,z])=>{
+ const k=-timeGv2/(x*x+y*y+timeGcore**2);
+ return [x*k,y*k,-(timeGNu**2)*z/Math.hypot(1,z/timeGsheet)];
+};
+const timeGStep=(p,v,dt)=>{
+ const u=add(v,mul(timeGAcc(p),dt*.5));
+ const q=add(p,mul(u,dt));
+ return [q,add(u,mul(timeGAcc(q),dt*.5))];
+};
+function timeGOrbit(p,v){
+ const sides=[-1,1].map(sign=>{
+  let q=p,u=v;
+  return Array.from({length:80},()=>{
+   for(let j=0;j<5;j++)[q,u]=timeGStep(q,u,sign*.025);
+   return q;
+  });
+ });
+ return [...sides[0].reverse(),p,...sides[1]];
+}
+const timeGTargets=[
+ {id:'time-sun',name:'Солнце',p:jSun,col:'#ffd298',path:timeGOrbit(timeGLocalSun,timeGVelSun)},
+ ...timeStars.map((x,i)=>({id:'cns-'+x.id,name:x.name,p:x.p,col:timeColors[i+2],
+  path:timeGOrbit(add(timeGLocalSun,mul(timeGSgToGal(sub(x.p,jSun)),1/timeGkpc)),
+   add(timeGVelSun,mul(timeGSgToGal(x.vel),timeGMyr/timeGkpc)))}))
+];
+const timeGPlot=p=>add(jSun,mul(galRot(sub(p,timeGLocalSun)),timeGkpc));
+function drawTimeGalactic(){
+ if(!timeState.open||timeState.mode!=='stars'||activeStudy!=='map')return false;
+ const idx=Math.max(0,Math.min(160,(timeState.t+1)*80)),i=Math.min(159,Math.floor(idx));
+ for(const x of timeGTargets){
+  const q=x.path[i].map((v,j)=>v+(x.path[i+1][j]-v)*(idx-i));
+  const p=timeState.t===0?x.p:timeGPlot(q);
+  const trail=x.path.filter((_,k)=>k%4===0).map(timeGPlot);
+  c.save();
+  c.strokeStyle=x.col+'6d';c.lineWidth=1.3;c.beginPath();
+  const projected=trail.map(project);c.moveTo(projected[0][0],projected[0][1]);
+  projected.slice(1).forEach(z=>c.lineTo(z[0],z[1]));c.stroke();
+  c.restore();
+  timeMark(x.id,x.name,p,x.col);
+ }
+ $('metric').textContent='Локальный галактический потенциал';
+ $('seen').textContent='Солнце и две звезды · моделируемые дуги, не измеренные орбиты';
+ return true;
+}
+
 function timeFrame(plan){
  if(!timeState.open||activeStudy!=='map'||useNativeGravity())return;
  const y=timeState.t*plan.y;
  if(plan===timeModes.solar&&lg>10.9&&lg<14.1&&norm(sub(center,jSun))<S*5){
   const trail=Math.sign(y)*Math.min(Math.abs(y),.06);
   Object.keys(timeRates).forEach((key,i)=>timeMark(key,key==='EM Bary'?'Земля–Луна':planetNames[key],timePlanet(key,y),timeColors[i],timePlanet(key,y-trail)));
- }else if(plan===timeModes.stars&&lg>15.9&&lg<21.1){
-  timeStars.forEach((s,i)=>timeMark('cns-'+s.id,s.name,add(s.p,mul(s.vel,y)),timeColors[i+2],s.p));
  }
 }
 function timeUi(){
@@ -8854,6 +8910,9 @@ function timeMode(mode,jump=true){
 }
 function initSceneTime(){
  const q=$('sceneTimePanel');
+ for(const [name,src] of [['CNS5','https://dc.g-vo.org/CNS5'],['Солнце: U,V,W','https://arxiv.org/abs/0912.3693'],['Высота Солнца','https://doi.org/10.1093/mnras/sty2813']]){
+  const a=elem('a',name);a.href=src;a.target='_blank';a.rel='noopener';$('sceneTimeStarsSources').append(a);
+ }
  for(const [id,, , , ,src] of timeStarSeeds){
   const a=elem('a',id===3591?'Проксима':'Барнард');a.href=src;a.target='_blank';a.rel='noopener';$('sceneTimeStarsSources').append(a);
  }
@@ -8862,7 +8921,7 @@ function initSceneTime(){
   // Keep the user's scale unless entering from outside the active model's range.
   if(timeState.open){
    const mode=lg>=22.7&&lg<25.7?'flow':lg>=15.9&&lg<21.1?'stars':'solar';
-   timeMode(mode,mode==='flow'||mode==='solar'&&(!(lg>10.9&&lg<14.1)||norm(sub(center,jSun))>S*5));$('sceneTime').focus();
+   timeMode(mode,mode!=='solar'||!(lg>10.9&&lg<14.1)||norm(sub(center,jSun))>S*5);$('sceneTime').focus();
   } else {timeUi();request();}
  };
  $('sceneTimeClose').onclick=()=>{timeState.open=false;timeStop();request();$('sceneTimeOpen').focus();};

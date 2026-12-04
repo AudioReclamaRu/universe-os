@@ -45,13 +45,26 @@ with sync_playwright() as pw:
   p.wait_for_timeout(180)
   assert p.evaluate("inspectSceneTime().offsetYears")==stopped
   p.locator('[data-time-mode="stars"]').click()
-  p.wait_for_function("inspectSceneTime().frame.length===2 && inspectSceneTime().yearsPer12s===1e7")
+  p.wait_for_function("inspectSceneTime().frame.length===3 && inspectSceneTime().yearsPer12s===1e7")
   z=p.evaluate("inspectSceneTime().frame")
   slider.fill('0.01')
   p.wait_for_function("inspectSceneTime().offsetYears===1e5")
   p.wait_for_timeout(120)
   stars=p.evaluate("inspectSceneTime().frame")
-  assert len(stars)==2 and stars!=z
+  assert len(stars)==3 and stars!=z
+  def solar_star():
+   return p.evaluate("inspectSceneTime().frame.find(x=>x.id==='time-sun').p")
+  start=next(x['p'] for x in z if x['id']=='time-sun')
+  slider.fill('0.5')
+  p.wait_for_timeout(120)
+  mid=solar_star()
+  slider.press('End')
+  p.wait_for_timeout(120)
+  end=solar_star()
+  def parsec(a,b):
+   return sum((u-v)**2 for u,v in zip(a,b))**.5/3.08567758149e16
+  assert 2200<parsec(start,end)<2600
+  assert 50<parsec(mid,[(u+v)/2 for u,v in zip(start,end)])<150
   p.locator('[data-time-mode="flow"]').click()
   p.wait_for_function("inspectSceneTime().frame.length===60&&inspectSceneTime().yearsPer12s===5e8")
   cf0=p.evaluate("inspectSceneTime()")
