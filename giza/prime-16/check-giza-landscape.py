@@ -27,7 +27,7 @@ with sync_playwright() as pw:
   g=p.locator('[data-object-group="landscape"]')
   g.locator('summary').click()
   g.locator('[data-atlas-object="giza-landscape"]').click()
-  p.wait_for_function('inspectGizaLandscape().frame.water>80 && inspectGizaLandscape().frame.antique>5')
+  p.wait_for_function('inspectGizaLandscape().frame.water===0 && inspectGizaLandscape().frame.antique>5 && inspectPrimeEarth().nile.frame.mapped>0')
   a=p.evaluate('inspectGizaLandscape()')
   assert a['heights']==10450 and a['detailHeights']==6708 and a['waterCells']==1832 and a['frame']['ground']>400,a
   assert not a['registeredSurveyZ'] and a['ancientScope']=='FIGURE_DIGITISED_HYPOTHESIS_NO_SHORELINE',a
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
   p.wait_for_function('inspectGizaLandscape().frame.water>25')
   expect(p.locator('#objectDetail')).to_contain_text('1984–2021')
   p.goto(url+('&' if '?' in url else '?')+'place=giza-landscape',wait_until='domcontentloaded')
-  p.wait_for_function("window.universeModel && universeModel.state().focus==='giza-landscape' && inspectGizaLandscape().frame.water>80")
+  p.wait_for_function("window.universeModel && universeModel.state().focus==='giza-landscape' && inspectGizaLandscape().frame.water===0 && inspectGizaLandscape().frame.antique>5")
   assert not err,err
   print(f'PASS {w}: overview, Giza footings, ancient trace and published core, modern Nile',flush=True)
  b.close()
