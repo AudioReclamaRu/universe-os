@@ -908,47 +908,103 @@ function drawExpansion(){
  if($('bao').checked)for(const {rad} of desiNodes)orb(O,rad,'#c7a2ef55',[2,6]);
  orb(O,rcmb,'#e7b767a2',[5,4]);orb(O,rparticle,'#a4cfde9c');
 }
-// This is an analytical visibility partition, never a measurement of the atom or sky.
-const qGoldNear=Array.from({length:128},(_,i)=>pop(i^79)<=3);
+// Theory-only contrast: the TORV frame is a numerical model, not material classification.
+// A separate bounded perturbation control does not set the phase or affect element anchors.
+const qPhaseProfiles=new Map();
+function qPhaseProfile(t){
+ if(qPhaseProfiles.has(t))return qPhaseProfiles.get(t);
+ const f=frames[t].stress, peak=Math.max(...f),floor=.20,eps=.035;
+ const deltas=edges.map(([i,j])=>peak>0?Math.abs(f[i]-f[j])/peak:0);
+ const certified=(d,e)=>d>floor+2*e;
+ const robust=deltas.map(d=>certified(d,eps)?Math.min(1,d):0);
+ const prof={robust,noiseControl:{threshold:floor,perturbation:eps,
+  flat:deltas.filter(()=>certified(0,eps)).length,
+  fragile:deltas.filter(d=>d>floor&&!certified(d,eps)).length,
+  largerBound:deltas.filter(d=>certified(d,2*eps)).length}};
+ qPhaseProfiles.set(t,prof);return prof;
+}
+function drawQExtensions(P3,far,a,frame){
+ // i -> (-i, 128+i) for 1..127. These are indices in a modeled extension, not Z.
+ if(far<=.001)return;
+ for(const side of [-1,1]){
+  const branch=side<0?'negative':'above128',palette=side<0?'#c2b1ff':'#83f3db';
+  const p3=P3.map(v=>add(mul(v,.43),mul([side*.81,-side*.12,0],theoryNorm)));
+  const points=p3.map(project);
+  const onScreen=q=>q&&q[0]>0&&q[0]<W&&q[1]>0&&q[1]<H;
+  c.globalAlpha=a*far*.38;
+  for(const [i,j] of edges)if(i&&j&&(onScreen(points[i])||onScreen(points[j])))line(p3[i],p3[j],palette,.8);
+  c.fillStyle=palette;c.font='600 12px system-ui';c.textBaseline='middle';
+  for(let i=1;i<128;i++){
+   const q=points[i];if(!onScreen(q))continue;
+   const id=side<0?-i:128+i;
+   frame[branch].push(id);
+   const pin=[1,26,79,127].includes(i);
+   c.globalAlpha=a*far*(pin?1:.74);
+   c.beginPath();c.arc(q[0],q[1],pin?3.15:1.55,0,TAU);c.fill();
+   if(pin&&far>.34){
+    const tag=side<0?'−'+i:String(id),w=c.measureText(tag).width;
+    const px=side<0?q[0]-w-5:q[0]+5;
+    c.strokeStyle='#071218';c.lineWidth=3;c.strokeText(tag,px,q[1]-7);c.fillText(tag,px,q[1]-7);
+   }
+  }
+ }
+}
 function wholeModel(){
  const a=Math.max(0,Math.min(1,(lg-26.77)*.95));if(a<=.005)return;
  const t=+$('torv-step').value,F=frames[t],go=$('whole-view').value;
  const mix=unifiedPublic?goldLatent:Number($('invert-theory').checked!==show.dolphin);
  const near=1-mix,far=mix;
- $('totalReadout').textContent='Q₇: 128 узлов и 448 рёбер. 64 узла в каждом фазовом секторе; опора Au №79, граница — 3 различающихся бита. Положение при сдвиге не меняется. Последовательность ТОРВ: Ψ '+F.psi.toFixed(6)+'.';
+ $('totalReadout').textContent='Q₇: все 128 узлов и 448 рёбер остаются на месте. Au задаёт ноль ползунка, а Fe, H, Hg и другие обозначения не делят вещества на фазы. При сдвиге проступают две гипотетические ветви с индексами −127…−1 и 129…255; это не атомные номера. В антифазе подсвечиваются только устойчивые различия в вычисленной модели ТОРВ; оценка устойчивости к шуму отдельна от фазы. Ψ '+F.psi.toFixed(6)+'.';
  if(!show.ideal)return;
  const world=p=>add(O,mul(p,theoryNorm));
- const weight=i=>qGoldNear[i]?near:far, color=i=>qGoldNear[i]?'#ffcd79':'#7dece6';
  c.save();
  if(go==='volume'){
   for(const x of TernaryPoints){
-   const w=x.h>0?near:far;if(w<.005)continue;
+   const w=near+(x.h<0?far:.16*far);
    const v=project(world(x.p));
-   c.fillStyle=x.h>0?'#ffcd79':'#7dece6';c.globalAlpha=a*w;c.fillRect(v[0],v[1],1.7+w,1.7+w);
+   c.fillStyle=x.h>0?'#ead6a7':'#9ec9cb';c.globalAlpha=a*w*.85;c.fillRect(v[0],v[1],1.7+w,1.7+w);
   }
   c.globalAlpha=a*.2;orb(O,theoryNorm,'#b6adba62');
  }else{
   const P3=Array.from({length:128},(_,i)=>qPos(i,t)).map(world);
-  const pts=P3.map(project);
-  const onScreen=q=>q&&q[0]>0&&q[0]<W&&q[1]>0&&q[1]<H;
-  wholePhaseFrame={nearWeight:near,farWeight:far,nearNodes:[],farNodes:[],nearEdges:0,farEdges:0,bridges:0};
-  if(show.relations)for(const [i,j] of edges){
+  const pts=P3.map(project), q=qPhaseProfile(t), active=new Float32Array(128);
+  const onScreen=p=>p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H;
+  const anchorAlpha=.72+.28*near;
+  wholePhaseFrame={anchorAlpha,anchors:[],visibleNodes:0,baseEdges:0,residualEdges:0,negative:[],above128:[],noiseControl:q.noiseControl,
+    modelGeometry:P3.map(v=>v.map(x=>Math.round(x/theoryNorm*1e6)).join(',')).join('|')};
+  if(show.relations)for(const [k,[i,j]] of edges.entries()){
    if(!pts[i]||!pts[j])continue;
-   const same=qGoldNear[i]===qGoldNear[j];
-   const w=same?weight(i):2*Math.min(near,far)*.35;
-   if(w<.005)continue;
    const inView=onScreen(pts[i])||onScreen(pts[j]);
-   if(inView){if(!same)wholePhaseFrame.bridges++;else if(qGoldNear[i])wholePhaseFrame.nearEdges++;else wholePhaseFrame.farEdges++;}
-   c.globalAlpha=a*w*(.56+.34*Math.min(1,(F.stress[i]+F.stress[j])/1.5));
-   line(P3[i],P3[j],same?color(i):'#c1bde7',same?1.12:.9);
+   if(inView)wholePhaseFrame.baseEdges++;
+   c.globalAlpha=a*(.13+.44*near);
+   line(P3[i],P3[j],'#c7c5b2',.95);
+   const w=q.robust[k]*far;
+   if(w<=.001)continue;
+   if(inView)wholePhaseFrame.residualEdges++;
+   active[i]=Math.max(active[i],w);active[j]=Math.max(active[j],w);
+   c.globalAlpha=a*w;
+   line(P3[i],P3[j],'#81f1e7',1.45);
   }
   const glyphs={1:'H',26:'Fe',42:'42',79:'Au',80:'Hg',85:'85',118:'Og'};
-  const mark=pts.map((q,i)=>({q,i})).filter(({q})=>onScreen(q)).sort((u,v)=>u.q[2]-v.q[2]);
-  for(const {q,i} of mark){
-   const w=weight(i);if(w<.005)continue;
-   (qGoldNear[i]?wholePhaseFrame.nearNodes:wholePhaseFrame.farNodes).push(i);
-   c.globalAlpha=a*w;c.fillStyle=color(i);c.beginPath();c.arc(q[0],q[1],glyphs[i]?4:1.75,0,TAU);c.fill();
-   if(glyphs[i]&&w>.35){c.font='600 12px system-ui';c.fillText(glyphs[i],q[0]+7,q[1]-7);}
+  const mark=pts.map((p,i)=>({p,i})).filter(({p})=>onScreen(p)).sort((u,v)=>u.p[2]-v.p[2]);
+  for(const {p,i} of mark){
+   wholePhaseFrame.visibleNodes++;
+   const w=glyphs[i]?anchorAlpha:Math.max(.22+.68*near,active[i]);
+   c.globalAlpha=a*w;c.fillStyle=glyphs[i]?(i===79?'#ffc873':'#e9eedb'):(active[i]>.18?'#8af4e8':'#d7d4be');
+   c.beginPath();c.arc(p[0],p[1],glyphs[i]?4:1.75,0,TAU);c.fill();
+  }
+  drawQExtensions(P3,far,a,wholePhaseFrame);
+  const labels=mark.filter(({i})=>glyphs[i]);
+  c.font='600 12px system-ui';c.textBaseline='middle';
+  const boxes=[];
+  for(const {p,i} of labels){
+   const g=glyphs[i],w=c.measureText(g).width;
+   const tries=[[7,-8],[7,10],[-w-7,-8],[-w-7,10],[9,-21],[-w-9,23]];
+   const box=tries.map(([dx,dy])=>({x:p[0]+dx,y:p[1]+dy,w})).find(o=>o.x>=2&&o.x+o.w<W-2&&o.y>=8&&o.y<H-8&&!boxes.some(b=>Math.abs(o.y-b.y)<14&&o.x<b.x+b.w+4&&b.x<o.x+o.w+4));
+   if(!box)continue;
+   boxes.push(box);wholePhaseFrame.anchors.push(g);
+   c.globalAlpha=a*anchorAlpha;c.lineWidth=3;c.strokeStyle='#071218';c.strokeText(g,box.x,box.y);
+   c.fillStyle=i===79?'#ffc873':'#e9eedb';c.fillText(g,box.x,box.y);
   }
  }
  c.restore();
@@ -1518,7 +1574,7 @@ function displayGravity(mask){
 }
 function displayLab(){
  const angle=+$('masterAngle').value*r, l=MasterMath.phantom(angle), control=$('masterControl').value;
- const truth=$('masterReveal').checked, scen=$('masterMaterial').value; 
+ const truth=$('masterReveal').checked, scen=$('masterMaterial').value;
  const inst=control==='shift'?l.misaligned:control==='blank'?l.blank:control==='masked'?l.masked:control==='gain'?l.uncalibrated:control==='calibrated'?l.corrected:l.good;
  const fac=Math.min(W,H)/23;
  const pr=p=>localProject(p,fac);
@@ -2660,7 +2716,7 @@ function drawInverseRef(id,label,isVoid){
 }
 function lensHeadline(){
  if(lg<-8)return 'Au · опора отсчёта модели, не измеренная фаза атома. Объёмный гексагон — авторская гипотеза.';
- if(lg>27.15)return 'УНИВЁРС 2.0 · аналитический граф. Ползунок меняет видимый сектор относительно Au и показывает переходные рёбра в середине хода. Это не наблюдение за горизонтом.';
+ if(lg>27.15)return 'УНИВЁРС 2.0 · знак Au задаёт начало отсчёта, а не физическую фазу вещества. Ползунок выделяет остаток модели и индексные ветви ниже 0 и выше 128; обычные ориентиры не исчезают. Это не наблюдение за горизонтом.';
  if(gravityFaces||voidModelFrame.length)return 'CF4: пороговые оболочки отражают области выше и ниже средней плотности. Мягкие объёмы в антифазе — гипотеза «антиматерии», вписанная только в полностью покрытые окрестности CF4 ниже порога. Состав и физическая фаза не измерены.';
  if(phaseSymbols.length)return 'При сдвиге проступает условный оптический отклик антифазы. Он не измерен. Радиоследы EHT и магнитный контекст не инвертируются.';
  if(goldDeg>0)return 'Сдвиг приглушает привычный отклик. Где нет отдельной опоры, новый сигнал не дорисован.';
@@ -4579,7 +4635,7 @@ function primeLayerStack(id,p,B,H,steps){
  const fs=[];
  for(let j=0;j<rings.length-1;j++)for(let i=0;i<4;i++){const a=j*4+i,b=j*4+(i+1)%4;fs.push([a,b,b+4,a+4]);}
  fs.push([0,1,2,3],Array.from({length:4},(_,j)=>(rings.length-1)*4+j));
- minorPrime.set(id,{rings,vertices:rings.flat(),faces:fs,B,H,p}); 
+ minorPrime.set(id,{rings,vertices:rings.flat(),faces:fs,B,H,p});
 }
 const mZ=mMain.center[2]-2.0;
 const my=Math.max(...mMain.base.map(p=>p[1]))+34;
