@@ -56,10 +56,26 @@ with sync_playwright() as pw:
   assert p.evaluate("inspectVisibleSky().evidencePins.includes('sgr-black-hole') && inspectVisibleSky().phasePins.includes('sgr-black-hole')")
   phase(0)
   go('gravity-field')
+  gravity=p.get_by_role('checkbox',name='Гравитационный объём CF4')
+  expect(gravity).to_be_visible()
+  assert not gravity.is_checked()
+  assert view()['gravityFaces']==0 and view()['voidModelIds']==[]
+  gravity.check()
   p.wait_for_function('universeModel.state().phaseview.gravityFaces>0')
   camera=view()['camera'];mesh=view()['gravityFaces'];normal=frame()
+  g0=view()['gravity']
+  assert g0['positiveDrawn']>0 and g0['negativeDrawn']==0,g0
+  phase(90)
+  g90=view()['gravity'];assert g90['positiveDrawn']>0 and g90['negativeDrawn']>0,g90
   phase(180)
+  g180=view()['gravity'];assert g180['positiveDrawn']==0 and g180['negativeDrawn']>0,g180
+  assert [g0[k] for k in ('negativeFaces','positiveFaces')]==[g180[k] for k in ('negativeFaces','positiveFaces')]
   assert view()['camera']==camera and view()['gravityFaces']==mesh and frame()!=normal
+  ids=view()['voidModelIds']
+  assert ids and view()['supportedVoidModels']==5,view()
+  gravity.uncheck()
+  p.wait_for_function('universeModel.state().phaseview.gravityFaces===0')
+  assert view()['voidModelIds']==ids and view()['camera']==camera and view()['degrees']==180
   assert p.evaluate("universeModel.state().positionsStable && universeModel.state().catalog>0")
   go('au-hg')
   p.wait_for_function('universeModel.state().phaseview.hexCount===216')
@@ -68,9 +84,17 @@ with sync_playwright() as pw:
   # The same control survives from the Au anchor through the catalog and analytical model.
   go('whole')
   p.wait_for_function("universeModel.state().regime==='theory'")
-  normal=frame();camera=view()['camera']
+  normal=frame();camera=view()['camera'];q0=view()['whole']
+  assert len(q0['nearNodes'])==64 and q0['farNodes']==[] and q0['bridges']==0 and 79 in q0['nearNodes'],q0
+  phase(90)
+  q90=view()['whole']
+  assert len(q90['nearNodes'])==len(q90['farNodes'])==64 and q90['bridges']>0,q90
   phase(180)
+  q180=view()['whole']
+  assert len(q180['farNodes'])==64 and q180['nearNodes']==[] and q180['bridges']==0 and 80 in q180['farNodes'],q180
+  assert set(q0['nearNodes']).isdisjoint(q180['farNodes'])
   assert frame()!=normal and view()['camera']==camera
+  phase(0);assert frame()==normal
   assert p.evaluate("document.querySelector('#data-pack').textContent.length")==data
   phase(0)
   p.get_by_role('button',name='Наблюдения, связи и источники').click()
