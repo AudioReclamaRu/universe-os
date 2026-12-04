@@ -25,6 +25,7 @@ jobs:
         run: |
           node giza/prime-16/check-interiors.cjs
           python giza/prime-16/check-consistency-map.py
+          python giza/prime-16/check-giza-landscape.py
           python giza/prime-16/check-cosmos.py
           python giza/prime-16/check-unified-phase.py
           python giza/prime-16/check-patterns.py
