@@ -4082,11 +4082,22 @@ $('jump').onclick=()=>{
  return prevPrimeJump();
 };
 const prevPrimeCut=$('zenCut').onclick;
+function gidMeasuredWalls(){
+ const svg=sv('svg',{id:'gidMeasuredWalls',viewBox:'0 0 310 175',width:'100%',role:'img','aria-label':'GI-d: обмеренные сужающиеся стены, без потолка'});
+ const plan=(west,east,z)=>[[-3.96,-west/2,z],[3.96,-east/2,z],[3.96,east/2,z],[-3.96,west/2,z]];
+ const a=plan(3.40,3.35,0),b=plan(2.45,2.35,2.85);
+ const project=([x,y,z])=>[155+24*x-11*y,112+8*y-21*z+2*x];
+ const d=pts=>pts.map(p=>project(p).join(',')).join(' ');
+ // The floor line and the upper cut rims are measured envelopes. No polygon fills the missing roof.
+ for(const ring of [a,b])svg.append(sv('polygon',{points:d(ring),fill:'none',stroke:'#c2eee1','stroke-width':1.5}));
+ for(let i=0;i<4;i++)svg.append(sv('polyline',{points:d([a[i],b[i]]),fill:'none',stroke:'#c2eee1','stroke-width':1.5}));
+ return svg;
+}
 const minorInteriorEvidence={
  GI_A:['Digital Giza · G I-a','https://giza.fas.harvard.edu/sites/2297/full/'],
  GI_B:['Digital Giza · планы','https://giza.fas.harvard.edu/photos/80/full/'],
  GI_C:['Digital Giza · G I-c','https://giza.fas.harvard.edu/sites/2299/full/'],
- GI_D:['Хавасс · раскопки GI-d, рис. 2','https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_fs_simpson1996.pdf#page=18','Опубликованы спуск около 5,35 м и план камеры около 8 × 3,5 м. Высоту и посадку камера не получает по умолчанию.'],
+ GI_D:['Хавасс · раскопки GI-d, планы и разрезы','https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_fs_simpson1996.pdf','Спуск: 5,25 м по скату, ширина 1,05 м, наклон 25–28°. Камера: длина 7,92 м, глубина вырубки 2,85 м. Верх стен сужается. Потолок не сохранился; его форму и посадку в корпусе не рисуем.'],
  GII_A:['Digital Giza · планы','https://giza.fas.harvard.edu/photos/80/full/'],
  GIII_A:['Digital Giza · G III-a','https://giza.fas.harvard.edu/sites/2295/full/'],
  GIII_B:['Digital Giza · планы','https://giza.fas.harvard.edu/photos/80/full/'],
@@ -4105,6 +4116,7 @@ $('zenCut').onclick=()=>{
   const t=$('objectDetail');t.querySelector('#minorInteriorEvidence')?.remove();
   const g=group(t,'Интерьер · первичный план');g.id='minorInteriorEvidence';g.open=true;
   g.append(elem('p',desc||'Привязанный к корпусу 3D-обмер в этой модели не подтверждён. Это не означает, что камеры нет.'));
+  if(id==='GI_D')g.append(gidMeasuredWalls());
   srcLink(g,name,url);request();return;
  }
  prevPrimeCut();

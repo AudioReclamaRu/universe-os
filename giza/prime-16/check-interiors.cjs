@@ -70,6 +70,10 @@ async function browser(){
    for(const id of ['GI_A','GI_B','GI_C','GI_D','GII_A','GIII_A','GIII_B','GIII_C']){
     await go(id);await cut();
     await until('Boolean(document.querySelector("#minorInteriorEvidence a"))');
+    if(id==='GI_D'){
+     await until('document.querySelectorAll("#gidMeasuredWalls polygon[fill=none]").length===2');
+     assert.match(await js('document.getElementById("minorInteriorEvidence").textContent'),/5,25 м/);
+    }
     assert.deepEqual(await js('universeModel.state().prime.cut'),[]);
     await js('document.getElementById("zenClose").click();true');
    }
