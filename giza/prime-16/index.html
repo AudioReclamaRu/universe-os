@@ -7686,8 +7686,8 @@ const irelandRoot='irish-smr', irelandAt=lonlat(-8.1,53.35);
 Src.irishSMR=['National Monuments Service / Government of Ireland · CC BY 4.0','https://data.gov.ie/dataset/national-monuments-service-archaeological-survey-of-ireland'];
 Src.irishTerms=['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'];
 const irelandNode=sObject(irelandRoot,'Ирландия · реестр мегалитов',irelandAt,'obs',
- 'Реестр SMR страны: 6 935 записей от 4 декабря 2026 г. Из них 6 166 имеют допустимые координаты для карты, 698 не имеют положения, 71 отнесена к нынешнему местоположению перенесённых памятников. Точки приблизительны; они не обозначают габариты, дату или геометрию сооружения. Изменения: выборка классов, проверка местоположения, отказ от отображения служебных и перемещённых точек. Пулнаброн имеет отдельную модель на основе обмера.',
- ['irishSMR','irishTerms'],5.49,primeMonumentRoot.id,'Национальная выборка, SMRS и ENTITY_ID сохранены',irelandAt);
+ 'Реестр SMR страны: 6 935 записей от 4 декабря 2026 г. Из них 6 166 имеют допустимые координаты для карты, 698 не имеют положения, 71 отнесена к нынешнему местоположению перенесённых памятников. Берег дан только для ориентира и относится к современности. Точки приблизительны; они не обозначают габариты, дату или геометрию сооружения. Изменения: выборка классов, проверка местоположения, отказ от отображения служебных и перемещённых точек. Пулнаброн имеет отдельную модель на основе обмера.',
+ ['irishSMR','irishTerms','coast'],5.49,primeMonumentRoot.id,'Национальная выборка, SMRS и ENTITY_ID сохранены',irelandAt);
 aliases[irelandRoot]='ирландия ireland smr реестр мегалиты менгиры каменные круги';
 option($('waypoint'),irelandRoot,irelandNode.name);
 let irPack=null,irBy=null,irSourceState='waiting',irSrcPromise=null,irDraw={drawn:0,located:0},irHits=[];
@@ -7756,6 +7756,17 @@ function drawIrish(){
  if(!irBy){if(focus===irelandRoot&&irSourceState==='unavailable'){
   c.save();c.fillStyle='#ffcf99';c.font='13px system-ui';c.fillText('Реестр не загружен. Снова откройте «Ирландия · реестр мегалитов».',14,H-84);c.restore();
  }return;}
+ // Read-only present-day coastline as a visual locator, not a reconstruction of past shorelines.
+ c.save();c.strokeStyle='#65968da3';c.lineWidth=1.15;c.beginPath();
+ for(const path of earthCo){
+  for(let i=1;i<path.length;i++){
+   const a=path[i-1],b=path[i];
+   if(norm(sub(a,irelandAt))>900000&&norm(sub(b,irelandAt))>900000)continue;
+   const seg=terrainSegmentClip(project(a),project(b));
+   if(!seg)continue;c.moveTo(...seg[0]);c.lineTo(...seg[1]);
+  }
+ }
+ c.stroke();c.restore();
  const size=lg>5.85?19:lg>5.3?11:lg>4.65?8:5,grid=new Map();
  for(const [id,d] of irBy){
   if(!d.p||id==='smr-CL009-034001-')continue;
