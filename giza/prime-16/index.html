@@ -277,6 +277,7 @@ body.observer-shell {
 <label for="auPhase">Фаза наблюдателя · Au <output id="auPhaseDeg" for="auPhase">0°</output></label>
 <input id="auPhase" type="range" min="0" max="180" value="0" step="1" aria-describedby="auPhaseScope">
 <div class="au-ends"><span>Наша фаза</span><span>Антифаза</span></div>
+<label class="au-gravity" id="auGravityBox" hidden><input type="checkbox" id="auGravity"> Гравитационный объём CF4</label>
 <span id="auPhaseScope" class="au-a11y">Меняется видимая часть той же 3D-модели. Это модель контраста, не измерение физической фазы.</span>
 </div>
 <style>
@@ -285,13 +286,17 @@ body.observer-shell {
 .au-phase input{display:block;width:100%;margin:0;height:32px;accent-color:#ffc878;cursor:ew-resize}
 .au-phase input:focus-visible{outline:2px solid #ffd78c;outline-offset:1px}
 .au-ends{font-weight:500;color:#e3ddc8}
+.au-phase .au-gravity{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:33px;margin-top:3px;color:#c5d8d6;font-size:12px;cursor:pointer}
+.au-phase .au-gravity[hidden]{display:none}
+.au-phase .au-gravity input{width:17px;height:17px;margin:0}
 .au-a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .observer-shell :is(#zenZero,#zenChannel,#zenDolphin,#zenCut,#atlasLabels,#openPatterns,#zenControls,#zenControlsToggle,#whole-view,#invert-theory,#atomicBlank),
 .observer-shell input[type=range]:not(#auPhase),.observer-shell label:has(> input[type=range]:not(#auPhase)),
 .observer-shell label:has(> :is(#whole-view,#invert-theory,#atomicBlank)){display:none!important}
 .observer-shell .observer-dock{top:calc(var(--obs-top) + 52px);left:var(--obs-x);bottom:auto;transform:none;padding:4px;box-shadow:none}
 .observer-shell .observer-dock:has(#zenFind[aria-expanded=true]){z-index:23}
-.observer-shell #zenFinder{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 85px)}
+.observer-shell:has(#auGravityBox:not([hidden])){--gravity-row:38px}
+.observer-shell #zenFinder{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 85px + var(--gravity-row,0px));z-index:25}
 </style>
 <div class="observer-focus"><span id="zenStatus" aria-hidden="true"></span><span id="zenName">Гиза</span></div>
 <button class="observer-compass" type="button" id="zenNorth" title="Вид сверху · север вверху" aria-label="Вид сверху, север вверху" aria-pressed="false" hidden></button><div class="observer-zoom" role="group" aria-label="Масштаб"><button type="button" id="zenPlus" aria-label="Приблизить" title="Приблизить" ></button><button type="button" id="zenMinus" aria-label="Отдалить" title="Отдалить" ></button><button type="button" id="zenFit" aria-label="Вписать выбранный объект" title="Вписать выбранный объект (двойной клик)" hidden></button></div>
@@ -600,7 +605,7 @@ function readout(){
  c.font='11px system-ui';c.fillText('I'+(q?' / Q':''),x-13,y+54);
 }
 function draw(){
- if(!W||!H)return;bhVisible=[];portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;worldReported=[];worldHits=[];worldOwners=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
+ if(!W||!H)return;bhVisible=[];portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;gravityPhaseFrame=null;wholePhaseFrame=null;voidModelFrame=[];worldReported=[];worldHits=[];worldOwners=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
  if(activeStudy!=='map'&&$('masterMode').value==='gravity'){
    $('metric').textContent='Дельфин · нативное поле CF4';$('seen').textContent='Черновик: куб вещества без наложения на каталог';
    drawMaster();drawAtlasLabStudy();drawDistinctionCf4();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
@@ -903,30 +908,50 @@ function drawExpansion(){
  if($('bao').checked)for(const {rad} of desiNodes)orb(O,rad,'#c7a2ef55',[2,6]);
  orb(O,rcmb,'#e7b767a2',[5,4]);orb(O,rparticle,'#a4cfde9c');
 }
+// This is an analytical visibility partition, never a measurement of the atom or sky.
+const qGoldNear=Array.from({length:128},(_,i)=>pop(i^79)<=3);
 function wholeModel(){
  const a=Math.max(0,Math.min(1,(lg-26.77)*.95));if(a<=.005)return;
- const t=+$('torv-step').value,F=frames[t],go=$('whole-view').value,flip=$('invert-theory').checked!==show.dolphin;
- const mix=unifiedPublic?goldLatent:Number(flip);
- $('totalReadout').textContent='128 узлов · 448 рёбер · 2187 состояний. Шаг '+t+' · Ψ '+F.psi.toFixed(6)+' · E до/после порога '+F.pre.toExponential(3)+' / '+F.post.toExponential(3)+'.';
+ const t=+$('torv-step').value,F=frames[t],go=$('whole-view').value;
+ const mix=unifiedPublic?goldLatent:Number($('invert-theory').checked!==show.dolphin);
+ const near=1-mix,far=mix;
+ $('totalReadout').textContent='Q₇: 128 узлов и 448 рёбер. 64 узла в каждом фазовом секторе; опора Au №79, граница — 3 различающихся бита. Положение при сдвиге не меняется. Последовательность ТОРВ: Ψ '+F.psi.toFixed(6)+'.';
  if(!show.ideal)return;
  const world=p=>add(O,mul(p,theoryNorm));
- c.globalAlpha=a;
+ const weight=i=>qGoldNear[i]?near:far, color=i=>qGoldNear[i]?'#ffcd79':'#7dece6';
+ c.save();
  if(go==='volume'){
-  const pos=[],neg=[];
-  for(const x of TernaryPoints)(x.h>0?pos:neg).push(world(x.p));
-  for(const [list,col] of [[pos,phaseColor('#e8ded6','#765b76',mix)],[neg,phaseColor('#765b76','#e8ded6',mix)]]){c.fillStyle=col;c.beginPath();for(const p of list){const v=project(p),w=visibility(p,true);c.globalAlpha=a*(.08+.92*w);c.fillRect(v[0],v[1],1.7,1.7)}}
-  orb(O,theoryNorm,'#b6adba62');
-  const ts=Array.from({length:65},(_,i)=>i*PI/64);
-  for(const s of [-1,1])shape(ts.map(t=>world([s*.5*Math.sin(t),s*.5+.5*Math.cos(t),0])),'#d9bce983');
+  for(const x of TernaryPoints){
+   const w=x.h>0?near:far;if(w<.005)continue;
+   const v=project(world(x.p));
+   c.fillStyle=x.h>0?'#ffcd79':'#7dece6';c.globalAlpha=a*w;c.fillRect(v[0],v[1],1.7+w,1.7+w);
+  }
+  c.globalAlpha=a*.2;orb(O,theoryNorm,'#b6adba62');
  }else{
   const P3=Array.from({length:128},(_,i)=>qPos(i,t)).map(world);
-  for(const p of P3)visibility(p,true);
-  if(show.relations)for(const [i,j] of edges){c.globalAlpha=a*(.06+.94*visibility(add(P3[i],P3[j])));const alpha=String(Math.round(34+Math.min(1,(F.stress[i]+F.stress[j])/1.5)*105).toString(16)).padStart(2,'0');line(P3[i],P3[j],(i<64?phaseColor('#edb75f','#7edbdc',mix):phaseColor('#7edbdc','#edb75f',mix))+alpha,.85)}
-  c.globalAlpha=a;
-  for(const i of [1,26,42,79,80,85,118]){const p=project(P3[i]);const name=({1:'H',26:'Fe',42:'42',79:'Au',80:'Hg',85:'85',118:'Og'})[i];c.fillStyle=i===79?'#f0bc65':i===80?'#a4d6e0':'#ded6e0';c.beginPath();c.arc(p[0],p[1],3.7,0,TAU);c.fill();c.font='12px system-ui';c.fillText(name,p[0]+6,p[1]-5);}
+  const pts=P3.map(project);
+  const onScreen=q=>q&&q[0]>0&&q[0]<W&&q[1]>0&&q[1]<H;
+  wholePhaseFrame={nearWeight:near,farWeight:far,nearNodes:[],farNodes:[],nearEdges:0,farEdges:0,bridges:0};
+  if(show.relations)for(const [i,j] of edges){
+   if(!pts[i]||!pts[j])continue;
+   const same=qGoldNear[i]===qGoldNear[j];
+   const w=same?weight(i):2*Math.min(near,far)*.35;
+   if(w<.005)continue;
+   const inView=onScreen(pts[i])||onScreen(pts[j]);
+   if(inView){if(!same)wholePhaseFrame.bridges++;else if(qGoldNear[i])wholePhaseFrame.nearEdges++;else wholePhaseFrame.farEdges++;}
+   c.globalAlpha=a*w*(.56+.34*Math.min(1,(F.stress[i]+F.stress[j])/1.5));
+   line(P3[i],P3[j],same?color(i):'#c1bde7',same?1.12:.9);
+  }
+  const glyphs={1:'H',26:'Fe',42:'42',79:'Au',80:'Hg',85:'85',118:'Og'};
+  const mark=pts.map((q,i)=>({q,i})).filter(({q})=>onScreen(q)).sort((u,v)=>u.q[2]-v.q[2]);
+  for(const {q,i} of mark){
+   const w=weight(i);if(w<.005)continue;
+   (qGoldNear[i]?wholePhaseFrame.nearNodes:wholePhaseFrame.farNodes).push(i);
+   c.globalAlpha=a*w;c.fillStyle=color(i);c.beginPath();c.arc(q[0],q[1],glyphs[i]?4:1.75,0,TAU);c.fill();
+   if(glyphs[i]&&w>.35){c.font='600 12px system-ui';c.fillText(glyphs[i],q[0]+7,q[1]-7);}
+  }
  }
- c.globalAlpha=1;
- c.fillStyle='#edc181';c.font='12px system-ui';if(!document.body.classList.contains('observer-shell'))c.fillText('Аналитическая модель · безразмерная геометрия',16,H-18);
+ c.restore();
 }
 function regime(){return lg<-8?'auhg':lg>27.15?'theory':'space'}
 function expansionHUD(){
@@ -1798,6 +1823,31 @@ $('jump').onclick=()=>{
 
 const surfaceCache=new Map();
 const nativeMap=new Map(fields.cell.map(row=>[row.slice(0,3).join(','),row]));
+// Pre-existing CF4 samples only: a full native 3×3×3 neighborhood below the display cut.
+const cfVoidModels=fields.cell.filter(([x,y,z,delta])=>{
+ if(delta>-.26)return false;
+ for(const i of [-2,0,2])for(const j of [-2,0,2])for(const k of [-2,0,2]){
+  const n=nativeMap.get([x+i,y+j,z+k].join(','));
+  if(!n||n[3]>-.26)return false;
+ }
+ return true;
+}).map(([x,y,z])=>({id:'cf4-void-model:'+x+','+y+','+z,p:mul([x,y,z],dSpace),radius:1.55*dSpace}));
+function drawCfVoidModels(scope){
+ if(goldLatent<=.001||scope<=.01)return;
+ for(const f of cfVoidModels){
+  const q=project(f.p);if(!q)continue;
+  const [x,y]=q,sp=project(add(f.p,[f.radius,0,0])),ep=project(add(f.p,[0,f.radius,0])),zp=project(add(f.p,[0,0,f.radius]));
+  const radius=Math.max(...[sp,ep,zp].filter(Boolean).map(p=>Math.hypot(p[0]-x,p[1]-y)));
+  if(!Number.isFinite(radius)||radius<2||x+radius<0||x-radius>W||y+radius<0||y-radius>H)continue;
+  c.save();
+  c.globalAlpha=scope*goldLatent*.86;
+  const halo=c.createRadialGradient(x-radius*.17,y-radius*.19,0,x,y,radius*1.14);
+  halo.addColorStop(0,'#defdf0');halo.addColorStop(.24,'#8de6daaf');halo.addColorStop(.67,'#8b7ee858');halo.addColorStop(1,'#6553bb00');
+  c.fillStyle=halo;c.fillRect(x-radius*1.3,y-radius*1.3,radius*2.6,radius*2.6);
+  orb(f.p,f.radius,'#b5b3ffb5',[3,3]);
+  c.restore();voidModelFrame.push(f.id);
+ }
+}
 const tetra6=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]];
 const stepCorners=Array.from({length:8},(_,i)=>[i&1?2:0,i&2?2:0,i&4?2:0]);
 const shellMap=new Map(nativeMap);
@@ -1832,7 +1882,7 @@ function phaseColor(a,b,t){
  const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
  return '#'+[16,8,0].map(k=>Math.round(((x>>k)&255)*(1-t)+((y>>k)&255)*t).toString(16).padStart(2,'0')).join('');
 }
-function drawContinuousGravity(colours,revealed,hold,opacity,prior,inverse=false){
+function drawContinuousGravity(colours,revealed,hold,opacity,prior,inverse=false,response=null){
  const polys=[];
  for(const sign of colours)for(const tri of continuousMesh(sign,revealed,hold,prior)){
   const q=tri.ps.map(project);
@@ -1841,8 +1891,21 @@ function drawContinuousGravity(colours,revealed,hold,opacity,prior,inverse=false
   const [a,b,c0]=q,fac=(b[0]-a[0])*(c0[1]-a[1])-(c0[0]-a[0])*(b[1]-a[1]);
   polys.push({q,z:(a[2]+b[2]+c0[2])/3,sign,front:fac>=0,ideal:tri.ideal});
  }
+ if(response){
+  gravityPhaseFrame={negativeWeight:response.negative,positiveWeight:response.positive,negativeFaces:0,positiveFaces:0,negativeDrawn:0,positiveDrawn:0};
+ }
  for(const x of polys.sort((a,b)=>a.z-b.z)){
   const q=x.q;
+  if(response){
+   const w=x.sign<0?response.negative:response.positive;
+   if(x.sign<0)gravityPhaseFrame.negativeFaces++;else gravityPhaseFrame.positiveFaces++;
+   if(w<.005)continue;
+   if(x.sign<0)gravityPhaseFrame.negativeDrawn++;else gravityPhaseFrame.positiveDrawn++;
+   c.globalAlpha=opacity*w*(x.front?.57:.29);
+   c.fillStyle=x.sign<0?(x.front?'#75e0df':'#4893af'):(x.front?'#efbd76':'#b97648');
+   c.beginPath();c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);c.lineTo(q[2][0],q[2][1]);c.closePath();c.fill();
+   continue;
+  }
   const inv=Number(inverse);
   const a=x.ideal?.15:x.front?.28:.17,b=x.sign<0?(x.front?.44:.25):.045;
   c.globalAlpha=opacity*(a+(b-a)*inv);
@@ -2534,7 +2597,8 @@ function setGoldPhase(){
  request();
 }
 goldSlider.addEventListener('input',setGoldPhase);
-let mapChannel='catalog',phaseSymbols=[],gravityFaces=0,phaseInterior=false;
+let mapChannel='catalog',phaseSymbols=[],gravityFaces=0,phaseInterior=false,gravityPhaseFrame=null,wholePhaseFrame=null,voidModelFrame=[];
+$('auGravity').onchange=request;
 const blackHoles=[[sgrN,19.5,22,'Sgr A*'],[m87N,22.9,25.25,'M87*'],...stellarBh.map(n=>[n,18.55,21.30,n.name.split(' · ')[0]])];
 const antiRefs=[...blackHoles.map(([n,lo,hi,label])=>[n.id,lo,hi,label,false]),['aqui',23.15,25.75,'Aquila',true],['lacerta',23.65,26.06,'Lacerta',true]];
 let bhVisible=[];
@@ -2596,8 +2660,8 @@ function drawInverseRef(id,label,isVoid){
 }
 function lensHeadline(){
  if(lg<-8)return 'Au · опора отсчёта модели, не измеренная фаза атома. Объёмный гексагон — авторская гипотеза.';
- if(lg>27.15)return 'УНИВЁРС 2.0 · аналитическое продолжение, не наблюдение за горизонтом.';
- if(gravityFaces)return 'Антифаза меняет условный оптический отклик. Контраст плотности CF4 не инвертируется; это контекст, а не физическая регистрация с оптикой.';
+ if(lg>27.15)return 'УНИВЁРС 2.0 · аналитический граф. Ползунок меняет видимый сектор относительно Au и показывает переходные рёбра в середине хода. Это не наблюдение за горизонтом.';
+ if(gravityFaces||voidModelFrame.length)return 'CF4: пороговые оболочки отражают области выше и ниже средней плотности. Мягкие объёмы в антифазе — гипотеза «антиматерии», вписанная только в полностью покрытые окрестности CF4 ниже порога. Состав и физическая фаза не измерены.';
  if(phaseSymbols.length)return 'При сдвиге проступает условный оптический отклик антифазы. Он не измерен. Радиоследы EHT и магнитный контекст не инвертируются.';
  if(goldDeg>0)return 'Сдвиг приглушает привычный отклик. Где нет отдельной опоры, новый сигнал не дорисован.';
  return 'Наша фаза · обычные следы. Цвет и яркость антифазы задаёт модель, а не измеренный сигнал.';
@@ -2616,9 +2680,12 @@ function drawMapLens(){
  if(goldLatent>0&&lg>=-8&&lg<=27.15){
   c.save();c.fillStyle='#071219';c.globalAlpha=.78*goldLatent;c.fillRect(0,0,W,H);c.restore();
  }
- if(lg>=22.4&&lg<=27.15&&mag*dSpace*1.7>.15){
-  const scope=Math.min(1,(lg-22.4)*1.25,(27.15-lg)*1.5);
-  if(scope>.01)gravityFaces=drawContinuousGravity([-1,1],true,false,scope*.52,false,false);
+ const scope=Math.max(0,Math.min(1,(lg-22.4)*1.25,(27.15-lg)*1.5));
+ const eligible=scope>.01&&mag*dSpace*1.7>.15;
+ $('auGravityBox').hidden=!eligible;
+ if(eligible){
+  if($('auGravity').checked)gravityFaces=drawContinuousGravity([-1,1],true,false,scope*.88,false,false,{negative:goldLatent,positive:goldKnown});
+  drawCfVoidModels(scope);
  }
  drawBlackHoleEvidence(false);
  if(lg>=-8&&lg<=27.15){
@@ -7360,7 +7427,7 @@ function inspectAtlasLab(){
 }
 
 const initial=featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|');
-window.universeModel={screen:id=>{const p=sceneAnchor(by.get(id));return p?project(p):null},state:()=>({loaded:true,navigation:navInspect(),detailGiza:inspectGizaDetail(),planetPortrait:inspectPlanetPortrait(),objectLabels:inspectObserverObjectLabels(),facilitation:inspectAtlasLab(),unity:inspectUnity(),distinction:inspectDistinction(),prime:{...inspectPrimePyramids(),inventory:inspectGizaPrimeInventory(),volumes:primeVolumesVisible,rock:{scenario:inspectPrimeRock().prime?.sceneYear,dated:inspectPrimeRock().prime?.sceneYearIsDating,skin:inspectPrimeRock().prime?.active.heightM,west:inspectPrimeRock().west.map(v=>[v.id,v.points.length])}},magnetic:inspectMagnetic(),focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), sky:inspectSky(),world:inspectWorld(),plateau:{...gizaReliefStatus},earth:{...earthWorld,placeCount:neWorldPlaces.length,placesInView:earthPlaceHits.length},terrain:typeof inspectTerrain==='function'?inspectTerrain():null,moons:typeof inspectMoonCatalog==='function'?inspectMoonCatalog():null,smallMoons:typeof inspectSmallMoonCatalog==='function'?inspectSmallMoonCatalog():null,surfaces:{visible:surfaceCount,total:[...surfacePoints.values()].reduce((s,a)=>s+a.length,0)},minor:{total:minorPoints.length,visible:{...minorVisible}},phaseview:{reference:'Au',degrees:goldDeg,known:goldKnown,latent:goldLatent,hexCount,hexRms,channel:'unified',camera:{lg,center:[...center],pan:[...pan],yaw,pitch},symbols:[...phaseSymbols],gravityFaces,phaseInterior,interiorFeatures:typeof nativeFeatures==='undefined'?0:nativeFeatures},master:{active:show.dolphin,mode:$('masterMode').value,visible:masterFrame.length,field:fields.nTest,gate:fields.gate,interior:histMap.size,dsm:surfacePrep?.count??0,cropped:surfacePrep?.added??0,q7:facesStats,signatures:MasterMath.phantom().truth},spatial:{coast:earthCo.length,masers:masers.length,bubble:bubRows.length,desi:bgPoints.length,kkt:kktPts.length,interiors:localMeshes.size,anti:['m87-black-hole','sgr-black-hole','void-ref']}, observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale,sample:[Phase3.trajectory('Au',+.44,obsCtl.rad),Phase3.trajectory('Hg',+.44,obsCtl.rad)],modes:Phase3.modes}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
+window.universeModel={screen:id=>{const p=sceneAnchor(by.get(id));return p?project(p):null},state:()=>({loaded:true,navigation:navInspect(),detailGiza:inspectGizaDetail(),planetPortrait:inspectPlanetPortrait(),objectLabels:inspectObserverObjectLabels(),facilitation:inspectAtlasLab(),unity:inspectUnity(),distinction:inspectDistinction(),prime:{...inspectPrimePyramids(),inventory:inspectGizaPrimeInventory(),volumes:primeVolumesVisible,rock:{scenario:inspectPrimeRock().prime?.sceneYear,dated:inspectPrimeRock().prime?.sceneYearIsDating,skin:inspectPrimeRock().prime?.active.heightM,west:inspectPrimeRock().west.map(v=>[v.id,v.points.length])}},magnetic:inspectMagnetic(),focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), sky:inspectSky(),world:inspectWorld(),plateau:{...gizaReliefStatus},earth:{...earthWorld,placeCount:neWorldPlaces.length,placesInView:earthPlaceHits.length},terrain:typeof inspectTerrain==='function'?inspectTerrain():null,moons:typeof inspectMoonCatalog==='function'?inspectMoonCatalog():null,smallMoons:typeof inspectSmallMoonCatalog==='function'?inspectSmallMoonCatalog():null,surfaces:{visible:surfaceCount,total:[...surfacePoints.values()].reduce((s,a)=>s+a.length,0)},minor:{total:minorPoints.length,visible:{...minorVisible}},phaseview:{reference:'Au',degrees:goldDeg,known:goldKnown,latent:goldLatent,hexCount,hexRms,gravity:gravityPhaseFrame,gravityChecked:$('auGravity').checked,voidModelIds:[...voidModelFrame],supportedVoidModels:cfVoidModels.length,whole:wholePhaseFrame,channel:'unified',camera:{lg,center:[...center],pan:[...pan],yaw,pitch},symbols:[...phaseSymbols],gravityFaces,phaseInterior,interiorFeatures:typeof nativeFeatures==='undefined'?0:nativeFeatures},master:{active:show.dolphin,mode:$('masterMode').value,visible:masterFrame.length,field:fields.nTest,gate:fields.gate,interior:histMap.size,dsm:surfacePrep?.count??0,cropped:surfacePrep?.added??0,q7:facesStats,signatures:MasterMath.phantom().truth},spatial:{coast:earthCo.length,masers:masers.length,bubble:bubRows.length,desi:bgPoints.length,kkt:kktPts.length,interiors:localMeshes.size,anti:['m87-black-hole','sgr-black-hole','void-ref']}, observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale,sample:[Phase3.trajectory('Au',+.44,obsCtl.rad),Phase3.trajectory('Hg',+.44,obsCtl.rad)],modes:Phase3.modes}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
 detail(start);setGoldPhase();$('load-status').textContent='';
 }
 loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textContent='Данные не открылись: '+e.message+'. Карта не подменяет их рисунком.';console.error(e)});
