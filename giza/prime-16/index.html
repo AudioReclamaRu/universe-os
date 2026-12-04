@@ -1166,6 +1166,7 @@ function localSketch(panel,n){
   opts.onchange=render;render();g.append(opts,svg,describe);
  }
  const mesh=localMeshes.get(n.id);if(!mesh)return;
+ if(['khafre-local','menkaure-local'].includes(n.id)){const g=group(panel,'Что известно по обмерам');g.append(elem('p',mesh.metric));return;}
  const g=group(panel,mesh.name);g.open=true;
  const svg=sv('svg',{viewBox:'0 0 278 172',width:'100%',role:'img','aria-label':mesh.name});
  const all=mesh.boxes;
@@ -2213,10 +2214,9 @@ function khufu(h){
  f.push(sweep('queen','Камера царицы',queenRing(m(308-226.47)),queenRing(m(308)),{source,color:palette.queen,evidence:'estimated-placement',detail:'§§40–42: размеры 5,75 × 5,23 м; карниз 4,69 м, конёк 6,23 м. Противоречивые реперы §64 исключены; E-отметка стены используется лишь как условный монтажный ориентир для связи с ходом; не утверждение исторических XYZ.'}));
  const ceiling=[xyz(-250.6,-40,-1056),xyz(302.9,-40,-1056),xyz(299.6,-366,-1056),xyz(-254.5,-366,-1056)];
  // North/south room footprints and roof elevation are published. Projected lower guide is not a continuous floor.
- const guides=ceiling.map(p=>[p[0],p[1],m(-1178)]);
- const outline=[[0,1],[1,2],[2,3],[3,0]], sideEdges=outline.concat([[0,4],[1,5],[2,6],[3,7]]);
- f.push(feature('subterranean','Подземная камера · кровля, без пола',ceiling.concat(guides),sideEdges,[[0,1,2,3]],'metric-idealization',palette.rock,source,'§37: приблизительно 14,06 × 8,28 м. Нижние открытые линии — ориентиры, плоскость пола намеренно отсутствует.'));
- return model('petrie-khufu','Хуфу · интерьер по Питри','Локальная рамка Питри (E/N/вверх от уровня мощения). Размеры по источнику; штрихом условная посадка. Пол подземной камеры и регистрация в GPMP не заданы.',f,source);
+ const outline=[[0,1],[1,2],[2,3],[3,0]];
+ f.push(feature('subterranean','Подземная камера · след обмера кровли',ceiling,outline,[],'plan',palette.rock,P+'#page=98','§37: приблизительно 14,06 × 8,28 м. Только контур кровли; стены вниз и пол не достроены.'));
+ return model('petrie-khufu','Хуфу · обмерный разрез по Питри','Локальная система Питри. Ходы — оси между реперами с упрощёнными опубликованными сечениями. Детали с условной посадкой не нанесены. Пол подземной камеры и регистрация в GPMP не заданы.',f.filter(item=>item&&item.evidence!=='estimated-placement'),source);
 }
 function local(id,mesh){
  if(!mesh||!Array.isArray(mesh.boxes))return null;
@@ -2285,68 +2285,42 @@ function drawKhufuInSitu(ctx,model,pose,project,opts={}){
  const transform=p=>pose.origin.map((o,i)=>o+pose.east[i]*p[0]+pose.north[i]*p[1]+pose.up[i]*p[2]);
  return draw(ctx,model,p=>project(transform(p)),{fill:false,majorOnly:true,...opts});
 }
-/* Local 3D topology. No invented transformation of historical vertical datum into GPMP. */
-function reconstruct(id,fit={}){
+/* Isolated parts, not a reconstruction of placement or links between them. */
+function reconstruct(id){
  const K=id==='khafre-local';
  if(!K&&id!=='menkaure-local')return null;
- const n=fit.northHalf??(K?107.5:51), h=fit.height??(K?143.5:65.5);
- const f=[], p0=P+(K?'#page=143':'#page=156'), pk=P+'#page=147', pm=P+'#page=157', pg=P+'#page=158', pb=P+'#page=159';
- const opt=(detail,source=p0,color=palette.path)=>({detail,source,color,evidence:'estimated-placement'});
- const path=(id,label,a,b,w,H,detail,source=p0,normal=false)=>f.push(corridor(id,label,a,b,w,H,{...opt(detail,source),normal}));
- const room=(id,label,x,y,z,w,l,H,detail,source=p0,color=palette.rock)=>f.push(box(id,label,x-w/2,x+w/2,y-l/2,y+l/2,z,z+H,opt(detail,source,color)));
- const gable=(id,label,x,y,z,L,W,wall,ridge,detail,source,round=false)=>{
-  const t=(dx,dy,H)=>[x+dx,y+dy,z+H], ring=dx=>[t(dx,-W/2,0),t(dx,W/2,0),t(dx,W/2,wall),
-   ...(round?[.75,.50,.25,0,-.25,-.50,-.75].map(s=>t(dx,W*s/2,wall+(ridge-wall)*Math.sqrt(1-s*s))):[t(dx,0,ridge)]),t(dx,-W/2,wall)];
-  f.push(sweep(id,label,ring(-L/2),ring(L/2),opt(detail,source,palette.king)));
+ const f=[];let x=0;
+ const source=(page)=>P+'#page='+page;
+ const note='Геометрия детали упрощена по обмеру. Положение на листе не является положением в пирамиде.';
+ const foot=(key,label,w,l,text,page)=>{
+  f.push(plan(key,label,x-w/2,x+w/2,-l/2,l/2,0,{source:source(page),detail:text+' Только план. '+note}));
+  x+=w+5;
+ };
+ const room=(key,label,w,l,h,text,page)=>{
+  f.push(box(key,label,x-w/2,x+w/2,-l/2,l/2,0,h,{source:source(page),color:palette.king,evidence:'metric-idealization',detail:text+' '+note}));
+  x+=w+5;
+ };
+ const section=(key,label,w,h,text,page)=>{
+  f.push(feature(key,label,[[x-w/2,0,0],[x+w/2,0,0],[x+w/2,0,h],[x-w/2,0,h]],[[0,1],[1,2],[2,3],[3,0]],[],'plan',palette.path,source(page),text+' Только сечение: длина и трасса не показаны.'));
+  x+=w+4;
  };
  if(K){
-  const x=12.45362,zIn=11.5,A=[x,n*(1-zIn/h),zIn],B=[x,63,-7],C=[x,36,-7],D=[x,20,-1.2],E=[x,2,-1.2],J=[x,n+15,-.5],F=[x,n-1,-12.1],G=[x,56,-12.1];
-  path('kf-upper','Верхний северный спуск',A,B,1.048766,1.201166,'Питри §73: ось на 12,454 м восточнее середины северной грани; 1,049 × 1,201 м, высота по нормали. Привязка входа по высоте и длина этого макета условны.',p0,true);
-  path('kf-upper-level','Горизонтальный ход от верхнего спуска',B,C,1.056386,1.804924,'Питри §74: ширина 1,056 и высота 1,805 м; продольные отметки макета условны.');
-  path('kf-lower','Нижний северный спуск из двора',J,F,1.04648,1.23,'Два независимых входа. Питри: ширина около 1,046 м; высота и посадка нижнего хода здесь условные.',p0,true);
-  path('kf-lower-level','Нижний горизонтальный ход',F,G,1.05664,1.55,'Нижний контур в скале. Ширина около 1,057 м по Питри, высота представительная.');
-  path('kf-join','Подъём нижнего хода к развилке',G,C,1.05664,1.43,'Ветви сходятся до общего хода; длина, наклон и отметки этой дуги условны.',p0,true);
-  path('kf-upper-join','Общий ход · подъём',C,D,1.056386,1.804924,'Разрез упрощён: местные ступени не переносятся в геодезическую рамку.');
-  path('kf-final','Общий ход к погребальной камере',D,E,1.056386,1.804924,'Смежность по плану; горизонтальная посадка локальная.');
-  path('kf-branch','Отвод к нижней камере',[x,74,-12.1],[x-3,74,-12.1],1.04648,1.36,'Вход в нижнюю камеру через восточную стену; показан связный условный отвод. §78: проём около 1,046 м.',pk);
-  gable('kf-branch-room','Нижняя боковая камера',x-3-10.453/2,74,-12.1,10.453,3.133,2.1,2.8,'Питри §78: стены E–W ≈10,45 м, N–S ≈3,13 м; конёк и стеновая высота огибающей не взяты из этого обмера.',pk);
-  gable('kf-burial','Погребальная камера · двускатная кровля',x-4,-.487,-1.2,14.164,4.975,5.243,6.65,'Питри §78: план ≈14,16 × 4,97 м; отметка стены у СЗ угла ≈5,24 м. Конёк показан условно, без привязки высот к GPMP.',pk);
-  room('kf-sarcophagus','Гранитный саркофаг Хефрена',x-8.5,-.50,-1.22,1.05,2.60,.79,'Саркофаг расположен у западной стороны; моделируются положение и приблизительная внешняя огибающая, не замер всех поверхностей.',pk,palette.king);
+  section('kf-upper-section','Верхний спуск · сечение',m(41.29),m(47.29),'Питри §73: 41,29 × 47,29 дюйма; высота измерена по нормали к наклону.',143);
+  section('kf-horizontal-section','Горизонтальный ход · сечение',m(41.59),m(71.06),'Питри §§73–74: 41,59 × 71,06 дюйма.',144);
+  foot('kf-lower-plan','Нижняя боковая камера · план',4.92802,5.02668,'Питри §78: 16,17 фута E–W × 16,49 фута N–S. Не 10,45 × 3,13 м.',147);
+  room('kf-burial-walls','Погребальная камера · до верха стены',m((557.9+557.4)/2),m((195.8+195.9)/2),m(206.4),'Питри §75: средние пролёты стен и высота СЗ угла. Показываем стены, не строим кровлю.',144);
  }else{
-  const x=0,A=[x,n*(1-4.20/h),4.20], angle=(26+2/60)*Math.PI/180;
-  const station=(d)=>[x,A[1]-Math.cos(angle)*d,A[2]-Math.sin(angle)*d];
-  const G0=station(8.81), B0=station(31.6992),B=[x,B0[1]-1.2954,B0[2]],C=[x,B[1]-3.906,B[2]],D=[x,C[1]-4.0894,C[2]],E=[x,D[1]-12.573*Math.cos(4*Math.PI/180),D[2]-12.573*Math.sin(4*Math.PI/180)];
-  const vy='https://watchtowerdocuments.org/wp-content/documents/1840_Operations_Carried_Out_at_the_Pyramids_of_Gizeh_vol_02_Howa.pdf#page=173';
-  const az=E[2], ay=E[1]-1.93;
-  const slotStart=f.length;
-  path('mk-entrance','Северный вход · гранитная часть спуска',A,G0,1.0541,1.2065,'Начало спуска. Монтаж входа: Питри +4,20 м, Пэрринг +3,96 м по другим оценкам базы. Сечение и наклон 26°02′ по Пэррингу. Разные длины гранитного пола и кровли сведены в условный стык на 8,81 м.',vy,true);
-  f[slotStart].style.color=palette.king;f[slotStart].fill=palette.king+'32';
-  path('mk-descent-rock','Северный спуск · скальная часть',G0,B0,1.0541,1.2065,'Пэрринг: весь наклонный ход 31,699 м при 26°02′, из них после гранитного участка идёт скальный.',vy,true);
-  path('mk-first-level','Подход к панельной камере',B0,B,1.0541,1.2065,'≈1,30 м по Пэррингу перед панельной камерой. Стыки разных обмеров схематические.',vy);
-  room('mk-paneled','Панельная камера',x,B[1]-3.906/2,B[2],3.17,3.906,2.1336,'Питри §85: 3,155–3,188 м E–W × 3,904–3,909 м N–S; панели на всех стенах. Пэрринг: другая N–S длина 3,6576 м, высота 2,1336 м (выведена в макет отдельно).',pm);
-  for(const [i,s] of [-1,1].entries())for(let j=0;j<5;j++)room('mk-panel-'+i+'-'+j,'',s*1.585,B[1]-.36-j*.76,B[2]+.16,.034,.42,1.92,'Условный ритм панелей; не полный обмер профиля.',pm,palette.gallery);
-  path('mk-portcullis-hall','Ход с тремя затворами',C,D,1.12,1.82,'После южного проёма с гранитной валиковой перемычкой Питри различает три позиции затворов, не три сохранившихся блока.',pm);
-  for(const [j,l] of [1.764,2.913,3.957].entries())room('mk-port-'+j,'Позиция затвора '+(j+1),0,C[1]-l,C[2]+(D[2]-C[2])*l/(C[1]-D[1]),1.47,.31,1.79,'Питри §85: позиция от южной двери. Объём обозначает паз, а не найденный закрытый затвор.',pm,palette.gallery);
-  path('mk-final','Ход к скальной предкамере',D,E,1.052,1.806,'Размеры нижнего северного проёма предкамеры: около 1,052 × 1,806 м; трасса идеализирована.',pm);
-  room('mk-ante','Скальная предкамера',-1.95,ay,az,14.22,3.86,4.872,'§86: две части зала разделены выступами скалы; 14,22 × 3,86 м, 4,872 м у северного проёма, не единая высота всей кровли.',pm);
-  for(const s of [-1,1])room('mk-pilaster-'+s,'',-2.85,ay+s*1.71,az,.83,.44,4.75,'Два разделяющих выступа; их размер здесь условный.',pm,palette.gallery);
-  const blindA=[x,E[1],az+2.99],blindB=[x,blindA[1]+5.1054,blindA[2]],ba=(27+34/60)*Math.PI/180,blindC=[x,blindB[1]+19.3802*Math.cos(ba),blindB[2]+19.3802*Math.sin(ba)];
-  path('mk-blind-level','Заброшенный верхний ход · от камеры',blindA,blindB,.998,1.295,'Питри §§86, 89. Открывается выше рабочего прохода из той же камеры; не второй внешний вход.',pb);
-  path('mk-blind-rise','Заброшенный подъём · тупик',blindB,blindC,1.031,1.245,'§89: 27°34′ по Вайзу; положение тупика условно, на поверхность не выведен.',pb,true);
-  const J=[0,ay-.45,az], F=[-Math.sqrt(9.881**2-4.98**2),J[1],az-4.98], G=[F[0]-3.048,J[1],F[2]];
-  path('mk-burial-descent','Спуск с пола предкамеры',J,F,.90,.90,'§86–87: пролом в полу в 5,161 м от восточной стены; ход вниз на запад, сечение порядка 0,90 м. Длина идеализирована.',pg,true);
-  path('mk-granite-entry','Подход к гранитной камере',F,G,.90,.90,'Последний участок горизонтален; входит с востока.',pg);
-  gable('mk-granite','Гранитная камера · свод',G[0]-6.60/2,G[1],G[2],6.60,2.633,2.685,3.431,'Питри §87: 6,574–6,623 × 2,623–2,643 м; вертикальные стены 2,677–2,690 м, гребень 3,419–3,442 м. Кривую нижней поверхности свода идеализировали.',pg,true);
-  room('mk-sarcophagus','Утраченный базальтовый саркофаг',G[0]-5.39,G[1],G[2],2.45,.94,.89,'Саркофаг задокументирован и ныне утрачен. Корпус показан без претензии на обмер или достоверный рисунок орнамента.',pg,palette.king);
-  const L=[F[0]-1.1,F[1],F[2]],U=[L[0],L[1]+1.7,L[2]+1.37];
-  path('mk-niches-stair','Ответвление с шестью ступенями',L,U,.88,1.47,'Питри §88: шесть ступеней к помещению с нишами. Посадка и подъём условны.',pg,true);
-  for(let j=0;j<6;j++){const t=(j+.5)/6;room('mk-tread-'+j,'',L[0],L[1]+(U[1]-L[1])*t,L[2]+(U[2]-L[2])*(j/6),.89,.281,.228,'Приблизительная ступень по документированному числу.',pg,palette.gallery);}
-  room('mk-niches','Камера с шестью нишами',U[0],U[1]+2.64,U[2],1.92,5.28,2.01,'§88: около 5,21–5,36 м N–S × 1,88–1,96 м E–W, высота 1,986–2,032 м. Четыре ниши с востока, две с севера.',pg);
-  for(let j=0;j<4;j++)room('mk-niche-e-'+j,'Восточная ниша '+(j+1),U[0]+1.36,U[1]+.58+1.14*j,U[2],.80,.61,1.21,'Размер конкретной ниши условный; сторона и число по §88.',pg,palette.queen);
-  for(let j=0;j<2;j++)room('mk-niche-n-'+j,'Северная ниша '+(j+1),U[0]+(j-.5)*.84,U[1]+5.69,U[2],.57,.82,1.21,'Размер конкретной ниши условный; сторона и число по §88.',pg,palette.queen);
+  foot('mk-paneled-plan','Панельная камера · план',m(124.85),m(153.8),'Питри §85: средние противоположных сторон 125,5 / 124,2 и 153,7 / 153,9 дюйма. Панели и высота не достроены.',157);
+  foot('mk-ante-plan','Скальная предкамера · план',m(559.85),m(152.1),'Питри §86: 560,2 / 559,5 и 151,6–152,6 дюйма. Высота у входа — не высота всего помещения.',157);
+  const half=m(103.655)/2, floor=m(259.79)/2, wall=2.6835, apex=m(135.05);
+  const ring=a=>[[a,-half,0],[a,half,0],[a,half,wall],[a,0,apex],[a,-half,wall]];
+  f.push(sweep('mk-granite-section','Гранитная камера · опорный профиль',ring(x-floor),ring(x+floor),{source:source(158),color:palette.king,evidence:'metric-idealization',detail:'Питри §87: средний габарит и опорные высоты. Заданы стены и гребень; ломаная линия — ориентир по контрольным точкам, не профиль кривой кровли. '+note,closed:false}));
+  f.at(-1).faces=[];f.at(-1).fill='transparent';
+  x+=m(259.79)+5;
+  room('mk-niches-envelope','Боковая камера · без достроенных ниш',m(75.5),m(208.05),m(78.8),'Питри §88: средние пролёты. Четыре ниши с востока и две с севера документированы, но здесь не моделируются.',158);
  }
- const out=model(id,K?'Хефрен · разрез двух входов':'Менкаур · разрез камер и ходов','Опубликованные размеры и смежность, условная сборка в корпусе. Не геодезический монтаж. Отсутствие модели не обозначает отсутствие полости.',f,p0);
- out.mount='BODY_LOCAL_E_N_UP_NOT_GPMP';
+ const out=model(id,K?'Хефрен · обмеры помещений':'Менкаур · обмеры помещений','Отдельные обмеренные детали. Промежутки на листе не являются ходами. Координаты внутри корпуса не заданы.',f,source(K?143:157));
+ out.frame='DISJOINT_PUBLISHED_PARTS_NOT_PLACED';
  return out;
 }
 
@@ -2412,7 +2386,7 @@ function drawPyramidStudy(mode){
  const margin=Math.min(W,H)/(Number(model.extent)||150)*.66;
  const pr=p=>localProject(sub(p,model.center),margin*nativeZoom);
  const painted=nativePart?{...model,features:model.features.map(f=>f.id!==nativePart?f:{...f,style:{...f.style,color:'#fff1d2',width:3.3}})}:model;
- PyramidInteriors.draw(c,painted,pr,{labels:true});
+ PyramidInteriors.draw(c,painted,pr,{labels:true,fill:false});
  nativePickers=model.features.filter(f=>f.label).map(f=>({f,pts:f.vertices.map(pr)}));
  nativeFeatures=model.features.length;
  $('metric').textContent=model.label;
@@ -2723,7 +2697,7 @@ function drawWorldGeometry(){
  if(!q||q[0]+spread<0||q[0]-spread>W||q[1]+spread<0||q[1]-spread>H)return;
  const m={...khufuModel,features:khufuModel.features.map(f=>({...f,style:{...f.style,color:f.id===worldPart?'#fff5d5':f.style.color,width:f.id===worldPart?3.5:Math.max(1.3,f.style.width),dash:f.style.dash.length?f.style.dash:[7,2]}}))};
  const pr=p=>project(khufuWorld(p));
- c.save();PyramidInteriors.draw(c,m,pr,{labels:false,fill:true});c.restore();
+ c.save();PyramidInteriors.draw(c,m,pr,{labels:false,fill:false});c.restore();
  worldHits=m.features.map(f=>({f,pts:f.vertices.map(pr)}));
  worldReported=m.features.map(f=>f.id);
 }
@@ -2796,18 +2770,18 @@ const normText=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+
 function filterWorld(){
  const query=normText(qInput.value),parts=khufuModel.features.filter(f=>f.label).map(f=>({name:f.label,key:'Хуфу '+f.label,part:f}));
  const all=[...new Set([...shortcuts,...[...$('waypoint').options].map(o=>o.value),...by.keys()])].filter(id=>by.has(id))
-  .map(id=>({id,name:by.get(id).name,key:(aliases[id]||'')+' '+by.get(id).name}));
+  .map(id=>({id,name:by.get(id).name,key:id+' '+(aliases[id]||'')+' '+by.get(id).name}));
  const mo=query&&typeof moonCatalogSearch==='function'?moonCatalogSearch(qInput.value,12).map(x=>({name:x.title,id:x.id})):[];
  const list=query?[...parts.filter(n=>query.split(' ').every(t=>normText(n.key).includes(t))),...(typeof gazetteerSearch==='function'?gazetteerSearch(query):[]),...mo,...(typeof smallMoonCatalogSearch==='function'&&query?smallMoonCatalogSearch(qInput.value,8).map(x=>({name:x.title,id:x.id})):[]),...(typeof earthPlaceSearch==='function'?earthPlaceSearch(query):[]),...all.filter(n=>query.split(' ').every(t=>normText(n.key).includes(t)))]:
   shortcuts.map(id=>all.find(t=>t.id===id)).filter(Boolean);
  found.replaceChildren();
  const unique=[...new Map(list.reverse().map(x=>[x.id??x.name,x])).values()].reverse();
      if(query){
-  const match=n=>Number(normText(detailPyramidNames[n.id]||'')===query||[...portraitPlanets.values()].some(p=>n.id===p.id&&normText(p.model.name)===query));
+  const match=n=>Number(normText(n.id||'')===query||normText(detailPyramidNames[n.id]||'')===query||[...portraitPlanets.values()].some(p=>n.id===p.id&&normText(p.model.name)===query));
   unique.sort((a,b)=>match(b)-match(a));
  }
  for(const n of unique.slice(0,16)){
-  const b=elem('button',n.name);b.type='button';b.onclick=()=>{closeFinder();if(n.part)jumpWorldPart(n.part);else if(n.gaz)showGazetteerFeature(n.gaz,true);else if(n.ep)earthPlaceGo(n.ep,true);else toObject(n.id)};found.append(b);
+  const b=elem('button',n.name);b.type='button';if(n.id)b.dataset.objectId=n.id;b.onclick=()=>{closeFinder();if(n.part)jumpWorldPart(n.part);else if(n.gaz)showGazetteerFeature(n.gaz,true);else if(n.ep)earthPlaceGo(n.ep,true);else toObject(n.id)};found.append(b);
  }
  if(!list.length)found.append(elem('p','Ничего не найдено'));
 }
@@ -4094,16 +4068,13 @@ function drawPrimePyramids(){
   }
   c.restore();
  }
- if(primeCutId&&['KHAFRE_PYRAMID','MENKAURE_PYRAMID'].includes(primeCutId)){
-  const obj=solids.find(x=>x.object===primeCutId),native=nativeModel(primeCutId==='KHAFRE_PYRAMID'?'khafre':'menkaureInterior');
-  if(native)primeCutFeatures=drawDetailMainInterior(primeCutId,native,obj);
- }
+
 }
 function inspectPrimePyramids(){return {enabled:gizaPrimeOn,paleo:paleoGiza,facets:primeFacetCount,minor:[...minorPrime.keys()],courses:primeCourses,cut:primeCutFeatures,regional:primeRegionDrawn};}
 const primeView=group($('zenInspector'),'Гиза · режим реконструкции');
 const pp=elem('select');pp.id='primeView';pp.setAttribute('aria-label','Режим реконструкции Гизы');
 for(const [x,y] of [['prime','Гиза Прайм'],['survey','Опорная модель'],['paleo','Скальные массивы · 100 000 лет назад']])option(pp,x,y);
-primeView.append(pp,elem('p','Штрихом отмечены сценарии и элементы с условной посадкой. Древность скальной породы не датирует памятник.'));
+primeView.append(pp,elem('p','Штрихом отмечены сценарии и элементы с условной посадкой. Для интерьеров без подтверждённой посадки доступны обмеры, а не объёмы в корпусе. Древность породы не датирует памятник.'));
 pp.onchange=()=>{gizaPrimeOn=pp.value!=='survey';paleoGiza=pp.value==='paleo';primeCutId=null;if(paleoGiza){worldCut=false;worldPart=null;}request()};
 const prevPrimeJump=$('jump').onclick;
 $('jump').onclick=()=>{
@@ -4111,48 +4082,44 @@ $('jump').onclick=()=>{
  return prevPrimeJump();
 };
 const prevPrimeCut=$('zenCut').onclick;
+const minorInteriorEvidence={
+ GI_A:['Digital Giza · G I-a','https://giza.fas.harvard.edu/sites/2297/full/'],
+ GI_B:['Digital Giza · планы','https://giza.fas.harvard.edu/photos/80/full/'],
+ GI_C:['Digital Giza · G I-c','https://giza.fas.harvard.edu/sites/2299/full/'],
+ GI_D:['Хавасс · раскопки GI-d, рис. 2','https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_fs_simpson1996.pdf#page=18','Опубликованы спуск около 5,35 м и план камеры около 8 × 3,5 м. Высоту и посадку камера не получает по умолчанию.'],
+ GII_A:['Digital Giza · планы','https://giza.fas.harvard.edu/photos/80/full/'],
+ GIII_A:['Digital Giza · G III-a','https://giza.fas.harvard.edu/sites/2295/full/'],
+ GIII_B:['Digital Giza · планы','https://giza.fas.harvard.edu/photos/80/full/'],
+ GIII_C:['Райзнер · план и разрезы камеры G III-c','https://giza.fas.harvard.edu/mapsandplans/50789/full/']
+};
 $('zenCut').onclick=()=>{
  const id=by.get(focus)?.id;
  if(['KHAFRE_PYRAMID','MENKAURE_PYRAMID'].includes(id)){
-  if(paleoGiza){pp.value='prime';pp.onchange();}
-  primeCutId=primeCutId===id?null:id;
-  if(primeCutId){worldCut=false;worldPart=null;fitDetailPyramid(id);}
-  request();return;
- }else if(['GIII_A','GIII_B','GIII_C','GI_D','GII_A'].includes(id)){
-  primeCutId=primeCutId===id?null:id;request();return;
+  worldCut=false;worldPart=null;primeCutId=null;
+  openPyramidStudy(interiorParents[id]);return;
+ }
+ if(Object.hasOwn(minorInteriorEvidence,id)){
+  worldCut=false;worldPart=null;primeCutId=null;
+  const [name,url,desc]=minorInteriorEvidence[id];
+  openDrawer();
+  const t=$('objectDetail');t.querySelector('#minorInteriorEvidence')?.remove();
+  const g=group(t,'Интерьер · первичный план');g.id='minorInteriorEvidence';g.open=true;
+  g.append(elem('p',desc||'Привязанный к корпусу 3D-обмер в этой модели не подтверждён. Это не означает, что камеры нет.'));
+  srcLink(g,name,url);request();return;
  }
  prevPrimeCut();
 };
-const primeMinorRecords={
- GIII_A:'Прямоугольная камера и спуск. Ориентация и порядок показаны как местный макет, не как обмер в GPMP.',
- GIII_B:'Подземная камера и входной ход. Ширина, длина и глубина показаны условно.',
- GIII_C:'Подземная камера, отдельно обозначен спуск. Геометрия макета не заменяет план и разрез архива.',
- GI_D:'Северный вход, опубликованная длина спуска около 5,35 м и камера порядка 8 × 3,5 м. Посадка относительно корпуса условная.',
- GII_A:'Условный разрез известного подземного сооружения. Не утверждаем неизвестную длину или глубину.'};
-for(const [id,n] of Object.entries(primeMinorRecords)){by.get(id).desc+=' '+n;}
-function drawMinorPrimeCut(){
- const a=minorPrime.get(primeCutId);
- if(!a||!gizaPrimeOn||paleoGiza||lg<.3||lg>3.0)return;
- const [x,y,z]=a.p,d=a.B;
- const b=z-Math.min(5,d*.13);
- const L=primeCutId==='GI_D'?8:Math.min(7,d*.22),B=primeCutId==='GI_D'?3.5:Math.min(4,d*.12);
- const chamber=worldBox([x,y,b],L/2,B/2,2.1);
- const faces3=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
- const floor=[[x-.61,y-d*.48,z+.15],[x+.61,y-d*.48,z+.15],[x-.61,y-B*.5,b],[x+.61,y-B*.5,b]];
- wire(chamber,faces3,project,'#87ead8db',1.8,[4,3]);
- wire(floor,[[0,1],[0,2],[1,3],[2,3]],project,'#e6c691c9',1.4,[4,3]);
- primeCutFeatures=[primeCutId+':passage',primeCutId+':chamber'];
-}
+function drawMinorPrimeCut(){} // no generic chamber geometry
 const westComplex=sObject('giza-west-radiators','Запад Хуфу · радиаторы и выемки',null,'mod','Восемь групп следов GDFS-2016 к западу от Хуфу. Здесь «радиатор» означает выборочную выемку в скале, не устройство. Сплошные точки измерены. Контур и дно 50573 неизвестны.', ['gzGround'],2.07,zerokey,'Группы наблюдений западнее Хуфу; общего строения или функции не предполагаем',[gMain.center[0]-129,gMain.center[1]-45,gMain.center[2]-1]);
 option($('waypoint'),westComplex.id,westComplex.name);
 /* Local components with measured dimensions where the source supplies them, and dashed placement. */
 const kktCuts=[
- ['kkt-rock-chapel','Хенткаус · скальная часовня',add(kktCenter,[9,-7,8.5]),11.8,4.50,2.4,'План 11,8 × 4,5 м по Хассану. Высота 2,4 м и положение внутри корпуса условны.'],
- ['kkt-lower-east','Хенткаус · нижняя восточная камера',add(kktCenter,[4,3,-4.5]),2.70,7.85,3.70,'Размеры 2,70 × 7,85 × 3,70 м; посадка в общий корпус приблизительна.'],
- ['kkt-lower-west','Хенткаус · нижняя западная камера',add(kktCenter,[-2,3,-4.5]),3.96,4.60,2.3,'План 3,96 × 4,60 м; высота и посадка здесь схематические.']
+ ['kkt-rock-chapel','Хенткаус · скальная часовня','План 11,80 × 4,50 м по Хассану. Высота и положение в общей 3D-рамке не показаны.'],
+ ['kkt-lower-east','Хенткаус · нижняя восточная камера','Размеры 2,70 × 7,85 × 3,70 м; положение в корпусе здесь не восстановлено.'],
+ ['kkt-lower-west','Хенткаус · нижняя западная камера','План 3,96 × 4,60 м; высота и положение в общей 3D-рамке не показаны.']
 ];
-for(const [id,title,p,,, ,desc] of kktCuts){
- const n=sObject(id,title,p,'mod',desc,['hassan'],1.32,'KKT_MONUMENT','Локальный опубликованный размер и условная ориентация в корпусе',p);
+for(const [id,title,desc] of kktCuts){
+ const n=sObject(id,title,null,'mod',desc,['hassan'],1.32,'KKT_MONUMENT','Обмер детали; координаты в корпусе не подтверждены',null);
  option($('waypoint'),id,n.name);
 }
 const sfTemple=by.get('SPHINX_TEMPLE');
@@ -4172,32 +4139,15 @@ if(sfMarker){
 const primeComplexCut=$('zenCut').onclick;
 $('zenCut').onclick=()=>{
  if(focus==='KKT_MONUMENT'||focus.startsWith('kkt-lower-')||focus==='kkt-rock-chapel'){
-  if(paleoGiza){pp.value='prime';pp.onchange();}
-  primeCutId=primeCutId==='KKT_MONUMENT'?null:'KKT_MONUMENT';worldCut=false;worldPart=null;
-  pan=[0,0];fly(1.81,kktCenter);request();return;
- }
- if(zShapes.has(focus)){
-  primeCutId=primeCutId===focus?null:focus; request();return;
+  worldCut=false;worldPart=null;primeCutId=null;openDrawer();
+  const t=$('objectDetail');t.querySelector('#kktInteriorEvidence')?.remove();
+  const g=group(t,'Обмеры Хенткаус · без посадки в корпус');g.id='kktInteriorEvidence';g.open=true;
+  for(const [,title,desc] of kktCuts)g.append(elem('p',title+': '+desc));
+  srcLink(g,'Хассан',Src.hassan[1]);request();return;
  }
  primeComplexCut();
 };
-function drawPrimeChapelDetails(){
- if(!gizaPrimeOn||paleoGiza||lg<.3||lg>3.1)return;
- if(primeCutId==='KKT_MONUMENT'){
-  const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-  for(const [id,,p,L,B,H] of kktCuts){
-   wire(worldBox(p,L/2,B/2,H),edges,project,'#92eadbbd',1.8,[3,3]);
-   primeCutFeatures.push(id);
-  }
-  return;
- }
- if(!['GI_A','GI_B','GI_C'].includes(primeCutId))return;
- const p=zShapes.get(primeCutId),a=add(p,[0,0,-4]),hall=worldBox(a,3.5,2.55,2.8);
- const w=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
- wire(hall,w,project,'#92eadbd1',1.65,[3,3]);
- wire([add(p,[0,-17,.5]),add(a,[0,-2.5,1.1])],[[0,1]],project,'#e1b992cb',1.5,[3,3]);
- primeCutFeatures=[primeCutId+':schematic-chamber',primeCutId+':schematic-access'];
-}
+function drawPrimeChapelDetails(){} // documented dimensions remain in the drawer
 const primeHome=sObject('giza-prime-home','Гиза Прайм · весь комплекс',null,'mod','Прайм показывает реконструкцию комплекса, не один датированный снимок. Точные исходные точки, приблизительные сооружения и отдельные скальные сценарии имеют разные стили и карточки.', ['primeUNESCO','primeGeol','gzGround'],2.93,'giza','Режим подробной локальной реконструкции',[96,10,0]);
 option($('waypoint'),primeHome.id,primeHome.name);
 const primeHomeJump=$('jump').onclick;
@@ -5150,6 +5100,7 @@ function fitDetailPyramid(id){
 }
 function drawDetailMainInterior(id,model,body){
  detailHits=[];
+ if(model?.frame==='DISJOINT_PUBLISHED_PARTS_NOT_PLACED')return [];
  const pose=detailPose(body), pr=p=>project(pose(p));
  const themed=model.features.map(f=>({...f,style:{...f.style,color:f.id===detailPart?'#fff4bf':f.style.color,width:f.id===detailPart?2.8:1.5,dash:f.id===detailPart?[3,2]:[6,3]}}));
  PyramidInteriors.draw(c,{...model,features:themed},pr,{labels:false,fill:true});
@@ -5187,7 +5138,7 @@ function renderDetailParts(){
   const g=group(t,'Камеры и ходы · выбрать деталь');g.id='detailParts';g.open=true;
   const f=m.features.find(f=>f.id===detailPart);
   if(f){g.append(elem('h3',f.label),elem('p',f.detail));srcLink(g,'Полевое описание',f.source);}
-  else g.append(elem('p','Размеры помещений и связи взяты из обмеров. Посадка в корпусе показывает ход, но не заменяет геодезическую регистрацию.'));
+  else g.append(elem('p','Положение этих деталей относительно корпуса не подтверждено; смотрите отдельные обмеры.'));
   const d=elem('div');d.className='partButtons';g.append(d);
   for(const f of m.features.filter(f=>f.label)){
    const b=elem('button',f.label);b.type='button';b.dataset.feature=f.id;b.setAttribute('aria-pressed',String(f.id===detailPart));b.onclick=()=>detailFeatureCamera(f,id);d.append(b);
@@ -5235,10 +5186,12 @@ function drawGizaExcavation(){
 function syncGizaDetail(){
  const b=$('zenCut'),id=detailRecords.get(focus)?.body||focus,ex=[EXC,EXCW].includes(id);
  if(ex||detailPyramidNames[id]){
-  const text=ex?'50573 · следующий вариант выемки':detailPyramidNames[id]+' · разрез';
+  const text=ex?'50573 · следующий вариант выемки':detailPyramidNames[id]+(id===zerokey?' · локальный разрез':' · обмеры без посадки');
   b.title=text;b.setAttribute('aria-label',text);
   b.setAttribute('aria-pressed',String(ex?excavIndex>=0:id===zerokey?outlineOn():primeCutId===id));
   if(ex&&detailExcavFrame) $('zenName').textContent='50573 · '+excavChoices[excavIndex<0?2:excavIndex].toLowerCase();
+ } else if(Object.hasOwn(minorInteriorEvidence,id)||id==='KKT_MONUMENT'||id.startsWith('kkt-lower-')||id==='kkt-rock-chapel'){
+  b.title='Интерьер · показать источник';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed','false');
  } else if(primeCutId===focus)b.setAttribute('aria-pressed','true');
  else {b.title='Разрез';b.setAttribute('aria-label','Разрез');}
 }

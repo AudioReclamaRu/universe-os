@@ -23,6 +23,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check existing Giza page and all four tabs
         run: |
+          node giza/prime-16/check-interiors.cjs
           python giza/check-khafre.py
           python giza/check-evidence.py
           python giza/check-casing.py
