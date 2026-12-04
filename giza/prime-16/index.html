@@ -2725,10 +2725,26 @@ const GizaLiving = (() => {
   GI_C:{page:7,fig:65,run:15.15,slope:28,level:0,w:3.73,l:2.89,h:2.9,turn:[2.6,3.35,2.2,.25],join:2.0,pos:'mid'},
   GII_A:{page:7,fig:66,run:11.0,slope:29,level:.8,w:6.8,l:2.5,h:2.05,step:1.025},
   GIII_A:{page:8,fig:67,run:13.10,slope:27,level:2.70,w:7.72,l:3.17,h:2.61,ramp:2.15},
-  GIII_B:{page:9,fig:68,run:9.90,slope:27,level:0,w:2.66,l:5.84,h:3.15,turn:[4.19,3.12,2.61,0],join:1.95,pos:'north',inner:1.15},
-  GIII_C:{page:10,fig:69,run:15.54,slope:null,level:0,w:3.45,l:7.92,h:null,turn:[2.61,4.16,2.28,1.14],join:2.10,pos:'south',ahead:1}
+  GIII_B:{page:9,fig:68,run:9.90,slope:27,level:0,w:2.66,l:5.84,h:3.15,turn:[4.19,3.12,2.61,0],join:1.95,pos:'north',inner:1.15}
  };
  function minor(id,n){
+  if(id==='GIII_C'){
+   const source=R+'#page=10', plan='https://giza.fas.harvard.edu/mapsandplans/50789/full/';
+   const mouth=n+1, door=mouth-15.54, floor=-1.14, west=-2.06, entry=door-3.1, chamber=west-2.10;
+   // The view uses the entrance-axis plan for XY, not surveyed elevations.
+   const projected=(o)=>({...o,evidence:'published-plan-only',style:{...o.style,color:'#87adb5',dash:[2,4]},geometry:'PLAN_ONLY_NO_ABSOLUTE_Z'});
+   return [
+    projected(path('GIII_C-access','G III-c · наклонный вход (проекция на план)',[[0,mouth,0],[0,door,0]],source,
+     'Райзнер, с. 134: спуск имеет 15,54 м по горизонтали и входит близ середины высоты северной стены предкамеры. Эта линия показывает только план; уклон и высота от поверхности не перенесены в 3D.','shaft')),
+    room('GIII_C-turn','G III-c · предкамера',west+2.61/2,door-4.16/2,floor,2.61,4.16,2.28,source,
+     'Райзнер, с. 134: 4,16 × 2,61 м, высота 2,28 м. Пол служит локальным нулём для бокового перехода; глубина от поверхности не установлена здесь.'),
+    path('GIII_C-side','G III-c · горизонтальный боковой переход',[[west,entry,floor],[chamber,entry,floor]],source,
+     'Райзнер, с. 133–134: 2,10 × 1,00 × 1,20 м, горизонтальный пол на уровне предкамеры. Устье в южной части восточной стены погребальной камеры, чуть выше её пола.'),
+    projected(f('GIII_C-room','G III-c · южная часть недостроенной камеры (план)',
+     [[chamber-3.45,entry-1.10,floor],[chamber,entry-1.10,floor],[chamber,entry+2.86,floor],[chamber-3.45,entry+2.86,floor]],
+     [[0,1],[1,2],[3,0]],plan,'Райзнер, рис. 69: только открытый план южной части. Полный план 7,92 × 3,45 м; северная половина не углублена до проектного пола. Отметка пола камеры не моделируется.'))
+   ];
+  }
   if(id==='GI_D'){
    const y=n-3.75, slope=26.5*Math.PI/180, s=y-5.25*Math.cos(slope), o=s-1.6875, b=-.55-5.25*Math.sin(slope);
    const v=[[-3.96,o-1.7,b],[3.96,o-1.675,b],[3.96,o+1.675,b],[-3.96,o+1.7,b],[-3.96,o-1.225,b+2.85],[3.96,o-1.175,b+2.85],[3.96,o+1.175,b+2.85],[-3.96,o+1.225,b+2.85]];
@@ -2764,6 +2780,25 @@ const GizaLiving = (() => {
   if(id==='GIII_A')fs.push(room(id+'-coffin-pit','G III-a · древний приямок',xc-1.8,yc,zroom-.85,2.45,1.85,.85,url,'Приямок у западного конца, не поздняя шахта.',true));
   return fs;
  }
+ function khufuMuon(entrance,gallery,northHalf,height){
+  const nfcSource='https://doi.org/10.1038/s41467-023-36351-0',bigSource='https://doi.org/10.1038/nature24647';
+  const observation=(o,geometry)=>({...o,evidence:'published-muon-observation',phase:'OBSERVED_IN_ORIGINAL_BODY',geometry,
+   style:{...o.style,color:'#83deef',dash:[3,3]}});
+  const data=[];
+  if(Array.isArray(entrance)&&northHalf>0&&height>20){
+   const z=20,front=northHalf*(1-z/height)-2;
+   data.push(observation(room('khufu-muon-nfc','Хуфу · Северный коридор ScanPyramids',entrance[0],front-9.06/2,z,2.02,9.06,2.18,nfcSource,
+    'Мюоны, 2023: прямоугольная огибающая 9,06 ± 0,07 × 2,02 ± 0,06 × 2,18 ± 0,17 м; пол около 20 м от земли. В исследовании северный конец в 0,84 м за лицом шеврона, не за первоначальной облицовкой. Здесь модель привязана к оси древнего спуска, посадка под северной гранью ориентировочная; переход Chevron–Питри–GPMP не выполнен. Не соединён с другими ходами.'),'LOCAL_RECTANGULAR_FIT_APPROX_POSE'));
+  }
+  if(gallery?.vertices.length){
+   const mid=k=>{const a=gallery.vertices.map(p=>p[k]);return (Math.min(...a)+Math.max(...a))/2;};
+   const x=mid(0), y=mid(1), z=Math.max(...gallery.vertices.map(p=>p[2]))+9;
+   data.push(observation(f('khufu-muon-big-void','Хуфу · Большая пустота (маркер обнаружения)',
+    [[x-3,y,z],[x+3,y,z],[x,y-3,z],[x,y+3,z],[x,y,z-3],[x,y,z+3]],[[0,1],[2,3],[4,5]],bigSource,
+    'Мюоны, 2017: над Большой галереей подтверждён внутренний объём протяжённостью минимум 30 м. Крест обозначает область наблюдения схематически: его размер и позиция не являются границами полости. Наклон, форма, состав частей и соединения не заданы.'),'OBSERVATION_MARKER_NOT_VOLUME'));
+  }
+  return data;
+ }
  function khufuExtra(old){
   const king=old.find(o=>o.id==='king'), queen=old.find(o=>o.id==='queen');
   if(!king||!queen)return [];
@@ -2792,7 +2827,7 @@ const GizaLiving = (() => {
   targets.push(f('khufu-queen-guide','Хуфу · камера царицы',queen.vertices,queen.edges,P+'#page=105','Размеры по Питри, посадка приблизительная. Только незалитый каркас.'));
   return targets;
  }
- return {khafre,menkaure,minor,khufuExtra,kTab};
+ return {khafre,menkaure,minor,khufuExtra,khufuMuon,kTab};
 })();
 
 const khufuWorld=p=>add(khufuBase.center,[p[0],-p[1],p[2]]);
@@ -2808,15 +2843,19 @@ function showWorldCut(recenter=true){
  if(!gizaPrimeOn||paleoGiza){pp.value='prime';pp.onchange();}
  if(mapCamera)returnToMap();
  if(mapChannel!=='catalog')setMapChannel('catalog');
+ show.ideal=true;const visibility=$('toggle-ideal')||$('ideal');if(visibility)visibility.checked=true;
  worldCut=true;worldPart=null;focus=zerokey;detail(by.get(zerokey));
  if(recenter){pan=[0,0];const group=solids.map(x=>x.center),mid=[0,1,2].map(j=>(Math.min(...group.map(x=>x[j]))+Math.max(...group.map(x=>x[j])))/2);fly(2.92,mid);}
  request();
 }
 function jumpWorldPart(f){
- if(!worldCut)showWorldCut(false);
- focus=zerokey;worldPart=f.id;pan=[0,0];
- const q=scalarTarget(f);noteNavSelection({id:zerokey+':'+f.id,name:f.label},q.where,q.lg);fly(q.lg,q.where);request();
- if(document.body.classList.contains('observer-drawer-open')){detail(by.get(zerokey));partDetail();}
+ const group=livingCutModels().find(m=>m.id===f.owner||m.features.some(x=>x.id===f.id));
+ if(!group)return;
+ if(!outlineOn()||activeStudy!=='map'||useNativeGravity()||!show.ideal)showWorldCut(false);
+ detail(by.get(group.id));worldPart=f.id;pan=[0,0];
+ const q=scalarTarget(f), where=group.pose(q.local);
+ noteNavSelection({id:group.id+':'+f.id,name:f.label},where,q.lg);fly(q.lg,where);request();
+ if(!drawer.hidden)partDetail();
 }
 const priorWorldJump=$('jump').onclick;
 $('jump').onclick=()=>{
@@ -2828,7 +2867,9 @@ let livingCutCache=null;
 function livingCutModels(){
  if(livingCutCache)return livingCutCache;
  const q=PyramidInteriors.make('khufu',histMap,localMeshes,true);
- const models=[{id:zerokey,pose:khufuWorld,features:[...khufuModel.features,...GizaLiving.khufuExtra(q?.features||[])]}];
+ const e=histMap.get('ENTRANCE'), half=khufuBase.center[1]-Math.min(...khufuBase.base.map(p=>p[1]));
+ const muon=GizaLiving.khufuMuon(e&&[e[0],-e[1],e[2]],khufuModel.features.find(f=>f.id==='gallery'),half,khufuBase.nominal_height_m);
+ const models=[{id:zerokey,pose:khufuWorld,features:[...khufuModel.features,...GizaLiving.khufuExtra(q?.features||[]),...muon]}];
  for(const [id,build] of [[kMain.object,GizaLiving.khafre],[mMain.object,GizaLiving.menkaure]]){
   const body=solids.find(o=>o.object===id),pose=detailPose(body),half=Math.max(...body.base.map(v=>Math.abs(v[1]-body.center[1])));
   models.push({id,pose,features:build(half,body.nominal_height_m)});
@@ -2877,7 +2918,7 @@ function partDetail(){
  if(!worldCut)return;
  const root=$('objectDetail');root.querySelector('#zenPartInfo')?.remove();
  const g=elem('section');g.id='zenPartInfo';
- const list=elem('div');list.className='partButtons';g.append(elem('p','Общий разрез живой Гизы. Пунктир: локальный план или обмер, привязанный к контуру памятника приблизительно; не геодезия.'),list);
+ const list=elem('div');list.className='partButtons';g.append(elem('p','Общий разрез живой Гизы. Пунктир: локальная привязка. Голубой: мюонное наблюдение. Крест обозначает обнаружение, не границы пустоты.'),list);
  const group=livingCutModels().find(m=>m.id===focus);
  for(const f of group?.features??[]){
   const b=elem('button',f.label);b.type='button';b.setAttribute('aria-pressed',String(f.id===worldPart));
@@ -2922,7 +2963,7 @@ aliases[zerokey]=aliases.zerokey;
 aliases['magnetic-earth']='магнитное поле земли магнитосфера земли wmm';
 const normText=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 function filterWorld(){
- const query=normText(qInput.value),parts=khufuModel.features.filter(f=>f.label).map(f=>({name:f.label,key:'Хуфу '+f.label,part:f}));
+ const query=normText(qInput.value),parts=query?livingCutModels().flatMap(m=>m.features.filter(f=>f.label).map(f=>({id:'cut:'+f.id,name:f.label,key:'cut:'+f.id+' '+(by.get(m.id)?.name??m.id)+' '+f.label,part:{...f,owner:m.id}}))):[];
  const all=[...new Set([...shortcuts,...[...$('waypoint').options].map(o=>o.value),...by.keys()])].filter(id=>by.has(id)&&(!primeExteriorLiving()||!primeExteriorHistoricOnly(id)))
   .map(id=>({id,name:by.get(id).name,key:id+' '+(aliases[id]||'')+' '+by.get(id).name}));
  const mo=query&&typeof moonCatalogSearch==='function'?moonCatalogSearch(qInput.value,12).map(x=>({name:x.title,id:x.id})):[];
@@ -2983,7 +3024,7 @@ function worldCoverage(){
 function syncObserverReport(){
  const f=$('zenStatus'),cov=worldCoverage(),a=worldAgreement();
  f.dataset.state=cov.state;f.dataset.concordance=a.state;
- const part=khufuModel.features.find(x=>x.id===worldPart);
+ const part=worldPart&&livingCutModels().find(m=>m.id===focus)?.features.find(x=>x.id===worldPart);
  const label=part?.label??(useNativeGravity()?'CF4':focus==='giza'?'Гиза':by.get(focus)?.name??'');
  if(worldFocusId!==label){worldFocusId=label;$('zenName').textContent=label;}
  setGlyph('zenChannel',mapChannel==='gravity'?'gravity':'eye');
