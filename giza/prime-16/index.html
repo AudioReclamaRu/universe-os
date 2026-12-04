@@ -275,17 +275,19 @@ body.observer-shell {
 <nav class="observer-dock" aria-label="Умный наблюдатель"><button type="button" id="zenZero" aria-label="Нулевой наблюдатель" title="Нулевой наблюдатель" aria-pressed="true"></button><button type="button" id="zenChannel" aria-label="Обычный обзор · включить гравитацию" title="Обычный обзор · включить гравитацию" aria-pressed="false"></button><button type="button" id="zenDolphin" aria-label="Дельфин" title="Дельфин" aria-pressed="false"></button><button type="button" id="zenCut" aria-label="Разрез" title="Разрез" aria-pressed="false"></button><button type="button" id="zenFind" aria-label="Поиск объектов" title="Поиск объектов" aria-expanded="false" aria-controls="zenFinder"></button><button type="button" id="zenEvidence" aria-label="Наблюдения, связи и источники" title="Наблюдения, связи и источники" aria-expanded="false" aria-controls="zenInspector"></button></nav>
 <div class="au-phase" id="auPhaseBox">
 <label for="auPhase">Фаза наблюдателя · Au <output id="auPhaseDeg" for="auPhase">0°</output></label>
-<input id="auPhase" type="range" min="0" max="180" value="0" step="1" aria-describedby="auPhaseScope">
-<div class="au-ends"><span>Наша фаза</span><span>Антифаза</span></div>
+<input id="auPhase" type="range" min="-180" max="180" value="0" step="1" aria-describedby="auPhaseScope">
+<div class="au-ends"><span>−180° · антифаза</span><span>0° · наша фаза</span><span>Антифаза · +180°</span></div>
 <label class="au-gravity" id="auGravityBox" hidden><input type="checkbox" id="auGravity"> Гравитационный объём CF4</label>
-<span id="auPhaseScope" class="au-a11y">Меняется видимая часть той же 3D-модели. Это модель контраста, не измерение физической фазы.</span>
+<span id="auPhaseScope" class="au-a11y">Наша фаза в центре. Влево и вправо два направления считывания одной 3D-модели, не два масштаба. Это модель контраста, не измерение физической фазы.</span>
 </div>
 <style>
 .au-phase{position:fixed;z-index:24;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:8px 14px;border:1px solid #576965;border-radius:13px;background:#102026f5;color:#f5e1b5;font:600 13px system-ui}
 .au-phase label,.au-ends{display:flex;justify-content:space-between;gap:12px}
 .au-phase input{display:block;width:100%;margin:0;height:32px;accent-color:#ffc878;cursor:ew-resize}
 .au-phase input:focus-visible{outline:2px solid #ffd78c;outline-offset:1px}
-.au-ends{font-weight:500;color:#e3ddc8}
+.au-phase .au-ends{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;font-size:clamp(10px,2.7vw,12px);font-weight:500;color:#e3ddc8}
+.au-ends span:nth-child(2){text-align:center;color:#ffc878}
+.au-ends span:last-child{text-align:right}
 .au-phase .au-gravity{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:33px;margin-top:3px;color:#c5d8d6;font-size:12px;cursor:pointer}
 .au-phase .au-gravity[hidden]{display:none}
 .au-phase .au-gravity input{width:17px;height:17px;margin:0}
@@ -927,6 +929,7 @@ function drawQExtensions(P3,far,a,frame){
  // i -> (-i, 128+i) for 1..127. These are indices in a modeled extension, not Z.
  if(far<=.001)return;
  for(const side of [-1,1]){
+  if(side*goldDeg<=0)continue;
   const branch=side<0?'negative':'above128',palette=side<0?'#c2b1ff':'#83f3db';
   const p3=P3.map(v=>add(mul(v,.43),mul([side*.81,-side*.12,0],theoryNorm)));
   const points=p3.map(project);
@@ -954,7 +957,7 @@ function wholeModel(){
  const t=+$('torv-step').value,F=frames[t],go=$('whole-view').value;
  const mix=unifiedPublic?goldLatent:Number($('invert-theory').checked!==show.dolphin);
  const near=1-mix,far=mix;
- $('totalReadout').textContent='Q₇: все 128 узлов и 448 рёбер остаются на месте. Au задаёт ноль ползунка, а Fe, H, Hg и другие обозначения не делят вещества на фазы. При сдвиге проступают две гипотетические ветви с индексами −127…−1 и 129…255; это не атомные номера. В антифазе подсвечиваются только устойчивые различия в вычисленной модели ТОРВ; оценка устойчивости к шуму отдельна от фазы. Ψ '+F.psi.toFixed(6)+'.';
+ $('totalReadout').textContent='Q₇: все 128 узлов и 448 рёбер остаются на месте. Au задаёт ноль ползунка, а Fe, H, Hg и другие обозначения не делят вещества на фазы. Слева от 0° проступают гипотетические индексы −127…−1, справа — 129…255. Это направления представления одной сцены, не две шкалы мира и не атомные номера. В антифазе подсвечиваются только устойчивые различия в вычисленной модели ТОРВ; оценка устойчивости к шуму отдельна от фазы. Ψ '+F.psi.toFixed(6)+'.';
  if(!show.ideal)return;
  const world=p=>add(O,mul(p,theoryNorm));
  c.save();
@@ -2648,8 +2651,9 @@ function setGoldPhase(){
  goldDeg=Number(goldSlider.value);
  goldKnown=(1+Math.cos(goldDeg*r))/2;
  goldLatent=1-goldKnown;
- $('auPhaseDeg').value=goldDeg+'°';
- goldSlider.setAttribute('aria-valuetext',goldDeg===0?'Наша фаза, 0°':goldDeg===180?'Антифаза, 180°':goldDeg+'° от нашей фазы');
+ const signed=goldDeg<0?'−'+(-goldDeg):goldDeg>0?'+'+goldDeg:'0';
+ $('auPhaseDeg').value=signed+'°';
+ goldSlider.setAttribute('aria-valuetext',goldDeg===0?'Наша фаза, центр, 0°':signed+'°, '+(Math.abs(goldDeg)===180?'антифаза, ':'сдвиг ')+(goldDeg<0?'влево':'вправо'));
  request();
 }
 goldSlider.addEventListener('input',setGoldPhase);
@@ -2716,10 +2720,10 @@ function drawInverseRef(id,label,isVoid){
 }
 function lensHeadline(){
  if(lg<-8)return 'Au · опора отсчёта модели, не измеренная фаза атома. Объёмный гексагон — авторская гипотеза.';
- if(lg>27.15)return 'УНИВЁРС 2.0 · знак Au задаёт начало отсчёта, а не физическую фазу вещества. Ползунок выделяет остаток модели и индексные ветви ниже 0 и выше 128; обычные ориентиры не исчезают. Это не наблюдение за горизонтом.';
+ if(lg>27.15)return 'УНИВЁРС 2.0 · знак Au задаёт начало отсчёта, а не физическую фазу вещества. От нуля в центре влево проявляются модельные индексы ниже 0, вправо — выше 128. Обычные ориентиры остаются на месте. Это не наблюдение за горизонтом.';
  if(gravityFaces||voidModelFrame.length)return 'CF4: пороговые оболочки отражают области выше и ниже средней плотности. Мягкие объёмы в антифазе — гипотеза «антиматерии», вписанная только в полностью покрытые окрестности CF4 ниже порога. Состав и физическая фаза не измерены.';
  if(phaseSymbols.length)return 'При сдвиге проступает условный оптический отклик антифазы. Он не измерен. Радиоследы EHT и магнитный контекст не инвертируются.';
- if(goldDeg>0)return 'Сдвиг приглушает привычный отклик. Где нет отдельной опоры, новый сигнал не дорисован.';
+ if(goldDeg!==0)return 'Сдвиг приглушает привычный отклик. Где нет отдельной опоры, новый сигнал не дорисован.';
  return 'Наша фаза · обычные следы. Цвет и яркость антифазы задаёт модель, а не измеренный сигнал.';
 }
 function setPhaseNote(){const line=lensHeadline(),el=$('phaseViewNote');if(el.textContent!==line)el.textContent=line;}
@@ -7199,7 +7203,7 @@ for(const id of ['atlasLabels','atlasPlanets','atlasFacilitate','zenFind','zenEv
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!objectMenu.hidden){closeObjectMenu();objectMenuBtn.focus();request();}});
 window.inspectVisibleSky=()=>({
  blackHoles:blackHoles.map(([n])=>n.id),evidencePins:[...bhVisible],phasePins:[...phaseSymbols],
- phaseHypothesis:goldDeg>0,epochJD:sbdbMinorData.epochJD,searchableSmallBodies:minorPoints.length,
+ phaseHypothesis:goldDeg!==0,epochJD:sbdbMinorData.epochJD,searchableSmallBodies:minorPoints.length,
  visibleMinor:{...minorVisible},selectedOrbit:minorById.has(focus)&&minorTrack?.id===minorById.get(focus).id&&show.ideal,
  oort:skyVisibleFrame.oort,hasOortBodies:false
 });
