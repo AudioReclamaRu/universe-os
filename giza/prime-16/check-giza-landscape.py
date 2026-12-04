@@ -36,7 +36,7 @@ with sync_playwright() as pw:
   im=os.environ.get('GIZA_LANDSCREEN')
   if im:p.screenshot(path=f'{im}-{w}-overview.png')
   go('giza-bedrock')
-  p.wait_for_function('inspectGizaLandscape().frame.footings===3 && inspectGizaLandscape().frame.detail>200 && inspectGizaLandscape().frame.section===24 && universeModel.state().plateau.faces>30')
+  p.wait_for_function('inspectGizaLandscape().frame.footings===3 && inspectGizaLandscape().frame.detail>200 && inspectGizaLandscape().frame.section===24 && inspectGizaLandscape().bedrockEnvelope.faces>20 && universeModel.state().plateau.faces>30')
   expect(p.locator('#objectDetail')).to_contain_text('формации Мокаттам')
   if im:p.screenshot(path=f'{im}-{w}-bedrock.png')
   go('khufu-core-g1')

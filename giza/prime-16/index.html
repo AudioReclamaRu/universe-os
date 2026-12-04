@@ -273,6 +273,14 @@ body.observer-shell {
 </div></details><div class="layers"><label><input id="mapGrid" type="checkbox" checked> Сетка Гизы <span id="mapGridStep"></span></label><label>Грани Гизы <select id="casingModel"><option value="six" selected>6 участков · Гиза Прайм</option><option value="plane">4 плоскости · опорная модель</option><option value="fold">8 участков · сравнение</option></select></label><label><input id="obs" type="checkbox" checked> Наблюдения</label><label><input id="ideal" type="checkbox" checked> Построения</label><label><input id="relations" type="checkbox" checked> Связи</label><input id="dolphin" type="checkbox" hidden aria-hidden="true" tabindex="-1"></div>
 <div class="hint">Колесо или ползунок — дальность. Перетаскивание — вращение, Shift — сдвиг. Выбор точки не меняет масштаб.</div></div></div>
 <nav class="observer-dock" aria-label="Умный наблюдатель"><button type="button" id="zenZero" aria-label="Нулевой наблюдатель" title="Нулевой наблюдатель" aria-pressed="true"></button><button type="button" id="zenChannel" aria-label="Обычный обзор · включить гравитацию" title="Обычный обзор · включить гравитацию" aria-pressed="false"></button><button type="button" id="zenDolphin" aria-label="Дельфин" title="Дельфин" aria-pressed="false"></button><button type="button" id="zenCut" aria-label="Разрез" title="Разрез" aria-pressed="false"></button><button type="button" id="zenFind" aria-label="Поиск объектов" title="Поиск объектов" aria-expanded="false" aria-controls="zenFinder"></button><button type="button" id="zenEvidence" aria-label="Наблюдения, связи и источники" title="Наблюдения, связи и источники" aria-expanded="false" aria-controls="zenInspector"></button></nav>
+<button type="button" class="prime-cut-public" id="primeCutPublic" aria-pressed="false" aria-label="Общий разрез пирамид Гизы" hidden>Разрез пирамид</button>
+<style>
+.prime-cut-public{position:fixed;z-index:20;left:var(--obs-x);top:calc(var(--obs-top) + 109px);padding:4px 11px;min-height:44px;background:#1a3038ed;color:#ffe7b0;border:1px solid #718a81;border-radius:8px;font:600 12px system-ui}
+.prime-cut-public[hidden]{display:none}
+.prime-cut-public[aria-pressed=true]{background:#29524c;border-color:#96ddc8;color:#fff4d8}
+.prime-cut-public:focus-visible{outline:2px solid #ffd78c;outline-offset:3px}
+@media(max-width:539px){.prime-cut-public{top:calc(var(--obs-top) + 106px);font-size:11px}}
+</style>
 <div class="au-phase" id="auPhaseBox">
 <label for="auPhase">Фаза наблюдателя · Au <output id="auPhaseDeg" for="auPhase">0°</output></label>
 <input id="auPhase" type="range" min="-128" max="128" value="0" step="1" aria-describedby="auPhaseScope">
@@ -293,12 +301,35 @@ body.observer-shell {
 .au-phase .au-gravity input{width:17px;height:17px;margin:0}
 .au-a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .observer-shell :is(#zenZero,#zenChannel,#zenDolphin,#zenCut,#atlasLabels,#openPatterns,#zenControls,#zenControlsToggle,#whole-view,#invert-theory,#atomicBlank),
-.observer-shell input[type=range]:not(#auPhase),.observer-shell label:has(> input[type=range]:not(#auPhase)),
+.observer-shell input[type=range]:not(#auPhase,#sceneTime),.observer-shell label:has(> input[type=range]:not(#auPhase,#sceneTime)),
 .observer-shell label:has(> :is(#whole-view,#invert-theory,#atomicBlank)){display:none!important}
 .observer-shell .observer-dock{top:calc(var(--obs-top) + 52px);left:var(--obs-x);bottom:auto;transform:none;padding:4px;box-shadow:none}
 .observer-shell .observer-dock:has(#zenFind[aria-expanded=true]){z-index:23}
 .observer-shell:has(#auGravityBox:not([hidden])){--gravity-row:38px}
 .observer-shell #zenFinder{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 85px + var(--gravity-row,0px));z-index:25}
+</style>
+<div class="scene-time-launch"><button id="sceneTimeOpen" type="button" aria-expanded="false" aria-controls="sceneTimePanel">◷ Время</button></div>
+<section id="sceneTimePanel" class="scene-time-panel" aria-label="Время модели" hidden>
+ <div class="scene-time-head"><strong>Время модели</strong><button id="sceneTimeClose" type="button" aria-label="Закрыть время">×</button></div>
+ <div class="scene-time-select" role="group" aria-label="Масштаб времени"><button type="button" data-time-mode="solar">Планеты</button><button type="button" data-time-mode="stars">Звёзды</button><button type="button" data-time-mode="flow">Ланиакея</button></div>
+ <label for="sceneTime"><span id="sceneTimeFrame">J2000</span><output id="sceneTimeValue">0 лет</output></label>
+ <input id="sceneTime" type="range" min="-1" max="1" value="0" step=".001" aria-describedby="sceneTimeNote">
+ <div class="scene-time-select"><button type="button" id="sceneTimePlay">Пуск</button><button type="button" id="sceneTimeReset">К нулю</button><a id="sceneTimeSource" target="_blank" rel="noopener">Источник</a></div>
+ <p id="sceneTimeNote"></p><div id="sceneTimeStarsSources" class="scene-time-select" hidden></div>
+</section>
+<style>
+.scene-time-launch,.scene-time-panel{position:fixed;left:var(--obs-x,14px);z-index:23}
+.scene-time-launch{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 91px)}
+.scene-time-panel{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 135px);width:min(306px,calc(100vw - 30px));max-height:calc(100dvh - 163px);overflow:auto;padding:9px 11px;background:#102026fa;border:1px solid #576965;border-radius:12px;color:#edeee5;font:500 12px system-ui}
+.scene-time-panel[hidden],#sceneTimeStarsSources[hidden]{display:none}
+.scene-time-head,.scene-time-select,.scene-time-panel label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.scene-time-select{justify-content:flex-start;margin:5px 0}
+.scene-time-panel p{margin:5px 0;color:#ccdbde}
+.scene-time-panel a{color:#9fe2f5;padding:4px}
+.scene-time-panel button,.scene-time-launch button{min-height:32px;padding:4px 8px}
+.scene-time-panel button[aria-pressed="true"],.scene-time-launch button[aria-expanded="true"]{border-color:#9fe2f5;color:#bdeffb}
+.scene-time-panel label{color:#c8e8ec}
+.scene-time-panel input{width:100%;height:30px;margin:0;accent-color:#9fe2f5}
 </style>
 <div class="observer-focus"><span id="zenStatus" aria-hidden="true"></span><span id="zenName">Гиза</span></div>
 <button class="observer-compass" type="button" id="zenNorth" title="Вид сверху · север вверху" aria-label="Вид сверху, север вверху" aria-pressed="false" hidden></button><div class="observer-zoom" role="group" aria-label="Масштаб"><button type="button" id="zenPlus" aria-label="Приблизить" title="Приблизить" ></button><button type="button" id="zenMinus" aria-label="Отдалить" title="Отдалить" ></button><button type="button" id="zenFit" aria-label="Вписать выбранный объект" title="Вписать выбранный объект (двойной клик)" hidden></button></div>
@@ -515,6 +546,7 @@ function detail(n,select=true){
  const what=requirements.get(n.id)||((gmarks.some(x=>x.id===n.id))?requirements.get('giza'):null);
  if(what){const g=group(t,'Что изменит вывод');g.append(elem('p',what))}
  for(const source of n.src||[])if(Src[source])srcLink(t,...Src[source]);
+ if(typeof regionalPyramidCard==='function')regionalPyramidCard(n,t);
  $('jump').disabled=!n.p&&!Object.hasOwn(keyScale,n.id)&&!sAnchors.has(n.id)&&!n.id.startsWith('bao-');request();
 }
 function request(){if(!next)next=requestAnimationFrame(()=>{next=0;draw()})}
@@ -568,7 +600,7 @@ function compareCounts(pair){
 }
 const shared=[...bins.values()].filter(p=>p[0]&&p[1]).length;
 const anchors=new Map([['giza',3.1],['planet',7.4],['sun',12.9],['oort',16.6],['mw',21.4],['m31',23],['cmb',26.55],['edge',26.73]]);
-const visible=(n)=>n.id==='giza'||((anchors.has(n.id)?Math.abs(lg-anchors.get(n.id))<1.6:gmarks.includes(n)?lg<4.2:lg>22.4&&lg<26.2));
+const visible=(n)=>(n.id==='giza'?lg<4.2:n.id==='oort'?false:(anchors.has(n.id)?Math.abs(lg-anchors.get(n.id))<1.6:gmarks.includes(n)?lg<4.2:lg>22.4&&lg<26.2));
 function tag(n,k=1){
  if(minorEpoch()&&(n.skyEpochJD||(n.id.startsWith('orbit-')||n.id.startsWith('body-')||n.id==='moon'||n.id==='moon-body')))return;const q=project(n.p);if(!q||q[0]<12||q[0]>W-24||q[1]<12||q[1]>H-14)return;
  const on=focus===n.id;c.globalAlpha=k*(.32+.68*visibility(n.p));c.fillStyle=KOL[n.kind];c.beginPath();c.arc(q[0],q[1],on?5.5:3.2,0,TAU);c.fill();
@@ -607,7 +639,8 @@ function readout(){
  c.font='11px system-ui';c.fillText('I'+(q?' / Q':''),x-13,y+54);
 }
 function draw(){
- if(!W||!H)return;bhVisible=[];portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;gravityPhaseFrame=null;wholePhaseFrame=null;voidModelFrame=[];worldReported=[];worldHits=[];worldOwners=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
+ if(!W||!H)return;timeState.frame=[];bhVisible=[];portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;gravityPhaseFrame=null;wholePhaseFrame=null;voidModelFrame=[];worldReported=[];worldHits=[];worldOwners=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
+ if(drawPaleoFrame()){if(primeWorldReady)syncPublicCut();return;}
  if(activeStudy!=='map'&&$('masterMode').value==='gravity'){
    $('metric').textContent='Дельфин · нативное поле CF4';$('seen').textContent='Черновик: куб вещества без наложения на каталог';
    drawMaster();drawAtlasLabStudy();drawDistinctionCf4();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
@@ -616,12 +649,13 @@ function draw(){
    $('metric').textContent='Дельфин · '+masterModes[$('masterMode').value];$('seen').textContent='Исследовательский просмотр. Исходные данные не изменены.';
    drawMaster();setPhaseNote();syncObserverReport();navDraw();if(Object.hasOwn(interiorIds,activeStudy))drawObserverObjectLabels('interior');else clearObserverObjectLabels();observerEnd();return;
  }
+ if(drawTimeGalactic()||drawTimeNativeFlow()){if(primeWorldReady)syncPublicCut();setPhaseNote();navDraw();clearObserverObjectLabels();observerEnd();return;}
  if(useNativeGravity()){drawNativeMapLens();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;}
  if($('campaign').value==='PETRIE'&&lg<5.4&&norm(center)<100000&&mapChannel==='catalog'&&!show.dolphin){
    $('metric').textContent='Петри · историческая рамка';$('seen').textContent='2D, высоты отсутствуют';
    if(show.obs)zlessPetrie();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
  }
- $('mapGridStep').textContent='';if(primeWorldReady)drawPrimeEgypt();drawGizaRegionalLandscape();drawGizaRelief();drawGizaHistoricalContext();if(primeWorldReady)drawPrimeNile();drawAtlasGrid();const gfade=fade(.5,5),cfade=fade(20.8,26.7);
+ $('mapGridStep').textContent='';if(primeWorldReady)drawPrimeEgypt();drawGizaRegionalLandscape();drawGizaRelief();drawPaleoGround();drawPrimeBedrockEnvelope();drawGizaHistoricalContext();if(primeWorldReady)drawPrimeNile();drawAtlasGrid();const gfade=fade(.5,5),cfade=fade(20.8,26.7);
  const nice=lg<5?'м':lg<8?'км':lg<17?'а. е.':lg<23?'св. лет':'Мпк';
  const sz=S/({м:1,км:1000,'а. е.':AU,'св. лет':LY,'Мпк':M}[nice]);
  $('metric').textContent='Поле порядка '+new Intl.NumberFormat('ru',{maximumSignificantDigits:2}).format(sz)+' '+nice;
@@ -648,10 +682,11 @@ function draw(){
  drawExpansion();drawPlanetPortrait();renderSpatialLayers();if(primeWorldReady)drawPrimeNile(true);if(!paleoGiza)drawCasing();if(typeof drawSky==='function')drawSky();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||primeExteriorLiving()&&primeExteriorHistoricOnly(n.id)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
- drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(primeWorldReady)drawPrimeMonuments();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawBlackHoleEvidence(true);drawMagnetic({labels:false});drawWorldGeometry();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
+ drawWorldIdeals();timeFrame(timeModes[timeState.mode]);if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(primeWorldReady)drawPrimeMonuments();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawBlackHoleEvidence(true);drawMagnetic({labels:false});drawWorldGeometry();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
+ if(pickPaleoGeology(x,y))return;
  if(primeWorldReady&&pickPrimeMonument(x,y))return;
  let a=hits.reduce((best,h)=>Math.hypot(h.x-x,h.y-y)<(best?Math.hypot(best.x-x,best.y-y):15)?h:best,null);
  if(pickDetailPart(x,y)||pickWorldGeometry(x,y)||(!paleoGiza&&navPickBuilt(x,y))||pickObserverObjectLabel(x,y)||pickPrimeExtra(x,y)||pickPrimeVolume(x,y)||pickGizaPlace(x,y)||pickPyramidInterior(x,y)||selectHumanTrace(x,y)||selectEarthPlace(x,y)||selectGazetteer(x,y)||selectMinor(x,y))return;if(masterPick(x,y))return; if(a){detail(a.n);return}
@@ -2255,7 +2290,7 @@ for(const [i,id] of [[1,'-31'],[2,'-32']]){
 }
 const skyBeltBounds=[
  ['asteroid-belt','Главный пояс астероидов',[2.1,3.3],11.95,'skyMainBelt','Приблизительный диапазон 2,1–3,3 а.е. между Марсом и Юпитером. Кольцевые линии показывают диапазон масштаба, не траектории частиц, толщину или распределение плотности.'],
- ['kuiper-belt','Пояс Койпера',[30,50],13.23,'skyKuiper','Основная область порядка 30–50 а.е. Не непроницаемые границы и не полноценный каталог тел. Плутон показан отдельно по орбитальным элементам; положение точки в один момент не определяет принадлежность к популяции.'],
+ ['kuiper-belt','Пояс Койпера',[30,50],13.23,'skyKuiper','Основная область порядка 30–50 а.е. На карте светлый плоский пояс иллюстрирует этот диапазон: окраска не кодирует плотность или измеренную толщину. Плутон показан отдельно по орбитальным элементам; положение точки в один момент не определяет принадлежность к популяции.'],
  ['scattered-disc','Рассеянный диск',[50,1000],14.45,'skyKuiper','Широкая область перекрывается с внешним краем основного пояса и по ориентиру NASA продолжается почти до 1 000 а.е. Пунктир иллюстрирует масштаб, а не строгие границы и не доказательство происхождения Седны.']
 ];
 for(const [id,name,_,zoom,src,desc] of skyBeltBounds){
@@ -2325,18 +2360,108 @@ function skyStroke(pts,col,dash,closed,family){
 function skyRing(root,rad,basis){
  return Array.from({length:64},(_,i)=>{const a=i*TAU/64;return add(root,basis(rad*Math.cos(a),rad*Math.sin(a)));});
 }
+/* Reference geometry in the single map. No extrapolation of epochs or evidence. */
+let readableSky={labels:[],kuiper:null,shells:[]};
+const readableSkyZero=()=>({labels:[],kuiper:null,shells:[]});
+function readableStroke(q,color,width=1,dash=[],closed=false){
+ let n=0,live=false;
+ c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);
+ for(let i=0;i<q.length-Number(!closed);i++){
+  const a=q[i],b=q[(i+1)%q.length];
+  if(!skySegmentOnScreen(a,b)){live=false;continue;}
+  if(!live)c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);live=true;n++;
+ }
+ if(n)c.stroke();c.setLineDash([]);return n;
+}
+function readableFamily(pts,col,width,dash,family){
+ const q=pts.map(project),n=readableStroke(q,col,width,dash,true);
+ if(n){skyVisibleFrame[family].paths++;skyVisibleFrame[family].segments+=n;}
+ return {q,n};
+}
+function readableLabel(id,title,geometry,color){
+ const n=by.get(id),ct=project(jSun);if(!n||!ct)return;
+ const inside=q=>q&&q[0]>24&&q[0]<W-25&&q[1]>75&&q[1]<H-95;
+ const [cx,cy]=ct, aim=id==='oort'?[W*.66,H*.31]:[W*.34,H*.54];
+ const fit=q=>Math.hypot((q[0]-aim[0])*.72,q[1]-aim[1]);
+ const q=geometry.filter(inside).sort((a,b)=>fit(a)-fit(b))[0];
+ if(q)readableSky.labels.push({id,title,q,color});
+}
+const readableBeltCache=new Map();
+function readableBelt(r){
+ if(!readableBeltCache.has(r))readableBeltCache.set(r,skyRing(jSun,r*AU,(a,b)=>ecl([a,b,0])));
+ return readableBeltCache.get(r);
+}
+function drawReadableBelts(){
+ for(const [id,,rad] of skyBeltBounds){
+  const rr=rad.map(v=>v*AU);
+  if(id!=='kuiper-belt'){
+   for(let i=0;i<2;i++)if(skyAllowed(rr[i],jSun))readableFamily(readableBelt(rad[i]),id==='scattered-disc'?'#9da6c27a':'#d7ad737e',1,[4,6],'belts');
+   continue;
+  }
+  if(rr[1]*mag<4||skyDrawRadius(center,jSun)>rr[1]+4*S)continue;
+  const inner=readableBelt(rad[0]).map(project),outer=readableBelt(rad[1]).map(project);
+  const a=readableStroke(outer,'#ffb762',2.45,[7,3],true),b=readableStroke(inner,'#ffd397',1.8,[7,3],true);
+  if(a||b){
+   c.beginPath();for(const ring of [outer,inner]){
+    c.moveTo(ring[0][0],ring[0][1]);for(const p of ring.slice(1))c.lineTo(p[0],p[1]);c.closePath();
+   }
+   c.fillStyle='#ffae5063';c.fill('evenodd');
+   skyVisibleFrame.belts.paths+=Number(!!a)+Number(!!b);skyVisibleFrame.belts.segments+=a+b;
+   readableSky.kuiper={innerAU:rad[0],outerAU:rad[1],diameterPx:2*rr[1]*mag,areaMode:'projected annulus, no density or measured thickness'};
+   readableLabel(id,'Койпер · 30–50 а.е.',outer,'#ffd3a0');
+  }
+ }
+}
+const readableShellCache=new Map();
+function readableShell(rad){
+ if(!readableShellCache.has(rad)){
+  const r0=rad*AU,lines=[];
+  for(const phi of [-Math.PI/3,-Math.PI/6,0,Math.PI/6,Math.PI/3]){
+   const t=Math.cos(phi);
+   lines.push(skyRing(jSun,r0,(a,b)=>[a*t,b*t,r0*Math.sin(phi)]));
+  }
+  for(const phi of [0,Math.PI/4,Math.PI/2,3*Math.PI/4])lines.push(skyRing(jSun,r0,(a,b)=>[a*Math.cos(phi),a*Math.sin(phi),b]));
+  readableShellCache.set(rad,lines);
+ }
+ return readableShellCache.get(rad);
+}
+function drawReadableOort(){
+ const ctr=project(jSun),pts=[];
+ if(!ctr)return;
+ for(const rad of [2000,5000,10000,100000]){
+  const rr=rad*AU,Rpx=rr*mag;
+  if(Rpx<13||Rpx>Math.max(W,H)*4||skyDrawRadius(center,jSun)>rr+5*S)continue;
+  const start=skyVisibleFrame.oort.paths,outer=rad>=10000;
+  const ink=outer?'#90b7ff':'#b9b2ff';
+  const rim=Array.from({length:128},(_,i)=>[ctr[0]+Rpx*Math.cos(i*TAU/128),ctr[1]+Rpx*Math.sin(i*TAU/128)]);
+  const n=readableStroke(rim,ink,outer?1.65:2.05,[7,6],true);
+  if(n){
+   skyVisibleFrame.oort.paths++;skyVisibleFrame.oort.segments+=n;
+   if(Rpx<Math.max(W,H)*1.35){
+    const glow=c.createRadialGradient(ctr[0],ctr[1],0,ctr[0],ctr[1],Rpx);
+    glow.addColorStop(0,'#8eb6ff02');glow.addColorStop(.76,'#8eb6ff08');glow.addColorStop(.99,'#8eb6ff20');glow.addColorStop(1,'#8eb6ff03');
+    c.fillStyle=glow;c.beginPath();c.arc(ctr[0],ctr[1],Rpx,0,TAU);c.fill();
+   }
+   pts.push(...rim);
+  }
+  const lines=readableShell(rad);
+  for(const path of (n?lines:lines.filter((_,k)=>k===2||k===5||k===7))){
+   const {q,n:seg}=readableFamily(path,outer?'#92bcf85c':'#b6adfba6',1.15,[4,5],'oort');
+   if(seg)pts.push(...q);
+  }
+  if(skyVisibleFrame.oort.paths>start)readableSky.shells.push({radiusAU:rad,paths:skyVisibleFrame.oort.paths-start,hypothesis:true});
+ }
+ readableLabel('oort','Оорт · гипотеза',pts,'#c4c6ff');
+}
+function readableSkyLabelRows(){
+ return skyVisibleScale===lg&&activeStudy==='map'&&!useNativeGravity()?readableSky.labels:[];
+}
+
 function drawSky(){
- skyVisibleFrame=skyEmptyFrame();skyVisibleScale=lg;
+ skyVisibleFrame=skyEmptyFrame();skyVisibleScale=lg;readableSky=readableSkyZero();
  if(show.ideal){
   for(const s of skyLinework)if((s.n.id!=='orbit-sedna'||!minorEpoch())&&skyAllowed(s.ap,s.root))skyStroke(s.pts,s.col,[],true,'orbits');
-  for(const [id,,rad] of skyBeltBounds)for(const d of rad){
-   const rr=d*AU;
-   if(skyAllowed(rr,jSun))skyStroke(skyRing(jSun,rr,(a,b)=>ecl([a,b,0])),id==='scattered-disc'?'#a1a1d6a0':'#bfac75bb',[5,4],true,'belts');
-  }
-  for(const [rad,col] of [[2000,'#bba0dfaa'],[5000,'#bba0df8a'],[10000,'#ab9bcf80'],[100000,'#ab9bcf60']]){
-   const rr=rad*AU;
-   if(skyAllowed(rr,jSun))for(const basis of [(a,b)=>[a,b,0],(a,b)=>[a,0,b],(a,b)=>[0,a,b]])skyStroke(skyRing(jSun,rr,basis),col,[3,7],true,'oort');
-  }
+  c.save();c.globalAlpha=1;drawReadableBelts();drawReadableOort();c.restore();
   if(skyAllowed(skyM33Radius,skyM33.p))skyStroke(skyM33Contour,'#d7c8f5de',[],true,'m33');
  }
  if(show.obs&&lg>=11.4&&lg<=15)for(const s of skyTracks)skyStroke(s.pts,s.col,[5,3],false,'tracks');
@@ -2946,6 +3071,28 @@ const GizaLiving = (() => {
    room('kf-burial-walls','Хефрен · погребальная камера',47*.0254+(557.65*.0254)/2,n-103.23,-3.55,557.65*.0254,195.85*.0254,206.4*.0254,P+'#page=144','Питри §75: средние пролёты и высота СЗ стены. Ось кровли I по Легону; кровля не достроена.',true)
   ];
  }
+ function menkaureDetail(g,cx,cy,cz){
+  // Read directly in the facsimile: Petrie §88, printed 119, scan page 158.
+  const source=P+'#page=158',inch=.0254;
+  const east=[[10,32.7,59.5,102.5],[65.1,33.8,56.8,101],[120.2,33.4,55.3,101.5],[176,32,55.3,97]];
+  const north=[[0,27.5,55,101],[48.3,25.7,55,102]];
+  const xE=cx+1.9177/2,yS=cy-5.2845/2,yN=cy+5.2845/2;
+  const note='Ширина устья, глубина и высота по таблице Питри §88; пол заподлицо с камерой. Грубые задние окончания выработки обобщены, а не обмерены этой моделью.';
+  const marked=o=>({...o,evidence:'survey-dimensions-relative-fit',style:{...o.style,color:'#dca9ff',dash:[4,3]}});
+  const out=[
+   ...east.map(([offset,w,h,d],i)=>marked(room('mk-niche-e'+(i+1),'Менкаура · восточная ниша '+(i+1),xE+d*inch/2,yS+(offset+w/2)*inch,cz,d*inch,w*inch,h*inch,source,note))),
+   ...north.map(([offset,w,h,d],i)=>marked(room('mk-niche-n'+(i+1),'Менкаура · северная ниша '+(i+1),xE-(offset+w/2)*inch,yN+d*inch/2,cz,w*inch,d*inch,h*inch,source,note+' Высота около 55 дюймов, а не точная отметка.')))
+  ];
+  const width=2.633,length=6.60,spring=2.6835,total=134.9*inch,rise=total-spring,N=16,v=[],e=[];
+  for(const x of [g[0]-length,g[0]])for(let i=0;i<=N;i++){
+   const a=Math.PI*i/N;v.push([x,g[1]+Math.cos(a)*width/2,g[2]+spring+Math.sin(a)*rise]);
+  }
+  for(let i=0;i<N;i++){e.push([i,i+1]);e.push([N+1+i,N+2+i]);}
+  for(let i=0;i<=N;i+=4)e.push([i,N+1+i]);
+  out.push(marked(f('mk-granite-vault','Менкаура · свод гранитной камеры',v,e,source,
+   'Питри §87: стены у углов около 105–106 дюймов, средняя отметка гребня около 135. Арочный профиль идеализирован между этими отметками; монтажная полость и поздняя пробоина не нарисованы.')));
+  return out;
+ }
  function menkaure(n,h){
   const a=[0,n*(1-4.2/h),4.2], ang=(26+2/60)*Math.PI/180;
   const station=(d)=>[0,a[1]-Math.cos(ang)*d,a[2]-Math.sin(ang)*d];
@@ -2959,9 +3106,10 @@ const GizaLiving = (() => {
    path('mk-portcullis-hall','Менкаура · три позиции затворов',[q,t,e],V,'Пэрринг, табл. I; ход до скальной предкамеры. Не три произвольных боковых камеры.'),
    room('mk-ante','Менкаура · скальная предкамера',-1.95,j[1],e[2],14.22,3.862,null,P+'#page=157','Питри §86: план; высота у северного проёма не распространена на всю кровлю.'),
    path('mk-granite-descent','Менкаура · спуск к гранитной камере',[j,d,g],V,'Нижняя ветвь на запад по плану и разрезу Пэрринга; переходы идеализированы.'),
-   room('mk-granite','Менкаура · гранитная погребальная камера',g[0]-3.30,g[1],g[2],6.60,2.633,2.6835,P+'#page=158','Питри §87: средний габарит и высота стен до свода; полуцилиндр по одному размеру не достраивается.',true),
-   room('mk-niches','Менкаура · камера с шестью нишами',d[0]-1.1,d[1]+3.7,d[2]+1.37,1.9177,5.2845,2.0015,P+'#page=158','Питри §88: четыре ниши с востока и две с севера, размеры самих ниш не дорисованы; относительная посадка по схеме Пэрринга.'),
-   path('mk-blind','Менкаура · древний тупиковый ход',[un,un2,end],V,'Питри §§86, 89 и Пэрринг: заброшенный древний верхний ход. Поздний пролом и наружная связь не показаны.','shaft')
+   room('mk-granite','Менкаура · гранитная погребальная камера',g[0]-3.30,g[1],g[2],6.60,2.633,2.6835,P+'#page=158','Питри §87: средний габарит и высота стен до свода; стены самостоятельны; свод вставлен отдельным каркасом.',true),
+   room('mk-niches','Менкаура · камера с шестью нишами',d[0]-1.1,d[1]+3.7,d[2]+1.37,1.9177,5.2845,2.0015,P+'#page=158','Питри §88: четыре ниши с востока и две с севера, размеры самих ниш показаны собственными каркасами; относительная посадка по схеме Пэрринга.'),
+   path('mk-blind','Менкаура · древний тупиковый ход',[un,un2,end],V,'Питри §§86, 89 и Пэрринг: заброшенный древний верхний ход. Поздний пролом и наружная связь не показаны.','shaft'),
+   ...menkaureDetail(g,d[0]-1.1,d[1]+3.7,d[2]+1.37)
   ];
  }
  const minors={
@@ -3072,7 +3220,55 @@ const GizaLiving = (() => {
   targets.push(f('khufu-queen-guide','Хуфу · камера царицы',queen.vertices,queen.edges,P+'#page=105','Размеры по Питри, посадка приблизительная. Только незалитый каркас.'));
   return targets;
  }
- return {khafre,menkaure,minor,khufuExtra,khufuMuon,kTab};
+
+ const constructionSource='https://upload.wikimedia.org/wikipedia/commons/9/90/Operations_carried_on_at_the_pyramids_of_Gizeh_in_1837-_with_an_account_of_a_voyage_into_Upper_Egypt%2C_and_an_appendix_%28IA_operationscarrie02howa%29.pdf#page=165';
+ const feet=(ft,ins=0)=>(ft*12+ins)*.0254;
+ const publishedConstruction=[
+  ['davison','нижняя камера Дэвисона',38,4,17,1,2,6,3,6],
+  ['wellington','камера Веллингтона',38,6,17,0,2,2,3,8],
+  ['nelson','камера Нельсона',38,9,16,8,2,0,4,10],
+  ['arbuthnot','камера леди Арбетнот',37,4,16,4,1,4,4,5],
+  ['campbell','верхняя камера Кэмпбелла',37,10,20,6,5,10,8,7]
+ ];
+ function khufuConstruction(old){
+  const k=old.find(o=>o.id==='king'),g=old.find(o=>o.id==='gallery'),w=old.find(o=>o.id==='khufu-well');
+  if(!k||!g)return [];
+  const bound=(a,i)=>[Math.min(...a.vertices.map(p=>p[i])),Math.max(...a.vertices.map(p=>p[i]))];
+  const mid=(a,i)=>{const [u,v]=bound(a,i);return (u+v)/2};
+  const x=mid(k,0),y=mid(k,1),[floor,ceiling]=bound(k,2),apex=floor+feet(69,3);
+  const hh=publishedConstruction.map(a=>(feet(a[6],a[7])+feet(a[8],a[9]))/2);
+  // This equal separation is an idealization, not five measured beam thicknesses.
+  const gap=(apex-ceiling-hh.reduce((a,b)=>a+b,0))/5;
+  if(gap<=0)return [];
+  const fit=q=>({...q,evidence:'measured-envelopes-idealized-fit',style:{...q.style,color:'#dca9ff',dash:[4,3]}});
+  let z=ceiling,first=null;
+  const out=publishedConstruction.map((a,i)=>{
+   z+=gap;
+   const width=feet(a[2],a[3]),depth=feet(a[4],a[5]),h=hh[i],lo=z;
+   const note='Габариты и диапазон высоты по Вайзу/Пэррингу, т. II, приложение с. 112; верхний предел всей группы 69 футов 3 дюйма от пола камеры царя. Питри §§62–63 подтверждает порядок и устройство. Посадка по оси камеры царя, одинаковые интервалы между уровнями и высота по середине диапазона условны. Пробитый Вайзом ход между уровнями не показан.';
+   if(i===0)first=[x+width/2,y,lo+h*.47];
+   z+=h;
+   if(i<4)return fit(room('khufu-relief-'+a[0],'Хуфу · '+a[1],x,y,lo,width,depth,h,constructionSource,note));
+   const b=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+u*width/2,y+v*depth/2,lo]);
+   const e=b.map(([x0,y0])=>[x0,y0,lo+h*.45]);
+   const v=[...b,...e,[x-width/2,y,lo+h],[x+width/2,y,lo+h]];
+   const ee=[...rim,...rim.map(q=>q.map(j=>j+4)),[0,4],[1,5],[2,6],[3,7],[4,8],[7,8],[5,9],[6,9],[8,9]];
+   return fit(f('khufu-relief-'+a[0],'Хуфу · '+a[1],v,ee,constructionSource,note+' Двускатная форма по Питри §63; высота скатов условна.'));
+  });
+  const gEnd=Math.min(...g.vertices.map(p=>p[1]));
+  const nearTop=g.vertices.filter(p=>Math.abs(p[1]-gEnd)<.7);
+  const gX=Math.max(...nearTop.map(p=>p[0])),gZ=Math.max(...nearTop.map(p=>p[2]));
+  if(first&&Number.isFinite(gX)&&Number.isFinite(gZ))
+   out.push(fit(path('khufu-davison-original-access','Хуфу · древний подход к камере Дэвисона',
+    [[gX,gEnd,gZ-.5],first],P+'#page=130','Питри §62: восточная стенка галереи под кровлей, переход к нижней камере. Длина более 20 футов; линия обозначает связь и условную посадку, не точную трассу. Доступа между пятью камерами в Прайм не добавлено.')));
+  if(w?.vertices.length>=3){
+   // A historic sighting along an irregular shaft cannot locate a closed grotto volume.
+   const q=w.vertices[2],v=[[-.42,0,0],[.42,0,0],[0,-.42,0],[0,.42,0],[0,0,-.4],[0,0,.4]].map(d=>q.map((x0,i)=>x0+d[i]));
+   out.push({...fit(f('khufu-grotto-witness','Хуфу · грот (след вдоль шахты)',v,[[0,1],[2,3],[4,5]],P+'#page=113','Питри §46 и Вайз/Пэрринг, приложение с. 113: природная трещина на трассе колодца. Здесь только приблизительный маркер, его размер не соответствует полости. Позднее расширение не моделируется.')),geometry:'GROTTO_WITNESS_NOT_VOLUME'});
+  }
+  return out;
+ }
+ return {khafre,menkaure,minor,khufuExtra,khufuMuon,khufuConstruction,kTab};
 })();
 
 const khufuWorld=p=>add(khufuBase.center,[p[0],-p[1],p[2]]);
@@ -3082,7 +3278,7 @@ const scalarTarget=f=>{
  const local=lo.map((v,j)=>(v+hi[j])/2);
  return {local,where:khufuWorld(local),lg:Math.log10(Math.max(4,...hi.map((v,j)=>v-lo[j]))*.92)};
 };
-function outlineOn(){return !!khufuBase&&worldCut&&gizaPrimeOn&&!paleoGiza&&lg<=3.6&&lg>=-1;}
+function outlineOn(){return !!khufuBase&&worldCut&&gizaPrimeOn&&!paleoGiza&&lg<=4.2&&lg>=-1&&norm(center)<9000;}
 function showWorldCut(recenter=true){
  if(!khufuModel||!khufuBase)return;
  if(!gizaPrimeOn||paleoGiza){pp.value='prime';pp.onchange();}
@@ -3108,13 +3304,27 @@ $('jump').onclick=()=>{
  priorWorldJump();
 };
 $('interiorQuick').onclick=()=>showWorldCut(true);
+const primeCutPublic=$('primeCutPublic');
+primeCutPublic.onclick=()=>{
+ if(outlineOn()){worldCut=false;worldPart=null;request();return;}
+ // Retain the same 3D camera when the user is around the group. One button, not an external view.
+ const keep=lg>=2.67&&lg<=3.32&&norm(center)<740;
+ showWorldCut(!keep);
+};
+function syncPublicCut(){
+ const on=!!(primeWorldReady&&khufuBase&&activeStudy==='map'&&!useNativeGravity()&&!paleoGiza&&lg>=-1&&lg<=4.2&&norm(center)<9000
+   && !(typeof paleoBeforeBuildings==='function'&&paleoBeforeBuildings()));
+ primeCutPublic.hidden=!on;
+ primeCutPublic.setAttribute('aria-pressed',String(on&&outlineOn()));
+}
+
 let livingCutCache=null;
 function livingCutModels(){
  if(livingCutCache)return livingCutCache;
  const q=PyramidInteriors.make('khufu',histMap,localMeshes,true);
  const e=histMap.get('ENTRANCE'), half=khufuBase.center[1]-Math.min(...khufuBase.base.map(p=>p[1]));
  const muon=GizaLiving.khufuMuon(e&&[e[0],-e[1],e[2]],khufuModel.features.find(f=>f.id==='gallery'),half,khufuBase.nominal_height_m);
- const models=[{id:zerokey,pose:khufuWorld,features:[...khufuModel.features,...GizaLiving.khufuExtra(q?.features||[]),...muon]}];
+ const models=[{id:zerokey,pose:khufuWorld,features:[...khufuModel.features,...GizaLiving.khufuExtra(q?.features||[]),...GizaLiving.khufuConstruction([...khufuModel.features,...GizaLiving.khufuExtra(q?.features||[])]),...muon]}];
  for(const [id,build] of [[kMain.object,GizaLiving.khafre],[mMain.object,GizaLiving.menkaure]]){
   const body=solids.find(o=>o.object===id),pose=detailPose(body),half=Math.max(...body.base.map(v=>Math.abs(v[1]-body.center[1])));
   models.push({id,pose,features:build(half,body.nominal_height_m)});
@@ -3187,6 +3397,9 @@ function openDrawer(){
  partDetail();syncObserverReport();$('zenClose').focus();
 }
 function toObject(id){
+ if(paleoIds.has(id))return beginPaleoGeology(id);
+ if(paleoStates.active){paleoStates.active=false;pp.value="prime";}
+
  if(primeWorldReady&&openPrimeMonument(id))return;
  if(typeof navigateHumanTrace==='function'&&id.startsWith('human-trace')&&navigateHumanTrace(id))return;
  if(id==='petrie-khufu'||id===zerokey){showWorldCut(true);return;}
@@ -3669,6 +3882,44 @@ function drawLandscapeSection(){
   line(a,b,'#f1d29a',1.3,[5,4]);landscapeFrame.section++;
  }
 }
+let primeBedrockFaces=0;
+// A schematic envelope of the exposed natural formation, not a surveyed footprint.
+// Horizontal extents and about 40 m thickness are Lehner §1.2; top follows display DEM.
+function drawPrimeBedrockEnvelope(){
+ primeBedrockFaces=0;
+ if(activeStudy!=='map'||!show.ideal||norm(center)>7500||lg<2.1||lg>4.22)return;
+ const selected=focus==='giza-bedrock',anchor=[-330,105];
+ const rim3=Array.from({length:72},(_,i)=>{
+  const t=TAU*i/72, x=anchor[0]+1100*Math.cos(t)*(1+.045*Math.sin(3*t)),y=anchor[1]+550*Math.sin(t)*(1+.045*Math.sin(3*t));
+  const xy=paleoUtmFromWorld([x,y]),z=(paleoSample(...xy)??35)-35;
+  return [x,y,z+.45];
+ });
+ const on=q=>q&&q[0]>-160&&q[0]<W+160&&q[1]>-160&&q[1]<H+160;
+ c.save();c.lineWidth=selected?1.5:.85;c.strokeStyle=selected?'#f7d8a8cf':'#f7d8a861';
+ c.setLineDash(selected?[5,4]:[3,5]);c.beginPath();
+ for(let i=0;i<rim3.length;i++){
+  const a=project(rim3[i]),b=project(rim3[(i+1)%rim3.length]);if(!(on(a)||on(b)))continue;
+  c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);
+ }
+ c.stroke();c.setLineDash([]);
+ if(selected){
+  const quads=[];
+  for(let i=0;i<rim3.length;i++){
+   const a=rim3[i],b=rim3[(i+1)%rim3.length],m=mul(add(a,b),.5);
+   const p=project(m),inward=project([m[0]*.97+anchor[0]*.03,m[1]*.97+anchor[1]*.03,m[2]]);
+   if(!p||!inward||p[2]<inward[2])continue;
+   for(let j=0;j<4;j++){
+    const u=-10*j,v=u-10;
+    const px=[add(a,[0,0,u]),add(b,[0,0,u]),add(b,[0,0,v]),add(a,[0,0,v])].map(project);
+    if(!px.some(on))continue;quads.push({px,dep:px.reduce((k,v)=>k+v[2],0),j});
+   }
+  }
+  for(const f of quads.sort((a,b)=>a.dep-b.dep)){
+   landPoly(f.px,f.j%2?'#a58056b8':'#c3a36db8','#e6c891a0');primeBedrockFaces++;
+  }
+ }
+ c.restore();
+}
 function drawGizaHistoricalContext(){
  if(!landscapeFrame.ground)return;
  c.save();
@@ -3699,7 +3950,7 @@ function drawGizaHistoricalContext(){
  c.restore();
 }
 window.inspectGizaLandscape=()=>({frame:{...landscapeFrame},heights:landPts.length*landPts[0].length,waterCells:gizaLandscapePack.water_cells,detailHeights:landDetail.length*landDetail[0].length,detailGridM:detailStep,landGridM:landStep,waterGridM:waterStep,
- sourceFrame:gizaLandscapePack.frame,registeredSurveyZ:false,currentWaterEpoch:'1984–2021',ancientScope:'FIGURE_DIGITISED_HYPOTHESIS_NO_SHORELINE',cores:landNodes.map(k=>[k.n.id,k.deep])});
+ sourceFrame:gizaLandscapePack.frame,registeredSurveyZ:false,bedrockEnvelope:{faces:primeBedrockFaces,assumedFootprint:true,thicknessApproxM:40},currentWaterEpoch:'1984–2021',ancientScope:'FIGURE_DIGITISED_HYPOTHESIS_NO_SHORELINE',cores:landNodes.map(k=>[k.n.id,k.deep])});
 
 function drawGizaRelief(){
  gizaReliefStatus.faces=0;gizaReliefStatus.ids.length=0;gizaPick.length=0;
@@ -4245,44 +4496,54 @@ function minorFind(query){
 function minorTitle(x){return (minorNamed[x.id]?minorNamed[x.id]+' · ':'')+x.name;}
 // The catalog population and its orbit overlay are separate: orbit visibility needs no selection.
 const minorOrbitIds=[...new Set([...Object.keys(minorNamed).map(Number),...detachedJplRows.map(row=>row[1])])];
+const minorAutoOrbits=minorGroups.map(([kind,,arr])=>[kind,arr.filter(({els:[a,e]})=>Number.isFinite(a)&&a>0&&e>=0&&e<1)
+ .map(x=>({x,ap:x.els[0]*(1+x.els[1])*AU})).sort((a,b)=>a.ap-b.ap||a.x.id-b.x.id)]);
 const minorOrbitCurves=new Map();
-const minorOrbitCurve=x=>{
- if(!minorOrbitCurves.has(x.id)){
-  const [a,e]=x.els,apAU=a*(1+e);
-  minorOrbitCurves.set(x.id,{apAU,pts:Array.from({length:144},(_,k)=>add(jSun,orbit(x.els,k*TAU/144)))});
- }
- return minorOrbitCurves.get(x.id);
+const minorOrbitCurve=(x,res)=>{
+ const k=x.id+':'+res,m=minorOrbitCurves;
+ if(m.has(k)){const v=m.get(k);m.delete(k);m.set(k,v);return v;}
+ if(m.size>=192)m.delete(m.keys().next().value);
+ const [a,e]=x.els,apAU=a*(1+e);
+ const v={apAU,pts:Array.from({length:res},(_,i)=>add(jSun,orbit(x.els,i*TAU/res)))};
+ m.set(k,v);return v;
 };
 let minorOrbitFrame={};
 let minorOrbitFrameFocus=null,minorOrbitFrameScale=null;
 function drawMinorOrbits(){
  minorOrbitFrame={};minorOrbitFrameFocus=focus;minorOrbitFrameScale=lg;
  if(activeStudy!=='map'||!show.ideal||lg<10.5||lg>17.15)return;
- const active=minorById.get(focus);
- const visibleIds=active?[...minorOrbitIds.filter(id=>id!==active.id),active.id]:minorOrbitIds;
- const distance=norm(sub(center,jSun));
- // Only one Sedna curve: Horizons owns its J2000 view; SBDB owns a shared catalog view.
- for(const id of visibleIds){
-  if(id===20090377&&!minorEpoch()&&active?.id!==id&&skyLinework.some(s=>s.n.id==='orbit-sedna'&&skyAllowed(s.ap,s.root)))continue;
-  const x=minorById.get('sbdb-'+id);
-  if(!x)continue;
-  const [a,e]=x.els,ap=a*(1+e)*AU;
-  if(ap/S<.012||distance>ap+4*S)continue;
-  const curve=minorOrbitCurve(x);
-  const selected=active?.id===id;
-  // Muted object curves, distinct from dashed belt and Oort model guides; highlight selected or Leleākūhonua.
-  const col=selected?'#e1bdff':id===20541132?'#f0aa90e8':x.kind==='mba'?'#9dd8df80':'#c3a9e3a8';
-  const projected=curve.pts.map(project);
-  let segments=0;
-  for(let i=0;i<projected.length;i++){
-   const j=(i+1)%projected.length;
-   if(!skySegmentOnScreen(projected[i],projected[j]))continue;
-   line(curve.pts[i],curve.pts[j],col,selected?1.8:id===20541132?1.5:1);
-   segments++;
+ const active=minorById.get(focus), named=new Set(minorOrbitIds);
+ const distance=norm(sub(center,jSun)), mobile=W<540;
+ const eligible=(ap,minPx)=>ap*mag>=minPx&&distance<ap+4*S;
+ const low=22/mag,high=Math.min(3.2*S,Math.max(W,H)*1.5/mag),alts=[];
+ function lower(a,k){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m].ap<k)lo=m+1;else hi=m;}return lo;}
+ const near=minorGroups.some(([k])=>minorRefs[k]===focus);
+ const family=near?Object.keys(minorRefs).find(k=>minorRefs[k]===focus):active?.kind;
+ for(const [kind,rows] of minorAutoOrbits){
+  const lo=lower(rows,Math.max(low,distance-4*S)),hi=lower(rows,high);
+  if(hi<=lo)continue;
+  const max=family===kind?(mobile?10:17):(mobile?5:9),size=Math.min(hi-lo,max);
+  for(let i=0;i<size;i++){
+   const j=lo+Math.floor((i+.5)*(hi-lo)/size);
+   const {x}=rows[j];if(named.has(x.id)||x.id===active?.id)continue;
+   alts.push(x);
   }
-  if(segments)minorOrbitFrame['sbdb-'+id]={segments,selected,aphelionAU:curve.apAU};
  }
+ const ordered=[...alts,...minorOrbitIds.map(id=>minorById.get('sbdb-'+id)).filter(x=>x&&x.id!==active?.id)];
+ if(active)ordered.push(active);
+ c.save();c.globalAlpha=1;
+ for(const x of ordered){
+  if(x.id===20090377&&!minorEpoch()&&active?.id!==x.id&&skyLinework.some(s=>s.n.id==='orbit-sedna'&&skyAllowed(s.ap,s.root)))continue;
+  const [a,e]=x.els,ap=a*(1+e)*AU,selected=x.id===active?.id,nm=named.has(x.id),outer=x.id===20541132;
+  if(!(a>0&&e>=0&&e<1)||!eligible(ap,selected?2:nm?5:18))continue;
+  const curve=minorOrbitCurve(x,nm||selected?144:72);
+  const color= selected?'#ffe0ff':outer?'#ff9b80':nm?x.kind==='mba'?'#9ee3e5b7':'#dbc3ffbd':x.kind==='mba'?'#81d6e16f':x.kind==='TNO'?'#c3a9e370':x.kind==='CEN'?'#80d3b480':'#e5af7a72';
+  const projected=curve.pts.map(project),segments=readableStroke(projected,color,selected?2.45:outer?2.05:nm?1.32:.78,[],true);
+  if(segments)minorOrbitFrame['sbdb-'+x.id]={segments,selected,aphelionAU:curve.apAU,automatic:nm?'featured':'catalog-sample'};
+ }
+ c.restore();
 }
+
 function registerMinor(x){
  const id='sbdb-'+x.id,existing=by.get(id);if(existing)return existing;
  const [a,e,inc]=x.els;
@@ -4729,6 +4990,8 @@ const validWorld=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 function sceneAnchor(n){
  if(!n)return null;
  const id=n.id;
+ const skyAnchor=['oort','kuiper-belt','asteroid-belt','scattered-disc'].includes(id)?sAnchors.get(id)?.p:null;
+ if(validWorld(skyAnchor))return skyAnchor;
  const isModel=typeof placeShapes!=='undefined'&&placeShapes.some(q=>q.id===id);
  const place=isModel?sAnchors.get(id)?.p:null;
  if(validWorld(place))return place;
@@ -5291,9 +5554,166 @@ const primeRegionalRows=gizaRegionSource.rows.map(([i,name,site,lat,lon,dyn,comm
  n.primeRegion=true;n.primeSite=site;
  return n;
 });
+/* Cairo to Fayyum. Local ENU in metres. Not survey registration. */
+const RegionalPyramids=(()=>{
+'use strict';
+const rad=Math.PI/180, inM=x=>x*.0254, a=(a,b)=>a.map((v,i)=>v+b[i]), b=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,n)=>a.map(v=>v*n);
+const ministry='https://egymonuments.gov.eg/monuments/', dd='https://gizamedia.rc.fas.harvard.edu/';
+const sources={
+ djoser:['Министерство Египта · комплекс Джосера',ministry+'the-step-pyramid-complex-of-djoser/'],
+ dzBase:['Программа реставрации Египта · основание 109 × 121 м','https://www.presidency.eg/fr/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A%D8%A9/%D8%AA%D8%B1%D9%85%D9%8A%D9%85-%D9%87%D8%B1%D9%85-%D8%B2%D9%88%D8%B3%D8%B1-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%AC-%D8%A8%D8%B3%D9%82%D8%A7%D8%B1%D8%A9/'],
+ dzHeight:['Landreau et al. 2024, p.17 · около 60 м (не импорт их гидравлической гипотезы)','https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0306690&type=printable#page=17'],
+ dzWall:['Altenmüller 1972 · ограда 545 × 278 м, по Лауэру','https://archiv.ub.uni-heidelberg.de/propylaeumdok/1407/1/Altenmueller_Bemerkungen_zur_fruehen_und_spaeten_Bauphase_1972.pdf#page=1'],
+ dzShaft:['Gestermann 2006, p.200 · шахта по обмерам Лауэра','https://archiv.ub.uni-heidelberg.de/propylaeumdok/2837/1/Gestermann_Das_spaetzeitliche_Schachtgrab_als_memphitischer_Grabtyp_2006.pdf#page=6'],
+ dzTomb:['Hawass 1987, p.113 · положение Южной гробницы по Лауэру',dd+'images/MFA-images/Giza/GizaImage/full/library/hawass_diss_1987.pdf#page=138'],
+ bent:['Monnier & Puchkov, ENiM 9 (2016), pp.15–36; внешний обмер','https://www.academia.edu/25289020/_Franck_Monnier_and_Alexander_Puchkov_The_construction_phases_of_the_Bent_Pyramid_at_Dahshur_A_reassessment_ENiM_9_2016'],
+ jaea:['Monnier, JAEA 4 (2020) · обмеры камер Дахшура','https://web.ujaen.es/investiga/egiptologia/journalarchitecture/JAEA4.php'],
+ red:['DAI · Красная пирамида, 220 × 104 м','https://www.dainst.org/fileadmin/Media/Projekte/2684/Dokumente/Mathematik%20im%20alten%20%C3%84gypten.pdf#page=27'],
+ redTopo:['Министерство Египта · Красная пирамида, 3 камеры',ministry+'the-red-pyramid/'],
+ med:['Министерство Египта · три строительные стадии Мейдума',ministry+'the-pyramid-of-meidum/'],
+ medTemple:['Petrie, Medum 1892 · храм, Pl. IV','https://oi-idb-static.uchicago.edu/multimedia/189628/Petrie%2C%20W.%20F.%20-%20Medum%20%281862%29.pdf#page=18'],
+ medInside:['Petrie, Medum 1892 · наклонный ход','https://oi-idb-static.uchicago.edu/multimedia/189628/Petrie%2C%20W.%20F.%20-%20Medum%20%281862%29.pdf#page=21'],
+ rawash:['Valloggia · план раскопок Абу-Раваша и реконструкция Джедефры',dd+'documents/valloggia_treasures_224-235.pdf#page=11'],
+ geneva:['Université de Genève · протоколы раскопок комплекса Джедефры','https://www.unige.ch/lettres/antic/archives-pas-en-ligne/fouilles'],
+ hawara:['Petrie 1890, §§18–25 / Pls. II–IV','https://petrieproject.com/book/kahun-gurob-and-hawara'],
+ hawLab:['Petrie 1889 · пределы восстановимости Лабиринта','https://petrieproject.com/book/hawara-biahmu-and-arsinoe']
+};
+const mk=(i,name,position,era,dateLabel,fit,summary,scope,rows,primaryMode='original')=>{
+ const id='prime-regional-'+i,dims=rows.map(([k,v,status,source,detail])=>({k,v,status,source,detail:detail??null})),refs=[...new Set(dims.map(z=>z.source))];return {id,name,position,era,dateLabel,fit,summary,scope,dims,refs,primaryMode};
+};
+const M='PUBLISHED_MEASUREMENT', E='PUBLISHED_ESTIMATE', H='HISTORIC_MEASUREMENT', T='DOCUMENTED_TOPOLOGY', X='HISTORIC_ORIGINAL_ESTIMATE';
+const seq=[
+mk(0,'Джосер · Саккара',[31.2166,29.8712],'III династия · Джосер','ок. 2667–2648 до н. э. по хронологии министерства',2.62,'Шесть ступеней, ограда и Южная гробница; шахта в разрезе.','Габариты источников; размеры/посадка отдельных ступеней и малых тел условны. Высота 60 м по независимому обзору, не несогласованное «160 м» из французской страницы реставрации. Не гидравлическая гипотеза.',[['baseXYm',[121,109],E,'dzBase'],['heightM',60,E,'dzHeight'],['steps',6,T,'djoser'],['enclosureXYm',[278,545],M,'dzWall'],['shaftWHdepthM',[7,7,28],M,'dzShaft'],['southTomb','западнее оси, у южной стены',T,'dzTomb']]),
+mk(12,'Мейдум · E3',[31.1569,29.3881],'IV династия · Снофру','Отдельная фаза перестройки E3',2.32,'Первоначальная гладкая оболочка E3, а не нынешняя башня. Восточный храм с двумя стелами и алтарём.','Модель 93,5 м основана на интервале 92–95 м; храмовые комнаты и проход не имеют геодезической посадки.',[['baseM',144,E,'med'],['heightRangeM',[92,95],E,'med'],['entranceHeightM',15,E,'med'],['descendingLengthM',inM(2247.6),H,'medInside','Длина наклонного хода, не его проекция'],['descendingSlopeDeg',28.8,H,'medInside'],['templeRoomM',[inM(75.5),inM(237.4)],H,'medTemple','Одна храмовая камера, не весь храм']]),
+mk(13,'Ломаная пирамида · Дахшур',[31.2092,29.7903],'IV династия · Снофру','Отдельное строительство в Дахшуре',2.39,'Двойной уклон, перелом на 47,04 м; верхняя камера в размерном сокращении.','Грань симметризована; плоскость камеры Maragioglio–Rinaldi приведена Monnier 2020, её положение внутри корпуса и высота здесь условны.',[['baseM',189.61,M,'bent'],['heightM',104.71,M,'bent'],['kneeM',47.04,M,'bent'],['lowerSlopeDeg',[54.5,55],M,'bent'],['upperSlopeDeg',[43,44],M,'bent'],['upperChamberPlanM',[5.26,7.97],H,'jaea']]),
+mk(14,'Красная пирамида · Дахшур',[31.2058,29.8083],'IV династия · Снофру','Красная пирамида, отдельная постройка',2.42,'Внешний габарит 220 × 104 м по DAI, северный вход и три камеры.','Номинальная геометрия; внутри только топология. Не замена полевого архива и не физическая связь с соседями.',[['baseM',220,E,'red'],['heightM',104,E,'red'],['roomCount',3,T,'redTopo']]),
+mk(20,'Джедефра · Абу-Раваш',[31.0747,30.0322],'IV династия · Джедефра','После царствования Хуфу',2.32,'Открытый котлован и подход в схеме сохранности. Исходный профиль 106,20 × 66 м доступен как отдельная гипотеза.','Габариты исходного профиля реконструированы Valloggia; разбивка, толщина сохранившихся блоков, котлован и длина подхода на схеме не измерены.',[['baseM',106.2,E,'rawash'],['heightM',66,E,'rawash'],['publishedSlopeDeg',51.95,E,'rawash'],['survival','котлован и наклонный проход',T,'geneva']],'remains'),
+mk(53,'Хавара · Аменемхет III',[30.899,29.2742],'XII династия · Аменемхет III','Среднее царство, не Древнее царство',2.31,'Кирпичное ядро и предполагаемая облицовка Питри. Полость кварцитового монолита размерная; план Лабиринта не придуман.','Питри измерил южную сторону ядра 3692 дюймов, а основание с облицовкой и высоту вывел отдельно. Точная посадка камеры не переносится.',[['brickCoreSouthM',inM(3692),H,'hawara'],['baseM',inM(4006),X,'hawara'],['heightM',inM(2284),X,'hawara'],['quartziteChamberM',[inM(94.2),inM(267.5),inM(73.9)],H,'hawara'],['labyrinth','план физически не восстановлен',T,'hawLab']])
+];
+const sites=Object.fromEntries(seq.map(x=>[x.id,x]));
+const styles={case:['#cdb48a','#ead3ae'],step:['#b5a48a','#e0c599'],wall:['#8f805f','#cbad75'],mine:['#755b4d','#d5a180'],trace:['#9cf0d6','#bdfde6'],diagram:['#a4a99d','#d9e4c4'],brick:['#9c745a','#ddb89a']};
+function frus(x,y,levels,style='case',classification='RECONSTRUCTED_ENVELOPE'){
+ const v=levels.flatMap(([w,l,z])=>[[-w/2,-l/2,z],[w/2,-l/2,z],[w/2,l/2,z],[-w/2,l/2,z]].map(p=>[p[0]+x,p[1]+y,p[2]])),faces=[];
+ for(let i=1;i<levels.length;i++)for(let j=0;j<4;j++)faces.push([4*(i-1)+j,4*(i-1)+(j+1)%4,4*i+(j+1)%4,4*i+j]);
+ const k=(levels.length-1)*4;if(levels.at(-1)[0]>0)faces.push([k,k+1,k+2,k+3]);
+ return {v,faces,style,classification};
+}
+const box=(x,y,z,w,l,h,style='wall',classification='SCHEMATIC_PLACEMENT')=>frus(x,y,[[w,l,z],[w,l,z+h]],style,classification);
+const pyramid=(w,h,style='case')=>frus(0,0,[[w,w,0],[0,0,h]],style);
+const path=(v,classification='TOPOLOGY_ONLY')=>({v,faces:[],lines:v.slice(1).map((_,i)=>[i,i+1]),style:'trace',classification});
+const outline=(x,y,w,l,z=0)=>path([[x-w/2,y-l/2,z],[x+w/2,y-l/2,z],[x+w/2,y+l/2,z],[x-w/2,y+l/2,z],[x-w/2,y-l/2,z]],'SCHEMATIC_PLACEMENT');
+const bentK=189.61-2*47.04/Math.tan(54.75*rad);
+const parts={
+ 0:{original:[[121,109],[104,94],[86,77],[69,62],[54,48],[38,34]].map(([w,l],i)=>box(0,0,i*10,w,l,10,'step','PROFILE_WITH_KNOWN_TIER_COUNT')),around:[outline(0,18,278,545),box(-30,-238,0,17,14,5,'diagram'),outline(22,-114,65,58),outline(73,-71,38,64)],cut:[box(0,0,-28,7,7,28,'trace','MEASURED_APPROXIMATE_SECTION'),path([[0,40,0],[0,20,-7],[0,0,-15]])]},
+ 12:{original:[pyramid(144,93.5)],around:[box(76.8,0,0,inM(75.5),inM(237.4),2.1,'diagram','MEASURED_PLAN_UNSURVEYED_PLACEMENT'),outline(72.5,0,5.7,7.1),box(73.5,-1.7,0,1.05,.30,2.4),box(73.5,1.7,0,1.05,.30,2.4),box(74.2,0,0,.62,.48,.42)],cut:[path([[0,72,15],[0,72-inM(2247.6)*Math.cos(28.8*rad),15-inM(2247.6)*Math.sin(28.8*rad)]],'MEASURED_LENGTH_PLACEMENT_APPROXIMATE')]},
+ 13:{original:[frus(0,0,[[189.61,189.61,0],[bentK,bentK,47.04],[0,0,104.71]])],around:[],cut:[box(0,0,11,5.26,7.97,13,'trace','HISTORIC_PLAN_HEIGHT_DISPLAY_ONLY'),path([[0,72,33],[0,40,19]]),path([[-78,0,26],[-47,0,16]])]},
+ 14:{original:[pyramid(220,104,'brick')],around:[],cut:[path([[0,89,20],[0,60,8],[0,39,-2],[0,22,-2],[0,5,-2],[0,-12,4]]),...[39,22,-12].map((n,i)=>box(0,n,i===2?4:-2,4.2,5.4,6.8,'trace','TOPOLOGY_ONLY'))]},
+ 20:{original:[pyramid(106.2,66)],remains:[box(-39.5,0,0,26,103,4.5,'mine','ROUGH_REMAINS_NOT_SURVEYED'),box(39.5,0,0,26,103,4.5,'mine','ROUGH_REMAINS_NOT_SURVEYED'),box(0,-39,0,53,24,3.8,'mine','ROUGH_REMAINS_NOT_SURVEYED'),box(-17,41,0,17,20,2.8,'mine'),box(17,41,0,17,20,2.8,'mine')],around:[outline(0,0,106.2,106.2)],cut:[outline(0,0,22,32,-4),path([[0,52,0],[0,17,-4],[0,-14,-4]])]},
+ 53:{original:[pyramid(inM(4006),inM(2284),'brick')],around:[outline(0,0,inM(3692),inM(3692))],cut:[box(0,4,-3,inM(94.2),inM(267.5),inM(73.9),'trace','HISTORIC_MEASUREMENT_UNSURVEYED_PLACEMENT')]}
+};
+const modes=id=>!sites[id]?[]:sites[id].primaryMode==='remains'?['remains','original','section']:['original','section'];
+function mesh(id,mode=sites[id]?.primaryMode){
+ if(!modes(id).includes(mode))return null;
+ const shape=parts[id.split('-').at(-1)],shell=shape[mode==='section'?sites[id].primaryMode:mode];
+ return {id,mode,components:[...shell,...shape.around,...(mode==='section'?shape.cut:[])]};
+}
+const dt=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), unit=p=>mul(p,1/Math.hypot(...p));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function frame(geo,lon,lat,outward=null){
+ if(!Number.isFinite(lon)||!Number.isFinite(lat)||typeof geo!=='function')return null;
+ const origin=geo(lon,lat),e=unit(b(geo(lon+.0001,lat),geo(lon-.0001,lat)));
+ const raw=b(geo(lon,lat+.0001),geo(lon,lat-.0001)),n=unit(b(raw,mul(e,dt(raw,e)))),candidate=unit(cross(e,n)),worldUp=typeof outward==='function'?outward(lon,lat):candidate;
+ const u=dt(candidate,worldUp)<0?mul(candidate,-1):candidate;
+ if(![...origin,...e,...n,...u].every(Number.isFinite))return null;
+ return {origin,e,n,u,loc:(p,base=0)=>a(a(a(origin,mul(e,p[0])),mul(n,p[1])),mul(u,p[2]+base))};
+}
+function draw(ctx,{id,mode,lonLat,geo,outward,project,width,height,base=0}){
+ const m=mesh(id,mode),pos=lonLat??sites[id]?.position,f=pos?frame(geo,pos[0],pos[1],outward):null;
+ if(!m||!f||!Number.isFinite(base))return {faces:0,segments:0};
+ const q=[],lines=[],cut=m.mode==='section';
+ let faces=0,segments=0;
+ const finite=p=>p&&p.length>=3&&p.every(Number.isFinite);
+ const visible=pts=>pts.every(finite)&&!pts.every(p=>p[0]<0)&&!pts.every(p=>p[0]>width)&&!pts.every(p=>p[1]<0)&&!pts.every(p=>p[1]>height);
+ for(const component of m.components){
+  const vs=component.v.map(p=>project(f.loc(p,base)));
+  if((cut&&component.style==='trace')||component.lines){
+   const edges=component.lines??component.faces.flatMap(pts=>pts.map((i,k)=>[i,pts[(k+1)%pts.length]])),seen=new Set();
+   for(const [a,b] of edges){const k=[Math.min(a,b),Math.max(a,b)].join(':');if(seen.has(k))continue;seen.add(k);const pts=[vs[a],vs[b]];if(visible(pts))lines.push([pts,styles[component.style][1]]);}
+  }else for(const [j,face] of component.faces.entries()){
+   const pts=face.map(i=>vs[i]);if(visible(pts))q.push([pts,pts.reduce((a,x)=>a+x[2],0)/pts.length,styles[component.style],j]);
+  }
+ }
+ ctx.save();
+ for(const [pts,,[fill,line],j] of q.sort((a,b)=>a[1]-b[1])){
+  ctx.globalAlpha=cut ? .29 : .84-j%4*.11;
+  ctx.beginPath();ctx.moveTo(...pts[0].slice(0,2));for(const p of pts.slice(1))ctx.lineTo(...p.slice(0,2));ctx.closePath();
+  ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=.92;ctx.stroke();faces++;
+ }
+ ctx.globalAlpha=.91;ctx.lineWidth=1.5;ctx.setLineDash([4,3]);
+ for(const [[a,b],col] of lines){ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.strokeStyle=col;ctx.stroke();segments++;}
+ ctx.restore();
+ return {faces,segments,id,mode:m.mode,sourceContact:false,level:base,levelStatus:'SITE_RELATIVE_DATUM_NOT_SURVEYED'};
+}
+function camera(id,geo){const x=sites[id],f=x&&frame(geo,...x.position);return !f?null:{lg:x.fit,p:f.origin};}
+return Object.freeze({sites,sources,mesh,modes,frame,draw,camera});
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=RegionalPyramids;
+
+/* Host adaptation of measured regional variants. No new catalogue IDs or cross-site ties. */
+const regionalSourceNames={original:'Исходный профиль',section:'Разрез · известное и схема',remains:'Схема сохранившейся выемки'};
+const regionalSelectedMode=new Map();
+let regionalPyramidFrame={faces:0,segments:0};
+for(const [id,p] of Object.entries(RegionalPyramids.sites)){
+ const n=by.get(id);if(!n||!n.primeRegion)throw Error('Regional pyramid atlas identity mismatch: '+id);
+ const q=RegionalPyramids.camera(id,lonlat);
+ sAnchors.set(id,q);
+ n.desc=p.era+' · '+p.dateLabel+'. '+p.summary+' '+p.scope;
+ for(const k of p.refs){const sk='regional18-'+k;Src[sk]=RegionalPyramids.sources[k];if(!n.src.includes(sk))n.src.push(sk);}
+ if(!$('waypoint').querySelector('[value="'+id+'"]'))option($('waypoint'),id,n.name);
+ aliases[id]=[aliases[id],p.name,p.era].filter(Boolean).join(' ');
+}
+const regionalMode=id=>regionalSelectedMode.get(id)??RegionalPyramids.sites[id]?.primaryMode;
+function regionalPyramidCard(n,t){
+ if(!n?.id?.startsWith('prime-regional-'))return;
+ const s=RegionalPyramids.sites[n.id];if(!s)return;
+ t.querySelector('#regionalPyramidDetails')?.remove();
+ const g=group(t,'Формы и свидетельства');g.id='regionalPyramidDetails';g.open=true;
+ const buttons=elem('div');buttons.className='partButtons';g.append(buttons);
+ for(const mode of RegionalPyramids.modes(n.id)){
+  const b=elem('button',regionalSourceNames[mode]);b.type='button';b.dataset.regionalMode=mode;b.setAttribute('aria-pressed',String(mode===regionalMode(n.id)));
+  b.onclick=()=>{regionalSetMode(n.id,mode);t.querySelector('[data-regional-mode="'+mode+'"]')?.focus();};buttons.append(b);
+ }
+ const dl=elem('dl');
+ const names={baseM:'Сторона основания, м',baseXYm:'Основание E–W × N–S, м',heightM:'Высота, м',heightRangeM:'Высота, диапазон, м',steps:'Ступени',enclosureXYm:'Ограда E–W × N–S, м',shaftWHdepthM:'Шахта W × L × D, м',southTomb:'Южная гробница',kneeM:'Высота перелома, м',lowerSlopeDeg:'Нижний уклон, °',upperSlopeDeg:'Верхний уклон, °',upperChamberPlanM:'План верхней камеры, м',descendingLengthM:'Длина наклонного хода, м',descendingSlopeDeg:'Уклон хода, °',entranceHeightM:'Высота входа, м',templeRoomM:'Одна камера восточного храма, м',roomCount:'Число комнат',publishedSlopeDeg:'Опубликованный уклон, °',survival:'Сохранившееся',brickCoreSouthM:'Южная сторона кирпичного ядра, м',quartziteChamberM:'Полость кварцитового монолита, м',labyrinth:'Лабиринт'};
+ const lang={PUBLISHED_MEASUREMENT:'опубликованный обмер',PUBLISHED_ESTIMATE:'опубликованная оценка',HISTORIC_MEASUREMENT:'исторический обмер',DOCUMENTED_TOPOLOGY:'описано',HISTORIC_ORIGINAL_ESTIMATE:'историческая оценка утраченного'};
+ const fmt=v=>typeof v==='number'?v.toLocaleString('ru-RU',{maximumFractionDigits:4}):v;
+ for(const entry of s.dims){
+  const k=elem('dt',names[entry.k]??entry.k),v=elem('dd',(Array.isArray(entry.v)?entry.v.map(fmt).join(' × '):fmt(entry.v))+' · '+(lang[entry.status]??entry.status)+(entry.detail?' · '+entry.detail:'')+' ');
+  srcLink(v,...RegionalPyramids.sources[entry.source]);dl.append(k,v);
+ }
+ g.append(dl,elem('p','Вертикали местные. Совпадающий вид в атласе не утверждает соединение или одинаковое время строительства.'));
+}
+function regionalSetMode(id,mode){
+ if(!RegionalPyramids.modes(id).includes(mode))return false;
+ regionalSelectedMode.set(id,mode);regionalPyramidCard(by.get(id),$('objectDetail'));
+ $('zenCut').setAttribute('aria-pressed',String(mode==='section'));request();return true;
+}
+function drawRegionalPyramidMeshes(){
+ regionalPyramidFrame={faces:0,segments:0};
+ const p=RegionalPyramids.sites[focus];
+ if(!p||lg>3.76||!show.ideal||paleoGiza||activeStudy!=='map'||useNativeGravity()||norm(sub(center,by.get(focus).p))>S*4+650)return false;
+ regionalPyramidFrame=RegionalPyramids.draw(c,{id:focus,mode:regionalMode(focus),geo:lonlat,outward:terrainUp,project,width:W,height:H});
+ if(!regionalPyramidFrame.faces)return false;
+ const n=by.get(focus),q=project(n.p);if(q)regionalPicks.push({n,q});
+ $('zenCut').setAttribute('aria-pressed',String(regionalMode(focus)==='section'));
+ return true;
+}
+window.inspectRegionalPyramidMeshes=()=>({catalog:primeRegionalRows.length,upgraded:Object.keys(RegionalPyramids.sites),rendered:activeStudy==='map'&&!useNativeGravity()&&regionalPyramidFrame.id===focus?{...regionalPyramidFrame}:{faces:0,segments:0},modes:RegionalPyramids.modes(focus),focus,frameUp:RegionalPyramids.sites[focus]?RegionalPyramids.frame(lonlat,...RegionalPyramids.sites[focus].position,terrainUp)?.u:null});
+
 let regionalPicks=[];
 function drawPrimeRegional(){
  primeRegionDrawn=0;regionalPicks=[];
+ if(drawRegionalPyramidMeshes()){primeRegionDrawn=1;return;}
  if(activeStudy!=='map'||useNativeGravity()||lg<3.86||lg>6.7||norm(sub(center,centerEarth))>RE*1.35)return;
  c.save();
  for(const n of primeRegionalRows){
@@ -5313,7 +5733,7 @@ function pickPrimeExtra(x,y){
    if(qs.every(Boolean)&&navPointIn(qs,x,y)){const n=by.get(id);if(n){detail(n);return true;}}
   }
  for(const v of regionalPicks){const d=Math.hypot(v.q[0]-x,v.q[1]-y);if(d<b){b=d;a=v;}}
- if(a){detail(a.n);return true;}return false;
+ if(a){if(RegionalPyramids.sites[a.n.id]&&lg>3.76){toObject(a.n.id);return true;}detail(a.n);return true;}return false;
 }
 
 /* Giza Prime context. Maps support relationships; schematic paths never enter the evidence XYZ registry. */
@@ -6177,6 +6597,7 @@ function drawGizaExcavation(){
  detailExcavFrame={profile:excavIndex,faces:faceCount,witnesses:excavWitness.length};
 }
 function syncGizaDetail(){
+ if(primeWorldReady)syncPublicCut();
  const b=$('zenCut'),id=detailRecords.get(focus)?.body||focus,ex=[EXC,EXCW].includes(id);
  const title=ex?'50573 · следующий вариант выемки':'Хуфу · общий разрез Гизы';
  b.title=title;b.setAttribute('aria-label',title);
@@ -6189,6 +6610,8 @@ function inspectGizaDetail(){
 }
 const detailCutPrev=$('zenCut').onclick;
 $('zenCut').onclick=()=>{
+ const regional=RegionalPyramids.sites[focus];
+ if(regional){regionalSetMode(focus,regionalMode(focus)==='section'?regional.primaryMode:'section');return;}
  const id=detailRecords.get(focus)?.body||focus;
  if([EXC,EXCW].includes(id)){
   excavIndex=excavIndex===0?1:excavIndex===1?-1:0;if(!drawer.hidden)renderDetailParts();request();return;
@@ -6593,7 +7016,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!portraitMenu.hidde
 /* Observer object labels: viewport-aware annotation of actually drawn, named evidence. */
 let observerLabelMode='essential', observerLabelFrame=[], observerLabelCandidates=[], observerLabelListKey='', observerLabelListPage=0;
 const observerLabelPageSize=48;
-const observerLabelAliases={giza:'Плато Гиза',KHUFU_PYRAMID:'Пирамида Хуфу',KHAFRE_PYRAMID:'Пирамида Хефрена',MENKAURE_PYRAMID:'Менкаур · Микерин',GREAT_SPHINX:'Большой Сфинкс',GI_A:'G I-a',GI_B:'G I-b',GI_C:'G I-c',GI_D:'G I-d',GII_A:'G II-a',GIII_A:'G III-a',GIII_B:'G III-b',GIII_C:'G III-c',KHUFU_W_RECTANGULAR_CUT:'Западная выемка 50573',planet:'Земля',sun:'Солнце',m31:'M31 · Андромеда',m33:'M33 · Треугольник',mw:'Млечный Путь',oort:'Облако Оорта',cmb:'Реликтовое излучение'};
+const observerLabelAliases={giza:'Плато Гиза',KHUFU_PYRAMID:'Пирамида Хуфу',KHAFRE_PYRAMID:'Пирамида Хефрена',MENKAURE_PYRAMID:'Менкаур · Микерин',GREAT_SPHINX:'Большой Сфинкс',GI_A:'G I-a',GI_B:'G I-b',GI_C:'G I-c',GI_D:'G I-d',GII_A:'G II-a',GIII_A:'G III-a',GIII_B:'G III-b',GIII_C:'G III-c',KHUFU_W_RECTANGULAR_CUT:'Западная выемка 50573',planet:'Земля',sun:'Солнце',m31:'M31 · Андромеда',m33:'M33 · Треугольник',mw:'Млечный Путь',oort:'Оорт · гипотеза','sbdb-20541132':'Лелеакухонуа',cmb:'Реликтовое излучение'};
 const observerLabelHigh=new Set(['KHUFU_PYRAMID','KHAFRE_PYRAMID','MENKAURE_PYRAMID','GREAT_SPHINX','planet','moon','sun','mw','m31','m33','oort','cmb','sgr-black-hole','au-hg','KKT_MONUMENT']);
 function observerLabelName(n){
  const name=(observerLabelAliases[n?.id]||n?.name||n?.label||'').trim();
@@ -6655,6 +7078,10 @@ function observerLabelCandidatesFromAtlas(frame='map'){
   }
  };
  if(frame==='map'){
+  for(const row of readableSkyLabelRows()){
+   const n=by.get(row.id);
+   if(n)accept({...n,name:row.title},row.q,'sky-guide',()=>detail(n),110);
+  }
   if(typeof gizaPick!=='undefined')for(const q of gizaPick){const n=by.get(q.id);if(n)accept(n,q.u,'giza');}
   if(typeof regionalPicks!=='undefined')for(const q of regionalPicks)accept(q.n,q.q,'giza');
   if(typeof worldHits!=='undefined'&&typeof jumpWorldPart==='function')parts(worldHits,f=>jumpWorldPart(f),'world-part:');
@@ -6676,7 +7103,7 @@ function observerLabelObstacles(){
  const gaps=[{x:0,y:0,w:W,h:45},{x:0,y:H-72,w:W,h:72}];
  if(typeof document==='undefined'||typeof cv==='undefined')return gaps;
  const view=cv.getBoundingClientRect();
- for(const n of document.querySelectorAll('.observer-focus,.observer-dock,.observer-zoom,#zenFinder,#zenInspector,.atlas-layer-tools,.atlas-popover,.au-phase')){
+ for(const n of document.querySelectorAll('.observer-focus,.observer-dock,.observer-zoom,#primeCutPublic,#zenFinder,#zenInspector,.atlas-layer-tools,.atlas-popover,.au-phase')){
   if(n.hidden||!n.getClientRects().length)continue;
   const r=n.getBoundingClientRect();if(!(r.width&&r.height))continue;
   gaps.push({x:r.left-view.left-5,y:r.top-view.top-5,w:r.width+10,h:r.height+10});
@@ -7706,7 +8133,7 @@ window.inspectVisibleSky=()=>({
  visibleMinor:{...minorVisible},
  minorOrbits:activeStudy==='map'&&show.ideal&&minorOrbitFrameFocus===focus&&minorOrbitFrameScale===lg?{...minorOrbitFrame}:{},
  selectedOrbit:show.ideal&&minorOrbitFrameFocus===focus&&minorOrbitFrameScale===lg&&minorOrbitFrame[focus]?.selected===true,
- belts:skyVisibleFrame.belts,kuiperBoundaryAU:[...skyBeltBounds.find(row=>row[0]==='kuiper-belt')[2]],oort:skyVisibleFrame.oort,hasOortBodies:false
+ readable:skyVisibleScale===lg&&activeStudy==='map'&&!useNativeGravity()?readableSky:readableSkyZero(),belts:skyVisibleFrame.belts,kuiperBoundaryAU:[...skyBeltBounds.find(row=>row[0]==='kuiper-belt')[2]],oort:skyVisibleFrame.oort,hasOortBodies:false
 });
 
 /* Reference overlays never write to survey, orbit, or evidence arrays. */
@@ -7987,19 +8414,547 @@ function inspectAtlasLab(){
   invariant:{planDiscriminates:false,externalGate:'HOLD',old2MRS:'FAIL'},profiles:labState.drawnProfiles,giza:labGetGizaPair(),void:labVoidResult()};
 }
 
+/* Giza 50–10 ka: geological scenario, present-day DSM as geographic relief proxy.
+ * Insert late inside bootApp, after pp, gcfAnchor, gcfDem, landRows, landDetail,
+ * drawPrimeNile, and before the first request. No persistent data writes. */
+const PaleoGeology=(()=>{
+ const finite=x=>Number.isFinite(x);
+ const smooth=(rows,radius=2)=>rows.map((row,i)=>row.map((z,j)=>{
+  // Robust envelope filter: fixed spatial window and weighted median suppress
+  // isolated building/trees. No synthetic noise, backdating, or filling outside data.
+  if(!finite(z))return null;
+  const a=[];
+  for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+   const h=rows[i+dy]?.[j+dx];if(!finite(h))continue;
+   const w=1/(1+dx*dx+dy*dy);a.push([h,w]);
+  }
+  a.sort((x,y)=>x[0]-y[0]);const half=a.reduce((s,v)=>s+v[1],0)/2;let acc=0;
+  for(const [h,w] of a){acc+=w;if(acc>=half)return h;}
+  return z;
+ }));
+ function makeGrid(rows,E,N,step,radius){
+  const z=smooth(rows,radius);
+  return {z,E,N,step,nx:z[0].length,ny:z.length};
+ }
+ function sample(g,E,N){
+  const x=(E-g.E)/g.step-.5,y=(g.N-N)/g.step-.5;
+  const j=Math.floor(x),i=Math.floor(y),u=x-j,v=y-i;
+  const a=g.z[i]?.[j],b=g.z[i]?.[j+1],d=g.z[i+1]?.[j],e=g.z[i+1]?.[j+1];
+  return [a,b,d,e].every(finite)?(a*(1-u)+b*u)*(1-v)+(d*(1-u)+e*u)*v:null;
+ }
+ function cap(p,x,y){
+  const c=Math.cos(p.angle),s=Math.sin(p.angle),dx=x-p.x,dy=y-p.y;
+  const t=((dx*c+dy*s)/p.rx)**2+((-dx*s+dy*c)/p.ry)**2;
+  return t<1?p.h*(1-t)**2:0; // zero and flat derivative at boundary
+ }
+ function localImage(bounds,center,radius,point,step){
+  // Select an index window around the camera. No rendering-time cutoff between
+  // regional and near geometry; detail is continuously sampled in shared XY.
+  const x0=Math.max(bounds[0],Math.floor((center[0]-radius)/step)*step);
+  const x1=Math.min(bounds[1],Math.ceil((center[0]+radius)/step)*step);
+  const y0=Math.max(bounds[2],Math.floor((center[1]-radius)/step)*step);
+  const y1=Math.min(bounds[3],Math.ceil((center[1]+radius)/step)*step);
+  const out=[];
+  for(let y=y0;y<=y1+.1*step;y+=step){
+   const row=[];for(let x=x0;x<=x1+.1*step;x+=step)row.push(point(x,y));
+   out.push(row);
+  }
+  return out;
+ }
+ return {smooth,makeGrid,sample,cap,localImage};
+})();
+if(typeof module!=='undefined')module.exports=PaleoGeology;
+const paleoExtent=[315000,334800,3309500,3326600];
+const paleoBaseSource='paleo-footing-proxy';
+Object.assign(Src,{
+ [paleoBaseSource]:['Copernicus GLO-30 · современная основа сценария','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM'],
+ paleoLehnerGeo:['Ленер · геология плато, §1.2','https://gizamedia.rc.fas.harvard.edu/documents/lehner_diss_1991.pdf#page=35'],
+ paleoAeraGeo:['AERA · геология и скальные пласты Сфинкса','https://aeraweb.org/geology-of-the-sphinx/'],
+ paleoGcfGeo:['AERA · скальный выход Member III к северу от Хенткаус','https://www.dashfoundation.org/downloads/archaeology/as-published/Aeragram12-2_Alignmments.pdf#page=7'],
+ paleoRegionGeo:['Плейстоцен долины Нила, датированные разрезы вне Гизы','https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2020.607183/full']
+});
+const paleoBase=PaleoGeology.makeGrid(landRows,landE,landN,landStep,2);
+const paleoNear=PaleoGeology.makeGrid(gizaLandscapePack.detail_ground,detailE,detailN,detailStep,4);
+const paleoHome='giza-paleo-50-10',paleoLocal='giza-paleo-gcf1-c0',paleoSphinx='giza-paleo-sphinx-bedrock';
+const paleoIds=new Set([paleoHome,paleoLocal,paleoSphinx]);
+const paleoStates={active:false,ka:20,scenario:1,faces:0,patches:0,landRows:0,structureDraws:0};
+const paleoUtmFromWorld=(p)=>{
+ // Same existing horizontal display conversion as landscapePoint; intentionally no vertical transfer.
+ const dx=p[0]-(fit.gpmpOrigin[0]-500000),dy=(99650-fit.gpmpOrigin[1])-p[1],m=fit.real**2+fit.imag**2;
+ return [fit.nativeOrigin[0]+(fit.real*dx+fit.imag*dy)/m,fit.nativeOrigin[1]+(-fit.imag*dx+fit.real*dy)/m];
+};
+const paleoSample=(E,N)=>{
+ const a=PaleoGeology.sample(paleoBase,E,N),b=PaleoGeology.sample(paleoNear,E,N);
+ if(a===null||b===null)return a??b;
+ const grid=paleoNear,w=140;
+ const d=Math.min(E-grid.E-.5*grid.step,grid.E+(grid.nx-.5)*grid.step-E,grid.N-.5*grid.step-N,N-(grid.N-(grid.ny-.5)*grid.step));
+ const raw=Math.max(0,Math.min(1,d/w)),blend=raw*raw*(3-2*raw);
+ return a+(b-a)*blend;
+};
+const paleoC0Base=gcfAnchor?[gcfAnchor[0],gcfAnchor[1]]:null;
+const paleoSbase=sphinxFit?.at?sphinxFit.at(sphinxFit.headAlong,0,0).slice(0,2):null;
+const paleoNode=(id,name,desc,xy,refs,zoom)=>sObject(id,name,null,'hyp',desc,refs,zoom,id===paleoHome?'giza':paleoHome,'Один географический район; форма и относительная высота сценарные, не старое обмеренное сооружение',xy?[...xy,(paleoSample(...paleoUtmFromWorld(xy))??35)-35]:null);
+const paleoLandscapeNode=paleoNode(paleoHome,'Гиза · ландшафт 50–10 тыс. лет назад','Сценарий позднего плейстоцена и начала голоцена, без пирамид, Сфинкса как скульптуры, фасадов, долинных храмов, древнеегипетских каналов и современной маски воды. Отфильтрованный современный GLO-30 задаёт непрерывность и общий рельеф, не поверхность указанного года. Назначенные формы останцов и переключение даты не доказывают, что скалы выглядели так.',[80,70],[paleoBaseSource,'paleoLehnerGeo','paleoAeraGeo','paleoRegionGeo'],3.04);
+const paleoGcfNode=paleoC0Base?paleoNode(paleoLocal,'GCF1 · возможная природная форма C0','Природный выход Member III зафиксирован AERA. Положение репера задаёт только район по E/N; Z репера не участвует. Сценарная огибающая лежит в пределах 30 м от якоря. Точные прежние контуры, объём, датировка, принадлежность поверхности внутри окна одному останцу и «второй Сфинкс» не установлены. Современный Pléiades C3 доступен отдельно.',paleoC0Base,['paleoGcfGeo',paleoBaseSource],1.90):null;
+const paleoSphinxNode=paleoSbase?paleoNode(paleoSphinx,'Будущий Сфинкс · природный массив','Местоположение у скального ядра нынешнего Сфинкса; без львиной формы, головы, кладки или следов карьера. Порядок пластов известен из AERA; этот гладкий объём и его высота условны, не постулируется водная эрозия в выбранном году.',paleoSbase,['paleoAeraGeo','paleoLehnerGeo'],2.04):null;
+for(const a of [paleoLandscapeNode,paleoGcfNode,paleoSphinxNode].filter(Boolean))option($('waypoint'),a.id,a.name);
+for(const [target,a] of [[typeof landButtons!=='undefined'?landButtons:null,paleoLandscapeNode],[typeof rockButtons!=='undefined'?rockButtons:null,paleoGcfNode],[typeof rockButtons!=='undefined'?rockButtons:null,paleoSphinxNode]]){
+ if(!target||!a)continue;const b=labBtn(target,a.name,()=>objectMenuGo(a.id,false));b.dataset.atlasObject=a.id;
+}
+
+const pControls=group($('zenInspector'),'Гиза · 50–10 тыс. лет назад');
+pControls.id='gizaPaleoControls';
+const pEnter=elem('button','Показать геологическую сцену'),pExit=elem('button','Вернуться к Гизе с памятниками');pEnter.id='gizaPaleoEnter';pExit.id='gizaPaleoExit';
+pEnter.type=pExit.type='button';
+const pEpoch=elem('select');pEpoch.id='gizaPaleoEpoch';pEpoch.setAttribute('aria-label','Время геологического сценария');
+for(const t of [50,35,25,20,15,12,10])option(pEpoch,String(t),t+' тыс. лет назад');pEpoch.value='20';
+const pCap=elem('select');pCap.id='gizaPaleoEnvelope';pCap.setAttribute('aria-label','Сценарная огибающая скал');
+for(const [i,n] of ['Только поверхность','Умеренная форма','Верхняя огибающая'].entries())option(pCap,String(i),n);
+pCap.value='1';
+pControls.append(pEnter,pExit,pEpoch,pCap,elem('p','Поле 50–10 тыс. лет включает начало голоцена после ~11,7 тыс. лет назад. Возраст переключает подпись сценария, не вычисляет эрозию. Соседние строки: два независимых природных массива; достоверно современный рельеф GCF1 отдельно.'));
+for(const n of [paleoGcfNode,paleoSphinxNode].filter(Boolean)){
+ const b=elem('button',n.name);b.type='button';b.onclick=()=>beginPaleoGeology(n.id);pControls.append(b);
+}
+function paleoBeforeBuildings(){return paleoStates.active&&activeStudy==='map'&&lg<4.86&&Math.hypot(center[0],center[1])<26000;}
+function beginPaleoGeology(id=paleoHome,ka=Number(pEpoch.value)){
+ if(!paleoIds.has(id)||!by.has(id))return false;
+ if(mapCamera)returnToMap();
+ paleoStates.active=true;pp.value='paleo50';gizaPrimeOn=true;paleoGiza=false;paleoStates.ka=[50,35,25,20,15,12,10].includes(ka)?ka:20;
+ pEpoch.value=String(paleoStates.ka);
+ worldCut=false;worldPart=null;primeCutId=null;
+ detail(by.get(id));const a=sAnchors.get(id);
+ if(a?.p){yaw=-.29;pitch=.73;pan=[0,0];fly(a.lg,a.p);}
+ request();return true;
+}
+function stopPaleoGeology(){
+ paleoStates.active=false;pp.value='prime';gizaPrimeOn=true;paleoGiza=false;paleoToolbar.hidden=true;const a=by.get('giza');if(a)detail(a);
+ pan=[0,0];fly(2.95,[80,45,20]);request();
+}
+pEnter.onclick=()=>beginPaleoGeology();pExit.onclick=stopPaleoGeology;
+pEpoch.onchange=()=>{paleoStates.ka=Number(pEpoch.value);request();};
+pCap.onchange=()=>{paleoStates.scenario=Number(pCap.value);request();};
+const paleoPresetSelect=pp.onchange;
+pp.onchange=function(...args){
+ if(pp.value==='paleo50')return beginPaleoGeology();
+ paleoStates.active=false;return paleoPresetSelect.apply(this,args);
+};
+option(pp,'paleo50','Скальные массивы · 50–10 тыс. лет');
+const paleoEvidenceCatalog=Object.freeze({
+  gap:'В самом атласе нет датированной поверхности Гизы или рельефа GCF1 для этого среза.',
+  hydrology:'https://doi.org/10.1016/j.quascirev.2010.02.018',
+  seaLevel:'https://doi.org/10.1073/pnas.1411762111',
+  region:{
+   35:'Северный Судан: смещение русла и накопление отложений датированы 32 ± 8 тыс. лет.',
+   25:'Белый Нил, Судан: эпизод высокого расхода около 27,8 ± 3,2 тыс. лет.',
+   20:'Северный Судан: смещение русла и накопление отложений около 20,7 ± 0,2 тыс. лет.',
+   15:'Белый Нил, Судан: ближайший опорный эпизод высокого стока около 13,3 тыс. лет, не отметка для 15 тыс.',
+   12:'Белый Нил, Судан: опубликованы отдельные эпизоды стока около 13,3 и 10 тыс. лет.',
+   10:'Ранний голоцен: высокий, но ослабевший поток Белого Нила около 10 тыс. лет по данным Судана.'
+  },
+  sea:{
+   25:'Мировой океан: в интервале 29–21 тыс. лет уровень снижался примерно до −134 м.',
+   20:'Мировой океан: около 21 тыс. лет уровень был примерно на 134 м ниже современного.',
+   15:'Мировой океан: основной подъём 16,5–8,2 тыс. лет; особенно быстрый около 14,5–14 тыс.',
+   12:'Мировой океан: подъём 16,5–8,2 тыс. лет замедлился в интервале 12,5–11,5 тыс.',
+   10:'Мировой океан: около 10 тыс. лет ещё продолжался основной послеледниковый подъём.'
+  }
+});
+function paleoEvidence(ka){
+ const a=[{scope:'GIZA_LOCAL_GAP',text:paleoEvidenceCatalog.gap,url:null}];
+ if(paleoEvidenceCatalog.region[ka])a.push({scope:'NILE_SUDAN_NOT_GIZA',text:paleoEvidenceCatalog.region[ka],url:paleoEvidenceCatalog.hydrology});
+ if(paleoEvidenceCatalog.sea[ka])a.push({scope:'GLOBAL_SEA_NOT_GIZA_WATER_LEVEL',text:paleoEvidenceCatalog.sea[ka],url:paleoEvidenceCatalog.seaLevel});
+ return a;
+}
+const paleoToolbar=elem('div');
+paleoToolbar.id='gizaPaleoToolbar';paleoToolbar.hidden=true;
+const paleoCSS=elem('style');
+paleoCSS.textContent='#gizaPaleoToolbar:not([hidden]){position:fixed;left:13px;top:125px;z-index:30;background:#1f2421e9;border:1px solid #d6ba8588;border-radius:10px;padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;color:#ffe8b5;font:600 11px system-ui;max-width:245px}#gizaPaleoToolbar strong,#gizaPaleoToolbar details{grid-column:1/-1}#gizaPaleoToolbar details p{max-width:234px;margin:.45em 0;line-height:1.35}#gizaPaleoToolbar a{color:#d0f0d7}#gizaPaleoToolbar select,#gizaPaleoToolbar button{white-space:nowrap;max-width:100%;margin:0;padding:4px 5px;color:#ffe8b5;background:#2c322a;border:1px solid #bba67b97;border-radius:5px;font:inherit}@media(max-width:600px){#gizaPaleoToolbar:not([hidden]){top:215px;max-width:calc(100vw - 27px)}}';
+document.head.append(paleoCSS);
+const ageLabel=elem('strong','Гиза · геологический сценарий');
+const quickAge=pEpoch.cloneNode(true),quickForm=pCap.cloneNode(true);
+quickAge.id='gizaPaleoQuickAge';quickForm.id='gizaPaleoQuickForm';
+quickAge.onchange=()=>{pEpoch.value=quickAge.value;pEpoch.onchange();};
+quickForm.onchange=()=>{pCap.value=quickForm.value;pCap.onchange();};
+const quickOut=elem('button','Памятники');quickOut.type='button';quickOut.onclick=stopPaleoGeology;
+const quickBack=elem('button','Все плато');quickBack.type='button';quickBack.onclick=()=>beginPaleoGeology();
+paleoToolbar.append(ageLabel,quickAge,quickForm,quickBack,quickOut);
+const quickEvidence=group(paleoToolbar,'Что известно для этой эпохи');quickEvidence.id='gizaPaleoEvidence';
+const quickEvidenceText=elem('div');quickEvidence.append(quickEvidenceText);
+let quickEvidenceAge=null;
+document.body.append(paleoToolbar);
+function syncPaleoToolbar(){
+ const a=paleoBeforeBuildings();
+ paleoToolbar.hidden=!a;
+ if(!a)return;
+ ageLabel.textContent='Гиза · '+paleoStates.ka+' тыс. лет назад · сценарий';
+ quickAge.value=String(paleoStates.ka);quickForm.value=String(paleoStates.scenario);
+ if(quickEvidenceAge!==paleoStates.ka){
+  quickEvidenceAge=paleoStates.ka;quickEvidenceText.replaceChildren();
+  for(const a of paleoEvidence(quickEvidenceAge)){
+   const row=elem('p',a.text);if(a.url)srcLink(row,'Источник',a.url);
+   quickEvidenceText.append(row);
+  }
+  quickEvidenceText.append(elem('p','Региональные данные и уровень океана не задают уровень воды или берега в Гизе.'));
+ }
+}
+function paleoCaps(){
+ if(!paleoBeforeBuildings()||!paleoStates.scenario)return [];
+ const higher=paleoStates.scenario===2;
+ return [
+  paleoC0Base&&{id:paleoLocal,x:paleoC0Base[0],y:paleoC0Base[1],rx:higher?26:19,ry:higher?20:15,h:higher?12:7,angle:.28},
+  paleoSbase&&{id:paleoSphinx,x:paleoSbase[0],y:paleoSbase[1],rx:higher?28:23,ry:higher?22:14,h:higher?18:11,angle:-.07}
+ ].filter(Boolean);
+}
+function drawPaleoGround(){
+ paleoStates.faces=0;paleoStates.patches=0;paleoStates.landRows=0;
+ const early=paleoBeforeBuildings();
+ // Preserve ground at inspection scale also in regular Giza mode, where legacy
+ // dsm/overview return early; the occupied monuments are still drawn by their own renderers.
+ if(!early&&(lg>2.16||Math.hypot(center[0],center[1])>3600||!show.ideal||activeStudy!=='map'))return;
+ const [cx,cy]=paleoUtmFromWorld(center);
+ const radius=Math.min(17000,Math.max(3,3.8*S*W/Math.max(W,H*.66)));
+ const step=Math.max(.45,Math.min(250,S/18));
+ const caps=paleoCaps();
+ function point(E,N){
+  const z=paleoSample(E,N);
+  if(!Number.isFinite(z))return null;
+  const p=landscapePoint(E,N,z);
+  for(const a of caps)p[2]+=PaleoGeology.cap(a,p[0],p[1]);
+  return p;
+ }
+ let points=PaleoGeology.localImage(paleoExtent,[cx,cy],radius,point,step);
+ paleoStates.landRows=points.length;
+ // Local cap inserts further metric sample density independent of the broad LOD.
+ // One mesh samples the cap on near camera views; at distant view the base is
+ // displayed once and the small separately sampled cap is only a wayfinding hint.
+ const polys=[];
+ const push=(p,cap=false)=>{
+  if(p.some(v=>!v))return;
+  const q=p.map(project);
+  if(q.some(v=>!v)||q.every(v=>v[0]<0)||q.every(v=>v[1]<0)||q.every(v=>v[0]>W)||q.every(v=>v[1]>H))return;
+  const d=q.reduce((u,v)=>u+v[2],0)/4,dx=p[1][2]-p[0][2],dy=p[3][2]-p[0][2],z=p.reduce((u,v)=>u+v[2],0)/4;
+  const s=Math.max(29,Math.min(71,47+z*.18+(dx-dy)/Math.max(.15,Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]))*14));
+  polys.push({q,s,cap,d});
+ };
+ for(let i=1;i<points.length;i++)for(let j=1;j<points[i].length;j++)
+  push([points[i-1][j-1],points[i-1][j],points[i][j],points[i][j-1]]);
+ c.save();c.lineWidth=.65;c.setLineDash([]);
+ for(const a of polys.sort((a,b)=>a.d-b.d)){
+  const colour=early?'hsl(37 25% '+a.s+'%)':'hsl(37 15% '+(a.s*.90)+'%)';
+  landPoly(a.q,colour,colour);
+ }
+ c.restore();paleoStates.faces=polys.length;
+}
+function drawPaleoOutcrops(){
+ if(!paleoBeforeBuildings())return;
+ const caps=paleoCaps();
+ paleoStates.patches=caps.length;
+ for(const a of caps){
+  const n=by.get(a.id);if(!n)continue;
+  const circle=Array.from({length:48},(_,i)=>{
+   const w=i*2*Math.PI/48,u=a.rx*Math.cos(w),v=a.ry*Math.sin(w),x=a.x+u*Math.cos(a.angle)-v*Math.sin(a.angle),y=a.y+u*Math.sin(a.angle)+v*Math.cos(a.angle);
+   const z=paleoSample(...paleoUtmFromWorld([x,y]));return z===null?null:project([x,y,z-35+.20]);
+  }).filter(Boolean);
+  if(circle.length<3)continue;
+  const iz=paleoSample(...paleoUtmFromWorld([a.x,a.y]));
+  const q=iz===null?null:project([a.x,a.y,iz-35+a.h]);
+  c.save();
+  // At overview zoom draw supplementary finer sampling only where the
+  // convex patch rises. This is the same cap function, not another scenario.
+  if(lg>=2.20){
+   const quads=[],d=Math.max(2.4,Math.min(4.5,a.rx/6));
+   for(let dy=-a.rx;dy<a.rx;dy+=d)for(let dx=-a.rx;dx<a.rx;dx+=d){
+    const p0=[[dx,dy],[dx+d,dy],[dx+d,dy+d],[dx,dy+d]].map(([u,v])=>{
+     const x=a.x+u,y=a.y+v,z=paleoSample(...paleoUtmFromWorld([x,y])),h=PaleoGeology.cap(a,x,y);
+     return z===null?null:{p:[x,y,z-35+h+.14],h};
+    });
+    if(p0.some(x=>!x)||Math.max(...p0.map(x=>x.h))<.28)continue;
+    const px=p0.map(({p})=>project(p));if(px.some(x=>!x))continue;
+    const shade=Math.round(Math.max(34,Math.min(65,49+(p0[1].h-p0[0].h-p0[3].h+p0[0].h)/d*28)));
+    quads.push({px,shade,z:px.reduce((z,v)=>z+v[2],0)});
+   }
+   for(const v of quads.sort((a,b)=>a.z-b.z))landPoly(v.px,'hsl(37 27% '+v.shade+'%)');
+  }
+  c.setLineDash([5,4]);c.lineWidth=1.3;c.strokeStyle='#fae1abcc';c.beginPath();c.moveTo(...circle[0].slice(0,2));
+  for(const x of circle.slice(1))c.lineTo(x[0],x[1]);c.closePath();c.stroke();c.setLineDash([]);
+  if(q&&q[0]>0&&q[0]<W&&q[1]>0&&q[1]<H){
+   c.fillStyle='#ffdd9e';c.beginPath();c.arc(q[0],q[1],3.2,0,TAU);c.fill();
+   c.font='600 12px system-ui';
+   const label=a.id===paleoLocal?'GCF1 · C0, сценарий':'Будущий Сфинкс · скала';
+   const wrap=Math.max(8,Math.min(W-c.measureText(label).width-8,q[0]+7));c.fillText(label,wrap,q[1]-7);
+   hits.unshift({x:q[0],y:q[1],n});
+  }
+  c.restore();
+ }
+}
+function pickPaleoGeology(x,y){
+ if(!paleoBeforeBuildings())return false;
+ let best=null,dd=16;
+ for(const u of hits){if(!paleoIds.has(u.n?.id))continue;const d=Math.hypot(u.x-x,u.y-y);if(d<dd){best=u.n;dd=d;}}
+ if(best)detail(best);
+ return true; // do not pick projected later monuments behind the scene
+}
+function drawPaleoFrame(){
+ syncPaleoToolbar();
+ if(!paleoBeforeBuildings()){paleoStates.patches=0;return false;}
+ $('mapGridStep').textContent='';
+ drawPaleoGround();drawPaleoOutcrops();
+ $('metric').textContent='Гиза · '+paleoStates.ka+' тыс. лет назад';
+ $('seen').textContent='Сценарий рельефа · без поздних памятников и датированных древнеегипетских русел';
+ navDraw();clearObserverObjectLabels();observerEnd();
+ return true;
+}
+window.inspectPaleoGeology=()=>({active:paleoBeforeBuildings(),selected:paleoStates.active,ka:paleoStates.ka,scenario:paleoStates.scenario,faces:paleoStates.faces,patches:paleoStates.patches,
+  dsmEpoch:'modern',pastSurfaceMeasured:false,verticalTransfer:false,archaeologicalFrameDrawn:paleoBeforeBuildings()?false:null,
+  markerXY:paleoC0Base,repereZUsed:false,maxRadiusM:26,evidence:paleoEvidence(paleoStates.ka),c3Samples:typeof gcfDem!=='undefined'?gcfDem.size:null,frame:'display-UTM from GLO-30 and existing approximate horizontal placement; not GPMP Z'});
+
+/* Time is a render-only model coordinate. It never writes Au, camera or source positions. */
+const timeCf4Data={"schema":"CF4_UNGROUPED_BASIN1_NATIVE_TRACERS_1","velocityURL":"https://projets.ip2i.in2p3.fr/cosmicflows/CF4_new_64-z008_velocity.fits","basinURL":"https://projets.ip2i.in2p3.fr/cosmicflows/CF4_new_128-z008_watersheds-fits.zip","velocitySHA256":"3c536f327dc844d97a3dceeafded1d26f4ffb1b7f9b995d93146bd3add576948","basinSHA256":"cc7cbb218dc6fcbe1b9ea5cbf46d7dd191a07b059c5b3cd14cd5d1ae6475a706","units":"SGX, SGY, SGZ [h^-1 Mpc]; velocity [km/s], IP2I × 52; h=0.746 nominal only","cellConvention":"observer centered, cell centers; velocity [component,SGX,SGY,SGZ] and watershed [SGZ,SGY,SGX] in NumPy; 9/9 atlas-published attractor-label controls; no outside-catalog registration","orientationControls":9,"h":0.746,"attractor":[-62,-8,39],"viewCenter":[0.0,-54.688,66.406],"basinId":1,"basinVoxels":4079,"stepGyr":0.125,"tracers":[[[-35.1562,-35.1562,89.8438],[199.08,463.36,-559.79],[[-0.07595,-0.17621,0.21322],[-0.05696,-0.13226,0.15998],[-0.03797,-0.08824,0.10669],[-0.01899,-0.04415,0.05337],[0.0,0.0,0.0],[0.01899,0.04422,-0.05341],[0.03797,0.08852,-0.10685],[0.05695,0.13288,-0.16034],[0.07593,0.17731,-0.21387]]],[[3.9062,11.7188,-42.9688],[-232.97,-12.55,93.11],[[0.08868,0.0048,-0.03538],[0.06655,0.0036,-0.02656],[0.04439,0.0024,-0.01772],[0.02221,0.0012,-0.00887],[0.0,0.0,0.0],[-0.02223,-0.0012,0.00889],[-0.04448,-0.00239,0.0178],[-0.06676,-0.00358,0.02672],[-0.08906,-0.00477,0.03566]]],[[66.4062,-82.0312,136.7188],[-473.59,56.67,-224.67],[[0.18064,-0.02175,0.0854],[0.13549,-0.01629,0.06411],[0.09033,-0.01084,0.04278],[0.04516,-0.00541,0.02141],[0.0,0.0,0.0],[-0.04517,0.0054,-0.02145],[-0.09034,0.01078,-0.04293],[-0.13551,0.01614,-0.06445],[-0.18068,0.02149,-0.08601]]],[[-50.7812,-121.0938,167.9688],[300.11,255.46,-190.95],[[-0.11423,-0.09698,0.07234],[-0.08572,-0.07282,0.05435],[-0.05718,-0.04861,0.0363],[-0.02861,-0.02433,0.01818],[0.0,0.0,0.0],[0.02864,0.02439,-0.01824],[0.05731,0.04884,-0.03655],[0.08601,0.07336,-0.05491],[0.11475,0.09793,-0.07334]]],[[-121.0938,-35.1562,152.3438],[158.75,372.49,-519.01],[[-0.06017,-0.14216,0.19738],[-0.0452,-0.10661,0.14815],[-0.03018,-0.07106,0.09884],[-0.01512,-0.03553,0.04946],[0.0,0.0,0.0],[0.01516,0.03552,-0.04954],[0.03038,0.07103,-0.09915],[0.04564,0.10654,-0.14884],[0.06094,0.14204,-0.1986]]],[[-66.4062,-3.9062,11.7188],[94.99,358.0,-2.12],[[-0.03612,-0.13682,0.001],[-0.02711,-0.10257,0.00071],[-0.01809,-0.06835,0.00045],[-0.00905,-0.03416,0.00021],[0.0,0.0,0.0],[0.00907,0.03413,-0.00019],[0.01815,0.06822,-0.00036],[0.02724,0.10228,-0.0005],[0.03635,0.13631,-0.00062]]],[[11.7188,19.5312,42.9688],[-357.57,-192.41,-82.67],[[0.13597,0.07369,0.03164],[0.10206,0.05521,0.02371],[0.06809,0.03677,0.01579],[0.03407,0.01837,0.00789],[0.0,0.0,0.0],[-0.03413,-0.01833,-0.00788],[-0.06831,-0.03663,-0.01574],[-0.10255,-0.05489,-0.0236],[-0.13684,-0.07311,-0.03143]]],[[-42.9688,-42.9688,167.9688],[269.4,383.01,-530.56],[[-0.10314,-0.14643,0.20216],[-0.07728,-0.10976,0.15166],[-0.05148,-0.07313,0.10114],[-0.02572,-0.03655,0.05058],[0.0,0.0,0.0],[0.02567,0.03651,-0.05061],[0.05129,0.07297,-0.10126],[0.07687,0.1094,-0.15193],[0.1024,0.14579,-0.20263]]],[[35.1562,-19.5312,105.4688],[-361.05,-131.17,-375.85],[[0.13743,0.04979,0.14262],[0.10313,0.03739,0.10711],[0.06879,0.02496,0.0715],[0.03441,0.01249,0.0358],[0.0,0.0,0.0],[-0.03445,-0.01253,-0.03589],[-0.06894,-0.02508,-0.07188],[-0.10347,-0.03767,-0.10796],[-0.13803,-0.05029,-0.14414]]],[[-89.8438,3.9062,105.4688],[130.15,131.3,-585.78],[[-0.04967,-0.05003,0.22358],[-0.03725,-0.03753,0.16766],[-0.02483,-0.02503,0.11176],[-0.01241,-0.01252,0.05587],[0.0,0.0,0.0],[0.01241,0.01252,-0.05586],[0.02482,0.02506,-0.1117],[0.03722,0.0376,-0.16752],[0.04963,0.05014,-0.22333]]],[[-3.9062,-82.0312,128.9062],[10.58,109.42,-331.58],[[-0.00423,-0.04178,0.12629],[-0.00314,-0.03133,0.09475],[-0.00207,-0.02088,0.06319],[-0.00102,-0.01044,0.03161],[0.0,0.0,0.0],[0.001,0.01043,-0.03163],[0.00197,0.02086,-0.06329],[0.00292,0.03129,-0.09498],[0.00384,0.04171,-0.12669]]],[[-3.9062,-27.3438,3.9062],[-261.17,158.33,-139.13],[[0.09912,-0.05989,0.05314],[0.07444,-0.04501,0.03984],[0.04969,-0.03007,0.02655],[0.02488,-0.01507,0.01327],[0.0,0.0,0.0],[-0.02494,0.01513,-0.01326],[-0.04994,0.03033,-0.02652],[-0.07501,0.04558,-0.03976],[-0.10014,0.06091,-0.053]]],[[-42.9688,19.5312,58.5938],[-140.66,-133.71,-75.56],[[0.05407,0.05124,0.02878],[0.04047,0.03838,0.02159],[0.02693,0.02556,0.0144],[0.01344,0.01277,0.0072],[0.0,0.0,0.0],[-0.01339,-0.01274,-0.00721],[-0.02673,-0.02545,-0.01442],[-0.04002,-0.03813,-0.02164],[-0.05325,-0.05078,-0.02887]]],[[11.7188,-42.9688,58.5938],[-257.47,-18.81,-90.17],[[0.09802,0.00714,0.03477],[0.07355,0.00536,0.02601],[0.04906,0.00358,0.01729],[0.02454,0.00179,0.00862],[0.0,0.0,0.0],[-0.02457,-0.0018,-0.00858],[-0.04916,-0.0036,-0.01711],[-0.07378,-0.0054,-0.02559],[-0.09842,-0.00721,-0.03403]]],[[-89.8438,-82.0312,167.9688],[85.07,446.79,-351.09],[[-0.0321,-0.16997,0.13307],[-0.02414,-0.12756,0.09996],[-0.01614,-0.0851,0.06675],[-0.00809,-0.04258,0.03343],[0.0,0.0,0.0],[0.00814,0.04264,-0.03354],[0.01632,0.08534,-0.06718],[0.02454,0.12809,-0.10094],[0.03281,0.17091,-0.1348]]],[[-82.0312,-19.5312,58.5938],[-84.54,541.34,-300.82],[[0.0328,-0.20645,0.11461],[0.0245,-0.15485,0.08599],[0.01626,-0.10324,0.05734],[0.0081,-0.05162,0.02868],[0.0,0.0,0.0],[-0.00803,0.05163,-0.0287],[-0.01599,0.10327,-0.05741],[-0.02387,0.15491,-0.08615],[-0.03169,0.20656,-0.1149]]],[[-74.2188,-50.7812,128.9062],[154.02,383.15,-774.07],[[-0.05957,-0.14699,0.29632],[-0.04452,-0.11008,0.22204],[-0.02958,-0.07329,0.1479],[-0.01474,-0.03659,0.07389],[0.0,0.0,0.0],[0.01464,0.03649,-0.07376],[0.02918,0.07288,-0.14739],[0.04361,0.10916,-0.22089],[0.05795,0.14534,-0.29426]]],[[-50.7812,-3.9062,136.7188],[115.32,213.25,-528.58],[[-0.04419,-0.08144,0.20166],[-0.03311,-0.06106,0.15124],[-0.02205,-0.0407,0.10082],[-0.01101,-0.02034,0.05041],[0.0,0.0,0.0],[0.01099,0.02033,-0.05041],[0.02195,0.04065,-0.10081],[0.03288,0.06096,-0.15122],[0.04379,0.08126,-0.20162]]],[[-3.9062,-27.3438,136.7188],[-248.79,232.15,-212.34],[[0.09478,-0.08851,0.08091],[0.07111,-0.06639,0.0607],[0.04742,-0.04427,0.04048],[0.02372,-0.02214,0.02024],[0.0,0.0,0.0],[-0.02373,0.02214,-0.02026],[-0.04748,0.04429,-0.04052],[-0.07125,0.06644,-0.0608],[-0.09503,0.0886,-0.08109]]],[[-42.9688,-42.9688,42.9688],[216.69,381.31,-179.81],[[-0.08296,-0.14455,0.06905],[-0.06216,-0.10858,0.0517],[-0.0414,-0.0725,0.03441],[-0.02068,-0.03631,0.01718],[0.0,0.0,0.0],[0.02065,0.03642,-0.01712],[0.04126,0.07296,-0.03418],[0.06183,0.10961,-0.05119],[0.08237,0.14637,-0.06813]]],[[-27.3438,19.5312,11.7188],[-423.61,-36.82,-50.79],[[0.16226,0.01412,0.01966],[0.12157,0.01058,0.01469],[0.08096,0.00704,0.00976],[0.04044,0.00352,0.00486],[0.0,0.0,0.0],[-0.04036,-0.00351,-0.00483],[-0.08063,-0.007,-0.00962],[-0.12082,-0.01049,-0.01437],[-0.16093,-0.01397,-0.01909]]],[[19.5312,-105.4688,160.1562],[-12.77,457.17,-457.19],[[0.00455,-0.17492,0.17425],[0.00347,-0.13109,0.13072],[0.00235,-0.08733,0.08716],[0.0012,-0.04363,0.04359],[0.0,0.0,0.0],[-0.00124,0.04357,-0.04361],[-0.00252,0.08707,-0.08724],[-0.00384,0.1305,-0.13089],[-0.0052,0.17387,-0.17455]]],[[-3.9062,-3.9062,82.0312],[-855.58,137.28,-628.73],[[0.32609,-0.05232,0.24078],[0.24462,-0.03925,0.18041],[0.16312,-0.02617,0.12016],[0.08158,-0.01309,0.06002],[0.0,0.0,0.0],[-0.08161,0.0131,-0.0599],[-0.16326,0.0262,-0.11969],[-0.24495,0.0393,-0.17935],[-0.32668,0.05242,-0.2389]]],[[35.1562,-50.7812,136.7188],[-283.03,114.01,-171.36],[[0.10806,-0.04352,0.06539],[0.08102,-0.03263,0.04904],[0.05401,-0.02175,0.03269],[0.027,-0.01087,0.01634],[0.0,0.0,0.0],[-0.02699,0.01087,-0.01634],[-0.05396,0.02174,-0.03268],[-0.08093,0.0326,-0.04901],[-0.10788,0.04347,-0.06534]]],[[-19.5312,-89.8438,167.9688],[366.55,467.0,-476.18],[[-0.14021,-0.1784,0.18143],[-0.10508,-0.13375,0.13611],[-0.07001,-0.08914,0.09077],[-0.03498,-0.04455,0.0454],[0.0,0.0,0.0],[0.03493,0.04452,-0.04543],[0.06982,0.08901,-0.09088],[0.10466,0.13347,-0.13636],[0.13944,0.17789,-0.18186]]],[[19.5312,-58.5938,97.6562],[-302.4,100.27,-648.87],[[0.11517,-0.03807,0.24724],[0.08641,-0.02859,0.18549],[0.05763,-0.01908,0.12369],[0.02883,-0.00955,0.06186],[0.0,0.0,0.0],[-0.02885,0.00957,-0.0619],[-0.05773,0.01917,-0.12383],[-0.08662,0.02879,-0.1858],[-0.11555,0.03843,-0.24781]]],[[-35.1562,-11.7188,-19.5312],[-262.51,349.42,32.02],[[0.10054,-0.13329,-0.01194],[0.07533,-0.09997,-0.009],[0.05017,-0.06664,-0.00604],[0.02506,-0.03332,-0.00304],[0.0,0.0,0.0],[-0.02501,0.03332,0.00307],[-0.04997,0.06665,0.00618],[-0.07488,0.09997,0.00932],[-0.09974,0.1333,0.01249]]],[[-42.9688,3.9062,97.6562],[61.65,326.41,-834.44],[[-0.02347,-0.12476,0.31839],[-0.01761,-0.09352,0.23878],[-0.01175,-0.06232,0.15918],[-0.00588,-0.03114,0.07958],[0.0,0.0,0.0],[0.00588,0.03111,-0.07957],[0.01177,0.0622,-0.15914],[0.01766,0.09325,-0.23869],[0.02356,0.12427,-0.31824]]],[[-89.8438,-11.7188,144.5312],[261.39,279.97,-654.96],[[-0.09984,-0.10718,0.24975],[-0.07486,-0.08031,0.18733],[-0.04989,-0.0535,0.1249],[-0.02494,-0.02672,0.06246],[0.0,0.0,0.0],[0.02492,0.02668,-0.06247],[0.04982,0.05331,-0.12495],[0.07471,0.07989,-0.18744],[0.09959,0.10642,-0.24994]]],[[-50.7812,-82.0312,144.5312],[362.55,626.14,-675.18],[[-0.13921,-0.2392,0.25772],[-0.10424,-0.17933,0.19326],[-0.06938,-0.11951,0.12882],[-0.03463,-0.05973,0.0644],[0.0,0.0,0.0],[0.03452,0.05969,-0.06438],[0.06892,0.11934,-0.12874],[0.10321,0.17895,-0.19308],[0.13739,0.23851,-0.25739]]],[[11.7188,11.7188,-3.9062],[-254.22,128.06,-84.56],[[0.09645,-0.04875,0.03235],[0.07244,-0.03658,0.02424],[0.04836,-0.0244,0.01615],[0.02421,-0.01221,0.00807],[0.0,0.0,0.0],[-0.02428,0.01222,-0.00806],[-0.04862,0.02445,-0.01611],[-0.07303,0.0367,-0.02414],[-0.09751,0.04895,-0.03217]]],[[-82.0312,-42.9688,167.9688],[264.16,501.14,-522.84],[[-0.10045,-0.19145,0.19862],[-0.0754,-0.14353,0.14912],[-0.05031,-0.09566,0.09952],[-0.02517,-0.04781,0.04981],[0.0,0.0,0.0],[0.02521,0.04778,-0.04991],[0.05046,0.09551,-0.09993],[0.07576,0.14322,-0.15005],[0.10109,0.19089,-0.20028]]],[[-19.5312,-11.7188,42.9688],[-661.96,511.81,230.24],[[0.25242,-0.19512,-0.08819],[0.18933,-0.14636,-0.06607],[0.12623,-0.09759,-0.044],[0.06312,-0.0488,-0.02198],[0.0,0.0,0.0],[-0.06314,0.04882,0.02193],[-0.12628,0.09765,0.04382],[-0.18944,0.1465,0.06567],[-0.25262,0.19536,0.08747]]],[[-35.1562,-66.4062,113.2812],[-31.63,324.62,-558.37],[[0.01219,-0.12408,0.21294],[0.00912,-0.09302,0.15972],[0.00606,-0.06198,0.10649],[0.00302,-0.03097,0.05325],[0.0,0.0,0.0],[-0.00301,0.03094,-0.05325],[-0.006,0.06185,-0.10652],[-0.00898,0.09273,-0.15978],[-0.01194,0.12358,-0.21306]]],[[-74.2188,-27.3438,97.6562],[-25.75,289.96,-296.61],[[0.01003,-0.11019,0.11318],[0.00748,-0.08272,0.08488],[0.00496,-0.0552,0.05658],[0.00247,-0.02763,0.02829],[0.0,0.0,0.0],[-0.00244,0.02768,-0.02829],[-0.00486,0.05541,-0.05657],[-0.00725,0.0832,-0.08485],[-0.00962,0.11104,-0.11312]]],[[-74.2188,11.7188,74.2188],[447.77,330.71,-488.65],[[-0.17019,-0.12621,0.18667],[-0.12776,-0.09465,0.13995],[-0.08525,-0.06309,0.09327],[-0.04266,-0.03154,0.04662],[0.0,0.0,0.0],[0.04274,0.03154,-0.04659],[0.08556,0.06307,-0.09314],[0.12846,0.09459,-0.13966],[0.17143,0.1261,-0.18615]]],[[-3.9062,-58.5938,160.1562],[-5.25,213.94,-284.41],[[0.00181,-0.08166,0.10864],[0.0014,-0.06123,0.08145],[0.00095,-0.04082,0.05428],[0.00049,-0.02041,0.02713],[0.0,0.0,0.0],[-0.00051,0.0204,-0.02711],[-0.00105,0.0408,-0.05421],[-0.00161,0.06119,-0.08129],[-0.00219,0.08157,-0.10835]]],[[-11.7188,-58.5938,82.0312],[-136.15,233.29,-582.46],[[0.05231,-0.08923,0.2232],[0.03916,-0.06688,0.16721],[0.02606,-0.04456,0.11135],[0.01301,-0.02226,0.05561],[0.0,0.0,0.0],[-0.01296,0.02223,-0.05549],[-0.02587,0.04444,-0.11085],[-0.03874,0.06661,-0.16608],[-0.05156,0.08876,-0.22119]]],[[-58.5938,-89.8438,175.7812],[377.23,419.87,-303.48],[[-0.14337,-0.15958,0.11491],[-0.10763,-0.1198,0.08634],[-0.07182,-0.07994,0.05767],[-0.03594,-0.04001,0.02889],[0.0,0.0,0.0],[0.03601,0.04008,-0.029],[0.07209,0.08023,-0.0581],[0.10823,0.12046,-0.08731],[0.14444,0.16076,-0.11664]]],[[-50.7812,-35.1562,11.7188],[-118.16,227.49,-205.91],[[0.04506,-0.08656,0.07876],[0.0338,-0.06496,0.05903],[0.02253,-0.04333,0.03933],[0.01127,-0.02168,0.01965],[0.0,0.0,0.0],[-0.01127,0.02171,-0.01962],[-0.02254,0.04345,-0.03922],[-0.03381,0.06521,-0.0588],[-0.04508,0.08701,-0.07834]]],[[-50.7812,-11.7188,66.4062],[474.31,788.61,-390.48],[[-0.18208,-0.30178,0.14915],[-0.13634,-0.22616,0.11183],[-0.09075,-0.15065,0.07453],[-0.04531,-0.07527,0.03725],[0.0,0.0,0.0],[0.04516,0.07515,-0.03723],[0.09018,0.15018,-0.07443],[0.13506,0.22509,-0.1116],[0.17979,0.29988,-0.14875]]],[[-42.9688,-35.1562,128.9062],[-29.88,299.21,-457.21],[[0.01141,-0.11413,0.17437],[0.00855,-0.0856,0.13078],[0.0057,-0.05707,0.08719],[0.00285,-0.02853,0.0436],[0.0,0.0,0.0],[-0.00285,0.02854,-0.04361],[-0.0057,0.05707,-0.08722],[-0.00854,0.08561,-0.13083],[-0.01139,0.11415,-0.17445]]],[[-66.4062,3.9062,42.9688],[426.74,384.66,-103.08],[[-0.16306,-0.14772,0.03982],[-0.12225,-0.1106,0.02977],[-0.08146,-0.07361,0.01979],[-0.04071,-0.03675,0.00986],[0.0,0.0,0.0],[0.04068,0.03662,-0.0098],[0.08133,0.07312,-0.01954],[0.12194,0.1095,-0.02921],[0.16251,0.14576,-0.03882]]],[[-19.5312,-11.7188,113.2812],[-377.01,284.08,-595.18],[[0.14382,-0.10818,0.22604],[0.10787,-0.08117,0.16972],[0.07191,-0.05414,0.11327],[0.03596,-0.02708,0.0567],[0.0,0.0,0.0],[-0.03596,0.0271,-0.05682],[-0.07191,0.05423,-0.11378],[-0.10786,0.08138,-0.17085],[-0.14382,0.10856,-0.22806]]],[[-3.9062,-19.5312,-27.3438],[-239.08,277.39,-55.44],[[0.09068,-0.10567,0.02125],[0.06811,-0.07928,0.01592],[0.04547,-0.05287,0.0106],[0.02277,-0.02644,0.00529],[0.0,0.0,0.0],[-0.02283,0.02646,-0.00528],[-0.04573,0.05295,-0.01055],[-0.0687,0.07945,-0.0158],[-0.09173,0.10597,-0.02104]]],[[27.3438,-82.0312,136.7188],[-234.66,-19.16,-263.31],[[0.08968,0.00716,0.10049],[0.06723,0.0054,0.07536],[0.0448,0.00362,0.05023],[0.02239,0.00182,0.02511],[0.0,0.0,0.0],[-0.02237,-0.00184,-0.02511],[-0.04472,-0.00369,-0.05021],[-0.06704,-0.00557,-0.07531],[-0.08935,-0.00746,-0.1004]]],[[-19.5312,-121.0938,167.9688],[300.29,490.34,-307.97],[[-0.11436,-0.18626,0.11664],[-0.08581,-0.13984,0.08764],[-0.05723,-0.09333,0.05853],[-0.02863,-0.04671,0.02932],[0.0,0.0,0.0],[0.02865,0.04681,-0.02942],[0.05732,0.09373,-0.05895],[0.08602,0.14074,-0.08859],[0.11474,0.18785,-0.11833]]],[[-105.4688,-58.5938,160.1562],[98.34,494.59,-522.83],[[-0.03694,-0.1886,0.19854],[-0.02781,-0.14147,0.14908],[-0.01861,-0.09432,0.0995],[-0.00934,-0.04716,0.0498],[0.0,0.0,0.0],[0.00941,0.04717,-0.04992],[0.0189,0.09435,-0.09995],[0.02846,0.14154,-0.1501],[0.03809,0.18874,-0.20036]]],[[-66.4062,-42.9688,66.4062],[17.49,242.78,-173.95],[[-0.00637,-0.09198,0.06621],[-0.00484,-0.0691,0.04968],[-0.00326,-0.04615,0.03314],[-0.00165,-0.02311,0.01658],[0.0,0.0,0.0],[0.00169,0.02319,-0.0166],[0.00341,0.04647,-0.03322],[0.00517,0.06982,-0.04985],[0.00697,0.09326,-0.06651]]],[[-66.4062,-27.3438,35.1562],[140.65,619.37,-325.02],[[-0.05318,-0.23531,0.12462],[-0.03997,-0.17666,0.09334],[-0.02671,-0.11789,0.06215],[-0.01338,-0.05901,0.03104],[0.0,0.0,0.0],[0.01344,0.05913,-0.03096],[0.02694,0.11838,-0.06183],[0.04051,0.17775,-0.09263],[0.05413,0.23725,-0.12335]]],[[-66.4062,-19.5312,160.1562],[261.82,330.83,-574.26],[[-0.10003,-0.12648,0.21893],[-0.07499,-0.09481,0.16423],[-0.04998,-0.06317,0.1095],[-0.02498,-0.03157,0.05476],[0.0,0.0,0.0],[0.02496,0.03153,-0.05477],[0.0499,0.06303,-0.10956],[0.07482,0.09449,-0.16437],[0.09972,0.12592,-0.21919]]],[[-27.3438,-11.7188,11.7188],[-493.94,599.53,72.98],[[0.18911,-0.22847,-0.02741],[0.14171,-0.17139,-0.02064],[0.09438,-0.11429,-0.01381],[0.04715,-0.05716,-0.00693],[0.0,0.0,0.0],[-0.04706,0.05719,0.00699],[-0.09404,0.11441,0.01403],[-0.14093,0.17166,0.02112],[-0.18773,0.22893,0.02827]]],[[-11.7188,-50.7812,121.0938],[-199.83,232.41,-474.02],[[0.07611,-0.08861,0.18031],[0.0571,-0.06646,0.13533],[0.03808,-0.04432,0.09029],[0.01905,-0.02216,0.04517],[0.0,0.0,0.0],[-0.01907,0.02217,-0.04524],[-0.03815,0.04434,-0.09054],[-0.05724,0.06652,-0.13591],[-0.07635,0.08871,-0.18134]]],[[-11.7188,-27.3438,66.4062],[-465.62,339.22,-156.43],[[0.178,-0.12847,0.05985],[0.13343,-0.09652,0.04485],[0.0889,-0.06447,0.02988],[0.04443,-0.03229,0.01493],[0.0,0.0,0.0],[-0.04438,0.03241,-0.01491],[-0.08872,0.06494,-0.02979],[-0.13301,0.09758,-0.04466],[-0.17725,0.13034,-0.0595]]],[[-11.7188,11.7188,58.5938],[-834.63,-131.44,-39.45],[[0.31884,0.05,0.01498],[0.23905,0.03752,0.01125],[0.15931,0.02503,0.00751],[0.07963,0.01253,0.00376],[0.0,0.0,0.0],[-0.07957,-0.01254,-0.00377],[-0.15908,-0.02511,-0.00754],[-0.23854,-0.03769,-0.01133],[-0.31793,-0.05029,-0.01512]]],[[-3.9062,-35.1562,35.1562],[-301.87,5.65,174.85],[[0.11474,-0.00189,-0.0664],[0.08613,-0.00147,-0.04985],[0.05747,-0.00101,-0.03327],[0.02876,-0.00052,-0.01666],[0.0,0.0,0.0],[-0.02882,0.00056,0.01669],[-0.05768,0.00115,0.03343],[-0.0866,0.00177,0.0502],[-0.11558,0.00243,0.06701]]],[[-3.9062,-35.1562,97.6562],[-444.42,126.91,-719.05],[[0.16954,-0.04808,0.27431],[0.12715,-0.03612,0.20573],[0.08477,-0.02412,0.13715],[0.04238,-0.01208,0.06857],[0.0,0.0,0.0],[-0.04238,0.01212,-0.06857],[-0.08477,0.02429,-0.13715],[-0.12715,0.0365,-0.20572],[-0.16953,0.04875,-0.27428]]],[[-3.9062,3.9062,19.5312],[-607.28,279.88,-74.07],[[0.23045,-0.10693,0.02824],[0.17307,-0.08017,0.02118],[0.11553,-0.05342,0.01412],[0.05784,-0.0267,0.00706],[0.0,0.0,0.0],[-0.05799,0.02668,-0.00706],[-0.11613,0.05334,-0.01413],[-0.17442,0.07998,-0.0212],[-0.23287,0.10661,-0.02827]]],[[11.7188,-11.7188,58.5938],[-448.06,90.08,-201.95],[[0.17023,-0.03409,0.07795],[0.1278,-0.02562,0.05829],[0.08529,-0.01711,0.03875],[0.04269,-0.00857,0.01932],[0.0,0.0,0.0],[-0.04277,0.00861,-0.0192],[-0.08564,0.01725,-0.03829],[-0.12858,0.02593,-0.05727],[-0.17162,0.03464,-0.07613]]],[[19.5312,-27.3438,82.0312],[-476.1,-127.79,-675.67],[[0.18167,0.0493,0.25862],[0.13624,0.03687,0.1938],[0.09082,0.02451,0.12909],[0.04541,0.01222,0.06449],[0.0,0.0,0.0],[-0.0454,-0.01215,-0.06438],[-0.0908,-0.02424,-0.12866],[-0.13619,-0.03625,-0.19282],[-0.18157,-0.0482,-0.25687]]]],"boundary":[[-140.625,-66.406,160.156],[-140.625,-42.969,152.344],[-132.812,-50.781,152.344],[-132.812,-27.344,144.531],[-125.0,-58.594,167.969],[-125.0,-27.344,136.719],[-125.0,-19.531,144.531],[-117.188,-58.594,152.344],[-117.188,-42.969,167.969],[-117.188,-19.531,128.906],[-117.188,-11.719,136.719],[-109.375,-66.406,175.781],[-109.375,-35.156,128.906],[-109.375,-11.719,113.281],[-109.375,-3.906,113.281],[-109.375,-3.906,136.719],[-101.562,-82.031,175.781],[-101.562,-58.594,175.781],[-101.562,-35.156,167.969],[-101.562,-19.531,105.469],[-101.562,-11.719,97.656],[-101.562,-3.906,89.844],[-101.562,3.906,89.844],[-101.562,3.906,113.281],[-93.75,-105.469,167.969],[-93.75,-50.781,136.719],[-93.75,-35.156,113.281],[-93.75,-27.344,167.969],[-93.75,-19.531,74.219],[-93.75,-19.531,97.656],[-93.75,-11.719,66.406],[-93.75,-11.719,89.844],[-93.75,-3.906,66.406],[-93.75,-3.906,144.531],[-93.75,3.906,74.219],[-93.75,11.719,74.219],[-93.75,11.719,97.656],[-85.938,-82.031,152.344],[-85.938,-50.781,128.906],[-85.938,-35.156,50.781],[-85.938,-35.156,74.219],[-85.938,-35.156,105.469],[-85.938,-27.344,50.781],[-85.938,-27.344,74.219],[-85.938,-19.531,27.344],[-85.938,-19.531,50.781],[-85.938,-11.719,42.969],[-85.938,-3.906,42.969],[-85.938,3.906,50.781],[-85.938,11.719,58.594],[-78.125,-121.094,167.969],[-78.125,-89.844,152.344],[-78.125,-74.219,183.594],[-78.125,-58.594,128.906],[-78.125,-42.969,42.969],[-78.125,-42.969,66.406],[-78.125,-42.969,105.469],[-78.125,-35.156,42.969],[-78.125,-27.344,19.531],[-78.125,-19.531,19.531],[-78.125,-11.719,160.156],[-78.125,3.906,19.531],[-78.125,11.719,35.156],[-78.125,19.531,50.781],[-78.125,19.531,74.219],[-70.312,-113.281,175.781],[-70.312,-89.844,183.594],[-70.312,-66.406,128.906],[-70.312,-50.781,58.594],[-70.312,-50.781,105.469],[-70.312,-42.969,35.156],[-70.312,-35.156,19.531],[-70.312,-19.531,167.969],[-70.312,-3.906,152.344],[-70.312,11.719,19.531],[-62.5,-121.094,160.156],[-62.5,-89.844,144.531],[-62.5,-58.594,113.281],[-62.5,-50.781,89.844],[-62.5,-42.969,19.531],[-62.5,-27.344,-3.906],[-62.5,-11.719,-11.719],[-62.5,-3.906,-3.906],[-62.5,11.719,11.719],[-62.5,27.344,42.969],[-54.688,-136.719,167.969],[-54.688,-113.281,152.344],[-54.688,-89.844,136.719],[-54.688,-66.406,113.281],[-54.688,-58.594,82.031],[-54.688,-58.594,105.469],[-54.688,-27.344,-11.719],[-54.688,3.906,-11.719],[-54.688,27.344,27.344],[-46.875,-113.281,144.531],[-46.875,-82.031,121.094],[-46.875,-74.219,113.281],[-46.875,-66.406,89.844],[-46.875,-19.531,-19.531],[-46.875,11.719,-11.719],[-39.062,-82.031,113.281],[-39.062,-27.344,-19.531],[-39.062,-3.906,-27.344],[-39.062,11.719,-19.531],[-31.25,-66.406,74.219],[-31.25,3.906,-35.156],[-31.25,19.531,-11.719],[-23.438,-11.719,-35.156],[-15.625,3.906,-42.969],[-15.625,19.531,-35.156],[-7.812,-3.906,-42.969],[0.0,19.531,-50.781],[15.625,27.344,11.719],[23.438,-113.281,152.344],[31.25,19.531,58.594],[39.062,-152.344,152.344],[46.875,-144.531,152.344],[46.875,-121.094,152.344],[54.688,-152.344,144.531],[62.5,3.906,89.844],[70.312,-89.844,128.906],[78.125,-121.094,136.719],[85.938,-97.656,128.906],[93.75,-105.469,128.906],[101.562,-113.281,121.094],[101.562,-89.844,121.094],[101.562,-42.969,113.281],[109.375,-58.594,113.281],[-101.562,-105.469,167.969],[-54.688,-19.531,167.969],[-46.875,-89.844,183.594],[-46.875,3.906,136.719],[-39.062,-66.406,183.594],[-39.062,11.719,105.469],[-31.25,-121.094,152.344],[-31.25,-42.969,175.781],[-31.25,-3.906,144.531],[-23.438,-152.344,160.156],[-23.438,-42.969,19.531],[-23.438,3.906,113.281],[-15.625,-82.031,175.781],[-15.625,-42.969,27.344],[-15.625,-27.344,160.156],[-15.625,-3.906,128.906],[-7.812,-128.906,160.156],[-7.812,-105.469,175.781],[-7.812,-58.594,58.594],[-7.812,-35.156,160.156],[-7.812,-3.906,121.094],[-7.812,19.531,66.406],[0.0,-97.656,136.719],[0.0,-66.406,74.219],[0.0,-42.969,-19.531],[0.0,-35.156,-19.531],[0.0,-35.156,3.906],[0.0,-27.344,152.344],[0.0,3.906,97.656],[7.812,-82.031,167.969],[7.812,-35.156,27.344],[7.812,-27.344,-27.344],[7.812,-27.344,-3.906],[7.812,-27.344,19.531],[7.812,-27.344,144.531],[7.812,-19.531,-19.531],[7.812,-19.531,3.906],[7.812,-19.531,27.344],[7.812,-11.719,-27.344],[7.812,-11.719,19.531],[7.812,-3.906,105.469],[7.812,19.531,58.594],[15.625,-89.844,167.969],[15.625,-42.969,42.969],[15.625,-35.156,42.969],[15.625,-27.344,42.969],[15.625,-19.531,35.156],[15.625,-19.531,128.906],[15.625,-11.719,-3.906],[15.625,-11.719,50.781],[15.625,-3.906,-27.344],[15.625,-3.906,-3.906],[15.625,-3.906,19.531],[15.625,-3.906,42.969],[15.625,3.906,-27.344],[15.625,3.906,-3.906],[15.625,3.906,19.531],[15.625,3.906,42.969],[15.625,11.719,-42.969],[15.625,11.719,-19.531],[15.625,11.719,27.344],[15.625,19.531,-42.969],[23.438,-121.094,167.969],[23.438,-74.219,97.656],[23.438,-58.594,66.406],[23.438,-50.781,66.406],[23.438,-42.969,66.406],[23.438,-35.156,66.406],[23.438,-27.344,66.406],[23.438,-19.531,66.406],[23.438,-11.719,66.406],[23.438,-3.906,58.594],[23.438,3.906,50.781],[23.438,11.719,-3.906],[23.438,11.719,50.781],[23.438,19.531,-11.719],[23.438,19.531,11.719],[23.438,19.531,35.156],[23.438,27.344,19.531],[31.25,-144.531,160.156],[31.25,-66.406,89.844],[31.25,-58.594,74.219],[31.25,-58.594,152.344],[31.25,-50.781,89.844],[31.25,-42.969,89.844],[31.25,-35.156,136.719],[31.25,-27.344,128.906],[31.25,-19.531,121.094],[31.25,-3.906,74.219],[31.25,3.906,74.219],[31.25,19.531,50.781],[31.25,35.156,27.344],[39.062,-97.656,160.156],[39.062,-74.219,113.281],[39.062,-58.594,97.656],[39.062,-50.781,144.531],[39.062,-35.156,97.656],[39.062,-11.719,89.844],[39.062,19.531,58.594],[46.875,-152.344,152.344],[46.875,-113.281,160.156],[46.875,-66.406,113.281],[46.875,-42.969,105.469],[46.875,-27.344,105.469],[46.875,-19.531,113.281],[46.875,42.969,35.156],[54.688,-89.844,152.344],[54.688,-50.781,113.281],[54.688,19.531,66.406],[62.5,-121.094,152.344],[62.5,-97.656,152.344],[62.5,-58.594,136.719],[70.312,-89.844,144.531],[70.312,-66.406,136.719],[70.312,3.906,89.844],[78.125,-113.281,144.531],[78.125,-82.031,136.719],[78.125,-58.594,128.906],[85.938,-121.094,136.719],[85.938,-97.656,136.719],[85.938,-42.969,121.094],[93.75,-74.219,128.906],[101.562,-105.469,128.906],[101.562,-66.406,121.094],[109.375,-113.281,121.094],[109.375,-89.844,121.094],[109.375,-42.969,113.281],[117.188,-58.594,113.281],[-136.719,-70.312,160.156],[-128.906,-70.312,160.156],[-121.094,-93.75,167.969],[-121.094,-39.062,144.531],[-113.281,-78.125,160.156],[-113.281,-39.062,136.719],[-105.469,-78.125,160.156],[-105.469,-54.688,144.531],[-105.469,-23.438,121.094],[-97.656,-93.75,175.781],[-97.656,-62.5,144.531],[-97.656,-39.062,128.906],[-97.656,-15.625,97.656],[-89.844,-101.562,175.781],[-89.844,-62.5,144.531],[-89.844,-39.062,113.281],[-89.844,-31.25,105.469],[-89.844,-23.438,74.219],[-89.844,-15.625,50.781],[-82.031,-93.75,160.156],[-82.031,-62.5,136.719],[-82.031,-46.875,121.094],[-82.031,-39.062,66.406],[-82.031,-39.062,97.656],[-82.031,-31.25,42.969],[-74.219,-125.0,167.969],[-74.219,-93.75,152.344],[-74.219,-70.312,136.719],[-74.219,-46.875,42.969],[-74.219,-46.875,66.406],[-74.219,-46.875,105.469],[-74.219,-39.062,35.156],[-74.219,-31.25,19.531],[-66.406,-117.188,175.781],[-66.406,-93.75,183.594],[-66.406,-70.312,128.906],[-66.406,-54.688,58.594],[-66.406,-54.688,105.469],[-66.406,-46.875,35.156],[-66.406,-46.875,89.844],[-66.406,-31.25,11.719],[-58.594,-125.0,160.156],[-58.594,-93.75,144.531],[-58.594,-70.312,121.094],[-58.594,-54.688,42.969],[-58.594,-54.688,66.406],[-58.594,-54.688,89.844],[-58.594,-46.875,19.531],[-58.594,-39.062,3.906],[-58.594,-15.625,-11.719],[-50.781,-125.0,175.781],[-50.781,-93.75,136.719],[-50.781,-70.312,105.469],[-50.781,-62.5,66.406],[-50.781,-62.5,89.844],[-50.781,-54.688,50.781],[-50.781,-46.875,19.531],[-50.781,-39.062,-3.906],[-50.781,-15.625,-19.531],[-42.969,-125.0,152.344],[-42.969,-101.562,136.719],[-42.969,-85.938,183.594],[-42.969,-70.312,82.031],[-42.969,-62.5,58.594],[-42.969,-54.688,42.969],[-42.969,-46.875,19.531],[-42.969,-39.062,-3.906],[-42.969,-23.438,-19.531],[-35.156,-132.812,160.156],[-35.156,-117.188,144.531],[-35.156,-85.938,113.281],[-35.156,-78.125,105.469],[-35.156,-62.5,58.594],[-35.156,-54.688,42.969],[-35.156,-46.875,19.531],[-35.156,-39.062,-11.719],[-35.156,-31.25,-19.531],[-27.344,-140.625,167.969],[-27.344,-117.188,152.344],[-27.344,-93.75,128.906],[-27.344,-78.125,97.656],[-27.344,-70.312,82.031],[-27.344,-62.5,66.406],[-27.344,-46.875,19.531],[-27.344,-39.062,-19.531],[-27.344,-39.062,3.906],[-27.344,-7.812,-35.156],[-19.531,-125.0,175.781],[-19.531,-101.562,136.719],[-19.531,-85.938,121.094],[-19.531,-70.312,74.219],[-19.531,-62.5,58.594],[-19.531,-54.688,50.781],[-19.531,-39.062,-19.531],[-19.531,-39.062,3.906],[-19.531,-31.25,-27.344],[-11.719,-132.812,160.156],[-11.719,-109.375,144.531],[-11.719,-85.938,113.281],[-11.719,-78.125,105.469],[-11.719,-70.312,89.844],[-11.719,-54.688,42.969],[-11.719,-39.062,-19.531],[-11.719,-39.062,3.906],[-11.719,-39.062,27.344],[-11.719,0.0,-42.969],[-3.906,-117.188,152.344],[-3.906,-93.75,128.906],[-3.906,-78.125,97.656],[-3.906,-70.312,82.031],[-3.906,-54.688,50.781],[-3.906,-46.875,35.156],[-3.906,-39.062,-11.719],[-3.906,-39.062,11.719],[-3.906,-23.438,-35.156],[3.906,-140.625,167.969],[3.906,-101.562,144.531],[3.906,-85.938,121.094],[3.906,-78.125,105.469],[3.906,-62.5,66.406],[3.906,-54.688,58.594],[3.906,-39.062,27.344],[3.906,-31.25,-11.719],[3.906,-31.25,11.719],[3.906,-7.812,-42.969],[11.719,-132.812,160.156],[11.719,-101.562,144.531],[11.719,-85.938,128.906],[11.719,-78.125,113.281],[11.719,-62.5,66.406],[11.719,-54.688,58.594],[11.719,-15.625,-19.531],[11.719,-7.812,-42.969],[11.719,-7.812,3.906],[11.719,-7.812,27.344],[19.531,-132.812,160.156],[19.531,-101.562,144.531],[19.531,-85.938,128.906],[19.531,-78.125,113.281],[19.531,-62.5,66.406],[19.531,-54.688,58.594],[19.531,7.812,-3.906],[19.531,15.625,-27.344],[19.531,15.625,19.531],[27.344,-148.438,160.156],[27.344,-93.75,136.719],[27.344,-78.125,105.469],[27.344,-70.312,97.656],[27.344,-15.625,74.219],[27.344,15.625,50.781],[27.344,31.25,27.344],[35.156,-117.188,152.344],[35.156,-85.938,121.094],[35.156,-70.312,105.469],[35.156,15.625,58.594],[42.969,-156.25,152.344],[42.969,-101.562,144.531],[42.969,-78.125,121.094],[42.969,-15.625,97.656],[50.781,-148.438,152.344],[50.781,-85.938,128.906],[50.781,15.625,66.406],[58.594,-109.375,144.531],[58.594,-78.125,121.094],[66.406,-101.562,136.719],[66.406,-31.25,113.281],[74.219,-101.562,136.719],[74.219,-31.25,113.281],[82.031,-93.75,128.906],[89.844,-101.562,128.906],[97.656,-70.312,121.094],[105.469,-46.875,113.281],[113.281,-62.5,113.281],[-136.719,-46.875,160.156],[-128.906,-39.062,160.156],[-121.094,-54.688,167.969],[-121.094,-15.625,136.719],[-113.281,-23.438,160.156],[-113.281,-7.812,128.906],[-105.469,-39.062,167.969],[-105.469,-7.812,144.531],[-105.469,0.0,128.906],[-97.656,-31.25,167.969],[-97.656,-7.812,152.344],[-97.656,7.812,89.844],[-97.656,7.812,113.281],[-89.844,-23.438,167.969],[-89.844,0.0,50.781],[-89.844,7.812,58.594],[-89.844,7.812,121.094],[-89.844,15.625,82.031],[-89.844,15.625,105.469],[-82.031,-15.625,160.156],[-82.031,0.0,144.531],[-82.031,7.812,121.094],[-82.031,15.625,50.781],[-82.031,15.625,74.219],[-82.031,15.625,97.656],[-74.219,-54.688,183.594],[-74.219,-7.812,152.344],[-74.219,0.0,144.531],[-74.219,7.812,136.719],[-74.219,15.625,42.969],[-74.219,15.625,105.469],[-74.219,23.438,50.781],[-74.219,23.438,74.219],[-66.406,-31.25,175.781],[-66.406,0.0,144.531],[-66.406,7.812,11.719],[-66.406,15.625,19.531],[-66.406,15.625,97.656],[-66.406,15.625,121.094],[-66.406,23.438,50.781],[-66.406,23.438,74.219],[-58.594,-31.25,175.781],[-58.594,0.0,-11.719],[-58.594,7.812,-3.906],[-58.594,7.812,136.719],[-58.594,15.625,89.844],[-58.594,15.625,113.281],[-58.594,23.438,35.156],[-58.594,23.438,82.031],[-58.594,31.25,58.594],[-50.781,-23.438,167.969],[-50.781,-7.812,160.156],[-50.781,7.812,113.281],[-50.781,7.812,136.719],[-50.781,15.625,89.844],[-50.781,23.438,11.719],[-50.781,23.438,74.219],[-50.781,31.25,35.156],[-50.781,31.25,58.594],[-42.969,-23.438,167.969],[-42.969,0.0,136.719],[-42.969,7.812,113.281],[-42.969,15.625,-11.719],[-42.969,15.625,97.656],[-42.969,23.438,11.719],[-42.969,23.438,74.219],[-42.969,31.25,35.156],[-42.969,31.25,58.594],[-35.156,-23.438,167.969],[-35.156,0.0,128.906],[-35.156,7.812,105.469],[-35.156,15.625,-27.344],[-35.156,15.625,82.031],[-35.156,23.438,-3.906],[-35.156,23.438,58.594],[-35.156,31.25,19.531],[-35.156,31.25,42.969],[-27.344,-46.875,175.781],[-27.344,-15.625,160.156],[-27.344,0.0,128.906],[-27.344,7.812,105.469],[-27.344,15.625,-27.344],[-27.344,23.438,-19.531],[-27.344,23.438,3.906],[-27.344,23.438,74.219],[-27.344,31.25,27.344],[-27.344,31.25,50.781],[-19.531,-23.438,160.156],[-19.531,-7.812,144.531],[-19.531,0.0,128.906],[-19.531,15.625,-35.156],[-19.531,15.625,89.844],[-19.531,23.438,-11.719],[-19.531,23.438,58.594],[-19.531,31.25,19.531],[-19.531,31.25,42.969],[-11.719,-46.875,167.969],[-11.719,-15.625,144.531],[-11.719,0.0,113.281],[-11.719,7.812,97.656],[-11.719,15.625,82.031],[-11.719,23.438,-27.344],[-11.719,23.438,-3.906],[-11.719,23.438,58.594],[-11.719,31.25,19.531],[-11.719,31.25,42.969],[-3.906,-23.438,144.531],[-3.906,-7.812,121.094],[-3.906,0.0,113.281],[-3.906,7.812,97.656],[-3.906,23.438,-42.969],[-3.906,23.438,-19.531],[-3.906,23.438,3.906],[-3.906,23.438,58.594],[-3.906,31.25,35.156],[3.906,-78.125,167.969],[3.906,-23.438,144.531],[3.906,-7.812,113.281],[3.906,0.0,105.469],[3.906,15.625,66.406],[3.906,23.438,-42.969],[3.906,23.438,-19.531],[3.906,23.438,3.906],[3.906,23.438,58.594],[3.906,31.25,35.156],[11.719,-85.938,167.969],[11.719,-31.25,144.531],[11.719,-15.625,128.906],[11.719,0.0,89.844],[11.719,7.812,82.031],[11.719,23.438,-50.781],[11.719,23.438,-27.344],[11.719,23.438,-3.906],[11.719,23.438,50.781],[11.719,31.25,35.156],[19.531,-101.562,167.969],[19.531,-46.875,152.344],[19.531,-23.438,128.906],[19.531,-7.812,113.281],[19.531,0.0,97.656],[19.531,15.625,66.406],[19.531,23.438,-11.719],[19.531,23.438,50.781],[19.531,31.25,27.344],[27.344,-78.125,160.156],[27.344,-39.062,74.219],[27.344,-15.625,113.281],[27.344,-7.812,105.469],[27.344,7.812,74.219],[27.344,23.438,50.781],[27.344,39.062,27.344],[35.156,-70.312,152.344],[35.156,-31.25,128.906],[35.156,-7.812,97.656],[35.156,23.438,58.594],[42.969,-148.438,152.344],[42.969,-54.688,144.531],[42.969,-23.438,121.094],[42.969,-7.812,97.656],[50.781,-85.938,152.344],[50.781,-39.062,128.906],[50.781,23.438,66.406],[58.594,-70.312,144.531],[58.594,-31.25,121.094],[66.406,-62.5,136.719],[66.406,-23.438,113.281],[74.219,-70.312,136.719],[74.219,-23.438,113.281],[82.031,-62.5,128.906],[89.844,-70.312,128.906],[97.656,-54.688,121.094],[105.469,-39.062,113.281],[113.281,-54.688,113.281],[-136.719,-66.406,156.25],[-136.719,-42.969,148.438],[-128.906,-66.406,156.25],[-128.906,-42.969,148.438],[-121.094,-89.844,164.062],[-121.094,-66.406,156.25],[-121.094,-42.969,148.438],[-121.094,-19.531,132.812],[-113.281,-82.031,164.062],[-113.281,-58.594,148.438],[-113.281,-35.156,132.812],[-113.281,-11.719,125.0],[-105.469,-89.844,164.062],[-105.469,-66.406,156.25],[-105.469,-42.969,132.812],[-105.469,-19.531,117.188],[-97.656,-97.656,164.062],[-97.656,-74.219,156.25],[-97.656,-50.781,140.625],[-97.656,-27.344,109.375],[-97.656,-3.906,85.938],[-89.844,-105.469,164.062],[-89.844,-82.031,156.25],[-89.844,-58.594,140.625],[-89.844,-35.156,109.375],[-89.844,-11.719,46.875],[-89.844,11.719,70.312],[-82.031,-97.656,164.062],[-82.031,-74.219,148.438],[-82.031,-50.781,125.0],[-82.031,-35.156,85.938],[-82.031,-11.719,23.438],[-82.031,11.719,46.875],[-74.219,-105.469,164.062],[-74.219,-82.031,148.438],[-74.219,-58.594,125.0],[-74.219,-42.969,93.75],[-74.219,-19.531,7.812],[-74.219,3.906,15.625],[-66.406,-128.906,164.062],[-66.406,-105.469,156.25],[-66.406,-82.031,140.625],[-66.406,-58.594,117.188],[-66.406,-42.969,23.438],[-66.406,-19.531,0.0],[-66.406,3.906,0.0],[-58.594,-128.906,164.062],[-58.594,-105.469,148.438],[-58.594,-82.031,132.812],[-58.594,-58.594,109.375],[-58.594,-35.156,0.0],[-58.594,-11.719,-15.625],[-58.594,11.719,0.0],[-50.781,-136.719,164.062],[-50.781,-113.281,148.438],[-50.781,-89.844,132.812],[-50.781,-66.406,101.562],[-50.781,-42.969,7.812],[-50.781,-19.531,-15.625],[-50.781,3.906,-15.625],[-50.781,27.344,23.438],[-42.969,-121.094,148.438],[-42.969,-97.656,132.812],[-42.969,-74.219,101.562],[-42.969,-50.781,39.062],[-42.969,-27.344,-15.625],[-42.969,-3.906,-23.438],[-42.969,19.531,0.0],[-35.156,-136.719,164.062],[-35.156,-113.281,140.625],[-35.156,-89.844,125.0],[-35.156,-66.406,78.125],[-35.156,-42.969,7.812],[-35.156,-19.531,-31.25],[-35.156,3.906,-31.25],[-35.156,27.344,15.625],[-27.344,-128.906,156.25],[-27.344,-105.469,140.625],[-27.344,-82.031,109.375],[-27.344,-58.594,54.688],[-27.344,-35.156,-23.438],[-27.344,-11.719,-31.25],[-27.344,11.719,-39.062],[-19.531,-136.719,164.062],[-19.531,-113.281,148.438],[-19.531,-89.844,125.0],[-19.531,-66.406,70.312],[-19.531,-42.969,23.438],[-19.531,-19.531,-31.25],[-19.531,3.906,-39.062],[-19.531,27.344,7.812],[-11.719,-121.094,156.25],[-11.719,-97.656,132.812],[-11.719,-74.219,93.75],[-11.719,-50.781,39.062],[-11.719,-27.344,-31.25],[-11.719,-3.906,-39.062],[-11.719,19.531,-46.875],[-3.906,-128.906,164.062],[-3.906,-105.469,148.438],[-3.906,-82.031,109.375],[-3.906,-58.594,62.5],[-3.906,-42.969,31.25],[-3.906,-19.531,-39.062],[-3.906,3.906,-46.875],[-3.906,27.344,15.625],[3.906,-128.906,164.062],[3.906,-105.469,148.438],[3.906,-82.031,109.375],[3.906,-58.594,62.5],[3.906,-35.156,23.438],[3.906,-11.719,-39.062],[3.906,11.719,-54.688],[11.719,-152.344,156.25],[11.719,-113.281,156.25],[11.719,-89.844,132.812],[11.719,-66.406,78.125],[11.719,-42.969,39.062],[11.719,-19.531,31.25],[11.719,-3.906,-46.875],[11.719,19.531,-54.688],[19.531,-128.906,156.25],[19.531,-105.469,148.438],[19.531,-82.031,117.188],[19.531,-58.594,62.5],[19.531,-35.156,54.688],[19.531,-11.719,54.688],[19.531,11.719,-15.625],[19.531,27.344,7.812],[27.344,-136.719,156.25],[27.344,-113.281,148.438],[27.344,-89.844,132.812],[27.344,-66.406,85.938],[27.344,-42.969,70.312],[27.344,-19.531,78.125],[27.344,3.906,62.5],[27.344,27.344,39.062],[35.156,-128.906,156.25],[35.156,-105.469,148.438],[35.156,-82.031,117.188],[35.156,-58.594,93.75],[35.156,-35.156,93.75],[35.156,-11.719,85.938],[35.156,27.344,46.875],[42.969,-128.906,156.25],[42.969,-105.469,148.438],[42.969,-82.031,125.0],[42.969,-58.594,109.375],[42.969,-35.156,101.562],[42.969,-11.719,93.75],[50.781,-144.531,148.438],[50.781,-121.094,148.438],[50.781,-97.656,140.625],[50.781,-74.219,117.188],[50.781,-50.781,109.375],[50.781,-27.344,109.375],[58.594,-128.906,148.438],[58.594,-105.469,140.625],[58.594,-82.031,125.0],[58.594,-58.594,117.188],[58.594,-35.156,109.375],[66.406,-105.469,140.625],[66.406,-82.031,125.0],[66.406,-58.594,117.188],[66.406,-35.156,117.188],[74.219,-128.906,140.625],[74.219,-105.469,140.625],[74.219,-82.031,125.0],[74.219,-58.594,117.188],[74.219,-27.344,109.375],[82.031,-121.094,132.812],[82.031,-97.656,132.812],[82.031,-74.219,125.0],[82.031,-42.969,117.188],[89.844,-89.844,125.0],[89.844,-58.594,117.188],[97.656,-105.469,125.0],[97.656,-66.406,117.188],[105.469,-113.281,117.188],[105.469,-89.844,117.188],[105.469,-42.969,109.375],[113.281,-58.594,109.375],[-136.719,-66.406,164.062],[-136.719,-42.969,156.25],[-128.906,-66.406,164.062],[-128.906,-42.969,164.062],[-121.094,-89.844,171.875],[-121.094,-66.406,171.875],[-121.094,-42.969,164.062],[-121.094,-19.531,148.438],[-113.281,-82.031,171.875],[-113.281,-58.594,171.875],[-113.281,-35.156,164.062],[-113.281,-11.719,140.625],[-105.469,-89.844,171.875],[-105.469,-66.406,179.688],[-105.469,-42.969,171.875],[-105.469,-19.531,156.25],[-97.656,-97.656,171.875],[-97.656,-74.219,179.688],[-97.656,-50.781,179.688],[-97.656,-27.344,164.062],[-97.656,-3.906,140.625],[-89.844,-105.469,171.875],[-89.844,-82.031,179.688],[-89.844,-58.594,179.688],[-89.844,-35.156,171.875],[-89.844,-11.719,156.25],[-89.844,11.719,109.375],[-82.031,-97.656,179.688],[-82.031,-74.219,179.688],[-82.031,-50.781,179.688],[-82.031,-35.156,171.875],[-82.031,-11.719,156.25],[-82.031,11.719,117.188],[-74.219,-105.469,179.688],[-74.219,-82.031,187.5],[-74.219,-58.594,187.5],[-74.219,-42.969,179.688],[-74.219,-19.531,164.062],[-74.219,3.906,140.625],[-66.406,-128.906,171.875],[-66.406,-105.469,179.688],[-66.406,-82.031,187.5],[-66.406,-58.594,187.5],[-66.406,-42.969,179.688],[-66.406,-19.531,171.875],[-66.406,3.906,140.625],[-58.594,-128.906,171.875],[-58.594,-105.469,179.688],[-58.594,-82.031,187.5],[-58.594,-58.594,187.5],[-58.594,-35.156,179.688],[-58.594,-11.719,164.062],[-58.594,11.719,117.188],[-50.781,-136.719,171.875],[-50.781,-113.281,179.688],[-50.781,-89.844,187.5],[-50.781,-66.406,187.5],[-50.781,-42.969,179.688],[-50.781,-19.531,164.062],[-50.781,3.906,140.625],[-50.781,27.344,62.5],[-42.969,-121.094,179.688],[-42.969,-97.656,179.688],[-42.969,-74.219,187.5],[-42.969,-50.781,179.688],[-42.969,-27.344,171.875],[-42.969,-3.906,148.438],[-42.969,19.531,85.938],[-35.156,-136.719,171.875],[-35.156,-113.281,179.688],[-35.156,-89.844,179.688],[-35.156,-66.406,179.688],[-35.156,-42.969,179.688],[-35.156,-19.531,164.062],[-35.156,3.906,125.0],[-35.156,27.344,54.688],[-27.344,-128.906,171.875],[-27.344,-105.469,179.688],[-27.344,-82.031,179.688],[-27.344,-58.594,179.688],[-27.344,-35.156,171.875],[-27.344,-11.719,148.438],[-27.344,11.719,93.75],[-19.531,-136.719,171.875],[-19.531,-113.281,179.688],[-19.531,-89.844,179.688],[-19.531,-66.406,179.688],[-19.531,-42.969,171.875],[-19.531,-19.531,156.25],[-19.531,3.906,109.375],[-19.531,27.344,54.688],[-11.719,-121.094,171.875],[-11.719,-97.656,179.688],[-11.719,-74.219,171.875],[-11.719,-50.781,171.875],[-11.719,-27.344,156.25],[-11.719,-3.906,125.0],[-11.719,19.531,70.312],[-3.906,-128.906,171.875],[-3.906,-105.469,171.875],[-3.906,-82.031,171.875],[-3.906,-58.594,171.875],[-3.906,-42.969,164.062],[-3.906,-19.531,140.625],[-3.906,3.906,101.562],[-3.906,27.344,46.875],[3.906,-128.906,171.875],[3.906,-105.469,171.875],[3.906,-82.031,171.875],[3.906,-58.594,164.062],[3.906,-35.156,156.25],[3.906,-11.719,125.0],[3.906,11.719,78.125],[11.719,-152.344,164.062],[11.719,-113.281,171.875],[11.719,-89.844,171.875],[11.719,-66.406,164.062],[11.719,-42.969,156.25],[11.719,-19.531,132.812],[11.719,-3.906,101.562],[11.719,19.531,54.688],[19.531,-128.906,171.875],[19.531,-105.469,171.875],[19.531,-82.031,164.062],[19.531,-58.594,156.25],[19.531,-35.156,140.625],[19.531,-11.719,117.188],[19.531,11.719,7.812],[19.531,27.344,46.875],[27.344,-136.719,164.062],[27.344,-113.281,164.062],[27.344,-89.844,164.062],[27.344,-66.406,156.25],[27.344,-42.969,140.625],[27.344,-19.531,125.0],[27.344,3.906,78.125],[27.344,27.344,46.875],[35.156,-128.906,164.062],[35.156,-105.469,164.062],[35.156,-82.031,156.25],[35.156,-58.594,148.438],[35.156,-35.156,132.812],[35.156,-11.719,109.375],[35.156,27.344,54.688],[42.969,-128.906,164.062],[42.969,-105.469,164.062],[42.969,-82.031,156.25],[42.969,-58.594,148.438],[42.969,-35.156,132.812],[42.969,-11.719,101.562],[50.781,-144.531,156.25],[50.781,-121.094,156.25],[50.781,-97.656,156.25],[50.781,-74.219,148.438],[50.781,-50.781,140.625],[50.781,-27.344,117.188],[58.594,-128.906,156.25],[58.594,-105.469,156.25],[58.594,-82.031,148.438],[58.594,-58.594,140.625],[58.594,-35.156,125.0],[66.406,-105.469,148.438],[66.406,-82.031,148.438],[66.406,-58.594,132.812],[66.406,-35.156,125.0],[74.219,-128.906,148.438],[74.219,-105.469,148.438],[74.219,-82.031,140.625],[74.219,-58.594,132.812],[74.219,-27.344,117.188],[82.031,-121.094,140.625],[82.031,-97.656,140.625],[82.031,-74.219,132.812],[82.031,-42.969,125.0],[89.844,-89.844,132.812],[89.844,-58.594,125.0],[97.656,-105.469,132.812],[97.656,-66.406,125.0],[105.469,-113.281,125.0],[105.469,-89.844,125.0],[105.469,-42.969,117.188],[113.281,-58.594,117.188]]};
+/* Native SG model frame. Original CF4 observed positions are not registered or propagated. */
+const timeNativeFlowCenter=mul(timeCf4Data.viewCenter,M/timeCf4Data.h);
+const timeCf4Point=p=>mul(p,M/timeCf4Data.h);
+const timeCf4DisplayBump=32;
+function drawTimeNativeFlow(){
+ if(!timeState.open||timeState.mode!=='flow'||activeStudy!=='map')return false;
+ const d=timeCf4Data,coarse=1;
+ const raw=(p)=>project(timeCf4Point(p));
+ const scaled=Math.max(0,Math.min(8,(timeState.t+1)*4)),i0=Math.min(7,Math.floor(scaled)),f=scaled-i0;
+ const mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*f);
+ const inview=q=>q&&q[0]>2&&q[0]<W-2&&q[1]>2&&q[1]<H-2;
+ c.save();
+ c.fillStyle='#77b8c662';
+ c.beginPath();
+ for(const x of d.boundary){
+  const q=raw(x);
+  if(inview(q))c.rect(q[0],q[1],1.7*coarse,1.7*coarse);
+ }
+ c.fill();
+ for(const [seed,v,xy] of d.tracers){
+  const dp=mix(xy[i0],xy[i0+1]);
+  const real=add(seed,dp),shown=add(seed,mul(dp,timeCf4DisplayBump));
+  const q=raw(shown),orig=raw(seed),a=raw(add(seed,mul(xy[0],timeCf4DisplayBump))),b=raw(add(seed,mul(xy[8],timeCf4DisplayBump)));
+  if(a&&b){
+   c.strokeStyle='#7edacf55';c.lineWidth=1;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+  }
+  if(inview(orig)){c.fillStyle='#a1b9cc9c';c.fillRect(orig[0]-1,orig[1]-1,2,2);}
+  if(inview(q)){c.fillStyle='#dcf9c9';c.beginPath();c.arc(q[0],q[1],2.7,0,TAU);c.fill();}
+  const exact=raw(real);
+  if(inview(exact)){c.strokeStyle='#8cabe07c';c.beginPath();c.arc(exact[0],exact[1],2.3,0,TAU);c.stroke();}
+  timeState.frame.push({id:'tracer-'+timeState.frame.length,seedSG:seed,sg:real,displacementMpc:norm(dp)/d.h,displaySG:shown,velocityKmS:v,drawn:inview(q)});
+ }
+ const p=raw(d.attractor);
+ if(inview(p)){
+  c.strokeStyle='#f0bb7a';c.lineWidth=1.6;c.beginPath();c.arc(p[0],p[1],6,0,TAU);c.stroke();
+  c.fillStyle='#ffe2a8';c.font='600 11px system-ui';c.fillText('Аттрактор модели',p[0]+9,p[1]+4);
+ }
+ c.restore();
+ $('metric').textContent='Ланиакея · собственная сетка SG';
+ $('seen').textContent='CF4: точки-переносчики, не траектории галактик';
+ return true;
+}
+
+const timeModes={
+ solar:{y:1,title:'Планеты',anchor:'sun',lg:12.85,frame:'J2000 · гелиоцентрическая модель',note:'8 планет: приближённые элементы JPL, не Horizons. Земля показана барицентром Земля–Луна. Малые тела и спутники остаются на своих архивных эпохах.',url:'https://ssd.jpl.nasa.gov/planets/approx_pos.html'},
+ stars:{y:1e7,title:'Звёзды',anchor:'cns5',lg:20.13,frame:'Млечный Путь · локальная орбитальная модель',note:'Солнце, Проксима и звезда Барнарда движутся в упрощённом осесимметричном потенциале. Старт: Gaia/CNS5, SIMBAD, движение Солнца. Дуги в физическом масштабе, не измеренные орбиты. Влияние спирали, бар и двойные системы не учтены.',url:'https://doi.org/10.3847/1538-4357/aaf648'},
+ flow:{y:5e8,title:'Ланиакея',anchor:'lana',lg:24.63,frame:'CF4 · нативная сетка SG',note:'60 пробных точек движутся в замороженном поле скоростей CF4; не траектории галактик и не прогноз. Светлый след ×32, серый кружок в физическом масштабе. Бассейн выделен только на данных отдельных галактик, не на групповой реконструкции.',url:'https://doi.org/10.1051/0004-6361/202346802'}
+};
+const timeRates={
+ Mercury:[.00000037,.00001906,-.00594749,149472.67411175,.16047689,-.12534081],
+ Venus:[.00000390,-.00004107,-.00078890,58517.81538729,.00268329,-.27769418],
+ 'EM Bary':[.00000562,-.00004392,-.01294668,35999.37244981,.32327364,0],
+ Mars:[.00001847,.00007882,-.00813131,19140.30268499,.44441088,-.29257343],
+ Jupiter:[-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106],
+ Saturn:[-.00125060,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794],
+ Uranus:[-.00196176,-.00004397,-.00242939,428.48202785,.40805281,.04240589],
+ Neptune:[.00026291,.00005105,.00035372,218.45945325,-.32241464,-.00508664]
+};
+const timePlanet=(key,y)=>{
+ const centuries=Math.max(-200,Math.min(50,y))/100;
+ // JPL Table 1: rates per Julian century; mean anomaly reduced to [−180°,180°).
+ const row=extra.jpl[key].map((v,i)=>v+timeRates[key][i]*centuries);
+ const mean=(((row[3]-row[4]+180)%360+360)%360-180)*r;
+ return add(jSun,orbit(row,ecc(mean,row[1])));
+};
+const timeStarSeeds=[
+ [3591,'Проксима',-3781.741,769.465,-20.578199,'https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Proxima+Centauri'],
+ [4449,'Барнард',-801.551,10362.394,-110.11,'https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Barnard%27s+star']
+];
+const tYear=365.25*86400;
+const timeStars=timeStarSeeds.map(([id,name,pmRA,pmDec,rv,src])=>{
+ const row=stars.find(s=>s.id===id);if(!row)return null;
+ const a=row.ra*r,d=row.dec*r,unit=polar(a,d),east=[-Math.sin(a),Math.cos(a),0];
+ const north=[-Math.cos(a)*Math.sin(d),-Math.sin(a)*Math.sin(d),Math.cos(d)];
+ const ang=row.pc*PC*r/(3600*1000);
+ // Gaia μ𝛼* includes cos δ; do not apply a second projection.
+ const vel=eqToSG(add(mul(unit,rv*1000*tYear),add(mul(east,pmRA*ang),mul(north,pmDec*ang))));
+ return {id,name,p:row.p,vel,src};
+}).filter(Boolean);
+const timeScales=['solar','stars','flow'];
+const timeState={mode:'solar',open:false,playing:false,t:0,stamp:null,raf:0,drawStamp:0,frame:[]};
+const timeColors=['#edf0e3','#edcaa4','#94ddf5','#f7997e','#ffd298','#c8ae88','#99e6e1','#adbcfb'];
+const timeScreen=(p)=>{const q=project(p);return q&&q[0]>8&&q[0]<W-8&&q[1]>15&&q[1]<H-15?q:null;};
+function timeMark(id,title,p,col,previous){
+ const q=timeScreen(p);
+ if(!q)return;
+ if(previous&&norm(sub(previous,p))*mag>1)line(previous,p,col+'88',1.25);
+ c.save();c.fillStyle=col;c.strokeStyle='#081820';c.lineWidth=1.5;
+ c.beginPath();c.arc(q[0],q[1],4,0,TAU);c.stroke();c.fill();
+ c.font='600 11px system-ui';c.fillText(title,Math.min(q[0]+7,W-c.measureText(title).width-8),q[1]-8);c.restore();
+ timeState.frame.push({id,p,screen:q.slice(0,2)});
+}
+/* Local axisymmetric toy potential, not a reconstruction of actual stellar orbits.
+ * Units: kpc, Myr. Galactic axes X toward centre, Y direction of rotation, Z north.
+ * The display keeps today's Solar position fixed on the map, not the moving Sun itself. */
+const timeGkpc=1000*PC;
+const timeGMyr=1e6;
+const timeGspeed=1000*tYear*timeGMyr/timeGkpc;
+const timeGR=8.122,timeGZ=.0208,timeGV0=229*timeGspeed;
+const timeGLocalSun=[-timeGR,0,timeGZ];
+const timeGVelSun=mul([11.1,229+12.24,7.25],timeGspeed);
+const timeGcore=.5,timeGsheet=.35,timeGNu=74*timeGspeed;
+const timeGv2=timeGV0**2*(1+(timeGcore/timeGR)**2);
+const timeGbase=[[1,0,0],[0,1,0],[0,0,1]].map(galRot);
+const timeGSgToGal=p=>timeGbase.map(b=>b.reduce((v,r,i)=>v+r*p[i],0));
+const timeGAcc=([x,y,z])=>{
+ const k=-timeGv2/(x*x+y*y+timeGcore**2);
+ return [x*k,y*k,-(timeGNu**2)*z/Math.hypot(1,z/timeGsheet)];
+};
+const timeGStep=(p,v,dt)=>{
+ const u=add(v,mul(timeGAcc(p),dt*.5));
+ const q=add(p,mul(u,dt));
+ return [q,add(u,mul(timeGAcc(q),dt*.5))];
+};
+function timeGOrbit(p,v){
+ const sides=[-1,1].map(sign=>{
+  let q=p,u=v;
+  return Array.from({length:80},()=>{
+   for(let j=0;j<5;j++)[q,u]=timeGStep(q,u,sign*.025);
+   return q;
+  });
+ });
+ return [...sides[0].reverse(),p,...sides[1]];
+}
+const timeGTargets=[
+ {id:'time-sun',name:'Солнце',p:jSun,col:'#ffd298',path:timeGOrbit(timeGLocalSun,timeGVelSun)},
+ ...timeStars.map((x,i)=>({id:'cns-'+x.id,name:x.name,p:x.p,col:timeColors[i+2],
+  path:timeGOrbit(add(timeGLocalSun,mul(timeGSgToGal(sub(x.p,jSun)),1/timeGkpc)),
+   add(timeGVelSun,mul(timeGSgToGal(x.vel),timeGMyr/timeGkpc)))}))
+];
+const timeGPlot=p=>add(jSun,mul(galRot(sub(p,timeGLocalSun)),timeGkpc));
+function drawTimeGalactic(){
+ if(!timeState.open||timeState.mode!=='stars'||activeStudy!=='map')return false;
+ const idx=Math.max(0,Math.min(160,(timeState.t+1)*80)),i=Math.min(159,Math.floor(idx));
+ for(const x of timeGTargets){
+  const q=x.path[i].map((v,j)=>v+(x.path[i+1][j]-v)*(idx-i));
+  const p=timeState.t===0?x.p:timeGPlot(q);
+  const trail=x.path.filter((_,k)=>k%4===0).map(timeGPlot);
+  c.save();
+  c.strokeStyle=x.col+'6d';c.lineWidth=1.3;c.beginPath();
+  const projected=trail.map(project);c.moveTo(projected[0][0],projected[0][1]);
+  projected.slice(1).forEach(z=>c.lineTo(z[0],z[1]));c.stroke();
+  c.restore();
+  timeMark(x.id,x.name,p,x.col);
+ }
+ $('metric').textContent='Локальный галактический потенциал';
+ $('seen').textContent='Солнце и две звезды · моделируемые дуги, не измеренные орбиты';
+ return true;
+}
+
+function timeFrame(plan){
+ if(!timeState.open||activeStudy!=='map'||useNativeGravity())return;
+ const y=timeState.t*plan.y;
+ if(plan===timeModes.solar&&lg>10.9&&lg<14.1&&norm(sub(center,jSun))<S*5){
+  const trail=Math.sign(y)*Math.min(Math.abs(y),.06);
+  Object.keys(timeRates).forEach((key,i)=>timeMark(key,key==='EM Bary'?'Земля–Луна':planetNames[key],timePlanet(key,y),timeColors[i],timePlanet(key,y-trail)));
+ }
+}
+function timeUi(){
+ const plan=timeModes[timeState.mode], yrs=timeState.t*plan.y;
+ const n=yrs/plan.y,label= yrs===0?'0':(yrs<0?'−':'+')+Math.abs(n).toLocaleString('ru',{maximumFractionDigits:3});
+ const unit=plan===timeModes.solar?'года':plan===timeModes.stars?'× 10 млн лет':'× 0,5 млрд лет';
+ $('sceneTimeValue').value=label+' '+unit;
+ $('sceneTime').value=String(timeState.t);
+ $('sceneTime').setAttribute('aria-valuetext',label+' '+unit);
+ $('sceneTimeFrame').textContent=plan.frame;
+ $('sceneTimeNote').textContent=plan.note;
+ $('sceneTimeSource').href=plan.url;
+ $('sceneTimeStarsSources').hidden=plan!==timeModes.stars;
+ $('sceneTimePlay').textContent=timeState.playing?'Пауза':'Пуск';
+ $('sceneTimePlay').setAttribute('aria-pressed',String(timeState.playing));
+ $('sceneTimeOpen').setAttribute('aria-expanded',String(timeState.open));
+ $('sceneTimePanel').hidden=!timeState.open;
+ $('sceneTimePanel').querySelectorAll('[data-time-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.timeMode===timeState.mode)));
+}
+function timeStop(){
+ timeState.playing=false;timeState.stamp=null;cancelAnimationFrame(timeState.raf);timeState.raf=0;timeUi();
+}
+function timeTick(now){
+ if(!timeState.playing)return;
+ if(timeState.stamp===null)timeState.stamp=now;
+ if(now-timeState.drawStamp>=40){
+  timeState.t=Math.min(1,timeState.t+(now-timeState.stamp)/12000);
+  timeState.stamp=now;timeState.drawStamp=now;timeUi();request();
+ }
+ if(timeState.t>=1){timeStop();return;}
+ timeState.raf=requestAnimationFrame(timeTick);
+}
+function timeMode(mode,jump=true){
+ if(!timeScales.includes(mode))return;
+ timeStop();timeState.mode=mode;timeState.t=0;
+ if(jump){
+  labMapAfterMode(null);
+  const a=timeModes[mode];detail(by.get(a.anchor));pan=[0,0];
+  fly(a.lg,mode==='flow'?timeNativeFlowCenter:jSun);
+ }
+ timeUi();request();
+}
+function initSceneTime(){
+ const q=$('sceneTimePanel');
+ for(const [name,src] of [['CNS5','https://dc.g-vo.org/CNS5'],['Солнце: U,V,W','https://arxiv.org/abs/0912.3693'],['Высота Солнца','https://doi.org/10.1093/mnras/sty2813']]){
+  const a=elem('a',name);a.href=src;a.target='_blank';a.rel='noopener';$('sceneTimeStarsSources').append(a);
+ }
+ for(const [id,, , , ,src] of timeStarSeeds){
+  const a=elem('a',id===3591?'Проксима':'Барнард');a.href=src;a.target='_blank';a.rel='noopener';$('sceneTimeStarsSources').append(a);
+ }
+ $('sceneTimeOpen').onclick=()=>{
+  timeState.open=!timeState.open;if(!timeState.open)timeStop();
+  // Keep the user's scale unless entering from outside the active model's range.
+  if(timeState.open){
+   const mode=lg>=22.7&&lg<25.7?'flow':lg>=15.9&&lg<21.1?'stars':'solar';
+   timeMode(mode,mode!=='solar'||!(lg>10.9&&lg<14.1)||norm(sub(center,jSun))>S*5);$('sceneTime').focus();
+  } else {timeUi();request();}
+ };
+ $('sceneTimeClose').onclick=()=>{timeState.open=false;timeStop();request();$('sceneTimeOpen').focus();};
+ q.querySelectorAll('[data-time-mode]').forEach(x=>x.onclick=()=>timeMode(x.dataset.timeMode));
+ $('sceneTime').oninput=e=>{const v=Number(e.target.value);timeStop();timeState.t=Math.min(1,Math.max(-1,v));timeUi();request();};
+ $('sceneTimeReset').onclick=()=>{timeStop();timeState.t=0;timeUi();request();};
+ $('sceneTimePlay').onclick=()=>{
+  if(timeState.playing){timeStop();return;}
+  if(timeState.t>=1)timeState.t=0;
+  timeState.playing=true;timeState.stamp=null;timeUi();timeState.raf=requestAnimationFrame(timeTick);
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&timeState.playing)timeStop();});
+ q.addEventListener('keydown',e=>{if(e.key==='Escape')$('sceneTimeClose').click();});
+ timeUi();
+}
+window.inspectSceneTime=()=>({open:timeState.open,mode:timeState.mode,offsetYears:timeState.t*timeModes[timeState.mode].y,yearsPer12s:timeModes[timeState.mode].y,playing:timeState.playing,frame:timeState.frame.map(p=>({...p})),phase:goldIndex,peculiarFlow:'CF4_NATIVE_FIXED_FIELD_TRACERS',flowData:timeState.mode==='flow'?{tracers:timeCf4Data.tracers.length,basinVoxels:timeCf4Data.basinVoxels,orientationControls:timeCf4Data.orientationControls,displayBump:timeCf4DisplayBump}:null,source:timeModes[timeState.mode].url});
+
+initSceneTime();
 const initial=featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|');
 window.universeModel={screen:id=>{const p=sceneAnchor(by.get(id));return p?project(p):null},state:()=>({loaded:true,navigation:navInspect(),detailGiza:inspectGizaDetail(),planetPortrait:inspectPlanetPortrait(),objectLabels:inspectObserverObjectLabels(),facilitation:inspectAtlasLab(),unity:inspectUnity(),distinction:inspectDistinction(),prime:{...inspectPrimePyramids(),inventory:inspectGizaPrimeInventory(),volumes:primeVolumesVisible,rock:{scenario:inspectPrimeRock().prime?.sceneYear,dated:inspectPrimeRock().prime?.sceneYearIsDating,skin:inspectPrimeRock().prime?.active.heightM,west:inspectPrimeRock().west.map(v=>[v.id,v.points.length])}},magnetic:inspectMagnetic(),focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), sky:inspectSky(),world:inspectWorld(),plateau:{...gizaReliefStatus},earth:{...earthWorld,placeCount:neWorldPlaces.length,placesInView:earthPlaceHits.length},terrain:typeof inspectTerrain==='function'?inspectTerrain():null,moons:typeof inspectMoonCatalog==='function'?inspectMoonCatalog():null,smallMoons:typeof inspectSmallMoonCatalog==='function'?inspectSmallMoonCatalog():null,surfaces:{visible:surfaceCount,total:[...surfacePoints.values()].reduce((s,a)=>s+a.length,0)},minor:{total:minorPoints.length,visible:{...minorVisible}},phaseview:{reference:'Au',degrees:goldDeg,phaseIndex:goldIndex,canonicalDegrees:goldCanonical,known:goldKnown,latent:goldLatent,hexCount,hexRms,gravity:gravityPhaseFrame,gravityChecked:$('auGravity').checked,voidModelIds:[...voidModelFrame],supportedVoidModels:cfVoidModels.length,whole:wholePhaseFrame,channel:'unified',camera:{lg,center:[...center],pan:[...pan],yaw,pitch},symbols:[...phaseSymbols],gravityFaces,phaseInterior,interiorFeatures:typeof nativeFeatures==='undefined'?0:nativeFeatures},master:{active:show.dolphin,mode:$('masterMode').value,visible:masterFrame.length,field:fields.nTest,gate:fields.gate,interior:histMap.size,dsm:surfacePrep?.count??0,cropped:surfacePrep?.added??0,q7:facesStats,signatures:MasterMath.phantom().truth},spatial:{coast:earthCo.length,masers:masers.length,bubble:bubRows.length,desi:bgPoints.length,kkt:kktPts.length,interiors:localMeshes.size,anti:['m87-black-hole','sgr-black-hole','void-ref']}, observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale,sample:[Phase3.trajectory('Au',+.44,obsCtl.rad),Phase3.trajectory('Hg',+.44,obsCtl.rad)],modes:Phase3.modes}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
 var primeWorldReady=true;
 if(portraitPlanets.has("earth"))portraitPlanets.get("earth").mesh=null;
 detail(start);setGoldPhase();$('load-status').textContent='';
 const landEntry=new URLSearchParams(location.search).get('place');
-if(landEntry==='whole'||landEntry==='au-hg'){
+if(paleoIds.has(landEntry))beginPaleoGeology(landEntry);
+else if(landEntry==='whole'||landEntry==='au-hg'){
  toObject(landEntry);
  const v=new URLSearchParams(location.search).get('phase');
  if(v!==null&&/^-?\d{1,3}$/.test(v)&&Math.abs(Number(v))<=128){goldSlider.value=String(Number(v));setGoldPhase();}
 }
+else if(landEntry==='giza-cut')showWorldCut(true);
 else if(landEntry==='oort-context')oortZoom(14.43);
-else if(landEntry&&(['giza-landscape','giza-bedrock','nile-giza','khufu-paleo-nile','prime-nile','prime-nile-basin','prime-nile-inlet','prime-megaliths','richat','planet'].includes(landEntry)||primeMonumentBy.has(landEntry)))toObject(landEntry);
+else if(landEntry&&(['giza-landscape','giza-bedrock','nile-giza','khufu-paleo-nile','prime-nile','prime-nile-basin','prime-nile-inlet','prime-megaliths','richat','planet',gcfReliefId].includes(landEntry)||primeMonumentBy.has(landEntry)))toObject(landEntry);
 }
 loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textContent='Данные не открылись: '+e.message+'. Карта не подменяет их рисунком.';console.error(e)});
 </script></html>
