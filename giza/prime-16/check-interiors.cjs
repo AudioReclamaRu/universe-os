@@ -36,7 +36,21 @@ assert(actual.every(x=>x.phase==='ORIGINAL_CONSTRUCTION'&&x.faces.length===0&&x.
 assert.deepEqual([...living.kTab.A],[-9.33,0]);
 assert.deepEqual([...living.kTab.L],[9.69,-12.92]);
 assert.equal(living.khafre(107.5).find(x=>x.id==='kf-lower-plan').vertices.length,4);
-assert.equal(living.minor('GIII_C',15).find(x=>x.id.endsWith('-room')).vertices.length,4);
+const iii=Object.fromEntries(living.minor('GIII_C',15).map(f=>[f.id.split('-').at(-1),f]));
+assert.equal(iii.room.vertices.length,4);
+assert.equal(iii.room.edges.length,3,'unfinished chamber has no closed north wall');
+assert.equal(iii.access.geometry,'PLAN_ONLY_NO_ABSOLUTE_Z');
+assert(Math.abs(span(iii.access,1)-15.54)<1e-8);
+assert(Math.abs(span(iii.side,0)-2.10)<1e-8);
+assert.equal(span(iii.side,2),0,'lateral corridor cannot slope');
+assert.equal(iii.side.vertices[0][2],Math.min(...iii.turn.vertices.map(p=>p[2])));
+assert(Math.abs(span(iii.turn,2)-2.28)<1e-8);
+const [nfc,big]=living.khufuMuon([7,104,17],{vertices:[[3,40,20],[3,10,43]]},115,146);
+for (const [k,v] of [2.02,9.06,2.18].entries())assert(Math.abs(span(nfc,k)-v)<1e-8);
+assert.equal(big.geometry,'OBSERVATION_MARKER_NOT_VOLUME');
+assert.equal(big.edges.length,3);
+assert.equal(big.faces.length,0);
+assert.notEqual(nfc.source,big.source);
 assert.equal(living.minor('GI_D',11).find(x=>x.id.endsWith('-room')).vertices.length,8);
 console.log('PASS sourced geometry: survey anchors, 8 distinct satellite interiors, no late interventions or face fills');
 
@@ -80,7 +94,7 @@ async function browser(){
    const state=await js('universeModel.state()');
    assert.deepEqual([...state.world.owners].sort(),required.sort());
    const features=state.world.features;
-   for(const id of ['king','khufu-queen-guide','khufu-king-s','khufu-king-n','khufu-queen-s','khufu-queen-n','khufu-well','khufu-square-pit','kf-lower-plan','mk-granite','GI_D-room','GIII_C-access'])assert(features.includes(id),id);
+   for(const id of ['king','khufu-queen-guide','khufu-king-s','khufu-king-n','khufu-queen-s','khufu-queen-n','khufu-well','khufu-square-pit','kf-lower-plan','mk-granite','GI_D-room','GIII_C-access','GIII_C-side','khufu-muon-nfc','khufu-muon-big-void'])assert(features.includes(id),id);
    assert.equal(state.prime.exterior.khafreBands.length,3,'living Khafre has no cap band');
    assert.equal(state.prime.exterior.historicalOverlay,false);
    assert.equal(await js('document.getElementById("zenCut").getAttribute("aria-pressed")'),'true');
@@ -88,6 +102,10 @@ async function browser(){
    await until('!universeModel.state().world.cut && !universeModel.state().world.features.length');
    await cut();
    await until('universeModel.state().world.cut && universeModel.state().world.owners.length===11');
+   await go('cut:GIII_C-side');
+   await until('universeModel.state().world.part==="GIII_C-side" && document.getElementById("zenName").textContent.includes("G III-c")');
+   await go('cut:khufu-muon-nfc');
+   await until('universeModel.state().world.part==="khufu-muon-nfc"');
    await js('(()=>{const w=document.getElementById("primeView");w.value="survey";w.dispatchEvent(new Event("change"));return true})()');
    await until('universeModel.state().prime.exterior.historicalOverlay && universeModel.state().prime.exterior.khafreBands.length===4 && !universeModel.state().world.features.length');
    assert.deepEqual(errors,[]);
