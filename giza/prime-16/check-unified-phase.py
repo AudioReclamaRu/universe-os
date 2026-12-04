@@ -21,8 +21,8 @@ with sync_playwright() as pw:
   expect(slider).to_have_count(1)
   expect(slider).to_be_in_viewport()
   expect(slider).to_have_value('0')
-  expect(slider).to_have_attribute('min','-180')
-  expect(slider).to_have_attribute('max','180')
+  expect(slider).to_have_attribute('min','-128')
+  expect(slider).to_have_attribute('max','128')
   expect(p.locator('#zenChannel,#zenDolphin,#openPatterns').first).to_be_hidden()
   def go(identifier):
    p.locator('#zenFind').click()
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
    p.wait_for_function('id=>universeModel.state().focus===id',arg=identifier)
   def phase(angle):
    if angle in (-180,180):slider.press('Home' if angle==-180 else 'End')
-   else:slider.fill(str(angle))
+   else:slider.fill(str(round(angle*128/180)))
    p.wait_for_function('a=>universeModel.state().phaseview.degrees===a',arg=angle)
    p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
   def view():return p.evaluate('universeModel.state().phaseview')
@@ -49,6 +49,7 @@ with sync_playwright() as pw:
    assert p.evaluate("inspectVisibleSky().phasePins.includes('gaia-bh21')")== (angle>0)
    snapshots.append(frame())
   assert len(set(snapshots))==5
+  phase(-180);assert frame()==snapshots[-1] and view()['canonicalDegrees']==180
   phase(0);assert frame()==snapshots[0]
   go('sgr-black-hole')
   p.wait_for_function("inspectVisibleSky().evidencePins.includes('sgr-black-hole')")
@@ -82,6 +83,7 @@ with sync_playwright() as pw:
   go('au-hg')
   p.wait_for_function('universeModel.state().phaseview.hexCount===216')
   assert view()['hexRms']>0
+  atom=frame(); phase(-180);assert frame()==atom and view()['canonicalDegrees']==180
   phase(0);assert view()['hexRms']==0
   # The same control survives from the Au anchor through the catalog and analytical model.
   go('whole')
@@ -91,22 +93,26 @@ with sync_playwright() as pw:
   # At zero the entire schematic is visible, including the independent element markers.
   assert q0.get('visibleNodes')==128 and q0.get('baseEdges')==448,q0
   assert set(['H','Fe','Au','Hg','Og']).issubset(q0['anchors']),q0
-  assert q0['anchorAlpha']==1 and q0['residualEdges']==0 and q0['negative']==q0['above128']==[],q0
+  assert q0['anchorAlpha']==1 and q0['residualEdges']==0 and q0['observerSlot']==79 and q0['locusCount']==1 and q0['counterparts']==[],q0
   phase(90)
   q90=view()['whole']
   assert q90['baseEdges']==448 and 0<q90['residualEdges']<448 and q90['anchors']==q0['anchors'],q90
   phase(180)
   q180=view()['whole']
-  assert q180['baseEdges']==448 and 0<q180['residualEdges']<448 and q180['anchors']==q0['anchors'],q180
+  assert q180['baseEdges']==448 and 0<q180['residualEdges']<448,q180
   assert q180['modelGeometry']==q0['modelGeometry'] and q180['residualEdges']==q90['residualEdges'],q180
-  assert q180['negative']==[] and q180['above128']==list(range(129,256)),q180
+  assert q180['observerSlot']==0 and q180['antiphase'] and q180['locusCount']==1
+  assert q180['counterparts']==[{'label':'анти-Au','vertex':79},{'label':'анти-Hg','vertex':80}]
+  assert {'анти-Au','анти-Hg'}.issubset(q180['anchors']),q180
   assert q180['anchorAlpha']>=.68 and frame()!=normal and view()['camera']==camera
   positive_frame=frame()
   phase(-180)
   qneg=view()['whole']
-  assert qneg['anchors']==q0['anchors'] and qneg['above128']==[] and qneg['negative']==list(range(-1,-128,-1)),qneg
-  assert all(x+y==128 for x,y in zip(qneg['negative'],q180['above128']))
-  assert view()['camera']==camera and qneg['modelGeometry']==q0['modelGeometry'] and frame()!=positive_frame
+  assert q180==qneg,(q180,qneg)
+  assert view()['camera']==camera and view()['phaseIndex']==-128 and view()['canonicalDegrees']==180
+  assert frame()==positive_frame
+  phase(135);p_right=frame();assert 115<view()['whole']['observerSlot']<118
+  phase(-135);assert 18<view()['whole']['observerSlot']<21 and frame()!=p_right
   assert q180['noiseControl']['flat'] == 0 and q180['noiseControl']['largerBound']<=q180['residualEdges']
   phase(0);assert frame()==normal
   assert p.evaluate("document.querySelector('#data-pack').textContent.length")==data
@@ -115,5 +121,10 @@ with sync_playwright() as pw:
   expect(slider).to_have_count(1)
   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
   assert not err,err
-  print(f'PASS {w}: one slider, five actual frames, reversible; same camera for BH21, CF4, and Q7; Au hex',flush=True)
+  deep=url+('&' if '?' in url else '?')+'place=whole&phase=-128'
+  p.goto(deep,wait_until='domcontentloaded')
+  p.wait_for_function("window.universeModel && universeModel.state().phaseview.whole?.antiphase")
+  assert view()['phaseIndex']==-128 and view()['whole']['counterparts']==q180['counterparts']
+  assert not err,err
+  print(f'PASS {w}: one slider and winding; two approach paths, identical +/-128 images and Au/Hg anchors; CF4 and camera retained',flush=True)
  b.close()
