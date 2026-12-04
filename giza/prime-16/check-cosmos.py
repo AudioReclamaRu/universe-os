@@ -36,7 +36,7 @@ with sync_playwright() as pw:
   p.wait_for_function("inspectVisibleSky().phasePins.includes('gaia-bh21')")
   assert p.evaluate("universeModel.state().navigation.anchor")==pos
   assert p.evaluate("universeModel.screen('gaia-bh21')")==camera
-  assert p.evaluate("inspectVisibleSky().evidencePins.length")==0
+  assert p.evaluate("Number(inspectVisibleSky().evidencePins.includes('gaia-bh21'))")==0
   p.locator('#auPhase').press('Home')
   p.wait_for_function("inspectVisibleSky().evidencePins.includes('gaia-bh21')")
   for query,cid,title in [('20000001','sbdb-20000001','Церера'),('Эрида','sbdb-20136199','Эрида'),('аррокот','sbdb-20486958','Аррокот'),('2012 VP113','sbdb-50666516','2012 VP113'),('лелеакухонуа','sbdb-20541132','Лелеакухонуа')]:

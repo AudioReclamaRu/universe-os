@@ -48,6 +48,13 @@ with sync_playwright() as pw:
    snapshots.append(frame())
   assert len(set(snapshots))==5
   phase(0);assert frame()==snapshots[0]
+  go('sgr-black-hole')
+  p.wait_for_function("inspectVisibleSky().evidencePins.includes('sgr-black-hole')")
+  camera=view()['camera']
+  phase(180)
+  assert view()['camera']==camera
+  assert p.evaluate("inspectVisibleSky().evidencePins.includes('sgr-black-hole') && inspectVisibleSky().phasePins.includes('sgr-black-hole')")
+  phase(0)
   go('gravity-field')
   p.wait_for_function('universeModel.state().phaseview.gravityFaces>0')
   camera=view()['camera'];mesh=view()['gravityFaces'];normal=frame()

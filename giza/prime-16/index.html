@@ -641,7 +641,7 @@ function draw(){
  drawExpansion();drawPlanetPortrait();renderSpatialLayers();if(!paleoGiza)drawCasing();if(typeof drawSky==='function')drawSky();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||primeExteriorLiving()&&primeExteriorHistoricOnly(n.id)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
- drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();drawBlackHoleEvidence();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawMagnetic({labels:false});drawWorldGeometry();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
+ drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawBlackHoleEvidence(true);drawMagnetic({labels:false});drawWorldGeometry();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
@@ -2538,11 +2538,11 @@ let mapChannel='catalog',phaseSymbols=[],gravityFaces=0,phaseInterior=false;
 const blackHoles=[[sgrN,19.5,22,'Sgr A*'],[m87N,22.9,25.25,'M87*'],...stellarBh.map(n=>[n,18.55,21.30,n.name.split(' · ')[0]])];
 const antiRefs=[...blackHoles.map(([n,lo,hi,label])=>[n.id,lo,hi,label,false]),['aqui',23.15,25.75,'Aquila',true],['lacerta',23.65,26.06,'Lacerta',true]];
 let bhVisible=[];
-function drawBlackHoleEvidence(){
- bhVisible=[];
- if(!show.obs||goldKnown<=.001)return;
- c.save();c.globalAlpha=goldKnown;
+function drawBlackHoleEvidence(radio=false){
+ if(!show.obs||!radio&&goldKnown<=.001)return;
+ c.save();c.globalAlpha=radio?1:goldKnown;
  for(const [n,lo,hi] of blackHoles){
+  if((n===m87N||n===sgrN)!==radio)continue;
   if(focus!==n.id&&(lg<lo||lg>hi))continue;
   const q=project(n.p);
   if(!q||q[0]<10||q[0]>W-10||q[1]<16||q[1]>H-16)continue;
@@ -2597,8 +2597,8 @@ function drawInverseRef(id,label,isVoid){
 function lensHeadline(){
  if(lg<-8)return 'Au · опора отсчёта модели, не измеренная фаза атома. Объёмный гексагон — авторская гипотеза.';
  if(lg>27.15)return 'УНИВЁРС 2.0 · аналитическое продолжение, не наблюдение за горизонтом.';
- if(gravityFaces)return 'В одном кадре: каталог и модель контраста плотности CF4. Антифаза меняет видимый отклик, не знак плотности и не регистрацию каталогов.';
- if(phaseSymbols.length)return 'При росте сдвига проступают условные объекты антифазы. Их яркость не измерена; места и первичные свидетельства сохраняются.';
+ if(gravityFaces)return 'Антифаза меняет условный оптический отклик. Контраст плотности CF4 не инвертируется; это контекст, а не физическая регистрация с оптикой.';
+ if(phaseSymbols.length)return 'При сдвиге проступает условный оптический отклик антифазы. Он не измерен. Радиоследы EHT и магнитный контекст не инвертируются.';
  if(goldDeg>0)return 'Сдвиг приглушает привычный отклик. Где нет отдельной опоры, новый сигнал не дорисован.';
  return 'Наша фаза · обычные следы. Цвет и яркость антифазы задаёт модель, а не измеренный сигнал.';
 }
@@ -2618,8 +2618,9 @@ function drawMapLens(){
  }
  if(lg>=22.4&&lg<=27.15&&mag*dSpace*1.7>.15){
   const scope=Math.min(1,(lg-22.4)*1.25,(27.15-lg)*1.5);
-  if(scope>.01)gravityFaces=drawContinuousGravity([-1,1],true,false,scope*.52,false,goldLatent);
+  if(scope>.01)gravityFaces=drawContinuousGravity([-1,1],true,false,scope*.52,false,false);
  }
+ drawBlackHoleEvidence(false);
  if(lg>=-8&&lg<=27.15){
   if(worldCut)phaseInterior=outlineOn();
   for(const [id,lo,hi,label,isVoid] of antiRefs)if(focus===id||(lg>=lo&&lg<=hi))drawInverseRef(id,label,isVoid);
