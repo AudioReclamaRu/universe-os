@@ -1,0 +1,74 @@
+"""One real viewport and one phase slider. Camera and evidence cannot follow the slider."""
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import hashlib, os
+from playwright.sync_api import sync_playwright,expect
+os.chdir(Path(__file__).resolve().parents[2])
+server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+Thread(target=server.serve_forever,daemon=True).start()
+url=os.environ.get('ATLAS_URL',f'http://127.0.0.1:{server.server_port}/giza/prime-16/')
+with sync_playwright() as pw:
+ kw={'executable_path':os.environ.get('CHROME'),'args':['--no-sandbox']}
+ if os.environ.get('HTTPS_ATLAS_PROXY'): kw['proxy']={'server':os.environ['HTTPS_ATLAS_PROXY']}
+ b=pw.chromium.launch(**kw)
+ for w,h in [(1440,1000),(390,844)]:
+  p=b.new_page(viewport={'width':w,'height':h},reduced_motion='reduce',is_mobile=w<600,has_touch=w<600)
+  err=[];p.on('pageerror',lambda e:err.append(str(e)))
+  p.goto(url,wait_until='domcontentloaded')
+  p.wait_for_function('window.universeModel && window.inspectVisibleSky')
+  slider=p.get_by_role('slider')
+  expect(slider).to_have_count(1)
+  expect(slider).to_be_in_viewport()
+  expect(slider).to_have_value('0')
+  expect(p.locator('#zenChannel,#zenDolphin,#openPatterns').first).to_be_hidden()
+  def go(identifier):
+   p.locator('#zenFind').click()
+   p.locator('#zenQuery').fill(identifier)
+   p.locator(f'#zenResults [data-object-id="{identifier}"]').click()
+   p.wait_for_function('id=>universeModel.state().focus===id',arg=identifier)
+  def phase(angle):
+   if angle in (0,180):slider.press('Home' if angle==0 else 'End')
+   else:slider.fill(str(angle))
+   p.wait_for_function('a=>universeModel.state().phaseview.degrees===a',arg=angle)
+   p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+  def view():return p.evaluate('universeModel.state().phaseview')
+  def frame():return hashlib.sha256(p.locator('#scene').evaluate('c=>c.toDataURL()').encode()).hexdigest()
+  go('gaia-bh21')
+  p.wait_for_function("inspectVisibleSky().evidencePins.includes('gaia-bh21')")
+  camera=view()['camera'];coord=p.evaluate("universeModel.screen('gaia-bh21')")
+  data=p.evaluate("document.querySelector('#data-pack').textContent.length")
+  snapshots=[]
+  for angle in (0,45,90,135,180):
+   phase(angle);v=view()
+   assert v['camera']==camera and p.evaluate("universeModel.screen('gaia-bh21')")==coord,v
+   assert abs(v['known']+v['latent']-1)<1e-12
+   assert p.evaluate("inspectVisibleSky().evidencePins.includes('gaia-bh21')")== (angle<180)
+   assert p.evaluate("inspectVisibleSky().phasePins.includes('gaia-bh21')")== (angle>0)
+   snapshots.append(frame())
+  assert len(set(snapshots))==5
+  phase(0);assert frame()==snapshots[0]
+  go('gravity-field')
+  p.wait_for_function('universeModel.state().phaseview.gravityFaces>0')
+  camera=view()['camera'];mesh=view()['gravityFaces'];normal=frame()
+  phase(180)
+  assert view()['camera']==camera and view()['gravityFaces']==mesh and frame()!=normal
+  assert p.evaluate("universeModel.state().positionsStable && universeModel.state().catalog>0")
+  go('au-hg')
+  p.wait_for_function('universeModel.state().phaseview.hexCount===216')
+  assert view()['hexRms']>0
+  phase(0);assert view()['hexRms']==0
+  # The same control survives from the Au anchor through the catalog and analytical model.
+  go('whole')
+  p.wait_for_function("universeModel.state().regime==='theory'")
+  normal=frame();camera=view()['camera']
+  phase(180)
+  assert frame()!=normal and view()['camera']==camera
+  assert p.evaluate("document.querySelector('#data-pack').textContent.length")==data
+  phase(0)
+  p.get_by_role('button',name='Наблюдения, связи и источники').click()
+  expect(slider).to_have_count(1)
+  assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+  assert not err,err
+  print(f'PASS {w}: one slider, five actual frames, reversible; same camera for BH21, CF4, and Q7; Au hex',flush=True)
+ b.close()
