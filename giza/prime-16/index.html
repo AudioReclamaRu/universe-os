@@ -526,7 +526,7 @@ function pyramids(alpha){
      }
  }}
  for(const [q,col,,w,id,highlight] of faces.sort((a,b)=>a[2]-b[2])){
-      const ghost=id===zerokey&&outlineOn()||primeCutId===id;
+      const ghost=outlineOn()||primeCutId===id;
       c.globalAlpha=alpha*(ghost?.13:highlight?1:.91)*(.46+.54*w);
       detailFace(q,col,highlight?'#fff1c8':'#d9b786',highlight?1.55:.5);
      }c.globalAlpha=1;
@@ -543,7 +543,7 @@ function readout(){
  c.font='11px system-ui';c.fillText('I'+(q?' / Q':''),x-13,y+54);
 }
 function draw(){
- if(!W||!H)return;portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;worldReported=[];worldHits=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
+ if(!W||!H)return;portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;worldReported=[];worldHits=[];worldOwners=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
  if(activeStudy!=='map'&&$('masterMode').value==='gravity'){
    $('metric').textContent='Дельфин · нативное поле CF4';$('seen').textContent='Черновик: куб вещества без наложения на каталог';
    drawMaster();drawAtlasLabStudy();drawDistinctionCf4();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
@@ -563,7 +563,7 @@ function draw(){
  $('metric').textContent='Поле порядка '+new Intl.NumberFormat('ru',{maximumSignificantDigits:2}).format(sz)+' '+nice;
  $('seen').textContent=lg>26.2?'Границы наблюдения ≠ границы мира':gfade>.05?'Гиза · '+$('campaign').value:cfade>.05?'Сверхгалактическая сетка · Cosmicflows-4':'Положение и форма на этом масштабе схематичны';
  if(show.obs){
-  dots(campaignPts.get($('campaign').value)||[],gfade*(paleoGiza?.15:.75),'#83dac4',1.45);
+  dots(primeExteriorCampaignPoints($('campaign').value),gfade*(paleoGiza?.15:.75),'#83dac4',1.45);
   if(cfade>.01){const paired=$('paired').checked,stride=lg<23?1:lg<24?2:lg<25?3:6;const pts=[],other=[];
   for(let i=0;i<cfPoints.length;i++){
    if((paired?Math.floor(i/2):i)%stride!==0)continue;
@@ -579,10 +579,10 @@ function draw(){
  }
  if(show.relations&&!detailRockClose()&&![kMain.object,mMain.object].includes(primeCutId)){
   for(const [a,b] of chain){const x=by.get(a),y=by.get(b);if(!x.p||!y.p||((objectBy[a]||objectBy[b])&&(!x.frame||x.frame!==y.frame))||norm(sub(x.p,y.p))>3*S||norm(sub(x.p,y.p))<S*.018)continue;line(x.p,y.p,'#ecc181a8',.8,[4,4])}
-  if(gfade>.05)for(const l of R.relations){const a=by.get(l.from),b=by.get(l.to);if(a?.p&&b?.p&&a.frame&&a.frame===b.frame&&l.class==='spatial')line(a.p,b.p,'#f3c88a95',1,l.evidence==='established_documented'?[]:[4,3])}
+  if(gfade>.05)for(const l of R.relations){const a=by.get(l.from),b=by.get(l.to);if(a?.p&&b?.p&&a.frame&&a.frame===b.frame&&l.class==='spatial'&&(!primeExteriorLiving()||(!primeExteriorHistoricOnly(l.from)&&!primeExteriorHistoricOnly(l.to))))line(a.p,b.p,'#f3c88a95',1,l.evidence==='established_documented'?[]:[4,3])}
  }
  drawExpansion();drawPlanetPortrait();renderSpatialLayers();if(!paleoGiza)drawCasing();if(typeof drawSky==='function')drawSky();atomic();wholeModel();expansionHUD();
- for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
+ for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||primeExteriorLiving()&&primeExteriorHistoricOnly(n.id)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
  drawWorldIdeals();if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawMagnetic({labels:false});if(show.dolphin&&earthWorld.coreFaces>0)drawEarthContext();drawWorldGeometry();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
 }
@@ -1122,7 +1122,7 @@ localMeshes.set(itm.id,{name:'Локальный топологический э
 const itk=sObject('khafre-local','Хефрен · местная схема камер',null,'mod','Питри §73: верхний наклонный, горизонтальный и нижний ход образуют измеренные поперечные сечения разной высоты. Размеры перенесены в метры; длины участков и этажи не масштабированы без полной привязки. Кровля нижней камеры показана отдельно по Вайзу, не считается замером Питри.',['petrie'],2.95,'KHAFRE_PYRAMID','Локальные измерения без геодезического совмещения',O);
 localMeshes.set(itk.id,{name:'Хефрен · измеренные сечения, условные оси',boxes:[
  room('Верхний ход',0,-2,2,2,1.048766,1.201166),room('Горизонтальный ход',-4,-2,1,3,1.056386,1.804924),
- room('Нижняя камера',-5,4,-3,4.92802,5.02668,null)],edges:[[0,1]],metric:'Ход 1,0488 × 1,2012 м: высота нормальна к направлению прохода, не вертикальный ΔZ. Нижняя камера 4,928 × 5,027 м, высота Питри не дана; Вайз оценивал вершину свода в 2,59 м.'});
+ room('Нижняя камера',-5,4,-3,10.45337,3.13309,null)],edges:[[0,1]],metric:'Ход 1,0488 × 1,2012 м: высота нормальна к направлению прохода, не вертикальный ΔZ. Нижняя боковая камера по §78: примерно 10,45 × 3,13 м; отметка пола берётся с отдельного разреза.'});
 const ms=sObject('mers-local','Мересанх III · местная схема',null,'mod','Dunham & Simpson: комнаты A, B, C и погребальная часть сохранены раздельно. Размеры основаны на публикации, а позиции коробок в эскизе топологические.',['mers'],2.95,'MERSYANKH_III_MASTABA','Внутренние помещения, не единая оболочка с GPMP',O);
 const msrc=srcBy[R.observations.find(x=>x.object==='MERSYANKH_III_MAIN_ROOM_A')?.source];
 Src.mers=[msrc?.title||'Dunham & Simpson · Мересанх III',msrc?.url||'https://giza.fas.harvard.edu/sites/8/full/'];
@@ -1563,6 +1563,8 @@ function masterPick(x,y){
 
 const dsmData=extra.master.dsm?.preview;
 const casing=extra.master.casing;
+const primeExteriorCasingIds=new Set(casing?.point_ids||[]);
+const primeExteriorOriginalPoints=(D.giza.find(g=>g.id===casing?.campaign)?.points||[]).filter(p=>!primeExteriorCasingIds.has(p[0])).map(gx);
 const interior=extra.master.interior;
 const histRows=interior?.source_rows??[];
 const histObs=Object.fromEntries(R.observations.map(o=>[o.id,o]));
@@ -1592,7 +1594,7 @@ if(casing){
  put(n,2.4);tie('KHUFU_PYRAMID',n.id,'Участок облицовки; пространственная линия между разными рамками запрещена');
 }
 function drawCasing(){
- if(!casing||$('campaign').value!==casing.campaign||lg>4.5)return;
+ if(!casing||primeExteriorLiving()||$('campaign').value!==casing.campaign||lg>4.5)return;
  if(show.ideal){
   const vs=casing.hull_ENZ.map((p,i)=>gx([i,...p]));
   wire(vs,vs.map((_,i)=>[i,(i+1)%vs.length]),p=>project(p),'#efc378c4',1.8);
@@ -2179,7 +2181,7 @@ function model(id,label,note,features,source){
  const vertices=features.flatMap(f=>f.vertices),a=[0,1,2].map(i=>Math.min(...vertices.map(v=>v[i]))), b=[0,1,2].map(i=>Math.max(...vertices.map(v=>v[i])));
  return {id,label,note,features,center:mid(a,b),extent:Math.max(...b.map((v,i)=>v-a[i])),frame:id==='petrie-khufu'?'PETRIE_1883_LOCAL_ENU_PAVEMENT_Z0':'LOCAL_PARTS_DISPLAY_OFFSETS_NOT_SURVEY',source};
 }
-function khufu(h){
+function khufu(h,liveExtras=false){
  // histMap is E/S/up to suit the former renderer; explicitly flip into E/N/up.
  const get=id=>{const p=h?.get(id);return valid(p)?[p[0],-p[1],p[2]]:null};
  const e=get('ENTRANCE'),dd=get('DESC_END'),n=get('SUB_N_END'),s=get('SUB_S_START'),se=get('SUB_S_END'),a=get('ASC_START'),b=get('ASC_END'),g=get('GG_VIRTUAL_END'),step=get('GG_STEP'),kc=get('KC_NE');
@@ -2216,7 +2218,7 @@ function khufu(h){
  // North/south room footprints and roof elevation are published. Projected lower guide is not a continuous floor.
  const outline=[[0,1],[1,2],[2,3],[3,0]];
  f.push(feature('subterranean','Подземная камера · след обмера кровли',ceiling,outline,[],'plan',palette.rock,P+'#page=98','§37: приблизительно 14,06 × 8,28 м. Только контур кровли; стены вниз и пол не достроены.'));
- return model('petrie-khufu','Хуфу · обмерный разрез по Питри','Локальная система Питри. Ходы — оси между реперами с упрощёнными опубликованными сечениями. Детали с условной посадкой не нанесены. Пол подземной камеры и регистрация в GPMP не заданы.',f.filter(item=>item&&item.evidence!=='estimated-placement'),source);
+ return model('petrie-khufu','Хуфу · обмерный разрез по Питри','Локальная система Питри. Ходы — оси между реперами с упрощёнными опубликованными сечениями. Детали с условной посадкой не нанесены. Пол подземной камеры и регистрация в GPMP не заданы.',f.filter(item=>item&&(item.evidence!=='estimated-placement'||(liveExtras&&item.id==='queen'))),source);
 }
 function local(id,mesh){
  if(!mesh||!Array.isArray(mesh.boxes))return null;
@@ -2238,8 +2240,8 @@ function local(id,mesh){
  }
  return model(id,mesh.name,mesh.metric+' Положение элементов условно; штрих не является трассой. Не GPMP.',parts.concat(edges),source);
 }
-function make(id,histMap,meshMap){
- if(id==='petrie-khufu'||id==='khufu')return khufu(histMap);
+function make(id,histMap,meshMap,liveExtras=false){
+ if(id==='petrie-khufu'||id==='khufu')return khufu(histMap,liveExtras);
  if(['khafre-local','menkaure-local','mers-local','kkt-form'].includes(id))return local(id,meshMap?.get(id));
  return null;
 }
@@ -2307,7 +2309,7 @@ function reconstruct(id){
  if(K){
   section('kf-upper-section','Верхний спуск · сечение',m(41.29),m(47.29),'Питри §73: 41,29 × 47,29 дюйма; высота измерена по нормали к наклону.',143);
   section('kf-horizontal-section','Горизонтальный ход · сечение',m(41.59),m(71.06),'Питри §§73–74: 41,59 × 71,06 дюйма.',144);
-  foot('kf-lower-plan','Нижняя боковая камера · план',4.92802,5.02668,'Питри §78: 16,17 фута E–W × 16,49 фута N–S. Не 10,45 × 3,13 м.',147);
+  foot('kf-lower-plan','Нижняя боковая камера · план',10.45337,3.13309,'Питри §78: 411,9 / 411,2″ E–W и 123,1 / 123,6″ N–S.',147);
   room('kf-burial-walls','Погребальная камера · до верха стены',m((557.9+557.4)/2),m((195.8+195.9)/2),m(206.4),'Питри §75: средние пролёты стен и высота СЗ угла. Показываем стены, не строим кровлю.',144);
  }else{
   foot('mk-paneled-plan','Панельная камера · план',m(124.85),m(153.8),'Питри §85: средние противоположных сторон 125,5 / 124,2 и 153,7 / 153,9 дюйма. Панели и высота не достроены.',157);
@@ -2361,7 +2363,7 @@ function adjustNativeZoom(k){
 function updatePyramidNavigation(){
  const isNative=Object.hasOwn(interiorIds,activeStudy);
  $('interiorQuick').hidden=activeStudy!=='map'||lg<.7||lg>4.65;
- $('interiorQuick').textContent=interiorNames[interiorSelection()];
+ $('interiorQuick').textContent='Хуфу · общий разрез Гизы';
  $('mapReturnQuick').hidden=activeStudy==='map';
  for(const id of ['interiorZoomIn','interiorZoomOut'])$(id).hidden=!isNative;
  if(!isNative)nativeFeatures=0;
@@ -2642,7 +2644,7 @@ const ObserverLaw=(()=>{
 if(typeof module!=='undefined'&&module.exports)module.exports=ObserverLaw;
 
 /* One in-place world, source volume never doubles as datum. No network. */
-let worldCut=false,worldPart=null,worldHits=[],worldReported=[],worldFocusId='',worldDrawerOrigin=null;
+let worldCut=false,worldPart=null,worldHits=[],worldReported=[],worldOwners=[],worldFocusId='',worldDrawerOrigin=null;
 const worldReadouts={
  shell:'Камеры и ходы по Питри. Врезка в корпус использует центр и уровень основания как ориентиры. Это согласованная иллюстрация, а не геодезическая регистрация внутреннего интерьера в GPMP.',
  empty:'Этот участок данным способом не обследован.',
@@ -2663,19 +2665,151 @@ function setGlyph(id,name){const t=$(id);if(t.dataset.icon!==name){t.innerHTML=i
 for(const [id,key] of Object.entries({zenCut:'cut',zenChannel:'eye',zenDolphin:'wave',zenFind:'find',zenEvidence:'evid',zenZero:'zero',zenPlus:'plus',zenMinus:'minus',zenClose:'close',zenFindClose:'close'}))setGlyph(id,key);
 const zerokey='KHUFU_PYRAMID',khufuBase=solids.find(r=>r.object===zerokey);
 const khufuModel=nativeModel('khufu');
+/* Prime historical interiors. Coordinate transfers are local fits, never GPMP surveys. */
+const GizaLiving = (() => {
+ const P='https://pdfs.petrieproject.com/cu31924012038927.pdf';
+ const R='https://www.gizapyramids.org/static/pdf%20library/reisner_gn_books/giza_necropolis_1/ch_6_pp125to141.pdf';
+ const H='https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_fs_simpson1996.pdf';
+ const L='https://rombergintegrali.org/pdf/legon/Khaefre.pdf#page=5';
+ const V='https://menkaure.org/sources/vyse-1840-plate-i.pdf';
+ const U='https://isida-project.org/upuaut-project/thefindings/thefindings.html';
+ const MR='https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/maragioglio_piramidi.pdf#page=57';
+ const phase='ORIGINAL_CONSTRUCTION', fmt='Схема по обмерам; привязка к корпусу приблизительная, не GPMP.';
+ const f=(id,label,v,e,source,detail,kind='part')=>({id,label,vertices:v,edges:e,faces:[],source,detail:detail+' '+fmt,kind,phase,evidence:'publication-local-fit',fill:'transparent',style:{color:kind==='shaft'?'#ffcd8b':kind==='access'?'#8aeee5':'#e7e5b6',width:1.55,dash:[5,3]}});
+ const path=(id,label,pts,url,info,k='access')=>f(id,label,pts,pts.slice(1).map((_,i)=>[i,i+1]),url,info,k);
+ const rim=[[0,1],[1,2],[2,3],[3,0]];
+ function room(id,label,x,y,z,w,l,h,url,info,open=false){
+  const ring=(H,W=w,Len=l)=>[[x-W/2,y-Len/2,z+H],[x+W/2,y-Len/2,z+H],[x+W/2,y+Len/2,z+H],[x-W/2,y+Len/2,z+H]];
+  return f(id,label,h===null?ring(0):ring(0).concat(ring(h)),h===null?rim:rim.concat(rim.map(e=>e.map(a=>a+4)),[[0,4],[1,5],[2,6],[3,7]]),url,info+(h===null?' Только план; высота не задана.':open?' Каркас без потолка.':''));
+ }
+ // Table II: metres S of north base, metres BELOW original base. The first
+ // column is the computed surveyed column, not the author's "Design" values.
+ const kTab={A:[-9.33,0],B:[23.14,12.90],C:[31.02,12.90],D:[31.02,15.34],E:[38.90,12.90],F:[52.39,7.18],G:[61.37,3.55],H:[100.74,3.55],I:[103.23,3.55],J:[45.35,3.55],K:[42.77,3.55],L:[9.69,-12.92]};
+ function khafre(n){
+  const p=(s,e=12.45362)=>[e,n-kTab[s][0],-kTab[s][1]], k=(s)=>p(s);
+  // Petrie §78 has two N/S walls of XI~411 inches; they bound the E–W
+  // span of the lower side-room (not the small isolated room used in 16.3).
+  const w=(411.9+411.2)*.0254/2,l=(123.1+123.6)*.0254/2;
+  const de=p('D',12.45362-3.1),lo=room('kf-lower-plan','Хефрен · нижняя боковая камера',de[0]-w/2,de[1],de[2],w,l,null,P+'#page=147','Питри §78: стены E–W 411,9 / 411,2″, N–S 123,1 / 123,6″. Уровень D по обмеру Легона. Восточный подход приблизительно перенесён с плана.');
+  return [
+   path('kf-upper','Хефрен · верхний вход и спуск',[k('L'),k('K'),k('J'),k('G'),k('H')],L,'Промеры Легона, табл. I–II, и Питри §§73–75. Вход — реконструированный уровень у первоначальной грани.'),
+   path('kf-lower','Хефрен · нижний вход из двора',[k('A'),k('B'),k('C'),k('E'),k('F'),k('G')],L,'Нижний вход и стык двух ветвей, точки A–G по табл. II.'),
+   path('kf-lower-branch','Хефрен · спуск в боковую камеру',[k('C'),de],L,'Отвод на запад, отметки C и D из табл. II; плановая посадка ориентировочная.'),
+   lo,
+   path('kf-niche-n-mark','Хефрен · северная слепая выемка',[[10.319,n-103.23+2.4875,-3.55],[10.319,n-103.23+2.4875,-2.55]],P+'#page=145','Отметка места слепой выемки на северной стене (~5,04 м от восточной). Высота маркера условная, полного канала нет.','shaft'),
+   path('kf-niche-s-mark','Хефрен · южная слепая выемка',[[10.311,n-103.23-2.4875,-3.55],[10.311,n-103.23-2.4875,-2.55]],P+'#page=145','Отметка места слепой выемки на южной стене (~5,04 м от восточной). Высота маркера условная, полного канала нет.','shaft'),
+   room('kf-burial-walls','Хефрен · погребальная камера',47*.0254+(557.65*.0254)/2,n-103.23,-3.55,557.65*.0254,195.85*.0254,206.4*.0254,P+'#page=144','Питри §75: средние пролёты и высота СЗ стены. Ось кровли I по Легону; кровля не достроена.',true)
+  ];
+ }
+ function menkaure(n,h){
+  const a=[0,n*(1-4.2/h),4.2], ang=(26+2/60)*Math.PI/180;
+  const station=(d)=>[0,a[1]-Math.cos(ang)*d,a[2]-Math.sin(ang)*d];
+  const b=station(31.6992), p=[0,b[1]-1.2954,b[2]], q=[0,p[1]-3.906,p[2]], t=[0,q[1]-4.0894,q[2]];
+  const e=[0,t[1]-12.573*Math.cos(4*Math.PI/180),t[2]-12.573*Math.sin(4*Math.PI/180)];
+  const j=[0,e[1]-1.93,e[2]], d=[-Math.sqrt(9.881**2-4.98**2),j[1],j[2]-4.98], g=[d[0]-3.048,d[1],d[2]];
+  const un=[0,e[1],e[2]+2.99], un2=[0,un[1]+5.1054,un[2]], al=(27+34/60)*Math.PI/180, end=[0,un2[1]+19.3802*Math.cos(al),un2[2]+19.3802*Math.sin(al)];
+  return [
+   path('mk-entrance','Менкаура · северный спуск',[a,station(8.81),b,p],V,'Пэрринг: 31,70 м наклонного хода, 26°02′. Начальная отметка по Питри §84.'),
+   room('mk-paneled','Менкаура · панельная камера',0,(p[1]+q[1])/2,p[2],3.17119,3.90652,null,P+'#page=156','Питри §85: план панельной камеры; орнамент не подменён типовым рельефом.'),
+   path('mk-portcullis-hall','Менкаура · три позиции затворов',[q,t,e],V,'Пэрринг, табл. I; ход до скальной предкамеры. Не три произвольных боковых камеры.'),
+   room('mk-ante','Менкаура · скальная предкамера',-1.95,j[1],e[2],14.22,3.862,null,P+'#page=157','Питри §86: план; высота у северного проёма не распространена на всю кровлю.'),
+   path('mk-granite-descent','Менкаура · спуск к гранитной камере',[j,d,g],V,'Нижняя ветвь на запад по плану и разрезу Пэрринга; переходы идеализированы.'),
+   room('mk-granite','Менкаура · гранитная погребальная камера',g[0]-3.30,g[1],g[2],6.60,2.633,2.6835,P+'#page=158','Питри §87: средний габарит и высота стен до свода; полуцилиндр по одному размеру не достраивается.',true),
+   room('mk-niches','Менкаура · камера с шестью нишами',d[0]-1.1,d[1]+3.7,d[2]+1.37,1.9177,5.2845,2.0015,P+'#page=158','Питри §88: четыре ниши с востока и две с севера, размеры самих ниш не дорисованы; относительная посадка по схеме Пэрринга.'),
+   path('mk-blind','Менкаура · древний тупиковый ход',[un,un2,end],V,'Питри §§86, 89 и Пэрринг: заброшенный древний верхний ход. Поздний пролом и наружная связь не показаны.','shaft')
+  ];
+ }
+ const minors={
+  GI_A:{page:6,fig:63,run:16.55,slope:31,level:2.8,w:3.55,l:2.97,h:2.49,turn:[1.75,4.25,3.1,3.1],join:3.9,pos:'north'},
+  GI_B:{page:6,fig:64,run:15.95,slope:35,level:3.3,w:3.88,l:3.12,h:3.35,turn:[3.05,2.77,2.9,.77],join:3.65,pos:'south'},
+  GI_C:{page:7,fig:65,run:15.15,slope:28,level:0,w:3.73,l:2.89,h:2.9,turn:[2.6,3.35,2.2,.25],join:2.0,pos:'mid'},
+  GII_A:{page:7,fig:66,run:11.0,slope:29,level:.8,w:6.8,l:2.5,h:2.05,step:1.025},
+  GIII_A:{page:8,fig:67,run:13.10,slope:27,level:2.70,w:7.72,l:3.17,h:2.61,ramp:2.15},
+  GIII_B:{page:9,fig:68,run:9.90,slope:27,level:0,w:2.66,l:5.84,h:3.15,turn:[4.19,3.12,2.61,0],join:1.95,pos:'north',inner:1.15},
+  GIII_C:{page:10,fig:69,run:15.54,slope:null,level:0,w:3.45,l:7.92,h:null,turn:[2.61,4.16,2.28,1.14],join:2.10,pos:'south',ahead:1}
+ };
+ function minor(id,n){
+  if(id==='GI_D'){
+   const y=n-3.75, slope=26.5*Math.PI/180, s=y-5.25*Math.cos(slope), o=s-1.6875, b=-.55-5.25*Math.sin(slope);
+   const v=[[-3.96,o-1.7,b],[3.96,o-1.675,b],[3.96,o+1.675,b],[-3.96,o+1.7,b],[-3.96,o-1.225,b+2.85],[3.96,o-1.175,b+2.85],[3.96,o+1.175,b+2.85],[-3.96,o+1.225,b+2.85]];
+   return [path(id+'-access','GI-d · входной спуск',[[0,y,0],[0,s,b+.55]],H,'Хавасс: 5,25 м по скату, 1,05 м ширина, наклон 25–28°; построено по среднему углу как схема.','shaft'),
+    f(id+'-room','GI-d · сужающиеся скальные стены',v,rim.concat(rim.map(e=>e.map(a=>a+4)),[[0,4],[1,5],[2,6],[3,7]]),H,'Длина 7,92 м; глубина вырубки 2,85 м. Верх стен сужается. Утраченный потолок не восстановлен.')];
+  }
+  const a=minors[id];if(!a)return [];
+  const url=R+'#page='+a.page, label=id.replaceAll('_','-');
+  // Figures 63–68, approximate graphical slopes. For incomplete III-c
+  // no vertical geometry is transferred; only its footprint is drawn.
+  const text='Райзнер, рис. '+a.fig+': горизонтальная длина спуска '+a.run+' м. '+(a.slope===null?'Показан план без высот.':'Наклон приблизительно снят с разреза; уровень входа принят опорным.');
+  const N=n+(a.ahead||0), y=N-a.run,z=a.slope===null?0:-a.run*Math.tan(a.slope*Math.PI/180);
+  const reach=y-a.level-(a.ramp||0), fs=[path(id+'-access',label+' · входной спуск',[[0,N,0],[0,y,z]],url,text,'shaft')];
+  let zroom=z,xc=0, yc=reach-a.l/2;
+  if(a.turn){
+   const [tw,tl,th,d]=a.turn,tx=-(tw/2-.55),ty=reach-tl/2;
+   const wf=z-d, west=tx-tw/2, zc=a.slope===null?0:wf-(a.inner||0);
+   const zy=a.pos==='north'?ty+tl*.20:a.pos==='south'?ty-tl*.20:ty;
+   xc=west-a.join-a.w/2;yc=zy;zroom=zc;
+   if(a.level>0)fs.push(path(id+'-level',label+' · подвод к поворотному помещению',[[0,y,z],[0,reach,z]],url,'Отрезок опубликованной длины; уровень продолжает наклонный ход.'));
+   if(id!=='GI_C')fs.push(room(id+'-turn',label+' · поворотное помещение',tx,ty,wf,tw,tl,a.slope===null?null:th,url,'План и размеры по Райзнеру; стыки комнат условны.'));
+   else{
+    // Keep the built L corridor, not the earlier unblocked rectangle.
+    fs.push(path(id+'-turn-l',label+' · Г-образный проход',[[0,reach,z],[0,zy,wf],[west,zy,wf]],url,'Рис. 65: древняя закладка превратила поворотное помещение в Г-образный ход.'));
+   }
+   fs.push(path(id+'-side',label+' · ответвление к камере',[[west,zy,wf],[west-a.join,zy,zc]],url,'Длина и боковой вход по Райзнеру; высотный стык приблизительный.'));
+  }else{
+   const turn=reach+a.level, y0=reach, z0=z-(a.ramp? a.ramp*Math.tan(a.slope*Math.PI/180):0);
+   zroom=z0-(a.step||0);
+   fs.push(path(id+'-level',label+' · подход к камере',[[0,y,z],[0,turn,z0],[0,y0,z0]],url,'Последовательность по разрезу; у GII-a вход над полом, у GIII-a есть рампа затвора.'));
+  }
+  fs.push(room(id+'-room',label+' · погребальная камера',xc,yc,zroom,a.w,a.l,a.h,url,'Опубликованный габарит камеры'+(id==='GIII_C'?'; северная часть не докопана до проектного пола.':'.')));
+  if(id==='GIII_A')fs.push(room(id+'-coffin-pit','G III-a · древний приямок',xc-1.8,yc,zroom-.85,2.45,1.85,.85,url,'Приямок у западного конца, не поздняя шахта.',true));
+  return fs;
+ }
+ function khufuExtra(old){
+  const king=old.find(o=>o.id==='king'), queen=old.find(o=>o.id==='queen');
+  if(!king||!queen)return [];
+  const bound=(a,i)=>[Math.min(...a.vertices.map(p=>p[i])),Math.max(...a.vertices.map(p=>p[i]))];
+  const mouth=(r,n,o,w,Hc)=>[bound(r,0)[1]-o-w/2,bound(r,1)[n?1:0],bound(r,2)[0]+Hc];
+  const ks=mouth(king,0,2.49,.18,1.03),kn=mouth(king,1,2.48,.21,1.04);
+  const qs=mouth(queen,0,2.88,.21,0.18),qn=mouth(queen,1,2.90,.21,0.18);
+  const endpoint=(p,n,d,a)=>[p[0],p[1]+d*Math.cos(a*Math.PI/180)*(n?1:-1),p[2]+d*Math.sin(a*Math.PI/180)];
+  const qa=[qs[0],qs[1]-2,qs[2]],na=[qn[0],qn[1]+1.9304,qn[2]];
+  const d=63.6-2,dn=63-1.9304;
+  const nk=[kn[0],kn[1]+2.5,kn[2]], sk=[ks[0],ks[1]-2,ks[2]];
+  const desc=old.find(o=>o.id==='descending'), gg=old.find(o=>o.id==='gallery');
+  const targets=[
+   path('khufu-king-s','Хуфу · южная шахта камеры царя',[ks,sk,[5.2,-64.7,77.55]],U,'Гантенбринк: устье и отметка выхода на открытое ядро. Штрих — связующая схема; выход в первоначальной облицовке не задан.','shaft'),
+   path('khufu-king-n','Хуфу · северная шахта камеры царя',[kn,nk,[1.57,65.1,78.43]],U,'Гантенбринк: устье и отметка выхода на открытом ядре. Западные обходы не заменены претензией на точную трассу.','shaft'),
+   path('khufu-queen-s','Хуфу · южная шахта камеры царицы',[qs,qa,endpoint(qa,false,d,39)],'https://doi.org/10.1002/rob.21451','Длина до блока по роботу 63,6 м. Штриховая ось, не точная трасса; древнее закрытие сохранено, отверстие 2002 года и наружный выход не показаны.','shaft'),
+   path('khufu-queen-n','Хуфу · северная шахта камеры царицы',[qn,na,[na[0]-3,na[1]+15,na[2]+10],endpoint([na[0]-3,na[1]+15,na[2]+10],true,dn-18,38)],U,'Известен западный обход и закрытый конец. Изломы приблизительные; сквозного выхода нет.','shaft')
+  ];
+  if(desc&&gg){
+   const first=gg.vertices.slice(0,gg.vertices.length/2), n=first[0], bottom=desc.vertices.slice(desc.vertices.length/2)[0];
+   targets.push(path('khufu-well','Хуфу · колодезная шахта',[ [n[0]-1.7,n[1]-.90,n[2]-.66],[n[0]-3.1,n[1]-.90,n[2]-8.61],[n[0]-4,n[1]-5,n[2]-17],[bottom[0]-.15,bottom[1]+7.5,bottom[2]+3.5] ],MR,'По разрезу Мараджольо и Ринальди: вход из Большой галереи, шахта мимо естественной трещины и выход к нисходящему ходу. Позднее расширение грота и пробоины не моделируются; узлы условны.','shaft'));
+  }
+  const pitTop=-1254*.0254,pitStep=-1321*.0254;
+  const pitRim=z=>[[4.05,-5.75,z],[5.28,-4.43,z],[6.58,-5.70,z],[5.22,-7.00,z]];
+  targets.push(f('khufu-square-pit','Хуфу · древний квадратный приямок',pitRim(pitTop).concat(pitRim(pitStep)),rim.concat(rim.map(e=>e.map(a=>a+4)),[[0,4],[1,5],[2,6],[3,7]]),P+'#page=99','Питри §37: древняя выемка подземной камеры до первой ступени, около 67 дюймов. Положение и углы приблизительны; глубокое круглое бурение Перринга исключено.','shaft'));
+  targets.push(f('khufu-queen-guide','Хуфу · камера царицы',queen.vertices,queen.edges,P+'#page=105','Размеры по Питри, посадка приблизительная. Только незалитый каркас.'));
+  return targets;
+ }
+ return {khafre,menkaure,minor,khufuExtra,kTab};
+})();
+
 const khufuWorld=p=>add(khufuBase.center,[p[0],-p[1],p[2]]);
 const scalarTarget=f=>{
  const n=f.vertices.length;
  const lo=[0,1,2].map(j=>Math.min(...f.vertices.map(p=>p[j]))),hi=[0,1,2].map(j=>Math.max(...f.vertices.map(p=>p[j])));
- return {where:khufuWorld(lo.map((v,j)=>(v+hi[j])/2)),lg:Math.log10(Math.max(4,...hi.map((v,j)=>v-lo[j]))*.92)};
+ const local=lo.map((v,j)=>(v+hi[j])/2);
+ return {local,where:khufuWorld(local),lg:Math.log10(Math.max(4,...hi.map((v,j)=>v-lo[j]))*.92)};
 };
-function outlineOn(){return !!khufuBase&&worldCut&&lg<=3.35&&lg>=-1;}
+function outlineOn(){return !!khufuBase&&worldCut&&gizaPrimeOn&&!paleoGiza&&lg<=3.6&&lg>=-1;}
 function showWorldCut(recenter=true){
  if(!khufuModel||!khufuBase)return;
+ if(!gizaPrimeOn||paleoGiza){pp.value='prime';pp.onchange();}
  if(mapCamera)returnToMap();
  if(mapChannel!=='catalog')setMapChannel('catalog');
  worldCut=true;worldPart=null;focus=zerokey;detail(by.get(zerokey));
- if(recenter){pan=[0,0];fly(2.40,khufuBase.center);}
+ if(recenter){pan=[0,0];const group=solids.map(x=>x.center),mid=[0,1,2].map(j=>(Math.min(...group.map(x=>x[j]))+Math.max(...group.map(x=>x[j])))/2);fly(2.92,mid);}
  request();
 }
 function jumpWorldPart(f){
@@ -2689,27 +2823,46 @@ $('jump').onclick=()=>{
  if(focus===zerokey||focus==='petrie-khufu'){showWorldCut(true);return;}
  priorWorldJump();
 };
-$('interiorQuick').onclick=()=>interiorSelection()==='khufu'?showWorldCut(true):openPyramidStudy(interiorSelection());
+$('interiorQuick').onclick=()=>showWorldCut(true);
+let livingCutCache=null;
+function livingCutModels(){
+ if(livingCutCache)return livingCutCache;
+ const q=PyramidInteriors.make('khufu',histMap,localMeshes,true);
+ const models=[{id:zerokey,pose:khufuWorld,features:[...khufuModel.features,...GizaLiving.khufuExtra(q?.features||[])]}];
+ for(const [id,build] of [[kMain.object,GizaLiving.khafre],[mMain.object,GizaLiving.menkaure]]){
+  const body=solids.find(o=>o.object===id),pose=detailPose(body),half=Math.max(...body.base.map(v=>Math.abs(v[1]-body.center[1])));
+  models.push({id,pose,features:build(half,body.nominal_height_m)});
+ }
+ for(const id of Object.keys(minorInteriorEvidence)){
+  const body=minorPrime.get(id), center=body?.p??zShapes.get(id);
+  if(!Array.isArray(center))continue;
+  models.push({id,pose:p=>add(center,[p[0],-p[1],p[2]]),features:GizaLiving.minor(id,(body?.B??45.5)/2)});
+ }
+ livingCutCache=models.filter(m=>m.features.length);
+ return livingCutCache;
+}
 function drawWorldGeometry(){
- worldHits=[];worldReported=[];
+ worldHits=[];worldReported=[];worldOwners=[];
  if(!outlineOn()||activeStudy!=='map'||useNativeGravity()||!show.ideal||!khufuModel)return;
- const q=project(khufuBase.center),spread=mag*240;
- if(!q||q[0]+spread<0||q[0]-spread>W||q[1]+spread<0||q[1]-spread>H)return;
- const m={...khufuModel,features:khufuModel.features.map(f=>({...f,style:{...f.style,color:f.id===worldPart?'#fff5d5':f.style.color,width:f.id===worldPart?3.5:Math.max(1.3,f.style.width),dash:f.style.dash.length?f.style.dash:[7,2]}}))};
- const pr=p=>project(khufuWorld(p));
- c.save();PyramidInteriors.draw(c,m,pr,{labels:false,fill:false});c.restore();
- worldHits=m.features.map(f=>({f,pts:f.vertices.map(pr)}));
- worldReported=m.features.map(f=>f.id);
+ for(const {id,pose,features} of livingCutModels()){
+  const f2=features.map(f=>({...f,owner:id,style:{...f.style,color:f.id===worldPart?'#fff5d5':f.style.color,width:f.id===worldPart?3.5:Math.max(1.4,f.style.width),dash:f.style.dash.length?f.style.dash:[7,2]}}));
+  const pr=p=>project(pose(p));
+  c.save();PyramidInteriors.draw(c,{features:f2},pr,{labels:false,fill:false});c.restore();
+  const drawn=f2.map(f=>({f,pts:f.vertices.map(pr),pose}));
+  worldHits.push(...drawn);
+  worldReported.push(...f2.map(f=>f.id));
+  if(drawn.some(row=>row.pts.some(p=>p&&p[0]>=0&&p[0]<=W&&p[1]>=0&&p[1]<=H)))worldOwners.push(id);
+ }
 }
 function pickWorldGeometry(x,y){
  if(activeStudy!=='map'||lg<-.2||lg>3.64||!khufuBase||useNativeGravity())return false;
- let f0=null,best=12;
- for(const {f,pts} of worldHits)for(const [i,j] of f.edges){
-  const [a,b]=[pts[i],pts[j]],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.min(1,Math.max(0,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));
+ let f0=null,pose0=null,best=9;
+ for(const {f,pts,pose} of worldHits)for(const [i,j] of f.edges){
+  const [a,b]=[pts[i],pts[j]];if(!a||!b)continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.min(1,Math.max(0,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));
   const d=Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t);
-  if(d<best){best=d;f0=f;}
+  if(d<best){best=d;f0=f;pose0=pose;}
  }
- if(f0){worldPart=f0.id;focus=zerokey;const q=scalarTarget(f0);noteNavSelection({id:zerokey+':'+f0.id,name:f0.label},q.where,q.lg);request();if(!drawer.hidden)partDetail();return true;}
+ if(f0){const id=f0.owner??zerokey;detail(by.get(id));worldPart=f0.id;const q=scalarTarget(f0);noteNavSelection({id:id+':'+f0.id,name:f0.label},pose0?pose0(q.local):q.where,q.lg);if(drawer.hidden)openDrawer();else partDetail();request();return true;}
  if(worldCut)return false;
  const a=khufuBase.center, pts=hull([...khufuBase.base,[a[0],a[1],a[2]+khufuBase.nominal_height_m]].map(project));
  let inside=false;
@@ -2721,16 +2874,17 @@ function pickWorldGeometry(x,y){
  return false;
 }
 function partDetail(){
- if(!worldCut||focus!==zerokey)return;
+ if(!worldCut)return;
  const root=$('objectDetail');root.querySelector('#zenPartInfo')?.remove();
  const g=elem('section');g.id='zenPartInfo';
- const list=elem('div');list.className='partButtons';g.append(elem('p',worldReadouts.shell),list);
- for(const f of khufuModel.features.filter(x=>x.label)){
+ const list=elem('div');list.className='partButtons';g.append(elem('p','Общий разрез живой Гизы. Пунктир: локальный план или обмер, привязанный к контуру памятника приблизительно; не геодезия.'),list);
+ const group=livingCutModels().find(m=>m.id===focus);
+ for(const f of group?.features??[]){
   const b=elem('button',f.label);b.type='button';b.setAttribute('aria-pressed',String(f.id===worldPart));
-  b.onclick=()=>jumpWorldPart(f);list.append(b);
+  b.onclick=()=>{worldPart=f.id;const q=scalarTarget(f);pan=[0,0];fly(q.lg,group.pose(q.local));partDetail();request();};list.append(b);
  }
- const f=khufuModel.features.find(x=>x.id===worldPart);
- if(f){g.prepend(elem('h3',f.label),elem('p',f.detail));srcLink(g,'Питри · исходное описание',f.source);}
+ const f=group?.features.find(x=>x.id===worldPart);
+ if(f){g.prepend(elem('h3',f.label),elem('p',f.detail));srcLink(g,'Источник обмера или плана',f.source);}
  root.prepend(g);
 }
 const finder=$('zenFinder'),qInput=$('zenQuery'),found=$('zenResults'),drawer=$('zenInspector');
@@ -2769,7 +2923,7 @@ aliases['magnetic-earth']='магнитное поле земли магнито
 const normText=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 function filterWorld(){
  const query=normText(qInput.value),parts=khufuModel.features.filter(f=>f.label).map(f=>({name:f.label,key:'Хуфу '+f.label,part:f}));
- const all=[...new Set([...shortcuts,...[...$('waypoint').options].map(o=>o.value),...by.keys()])].filter(id=>by.has(id))
+ const all=[...new Set([...shortcuts,...[...$('waypoint').options].map(o=>o.value),...by.keys()])].filter(id=>by.has(id)&&(!primeExteriorLiving()||!primeExteriorHistoricOnly(id)))
   .map(id=>({id,name:by.get(id).name,key:id+' '+(aliases[id]||'')+' '+by.get(id).name}));
  const mo=query&&typeof moonCatalogSearch==='function'?moonCatalogSearch(qInput.value,12).map(x=>({name:x.title,id:x.id})):[];
  const list=query?[...parts.filter(n=>query.split(' ').every(t=>normText(n.key).includes(t))),...(typeof gazetteerSearch==='function'?gazetteerSearch(query):[]),...mo,...(typeof smallMoonCatalogSearch==='function'&&query?smallMoonCatalogSearch(qInput.value,8).map(x=>({name:x.title,id:x.id})):[]),...(typeof earthPlaceSearch==='function'?earthPlaceSearch(query):[]),...all.filter(n=>query.split(' ').every(t=>normText(n.key).includes(t)))]:
@@ -2843,7 +2997,7 @@ function syncObserverReport(){
 }
 function inspectWorld(){
  const a=worldAgreement(),v=worldCoverage();
- return {cut:worldCut,part:worldPart,features:[...worldReported],sourceFrame:khufuModel.frame,
+ return {cut:worldCut,part:worldPart,features:[...worldReported],owners:[...worldOwners],sourceFrame:'PUBLISHED_LOCAL_FRAMES_BODY_FIT_NOT_GPMP',
   volumes:[...worldVolumes],operator:{coverage:v.state,prior:a.prior?.verdict??'FAIL',comparison:a.state}};
 }
 $('zenContents').append(document.querySelector('#app > aside'));
@@ -3104,7 +3258,7 @@ function drawGizaPlaces(){
   for(const f of a.faces){const q=f.map(i=>m[i]);polys.push({q,z:q.reduce((s,p)=>s+p[2],0)/q.length,id:a.id});}
  }
  c.save();
- for(const {q,z,id} of polys.sort((a,b)=>a.z-b.z)){c.globalAlpha=primeCutId===id?.24:1;
+ for(const {q,z,id} of polys.sort((a,b)=>a.z-b.z)){c.globalAlpha=(primeCutId===id||(outlineOn()&&Object.hasOwn(minorInteriorEvidence,id)))?.22:1;
   c.fillStyle='#ca996cb4';c.strokeStyle='#e2b5869c';c.lineWidth=.85;c.setLineDash([3,3]);
   c.beginPath();c.moveTo(...q[0].slice(0,2));
   for(const p of q.slice(1))c.lineTo(...p.slice(0,2));
@@ -3919,7 +4073,7 @@ function navPickBuilt(x,y){
  }
  const win=candidates.sort((a,b)=>b.z-a.z)[0];
  if(!win?.n)return false;
- if(win.n.id!==zerokey){worldCut=false;worldPart=null;}
+ if(win.n.id!==zerokey){worldPart=null;if(!outlineOn())worldCut=false;}
  detail(win.n);return true;
 }
 function navPickBodySurface(x,y){
@@ -3953,6 +4107,10 @@ navNorth.onclick=()=>{
 
 /* Giza Prime is a set of explicitly distinguished reconstruction layers. */
 let gizaPrimeOn=true,paleoGiza=false,primeCutId=null;
+function primeExteriorLiving(){return gizaPrimeOn&&!paleoGiza;}
+function primeExteriorHistoricOnly(id){return id==='KHUFU_AL_MAMUN_PASSAGE'||id===casing?.object;}
+function primeExteriorKhafreBands(h){return primeExteriorLiving()?[0,1.38/h,1]:[0,1.38/h,.72,1];}
+function primeExteriorCampaignPoints(id){return primeExteriorLiving()&&id===casing?.campaign?primeExteriorOriginalPoints:campaignPts.get(id)||[];}
 let primeFacetCount={},primeCourses=0,primeCutFeatures=[],primeRegionDrawn=0;
 Src.primeMenkaure=['Zahi Hawass · комплекс Менкаура, §III.3','https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_diss_1987.pdf#page=283'];
 Src.primeGIII=['Digital Giza · G III-a и связанные планы','https://giza.fas.harvard.edu/sites/2295/full/'];
@@ -4037,7 +4195,7 @@ function drawPrimePyramids(){
  }
  c.save();
  for(const [q,,shade,object] of list.sort((a,b)=>a[1]-b[1])){
-  c.globalAlpha=object===primeCutId?.29:1;c.fillStyle=['#7b5736','#b68654','#c39762','#a8794e','#d6ae77'][shade];c.strokeStyle='#e2bc82a8';c.setLineDash([3,3]);c.lineWidth=.85;
+  c.globalAlpha=(outlineOn()||object===primeCutId)?.22:1;c.fillStyle=['#7b5736','#b68654','#c39762','#a8794e','#d6ae77'][shade];c.strokeStyle='#e2bc82a8';c.setLineDash([3,3]);c.lineWidth=.85;
   c.beginPath();c.moveTo(q[0][0],q[0][1]);for(const p of q.slice(1))c.lineTo(p[0],p[1]);c.closePath();c.fill();c.stroke();
  } c.restore();
  const near=lg<2.32;
@@ -4070,10 +4228,11 @@ function drawPrimePyramids(){
  }
 
 }
-function inspectPrimePyramids(){return {enabled:gizaPrimeOn,paleo:paleoGiza,facets:primeFacetCount,minor:[...minorPrime.keys()],courses:primeCourses,cut:primeCutFeatures,regional:primeRegionDrawn};}
+function inspectPrimePyramids(){return {enabled:gizaPrimeOn,paleo:paleoGiza,exterior:{khafreBands:primeExteriorKhafreBands(kMain.nominal_height_m),historicalOverlay:!primeExteriorLiving()&&!paleoGiza,scopedArchiveIds:['KHUFU_AL_MAMUN_PASSAGE',casing?.object].filter(Boolean),archiveCasingPoints:primeExteriorCasingIds.size},facets:primeFacetCount,minor:[...minorPrime.keys()],courses:primeCourses,cut:primeCutFeatures,regional:primeRegionDrawn};}
 const primeView=group($('zenInspector'),'Гиза · режим реконструкции');
 const pp=elem('select');pp.id='primeView';pp.setAttribute('aria-label','Режим реконструкции Гизы');
 for(const [x,y] of [['prime','Гиза Прайм'],['survey','Опорная модель'],['paleo','Скальные массивы · 100 000 лет назад']])option(pp,x,y);
+const primeExteriorModeNote=elem('p','В Прайме у Хафры восстановлена сплошная известняковая облицовка над условным гранитным поясом; форма вершины и высота пояса не подтверждены полностью. Поздний проход аль-Мамуна и архивный остаток облицовки Хуфу доступны в Опорной модели.');primeView.append(primeExteriorModeNote);
 primeView.append(pp,elem('p','Штрихом отмечены сценарии и элементы с условной посадкой. Для интерьеров без подтверждённой посадки доступны обмеры, а не объёмы в корпусе. Древность породы не датирует памятник.'));
 pp.onchange=()=>{gizaPrimeOn=pp.value!=='survey';paleoGiza=pp.value==='paleo';primeCutId=null;if(paleoGiza){worldCut=false;worldPart=null;}request()};
 const prevPrimeJump=$('jump').onclick;
@@ -5028,12 +5187,12 @@ const detailColor=(d,t,facet)=>{
  if(d.object==='MENKAURE_PYRAMID'&&t* d.nominal_height_m<16.39)return granite[dark];
  if(d.object==='KHAFRE_PYRAMID'){
   if(t*d.nominal_height_m<1.38)return granite[dark];
-  if(t>.72)return ['#fff0c9','#e9d7af','#d8c09a'][dark];
+  if(primeExteriorLiving()||t>.72)return ['#fff0c9','#e9d7af','#d8c09a'][dark];
  }
  return d.object==='KHUFU_PYRAMID'?['#f5dfbd','#d8bf99','#c4a97f'][dark]:lime[dark];
 };
 function detailShellBands(d,t,facet){
- const h=d.nominal_height_m, cuts=d.object==='MENKAURE_PYRAMID'?[0,16.39/h,1]:d.object==='KHAFRE_PYRAMID'?[0,1.38/h,.72,1]:[0,1];
+ const h=d.nominal_height_m, cuts=d.object==='MENKAURE_PYRAMID'?[0,16.39/h,1]:d.object==='KHAFRE_PYRAMID'?primeExteriorKhafreBands(h):[0,1];
  const rec=detailRecords.get(focus), casingPick=rec?.body===d.object&&rec.kind==='облицовка',out=[];
  for(let i=1;i<cuts.length;i++){
   const u=cuts[i-1],v=cuts[i],q=[detailInterp(t[0],t[2],u),detailInterp(t[1],t[2],u),detailInterp(t[1],t[2],v)];
@@ -5197,15 +5356,10 @@ function drawGizaExcavation(){
 }
 function syncGizaDetail(){
  const b=$('zenCut'),id=detailRecords.get(focus)?.body||focus,ex=[EXC,EXCW].includes(id);
- if(ex||detailPyramidNames[id]){
-  const text=ex?'50573 · следующий вариант выемки':detailPyramidNames[id]+(id===zerokey?' · локальный разрез':' · обмеры без посадки');
-  b.title=text;b.setAttribute('aria-label',text);
-  b.setAttribute('aria-pressed',String(ex?excavIndex>=0:id===zerokey?outlineOn():primeCutId===id));
-  if(ex&&detailExcavFrame) $('zenName').textContent='50573 · '+excavChoices[excavIndex<0?2:excavIndex].toLowerCase();
- } else if(Object.hasOwn(minorInteriorEvidence,id)||id==='KKT_MONUMENT'||id.startsWith('kkt-lower-')||id==='kkt-rock-chapel'){
-  b.title='Интерьер · показать источник';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed','false');
- } else if(primeCutId===focus)b.setAttribute('aria-pressed','true');
- else {b.title='Разрез';b.setAttribute('aria-label','Разрез');}
+ const title=ex?'50573 · следующий вариант выемки':'Хуфу · общий разрез Гизы';
+ b.title=title;b.setAttribute('aria-label',title);
+ b.setAttribute('aria-pressed',String(ex?excavIndex>=0:outlineOn()));
+ if(ex&&detailExcavFrame) $('zenName').textContent='50573 · '+excavChoices[excavIndex<0?2:excavIndex].toLowerCase();
 }
 function inspectGizaDetail(){
  const m=detailRecords.get(focus);
@@ -5217,11 +5371,8 @@ $('zenCut').onclick=()=>{
  if([EXC,EXCW].includes(id)){
   excavIndex=excavIndex===0?1:excavIndex===1?-1:0;if(!drawer.hidden)renderDetailParts();request();return;
  }
- if(focus!==id&&detailPyramidNames[id]){
-  detail(by.get(id));if(id===zerokey){showWorldCut(true);return;}
- }
- detailPart=null;
- detailCutPrev();renderDetailParts();
+ if(worldCut&&outlineOn()){worldCut=false;worldPart=null;request();return;}
+ detailPart=null;showWorldCut(true);
 };
 const detailEvidencePrev=$('zenEvidence').onclick;
 $('zenEvidence').onclick=()=>{detailEvidencePrev();if(!drawer.hidden)renderDetailParts();};
@@ -5237,7 +5388,7 @@ $('jump').onclick=()=>{
   }
  }else if(detailRecords.has(focus)||[kMain.object,mMain.object].includes(focus)){
   if(paleoGiza){pp.value='prime';pp.onchange();}
-  primeCutId=null;worldCut=false;worldPart=null;
+  primeCutId=null;worldPart=null;
  }
  return detailOldJump();
 };
