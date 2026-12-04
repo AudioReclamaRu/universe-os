@@ -295,7 +295,8 @@ body.observer-shell {
 .observer-shell label:has(> :is(#whole-view,#invert-theory,#atomicBlank)){display:none!important}
 .observer-shell .observer-dock{top:calc(var(--obs-top) + 52px);left:var(--obs-x);bottom:auto;transform:none;padding:4px;box-shadow:none}
 .observer-shell .observer-dock:has(#zenFind[aria-expanded=true]){z-index:23}
-.observer-shell #zenFinder{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 85px)}
+.observer-shell:has(#auGravityBox:not([hidden])){--gravity-row:38px}
+.observer-shell #zenFinder{bottom:calc(max(15px,env(safe-area-inset-bottom)) + 85px + var(--gravity-row,0px));z-index:25}
 </style>
 <div class="observer-focus"><span id="zenStatus" aria-hidden="true"></span><span id="zenName">Гиза</span></div>
 <button class="observer-compass" type="button" id="zenNorth" title="Вид сверху · север вверху" aria-label="Вид сверху, север вверху" aria-pressed="false" hidden></button><div class="observer-zoom" role="group" aria-label="Масштаб"><button type="button" id="zenPlus" aria-label="Приблизить" title="Приблизить" ></button><button type="button" id="zenMinus" aria-label="Отдалить" title="Отдалить" ></button><button type="button" id="zenFit" aria-label="Вписать выбранный объект" title="Вписать выбранный объект (двойной клик)" hidden></button></div>
