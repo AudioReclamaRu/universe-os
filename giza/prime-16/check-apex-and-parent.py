@@ -29,10 +29,10 @@ with sync_playwright() as pw:
   p.get_by_role('button',name='Поиск объектов',exact=True).click()
   p.get_by_role('searchbox',name='Найти объект').fill('второй сфинкс')
   p.get_by_role('button',name='Второй Сфинкс · исходная скала Хенткаус',exact=True).click()
-  p.wait_for_function("inspectPaleoGeology().active && universeModel.state().focus==='giza-paleo-kkt'")
-  k=p.evaluate('inspectPaleoGeology()')
+  p.wait_for_function("window.universeModel && inspectPaleoGeology().active && inspectPaleoGeology().patches===3 && inspectPaleoGeology().faces>100 && universeModel.state().focus==='giza-paleo-kkt'")
   expect(p.locator('#zenName')).to_contain_text('Второй Сфинкс')
-  assert k['patches']==3 and k['khentkaus']['coreMinAtCorners']>=10 and not k['khentkaus']['masonry']
+  k=p.evaluate('inspectPaleoGeology()')
+  assert k['patches']==3 and k['khentkaus']['coreMinAtCorners']>=10 and not k['khentkaus']['masonry'],k
   assert math.dist(k['khentkaus']['anchor'],k['markerXY'])>28 and not k['archaeologicalFrameDrawn']
   if os.environ.get('APEX_SHOT'):p.screenshot(path=f'/tmp/kkt-{w}.png')
   p.goto(url+'?place=KHAFRE_PYRAMID%3Amaterial%3A2',wait_until='domcontentloaded')
