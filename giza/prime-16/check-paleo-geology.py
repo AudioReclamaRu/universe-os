@@ -18,7 +18,7 @@ with sync_playwright() as pw:
   p.goto(url,wait_until='domcontentloaded')
   p.wait_for_function('window.universeModel && window.inspectPaleoGeology && inspectPaleoGeology().active && inspectPaleoGeology().faces>50')
   r=p.evaluate('inspectPaleoGeology()');print(w,r,flush=True)
-  assert r['patches']==2 and r['c3Samples']==24 and not r['repereZUsed'] and not r['pastSurfaceMeasured'] and not r['archaeologicalFrameDrawn']
+  assert r['patches']==3 and r['khentkaus']['coreMinAtCorners']>=10 and r['c3Samples']==24 and not r['repereZUsed'] and not r['pastSurfaceMeasured'] and not r['archaeologicalFrameDrawn']
   p.locator('#gizaPaleoEvidence summary').click()
   assert '20,7' in p.locator('#gizaPaleoEvidence').inner_text()
   p.locator('#gizaPaleoQuickAge').select_option('10')

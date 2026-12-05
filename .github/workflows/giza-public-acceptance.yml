@@ -27,6 +27,7 @@ jobs:
           python giza/prime-16/check-public-cut.py
           python giza/prime-16/check-paleo-geology.py
           python giza/prime-16/check-gcf1-prime.py
+          python giza/prime-16/check-apex-and-parent.py
           python giza/prime-16/check-regional-complexes.py
           python giza/prime-16/check-scene-time.py
           python giza/prime-16/check-consistency-map.py
