@@ -547,6 +547,10 @@ function detail(n,select=true){
  if(what){const g=group(t,'Что изменит вывод');g.append(elem('p',what))}
  for(const source of n.src||[])if(Src[source])srcLink(t,...Src[source]);
  if(typeof regionalPyramidCard==='function')regionalPyramidCard(n,t);
+ if(n.id===gcfId||n.id===gcfReliefId){
+  const b=elem('button',n.id===gcfId?'Современный обмер · C3':'Вернуться к скале Прайм');
+  b.type='button';b.onclick=()=>toObject(n.id===gcfId?gcfReliefId:gcfId);t.append(b);
+ }
  $('jump').disabled=!n.p&&!Object.hasOwn(keyScale,n.id)&&!sAnchors.has(n.id)&&!n.id.startsWith('bao-');request();
 }
 function request(){if(!next)next=requestAnimationFrame(()=>{next=0;draw()})}
@@ -686,7 +690,7 @@ function draw(){
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
- if(pickPaleoGeology(x,y))return;
+ if(pickPaleoGeology(x,y)||pickGcfPrime(x,y))return;
  if(primeWorldReady&&pickPrimeMonument(x,y))return;
  let a=hits.reduce((best,h)=>Math.hypot(h.x-x,h.y-y)<(best?Math.hypot(best.x-x,best.y-y):15)?h:best,null);
  if(pickDetailPart(x,y)||pickWorldGeometry(x,y)||(!paleoGiza&&navPickBuilt(x,y))||pickObserverObjectLabel(x,y)||pickPrimeExtra(x,y)||pickPrimeVolume(x,y)||pickGizaPlace(x,y)||pickPyramidInterior(x,y)||selectHumanTrace(x,y)||selectEarthPlace(x,y)||selectGazetteer(x,y)||selectMinor(x,y))return;if(masterPick(x,y))return; if(a){detail(a.n);return}
@@ -3398,6 +3402,7 @@ function openDrawer(){
 }
 function toObject(id){
  if(paleoIds.has(id))return beginPaleoGeology(id);
+ if(id===gcfId&&gcfPrimeModel)return openGcfPrime();
  if(paleoStates.active){paleoStates.active=false;pp.value="prime";}
 
  if(primeWorldReady&&openPrimeMonument(id))return;
@@ -3412,10 +3417,10 @@ function toObject(id){
  if(pc&&id===portraitPlanets.get(pc).id){openPlanetPortrait(pc);return;}
  detail(n);if($('jump').disabled){openDrawer();return;}$('jump').click();
 }
-const shortcuts=[zerokey,'giza-landscape','planet','sun','m33-detail','oort','gravity-field','whole','au-hg','sgr-black-hole'];
+const shortcuts=[zerokey,'GCF1_MEMBER_III_OUTCROP','giza-landscape','planet','sun','m33-detail','oort','gravity-field','whole','au-hg','sgr-black-hole'];
 const aliases={'giza-landscape':'нильская долина ландшафт нил плато гизы','giza-bedrock':'мегалитическая плита скальная платформа плато','khufu-paleo-nile':'древний нил рукав хуфу',m33:'м33 m33 треугольник', 'm33-detail':'м33 m33 треугольник диск',
  'orbit-sedna':'sedna седна', 'orbit-pluto':'pluto плутон',oort:'оорт oort облако',
- 'sgr-black-hole':'sgr стрелец чёрная черная дыра','m87-black-hole':'m87 м87 чёрная черная дыра', 'gaia-bh1':'черная дыра bh1','gaia-bh2':'черная дыра bh2','gaia-bh3':'черная дыра bh3', 'GCF1_MEMBER_III_OUTCROP':'второе ухо гизы второй выход мегалит gcf1','gcf1-relief-c3':'второе ухо гизы c3 рельеф','void-ref':'войды пустота',zerokey:'khufu хуфу хеопс пирамида',
+ 'sgr-black-hole':'sgr стрелец чёрная черная дыра','m87-black-hole':'m87 м87 чёрная черная дыра', 'gaia-bh1':'черная дыра bh1','gaia-bh2':'черная дыра bh2','gaia-bh3':'черная дыра bh3', 'GCF1_MEMBER_III_OUTCROP':'второе ухо гизы второй выход второй скальный выступ скала скальный выход мегалит хенткаус gcf1 prime прайм','gcf1-relief-c3':'второе ухо гизы c3 рельеф','void-ref':'войды пустота',zerokey:'khufu хуфу хеопс пирамида',
  'gravity-field':'гравитация cf4 поле материя',
  'lunar-system-399':'спутники земли луна','lunar-system-499':'спутники марса луна','lunar-system-599':'спутники юпитера луны юпитера галилеевы', 'lunar-system-699':'спутники сатурна луны сатурна',
  'lunar-system-799':'спутники урана луны урана','lunar-system-899':'спутники нептуна луны нептуна','lunar-system-999':'спутники плутона луны плутона'};
@@ -3735,7 +3740,7 @@ if(gcfAnchor&&gcfDem.size){
 }
 let gcfPainted=0;
 function drawGcfOutcrop(){
- gcfPainted=0;
+ gcfPainted=0;gcfPrimeFaces=0;gcfPrimeHits=[];
  if(!gcfAnchor||activeStudy!=='map'||lg<.7||lg>3.9||norm(center)>3400)return;
  const inView=q=>q&&q[0]>7&&q[0]<W-7&&q[1]>7&&q[1]<H-7;
  if(focus===gcfReliefId&&show.ideal){
@@ -3754,13 +3759,14 @@ function drawGcfOutcrop(){
   }
   c.restore();return; // do not plot a GPMP height over this EGM96 detail
  }
- if(!show.obs)return;
+ if(drawGcfPrime())return;
+ if(!show.obs||primeExteriorLiving())return;
  const q=project(gcfAnchor),n=by.get(gcfId);if(!inView(q)||!n)return;
  c.save();c.lineWidth=1.8;c.strokeStyle='#9bfde3';c.fillStyle='#102720';
  c.beginPath();c.arc(q[0],q[1],focus===gcfId?8:5,0,TAU);c.fill();c.stroke();c.restore();
  hits.unshift({x:q[0],y:q[1],n});
 }
-window.inspectGcfOutcrop=()=>({control:gcf?.point_ref??null,modernSamples:gcfDem.size,triangles:gcfTriangles.length,painted:gcfPainted,mixedZ:false,pastSurfaceAdmitted:false});
+window.inspectGcfOutcrop=()=>({control:gcf?.point_ref??null,modernSamples:gcfDem.size,triangles:gcfTriangles.length,painted:gcfPainted,mixedZ:false,pastSurfaceAdmitted:false,primeFaces:gcfPrimeFaces,primeFrame:'scenic-relative',primeUsesRepereZ:false});
 function sampledDisplayZ(p){
  let best=Infinity,z=null;
  for(const row of demRows)for(const v of row){if(!v)continue;const d=Math.hypot(p[0]-v[0],p[1]-v[1]);if(d<best){best=d;z=v[2];}}
@@ -4990,6 +4996,7 @@ const validWorld=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 function sceneAnchor(n){
  if(!n)return null;
  const id=n.id;
+ if(id===gcfId&&sAnchors.has(id))return sAnchors.get(id).p;
  const skyAnchor=['oort','kuiper-belt','asteroid-belt','scattered-disc'].includes(id)?sAnchors.get(id)?.p:null;
  if(validWorld(skyAnchor))return skyAnchor;
  const isModel=typeof placeShapes!=='undefined'&&placeShapes.some(q=>q.id===id);
@@ -7862,7 +7869,7 @@ function objectMenuGroup(title,id){
  const buttons=elem('div');buttons.className='partButtons';x.append(buttons);return [x,buttons];
 }
 function objectMenuGo(id,inverse=null){
- closeObjectMenu();labMapAfterMode(inverse);if(inverse===null||focus!==id)toObject(id);request();
+ closeObjectMenu();labMapAfterMode(inverse);if(inverse===null||focus!==id||id===gcfId)toObject(id);request();
 }
 function labMapAfterMode(inverse){
  if(mapCamera)returnToMap();
@@ -8099,10 +8106,10 @@ for(const n of [landOverview,landRock,landAncient,primeNile,basinNile,primeGizaI
  const b=labBtn(landButtons,n.name,()=>objectMenuGo(n.id));b.dataset.atlasObject=n.id;
 }
 const [rockGroup,rockButtons]=objectMenuGroup('Гиза · скальные выходы','rock');
-for(const [id,title] of [[gcfId,'Второе ухо · GCF1'],[gcfReliefId,'Современный рельеф C3'],['GREAT_SPHINX','Сфинкс']]){
+for(const [id,title] of [[gcfId,'Второй скальный выступ · Прайм'],['KKT_MONUMENT','Монумент Хенткаус'],[gcfReliefId,'Современный обмер · C3'],['GREAT_SPHINX','Сфинкс']]){
  if(by.has(id)){const b=labBtn(rockButtons,title,()=>objectMenuGo(id,false));b.dataset.atlasObject=id;}
 }
-rockGroup.append(elem('p','GCF1 севернее Хенткаус: отдельно репер GPMP и современный рельеф EGM96.'));
+rockGroup.append(elem('p','Скала Прайм севернее монумента Хенткаус. Современный обмер открывается отдельно.'));
 const [megalithGroup,megalithButtons]=objectMenuGroup('Земля · мегалиты','megaliths');
 for(const n of [primeMonumentRoot,...primeMonuments.map(m=>m.obj)]){
  const b=labBtn(megalithButtons,n.name,()=>objectMenuGo(n.id));b.dataset.atlasObject=n.id;
@@ -8493,9 +8500,102 @@ const paleoSample=(E,N)=>{
 };
 const paleoC0Base=gcfAnchor?[gcfAnchor[0],gcfAnchor[1]]:null;
 const paleoSbase=sphinxFit?.at?sphinxFit.at(sphinxFit.headAlong,0,0).slice(0,2):null;
+// GCF1: a design surface, never a registration of the survey heights.
+// +Y is south. Dash's photograph/description constrain qualitative asymmetry:
+// a rising, stepped approach from the north and a prominent face from the south.
+// All dimensions, shoulders and the alignment of the contour below are design parameters.
+function gcfPrimeHeight(cap,x,y){
+ const dx=x-cap.x,dy=y-cap.y,cs=Math.cos(cap.angle),sn=Math.sin(cap.angle);
+ const east=(dx*cs+dy*sn)/cap.rx,north=(dx*sn-dy*cs)/cap.ry;
+ const width=1-.12*north+.075*Math.sin(north*4+east*2);
+ const r=Math.hypot(east/width,north);
+ const sm=(a,b,v)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u);};
+ const flank=.28*(1-sm(.46,1,r));
+ const cliff=1-sm(-.52,-.30,north);
+ const core=1-sm(.38,.78,Math.abs(east+.13*north));
+ const crown=.72*core*sm(-.53,-.25,north)*(1-sm(.16,.76,north))*(1-sm(.74,1,r));
+ const bench=.19*(1-cliff)*sm(-.24,.01,north)*(1-sm(.68,.92,north))*(1-sm(.45,.94,r));
+ return cap.h*(flank+crown+bench)*(1+.065*Math.sin(east*10+north*5));
+}
+const gcfPrimeModel=paleoC0Base&&{id:gcfId,x:paleoC0Base[0],y:paleoC0Base[1]-13,rx:23,ry:15,h:10,angle:.12};
+let gcfPrimeFaces=0,gcfPrimeHits=[];
+const gcfPrimeMeshCache=new Map();
+const gcfPrimeGround=(x,y)=>(paleoSample(...paleoUtmFromWorld([x,y]))??35)-35;
+if(gcfPrimeModel){
+ const n=by.get(gcfId);
+ n.name='Второй скальный выступ у Хенткаус · GCF1';
+ n.kind='hyp';
+ n.desc='Гиза Прайм: идеализированная форма природного известнякового выступа севернее монумента Хенткаус. С юга показан выраженный уступ, с севера ступени переходят в плато. Эти различия опираются на полевые описания; контур, высота и объём достроены. Репер GPMP подтверждает место, а не форму. Это не второй Сфинкс и не обмер.';
+ const z=gcfPrimeGround(gcfPrimeModel.x,gcfPrimeModel.y);
+ // Keep the registered survey anchor untouched. Focus in a different display frame.
+ sAnchors.set(n.id,{p:[gcfPrimeModel.x,gcfPrimeModel.y,z+4],lg:1.88});
+ const a=Array.from($('waypoint').options).find(o=>o.value===n.id);if(a)a.text=n.name;
+ n.src=[...new Set([...n.src,'paleoGcfGeo','paleoGcfViews'])];
+ Src.paleoGcfViews=['Глен Дэш · GCF1 с севера и юга, рис. 1–2, 5','https://www.academia.edu/35102884/What_this_Cliff_Face_May_Reveal_about_the_Building_of_the_Pyramids_and_the_Origin_of_the_Sphinx'];
+}
+function openGcfPrime(){
+ if(mapCamera)returnToMap();
+ if(mapChannel!=='catalog')setMapChannel('catalog');
+ worldPart=null;paleoGiza=false;gizaPrimeOn=true;pp.value='prime';
+ if(worldCut)worldCut=false;
+ primeCutId=null;
+ detail(by.get(gcfId));
+ const a=sAnchors.get(gcfId);
+ yaw=-1.12;pitch=.70;pan=[0,0];fly(a.lg,a.p);
+ return true;
+}
+function drawGcfPrime(){
+ const a=gcfPrimeModel;
+ if(!a||!show.ideal||paleoGiza)return false;
+ const n=by.get(gcfId),q=project([a.x,a.y,gcfPrimeGround(a.x,a.y)+a.h*.66]);
+ if(!q||q[0]<-70||q[0]>W+70||q[1]<-70||q[1]>H+70)return false;
+ const faces=[],step=lg>2.65?2.8:.95;
+ const limit=Math.ceil((a.rx+4)/step);
+ let points=gcfPrimeMeshCache.get(step);
+ if(!points){points=[];for(let j=-limit;j<=limit;j++){
+  const row=[];
+  for(let i=-limit;i<=limit;i++){
+   const x=a.x+i*step,y=a.y+j*step,h=gcfPrimeHeight(a,x,y);
+   row.push([x,y,gcfPrimeGround(x,y)+h+.10,h]);
+  }
+  points.push(row);
+ }gcfPrimeMeshCache.set(step,points);}
+ for(let j=1;j<points.length;j++)for(let i=1;i<points[j].length;i++){
+  const p=[points[j-1][i-1],points[j-1][i],points[j][i],points[j][i-1]];
+  if(Math.max(...p.map(v=>v[3]))<.18)continue;
+  const px=p.map(v=>project(v.slice(0,3)));
+  if(px.some(v=>!v)||px.every(v=>v[0]<0)||px.every(v=>v[0]>W)||px.every(v=>v[1]<0)||px.every(v=>v[1]>H))continue;
+  const dx=(p[1][2]-p[0][2])/step,dy=(p[3][2]-p[0][2])/step;
+  const light=(.87+.28*dx-.40*dy)/Math.hypot(1,dx,dy);
+  const local=(p[0][3]+p[2][3])/2;
+  const shade=Math.round(Math.max(28,Math.min(70,32+light*31+1.6*Math.sin(local*4))));
+  faces.push({px,shade,z:px.reduce((u,v)=>u+v[2],0)});
+ }
+ c.save();
+ for(const a of faces.sort((u,v)=>u.z-v.z))landPoly(a.px,'hsl(35 37% '+a.shade+'%)','hsl(35 37% '+a.shade+'%)');
+ c.restore();
+ gcfPrimeFaces=faces.length;
+ gcfPrimeHits=faces.map(f=>f.px);
+ if(q[0]>9&&q[0]<W-9&&q[1]>9&&q[1]<H-15){
+  const title=focus===gcfId?'Скала Прайм · сценарий':'Второй выступ';
+  c.save();c.font='600 12px system-ui';c.textBaseline='bottom';
+  const w=c.measureText(title).width,x=Math.max(8,Math.min(W-w-12,q[0]+15)),y=q[1]-10;
+  c.fillStyle='#252016ed';c.fillRect(x-5,y-14,w+10,18);c.fillStyle='#fae1ab';c.fillText(title,x,y);c.restore();
+  gcfPrimeHits.push([[x-5,y-14],[x+w+5,y-14],[x+w+5,y+4],[x-5,y+4]]);
+  hits.unshift({x:q[0],y:q[1],n});
+ }
+ return faces.length>0;
+}
+function pickGcfPrime(x,y){
+ if(!gcfPrimeFaces||paleoBeforeBuildings()||activeStudy!=='map'||focus===gcfReliefId)return false;
+ const inside=p=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
+ if(!gcfPrimeHits.some(inside))return false;
+ toObject(gcfId);return true;
+}
+
 const paleoNode=(id,name,desc,xy,refs,zoom)=>sObject(id,name,null,'hyp',desc,refs,zoom,id===paleoHome?'giza':paleoHome,'Один географический район; форма и относительная высота сценарные, не старое обмеренное сооружение',xy?[...xy,(paleoSample(...paleoUtmFromWorld(xy))??35)-35]:null);
 const paleoLandscapeNode=paleoNode(paleoHome,'Гиза · ландшафт 50–10 тыс. лет назад','Сценарий позднего плейстоцена и начала голоцена, без пирамид, Сфинкса как скульптуры, фасадов, долинных храмов, древнеегипетских каналов и современной маски воды. Отфильтрованный современный GLO-30 задаёт непрерывность и общий рельеф, не поверхность указанного года. Назначенные формы останцов и переключение даты не доказывают, что скалы выглядели так.',[80,70],[paleoBaseSource,'paleoLehnerGeo','paleoAeraGeo','paleoRegionGeo'],3.04);
-const paleoGcfNode=paleoC0Base?paleoNode(paleoLocal,'GCF1 · возможная природная форма C0','Природный выход Member III зафиксирован AERA. Положение репера задаёт только район по E/N; Z репера не участвует. Сценарная огибающая лежит в пределах 30 м от якоря. Точные прежние контуры, объём, датировка, принадлежность поверхности внутри окна одному останцу и «второй Сфинкс» не установлены. Современный Pléiades C3 доступен отдельно.',paleoC0Base,['paleoGcfGeo',paleoBaseSource],1.90):null;
+const paleoGcfNode=paleoC0Base?paleoNode(paleoLocal,'GCF1 · возможная природная форма C0','Природный выход Member III зафиксирован AERA. Положение репера задаёт только район по E/N; Z репера не участвует. Сценарная огибающая достраивает массив севернее репера. Точные прежние контуры, объём, датировка, принадлежность поверхности внутри окна одному останцу и «второй Сфинкс» не установлены. Современный Pléiades C3 доступен отдельно.',paleoC0Base,['paleoGcfGeo',paleoBaseSource],1.90):null;
 const paleoSphinxNode=paleoSbase?paleoNode(paleoSphinx,'Будущий Сфинкс · природный массив','Местоположение у скального ядра нынешнего Сфинкса; без львиной формы, головы, кладки или следов карьера. Порядок пластов известен из AERA; этот гладкий объём и его высота условны, не постулируется водная эрозия в выбранном году.',paleoSbase,['paleoAeraGeo','paleoLehnerGeo'],2.04):null;
 for(const a of [paleoLandscapeNode,paleoGcfNode,paleoSphinxNode].filter(Boolean))option($('waypoint'),a.id,a.name);
 for(const [target,a] of [[typeof landButtons!=='undefined'?landButtons:null,paleoLandscapeNode],[typeof rockButtons!=='undefined'?rockButtons:null,paleoGcfNode],[typeof rockButtons!=='undefined'?rockButtons:null,paleoSphinxNode]]){
@@ -8601,7 +8701,7 @@ function paleoCaps(){
  if(!paleoBeforeBuildings()||!paleoStates.scenario)return [];
  const higher=paleoStates.scenario===2;
  return [
-  paleoC0Base&&{id:paleoLocal,x:paleoC0Base[0],y:paleoC0Base[1],rx:higher?26:19,ry:higher?20:15,h:higher?12:7,angle:.28},
+  gcfPrimeModel&&{...gcfPrimeModel,id:paleoLocal,rx:higher?26:gcfPrimeModel.rx,ry:higher?21:gcfPrimeModel.ry,h:higher?12:gcfPrimeModel.h},
   paleoSbase&&{id:paleoSphinx,x:paleoSbase[0],y:paleoSbase[1],rx:higher?28:23,ry:higher?22:14,h:higher?18:11,angle:-.07}
  ].filter(Boolean);
 }
@@ -8619,7 +8719,7 @@ function drawPaleoGround(){
   const z=paleoSample(E,N);
   if(!Number.isFinite(z))return null;
   const p=landscapePoint(E,N,z);
-  for(const a of caps)p[2]+=PaleoGeology.cap(a,p[0],p[1]);
+  for(const a of caps)p[2]+=(a.id===paleoLocal?gcfPrimeHeight:PaleoGeology.cap)(a,p[0],p[1]);
   return p;
  }
  let points=PaleoGeology.localImage(paleoExtent,[cx,cy],radius,point,step);
@@ -8657,7 +8757,7 @@ function drawPaleoOutcrops(){
   }).filter(Boolean);
   if(circle.length<3)continue;
   const iz=paleoSample(...paleoUtmFromWorld([a.x,a.y]));
-  const q=iz===null?null:project([a.x,a.y,iz-35+a.h]);
+  const q=iz===null?null:project([a.x,a.y,iz-35+(a.id===paleoLocal?gcfPrimeHeight(a,a.x,a.y):a.h)]);
   c.save();
   // At overview zoom draw supplementary finer sampling only where the
   // convex patch rises. This is the same cap function, not another scenario.
@@ -8665,7 +8765,7 @@ function drawPaleoOutcrops(){
    const quads=[],d=Math.max(2.4,Math.min(4.5,a.rx/6));
    for(let dy=-a.rx;dy<a.rx;dy+=d)for(let dx=-a.rx;dx<a.rx;dx+=d){
     const p0=[[dx,dy],[dx+d,dy],[dx+d,dy+d],[dx,dy+d]].map(([u,v])=>{
-     const x=a.x+u,y=a.y+v,z=paleoSample(...paleoUtmFromWorld([x,y])),h=PaleoGeology.cap(a,x,y);
+     const x=a.x+u,y=a.y+v,z=paleoSample(...paleoUtmFromWorld([x,y])),h=(a.id===paleoLocal?gcfPrimeHeight:PaleoGeology.cap)(a,x,y);
      return z===null?null:{p:[x,y,z-35+h+.14],h};
     });
     if(p0.some(x=>!x)||Math.max(...p0.map(x=>x.h))<.28)continue;
@@ -8954,7 +9054,7 @@ else if(landEntry==='whole'||landEntry==='au-hg'){
 }
 else if(landEntry==='giza-cut')showWorldCut(true);
 else if(landEntry==='oort-context')oortZoom(14.43);
-else if(landEntry&&(['giza-landscape','giza-bedrock','nile-giza','khufu-paleo-nile','prime-nile','prime-nile-basin','prime-nile-inlet','prime-megaliths','richat','planet',gcfReliefId].includes(landEntry)||primeMonumentBy.has(landEntry)))toObject(landEntry);
+else if(landEntry&&(['giza-landscape','giza-bedrock','nile-giza','khufu-paleo-nile','prime-nile','prime-nile-basin','prime-nile-inlet','prime-megaliths','richat','planet',gcfId,gcfReliefId].includes(landEntry)||primeMonumentBy.has(landEntry)))toObject(landEntry);
 }
 loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textContent='Данные не открылись: '+e.message+'. Карта не подменяет их рисунком.';console.error(e)});
 </script></html>
