@@ -547,6 +547,13 @@ function detail(n,select=true){
  if(what){const g=group(t,'Что изменит вывод');g.append(elem('p',what))}
  for(const source of n.src||[])if(Src[source])srcLink(t,...Src[source]);
  if(typeof regionalPyramidCard==='function')regionalPyramidCard(n,t);
+ if(n.id==='GIII_A:material:2'){
+  const b=elem('button','Разрез посадочной выемки');b.type='button';
+  b.setAttribute('aria-pressed',String(apexSeatCut));
+  b.onclick=()=>{apexSeatCut=!apexSeatCut;b.setAttribute('aria-pressed',String(apexSeatCut));
+   if(apexSeatCut){yaw=-.94;pitch=.42;}request();};
+  t.append(b);
+ }
  if(n.id==='KKT_MONUMENT'||n.id==='giza-paleo-kkt'){
   const b=elem('button',n.id==='KKT_MONUMENT'?'Второй Сфинкс · исходная скала':'Монумент Хенткаус');
   b.type='button';b.onclick=()=>toObject(n.id==='KKT_MONUMENT'?'giza-paleo-kkt':'KKT_MONUMENT');t.append(b);
@@ -5222,7 +5229,7 @@ const minorSets=[
  ['GII_A','G II-a · спутник Хефрена',[kMain.center[0]-3,Math.max(...kMain.base.map(p=>p[1]))+32,kMain.center[2]-2],20,12,'full','Южнее Хефрена; модель малого спутника. Высота, посадка и это квадратное сечение здесь условные.']
 ];
 for(const [id,title,p,B,H,shape,note] of minorSets){
- const geom=id==='GI_D'?[[1,0],[1.118/B,1-.709/H]]:shape==='step'?[[1,0],[1,.23],[.76,.23],[.76,.46],[.52,.46],[.52,.70],[.30,.70],[.30,1]]:[[1,0],[.015,1]];
+ const geom=id==='GI_D'?[[1,0],[1.118/B,1-.709/H]]:id==='GIII_A'?[[1,0],[1.125/B,1-(1.125/2*9/7)/H]]:shape==='step'?[[1,0],[1,.23],[.76,.23],[.76,.46],[.52,.46],[.52,.70],[.30,.70],[.30,1]]:[[1,0],[.015,1]];
  primeLayerStack(id,p,B,H,geom);
  const n=by.get(id)||put(node(id,title,p,'mod','',[]));
  n.name=title;n.p=p;n.desc=note+' Расстановку заполняем по известному порядку + относительным интервалам, а общая посадка относительно главной пирамиды приблизительная. '+B+' м, '+H+' м — габариты макета, не новое полевое измерение.';
@@ -5261,7 +5268,7 @@ function gizaLineStack(m,col){
 }
 function drawPrimePyramids(){
  primeCourses=0;primeCutFeatures=[];
- if(detailRockClose()||!gizaPrimeOn||!show.ideal||norm(center)>2700||lg<.3||lg>4.1)return;
+ if(detailRockClose()||!gizaPrimeOn||!show.ideal||norm(center)>2700||(lg<.3&&!primeApex.has(focus))||lg>4.1)return;
  if(paleoGiza){
   if(norm(sub(center,kktCenter))<S*5)gizaLineStack(kktPaleoGeometry,'#dbad7c80');
   return;
@@ -6432,6 +6439,7 @@ for(const body of [gMain,kMain,mMain]){
  }
 }
 const primeApex=new Map(), primeApexHits=[];
+let apexSeatCut=false,apexSeatPainted=false;
 Src.apexDorner=['Дорнер · реконструкция пирамидиона G I-d, с. 117–119','https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hawass_va_10_1995.pdf#page=18'];
 Src.apexHassan=['Селим Хассан · два фрагмента диорита, контекст находки, с. 11','https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/hassan_giza_1.pdf#page=21'];
 const apFmt=n=>n.toFixed(3).replace('.',',');
@@ -6462,6 +6470,24 @@ if(gidM){
  option($('waypoint'),gidCapId,n.name);
  primeApex.set(gidCapId,{top:apex,h,width:1.123,breadth:1.112,material:'fine_limestone',tenon:.072,ring:gidBase,status:'DORNER_RECONSTRUCTION',baseSlope:51.76});
 }
+const g3CapId='GIII_A:material:2',g3M=minorPrime.get('GIII_A');
+Src.apexJanosi=['Петер Яноши · пирамидион G III-a, с. 301–303, рис. 1–2','https://www.gizapyramids.org/pdf_library/janosi_fs_kakosy_301-308.pdf#page=3'];
+if(g3M){
+ const width=1.125,slope=9/7,h=width/2*slope,top=add(g3M.p,[0,0,g3M.H]);
+ const ring=ringPrime(g3M.p,width/2,width/2,g3M.H-h);
+ const recess=Object.freeze({width:.525,depth:.075});
+ const half=recess.width/2, z=top[2]-h, x=top[0],y=top[1];
+ // Central NS section of the stone. The recess stays open at the bearing plane.
+ const seatSection=[[x,y-width/2,z],[x,y-half,z],[x,y-half,z+recess.depth],[x,y+half,z+recess.depth],[x,y+half,z],[x,y+width/2,z],top];
+ const inset=ringPrime([x,y,z],half,half,0),roof=inset.map(v=>add(v,[0,0,recess.depth]));
+ const seatFaces=[];
+ for(let i=0;i<4;i++){const j=(i+1)%4;seatFaces.push([ring[i],ring[j],inset[j],inset[i]],[inset[i],inset[j],roof[j],roof[i]]);}
+ seatFaces.push(roof);
+ const n=sObject(g3CapId,'G III-a · пирамидион Яноши',null,'mod','Известняковый камень описан южнее восточной спутницы Менкаура. В атласе стоит восстановленное навершие, не исходное место находки. Основание 1,125 м и наклон 9:7 дают высоту 0,723 м; в статье также указано около 0,75 м. Эти приближения не объединены в одно точное ограничение. На нижней стороне квадратная выемка 0,525 × 0,525 м глубиной 0,075 м (пересчёт единиц); у G I-d снизу наоборот выступ. Данных о металлическом покрытии нет.', ['apexJanosi','primeGIII'],.17,'GIII_A','Пирамидион восточной спутницы · форма достроена по известняковому камню',add(top,[0,0,-h*.6]));
+ option($('waypoint'),g3CapId,n.name);
+ tie(g3CapId,gidCapId,'Сравнение посадки: выемка G III-a и выступ G I-d; это разные артефакты');
+ primeApex.set(g3CapId,{top,h,width,breadth:width,material:'limestone',ring,seatSection,seatFaces,recess,status:'JANOSI_FRAGMENT_RECONSTRUCTION',baseSlope:Math.atan(slope)*180/PI});
+}
 function primeApexRing(a){
  if(a.ring)return a.ring;
  const ring=[];
@@ -6474,7 +6500,7 @@ function primeApexRing(a){
  }return ring;
 }
 function drawPrimeApex(){
- primeApexHits.length=0;
+ primeApexHits.length=0;apexSeatPainted=false;
  if(!primeExteriorLiving()||!show.ideal||activeStudy!=='map'||lg>4.1||detailRockClose())return;
  c.save();
  for(const [id,a] of primeApex){
@@ -6484,12 +6510,17 @@ function drawPrimeApex(){
   if(a.ring){
    const qs=ring.map((p,i)=>detailProjected([p,ring[(i+1)%ring.length],a.top])).filter(Boolean);
    for(const p of qs.sort((u,v)=>u.reduce((n,x)=>n+x[2],0)-v.reduce((n,x)=>n+x[2],0))){
-    detailFace(p,'#e1ccac','#bfab90',.7);
+    detailFace(p,focus===id&&apexSeatCut&&a.recess?'#ebd7b233':'#e1ccac','#bfab90',.7);
    }
    if(focus===id){
-    const under=add(a.top,[-.0055,.009,-a.h-a.tenon]);
-    for(let i=0;i<ring.length;i++){const face=detailProjected([ring[i],ring[(i+1)%ring.length],under]);
+    const under=a.tenon?add(a.top,[-.0055,.009,-a.h-a.tenon]):null;
+    for(let i=0;under&&i<ring.length;i++){const face=detailProjected([ring[i],ring[(i+1)%ring.length],under]);
      if(face)detailFace(face,null,'#d7c890',1,[2,3]);}
+    if(apexSeatCut&&a.seatSection){
+     for(const face of a.seatFaces){const p=detailProjected(face);if(p)detailFace(p,null,'#f5da9b78',.7,[3,3]);}
+     const section=detailProjected(a.seatSection);
+     if(section){detailFace(section,'#9b7955a8','#fff0bc',1.45);apexSeatPainted=true;}
+    }
    }
   }
   c.setLineDash([]);
@@ -6513,13 +6544,13 @@ function openPrimeApex(id){
  if(mapCamera)returnToMap();
  if(mapChannel!=='catalog')setMapChannel('catalog');
  if(paleoStates.active){paleoStates.active=false;paleoToolbar.hidden=true;}
- pp.value='prime';gizaPrimeOn=true;paleoGiza=false;worldCut=false;worldPart=null;primeCutId=null;
+ pp.value='prime';gizaPrimeOn=true;paleoGiza=false;worldCut=false;worldPart=null;primeCutId=null;apexSeatCut=false;
  detail(by.get(id));if(!drawer.hidden)renderDetailParts();
  const a=sAnchors.get(id);
  yaw=-.55;pitch=.56;pan=[0,0];fly(a.lg,a.p);
  return true;
 }
-window.inspectPrimeApex=()=>({visible:primeApexHits.map(x=>x.id),caps:[...primeApex.entries()].map(([id,a])=>({id,status:a.status,height:a.h,width:a.width,breadth:a.breadth??null,top:a.top,material:a.material,shellHalfFaces:primeApexRing(a).length,tenon:a.tenon??null}))});
+window.inspectPrimeApex=()=>({seatPainted:apexSeatPainted,visible:primeApexHits.map(x=>x.id),caps:[...primeApex.entries()].map(([id,a])=>({id,status:a.status,height:a.h,width:a.width,breadth:a.breadth??null,top:a.top,material:a.material,shellHalfFaces:primeApexRing(a).length,tenon:a.tenon??null,recess:a.recess??null,seatFaces:a.seatFaces?.length??0,baseSlope:a.baseSlope}))});
 for(const [id,n] of [[EXC,by.get(EXC)],[EXCW,by.get(EXCW)]]){
  if(!n)continue;
  n.src=[...new Set([...(n.src||[]),'detailWest'])];
