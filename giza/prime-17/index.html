@@ -464,7 +464,13 @@ function primeBio(){
  const nearBio={
    KHUFU_PYRAMID:['KHUFU_W_RECTANGULAR_CUT','KHUFU_MORTUARY_TEMPLE','KHUFU_PYRAMID:material:2'],
    KHAFRE_PYRAMID:['KHAFRE_MORTUARY_TEMPLE','KHAFRE_VALLEY_TEMPLE','KHAFRE_PYRAMID:material:2'],
-   MENKAURE_PYRAMID:['MENKAURE_VALLEY_TEMPLE','GIII_A','MENKAURE_PYRAMID:material:2'],
+   MENKAURE_PYRAMID:['MENKAURE_MORTUARY_TEMPLE','MENKAURE_VALLEY_TEMPLE','GIII_A','MENKAURE_PYRAMID:material:2'],
+   MENKAURE_MORTUARY_TEMPLE:['MPT_COURT','MPT_PORTICO','MENKAURE_CAUSEWAY'],
+   MENKAURE_VALLEY_TEMPLE:['MVT_COURT','MVT_WATER_TANK','MVT_OUTER_CORRIDOR'],
+   MVT_COURT:['MVT_DRAIN','MVT_WATER_TANK','MVT_PORTICO'],
+   MVT_WATER_TANK:['MVT_DRAIN','MENKAURE_VALLEY_TEMPLE'],
+   MVT_DRAIN:['MVT_WATER_TANK','MVT_ENTRY'],
+   MENKAURE_CAUSEWAY:['MPT_ENTRY','MVT_OUTER_CORRIDOR'],
    GREAT_SPHINX:['SPHINX_TEMPLE','KKT_MONUMENT','giza-paleo-sphinx-bedrock'],
    KKT_MONUMENT:['giza-paleo-kkt','KKT_BASIN','KKT_TOWN'],
    KKT_BASIN:['KKT_LOWER_TERRACE_E','KKT_TOWN','khufu-paleo-nile'],
@@ -577,7 +583,7 @@ function primeBio(){
    if(related.length){const rr=node('div');rr.className='bio-row';for(const id of related)button(rr,name(id),()=>open(id));card.append(rr);}
    const observations=R.observations.filter(o=>o.object===n.id),edges=R.relations.filter(e=>e.from===n.id||e.to===n.id);
    const evidence=node('details'),summ=node('summary',null,'Свидетельства и связи');evidence.append(summ);
-   if(n.desc&&n.desc!==desc)evidence.append(node('p',null,n.desc));
+   if(n.desc&&(n.desc!==desc||desc.length>215))evidence.append(node('p',null,n.desc));
    if(f?.source)srcLink(evidence,'Источник помещения или отклика',f.source);
    for(const o of observations){const line=node('p',null,o.quantity+': '+(o.value===null?'не установлено':typeof o.value==='object'?JSON.stringify(o.value):o.value)+' '+(o.unit??'')+' · '+(o.locator??o.evidence));if(srcBy[o.source])srcLink(line,srcBy[o.source].title,srcBy[o.source].url);evidence.append(line);}
    if(edges.length){const list=node('ul');for(const e of edges){const id=e.from===n.id?e.to:e.from,li=node('li');if(by.has(id))button(li,name(id),()=>open(id));else li.append(document.createTextNode(name(id)));if(e.detail)li.append(node('p',null,e.detail));list.append(li);}evidence.append(list);}
@@ -703,6 +709,68 @@ const kktSectionRows=[
 for(const [id,object,quantity,value,unit,evidence,locator] of kktSectionRows)
  R.observations.push({id:'LAB_KKT182_'+id,object,quantity,value,unit,evidence,source:kktSectionSource,locator,datum:kktSectionDatum,uncertainty:null});
 R.relations.push({id:'LAB_KKT182_TERRACE_STEP',from:'KKT_UPPER_TERRACE',to:'KKT_LOWER_TERRACE_E',type:'one_metre_local_step',class:'architectural',source:kktSectionSource,locator:'с. 527, рис. 5',detail:'Ограничение разреза 182, а не перепад по всему периметру; не устанавливает проток.',evidence:'established_documented',physical_energy_coupling:'UNKNOWN'});
+
+/* Giza Prime: documented plan topology, measured dimensions, separate render fit. */
+const mpSrc=[
+ ['MVT_REISNER_TEXT','Рейснер · долинный храм Менкаура, с. 34–43','https://gizapyramids.org/static/pdf%20library/reisner_gn_books/mycerinus/ch_3_pp34to43.pdf'],
+ ['MVT_REISNER_IX','Рейснер · долинный храм, план IX (Первая фаза)','https://gizapyramids.org/static/pdf%20library/reisner_gn_books/mycerinus/plan_9to10.pdf#page=1'],
+ ['MVT_AERA_PHASES','AERA · проверка фаз и паводковые повреждения, рис. 2','https://aeraweb.org/new-findings-from-the-menkaure-valley-temple/'],
+ ['MPT_REISNER_I','Рейснер · верхний храм, план и разрез I','https://giza.fas.harvard.edu/mapsandplans/50104/full/'],
+ ['MPT_REISNER_TEXT','Рейснер · верхний храм, двор и путь, с. 25–33','https://gizapyramids.org/static/pdf%20library/reisner_gn_books/mycerinus/ch_2_pp25to33.pdf'],
+ ['MVT_AERA_CORE','AERA · северо-восточное известняковое ядро и репер GIII.1','https://aeraweb.org/wp-content/uploads/2022/08/AERA_GOP4.pdf#page=34']
+];
+const mvt='MENKAURE_VALLEY_TEMPLE',mpt='MENKAURE_MORTUARY_TEMPLE';
+const mpNodes=[
+ ['MVT_ENTRY','Восточный вход и вестибюль Менкаура',mvt,1,'Помещение 377 и четыре основания стоек. Ранняя входная дверь открыта в сценарии; последующая закладка известна, но не нарисована как исходная.'],
+ ['MVT_COURT','Открытый двор долинного храма',mvt,1,'41 м с севера на юг, 19,40 м с востока на запад. Путь поперёк двора был каменным, а сам двор не был вымощен камнем.'],
+ ['MVT_PORTICO','Западный портик долинного храма',mvt,1,'Портик (1) между двором и комнатой приношений. Поздняя экранная стена и измеренный поздний пандус не перенесены в раннюю фазу.'],
+ ['MVT_OFFERING','Комната приношений (2)',mvt,1,'Приблизительно восстановленная огибающая к западу от портика. Узкие проходы на север и юг ведут к складским группам.'],
+ ['MVT_E_STORAGE','Восточные кладовые вестибюля',mvt,1,'По четыре длинных помещения с каждой стороны, открываются из коридоров 354 и 380. Высоты стен и перекрытия условны.'],
+ ['MVT_N_STORAGE','Северные кладовые 6–16',mvt,1,'Ряд шести помещений с одной стороны коридора (20), ряд пяти с другой. По форме не выводим содержимое всех кладовых.'],
+ ['MVT_S_STORAGE','Южные помещения и коридор (4)',mvt,1,'В этой части находили скульптуры. Перегородки поздних переделок не считаются стенами первоначального состояния.'],
+ ['MVT_OUTER_CORRIDOR','Южный обход долинного храма (21)',mvt,1,'Наружный коридор огибает южную и западную стены; связан с дорогой. В разное время менялся доступ через восточную дверь.'],
+ ['MVT_WATER_TANK','Каменная ёмкость во дворе',mvt,0,'Ёмкость высечена в одном известняковом блоке и расположена южнее дорожки. Глубина модели и доказательство сепарации взвеси здесь отсутствуют.'],
+ ['MVT_DRAIN','Закрытый каменный сток во дворе',mvt,0,'Приёмная выемка связана закрытым стоком с западной дверью вестибюля. В 3D видна трасса, не открытый жёлоб, не рассчитанный уклон и не подтверждение связи с Нилом.'],
+ ['MVT_LATE','Долинный храм · позднее переустройство',mvt,2,'Паводковое повреждение и перестройка относятся к следующему циклу. Поздняя водозащитная стена не относится к ранней действующей сцене.'],
+ ['MPT_ENTRY','Входной коридор верхнего храма',mpt,3,'Трасса (1–4) от дороги к вымощенному двору. Стены показаны приблизительной высоты, без недоказанной кровли.'],
+ ['MPT_COURT','Вымощенный двор верхнего храма',mpt,3,'Открытый двор 5N/5S и осевой путь. Его ширина север—юг 44,60 м по Рейснеру. План фиксирует участки мощения; цвет не восстанавливает каждый блок.'],
+ ['MPT_PORTICO','Портик (7) верхнего храма',mpt,3,'Западнее открытого двора. Показаны опоры в плане и условная высота; кровлю не замыкаем.'],
+ ['MPT_OFFERING','Западный зал приношений (8)',mpt,3,'Расположен за портиком на главной оси. Зал отдельно от примыкающей к пирамиде внутренней части.'],
+ ['MPT_STORE','Кладовые и служебные помещения',mpt,3,'Северная группа 16–20, коридор и отдельное помещение 24. Высоты и кровля не обеспечены планом.'],
+ ['MPT_FOUNDATION','Известняковое основание верхнего храма',mpt,3,'Показано в геометрии корпуса как отдельный уступ. Это качественная реконструкция посадки, не сплошной обмер подошвы.']
+];
+for(const [id,title,url] of mpSrc){R.sources.push({id,title,url,verification:'verified',type:'primary_excavation_report'});Src[id]=[title,url];}
+for(const [id,name,parent,s,note] of mpNodes)R.objects.push({id,name,type:'architectural_part',slot:null,source:mpSrc[s][0],locator:note,coordinates:null,geometry:null,datum:'REISNER_LOCAL_PLAN_DISPLAY_FIT_NOT_SURVEY',evidence:'published_description',modeling_tier:id==='MVT_LATE'?'catalog_only':'idealized_site_plan'});
+const mpEdge=(a,b,t,s,detail,cls='architectural')=>R.relations.push({id:'LAB_'+a+'__'+b+'__'+t,from:a,to:b,type:t,class:cls,source:mpSrc[s][0],locator:'План и текст раскопок',detail,evidence:'established_documented',physical_energy_coupling:'UNKNOWN'});
+for(const [id,,parent,s] of mpNodes)mpEdge(parent,id,id==='MVT_LATE'?'later_phase':'contains',s,id==='MVT_LATE'?'Другой период, не одновременно с ранним храмом.':'Архитектурная часть комплекса.',id==='MVT_LATE'?'chronological':'architectural');
+for(const [a,b,s,d] of [
+ ['MVT_ENTRY','MVT_COURT',0,'Дверь ведёт во двор к осевой каменной дорожке.'],
+ ['MVT_COURT','MVT_PORTICO',0,'Западная сторона открытого двора выходит к портику.'],
+ ['MVT_PORTICO','MVT_OFFERING',0,'Порог в западной стене портика.'],
+ ['MVT_ENTRY','MVT_E_STORAGE',0,'К кладовым ведут боковые коридоры.'],
+ ['MVT_OFFERING','MVT_N_STORAGE',0,'Северная дверь выходит к коридору 20.'],
+ ['MVT_OFFERING','MVT_S_STORAGE',0,'Южная дверь выходит к коридору 4.'],
+ ['MVT_OUTER_CORRIDOR','MENKAURE_CAUSEWAY',0,'Поворот вокруг юго-западного угла; вход не проходит прямо через глухую западную стену.'],
+ ['MVT_S_STORAGE','MVT_OUTER_CORRIDOR',0,'В первоначальной схеме имелся выход к наружному коридору; впоследствии его закладывали.'],
+ ['MVT_DRAIN','MVT_WATER_TANK',0,'Покрытый плитами каменный сток подходит к северо-восточной части ёмкости.'],
+ ['MPT_ENTRY','MENKAURE_CAUSEWAY',3,'Восточный вход на линии дороги.'],
+ ['MPT_ENTRY','MPT_COURT',3,'Вход выводит в открытый двор.'],
+ ['MPT_COURT','MPT_PORTICO',3,'Портик расположен к западу от двора.'],
+ ['MPT_PORTICO','MPT_OFFERING',3,'Позади портика показан зал 8.']
+])mpEdge(a,b,'connects',s,d,'topological');
+for(const [id,key,q,val,s,page,e='published_measurement'] of [
+ ['MVT_COURT','NS','Ширина двора, север—юг',41,0,'с. 40'],
+ ['MVT_COURT','EW','Длина двора, восток—запад',19.4,0,'с. 40'],
+ ['MVT_COURT','PATH','Ширина каменного пути',1.10,0,'с. 40'],
+ ['MVT_ENTRY','NS','Ширина комнаты 377 по тексту',16.10,0,'с. 40; отличается от чтения масштаба плана IX'],
+ ['MVT_ENTRY','EW','Длина комнаты 377 по тексту',14.50,0,'с. 40; отличается от чтения масштаба плана IX'],
+ ['MVT_OUTER_CORRIDOR','MIN','Нижняя оценка ширины наружного коридора',1.55,0,'с. 43'],
+ ['MVT_OUTER_CORRIDOR','MAX','Верхняя оценка ширины наружного коридора',1.60,0,'с. 43'],
+ ['MVT_DRAIN','GRADE','Уклон стока в этой реконструкции',null,0,'с. 40; трасса описана, величина уклона не перенесена','unknown'],
+ ['MVT_WATER_TANK','DEPTH','Глубина ёмкости в этой реконструкции',null,0,'с. 40; объём воды не рассчитан','unknown'],
+ ['MPT_COURT','NS','Ширина двора, север—юг',44.60,4,'с. 25'],
+ [mvt,'CORE','Длина северо-восточного блока под GIII.1',5.08,5,'GOP4, с. 31']
+])R.observations.push({id:'LAB_'+id+'__'+key,object:id,quantity:q,value:val,unit:'м',source:mpSrc[s][0],locator:page,datum:'LOCAL_PUBLISHED_NOT_GPMP_Z',evidence:e,uncertainty:null});
 
 const srcBy=Object.fromEntries(R.sources.map(s=>[s.id,s]));
 const objectBy=Object.fromEntries(R.objects.map(o=>[o.id,o]));
@@ -892,7 +960,7 @@ function readout(){
 }
 function draw(){
  if(!W||!H)return;timeState.frame=[];bhVisible=[];portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;gravityPhaseFrame=null;wholePhaseFrame=null;voidModelFrame=[];worldReported=[];worldHits=[];worldOwners=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
- if(drawPaleoFrame()){primeVolumesVisible=[];gizaLabEdges=0;apexLab.drawn=0;if(primeWorldReady)syncPublicCut();return;}
+ if(drawPaleoFrame()){primeVolumesVisible=[];gizaLabEdges=0;apexLab.drawn=0;mpEdgesVisible.length=0;if(primeWorldReady)syncPublicCut();return;}
  if(activeStudy!=='map'&&$('masterMode').value==='gravity'){
    $('metric').textContent='Дельфин · нативное поле CF4';$('seen').textContent='Черновик: куб вещества без наложения на каталог';
    drawMaster();drawAtlasLabStudy();drawDistinctionCf4();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
@@ -934,7 +1002,7 @@ function draw(){
  drawExpansion();drawPlanetPortrait();renderSpatialLayers();if(primeWorldReady)drawPrimeNile(true);if(!paleoGiza)drawCasing();if(typeof drawSky==='function')drawSky();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||primeExteriorLiving()&&primeExteriorHistoricOnly(n.id)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
- drawWorldIdeals();timeFrame(timeModes[timeState.mode]);if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawGizaLabFunction();drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(primeWorldReady)drawPrimeMonuments();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawBlackHoleEvidence(true);drawMagnetic({labels:false});drawWorldGeometry();drawPrimeApex();drawApexLabMaterial();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
+ drawWorldIdeals();timeFrame(timeModes[timeState.mode]);if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawMP();drawGizaLabFunction();drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(primeWorldReady)drawPrimeMonuments();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawBlackHoleEvidence(true);drawMagnetic({labels:false});drawWorldGeometry();drawPrimeApex();drawApexLabMaterial();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
@@ -4239,11 +4307,11 @@ function drawGizaPlaces(){
   if(m.every(v=>v[0]<0)||m.every(v=>v[1]<0)||m.every(v=>v[0]>W)||m.every(v=>v[1]>H))continue;
   const u=[m.reduce((s,p)=>s+p[0],0)/m.length,m.reduce((s,p)=>s+p[1],0)/m.length];
   gizaPick.push({id:a.id,u});if(!gizaReliefStatus.ids.includes(a.id))gizaReliefStatus.ids.push(a.id);
-  for(const f of a.faces){const q=f.map(i=>m[i]);polys.push({q,z:q.reduce((s,p)=>s+p[2],0)/q.length,id:a.id});}
+  for(const f of a.faces){const q=f.map(i=>m[i]);polys.push({q,z:q.reduce((s,p)=>s+p[2],0)/q.length,id:a.id,primeMaterial:a.primeMaterial});}
  }
  c.save();
- for(const {q,z,id} of polys.sort((a,b)=>a.z-b.z)){c.globalAlpha=(primeCutId===id||(outlineOn()&&Object.hasOwn(minorInteriorEvidence,id)))?.22:1;
-  c.fillStyle='#ca996cb4';c.strokeStyle='#e2b5869c';c.lineWidth=.85;c.setLineDash([3,3]);
+ for(const {q,z,id,primeMaterial} of polys.sort((a,b)=>a.z-b.z)){c.globalAlpha=(primeCutId===id||(outlineOn()&&Object.hasOwn(minorInteriorEvidence,id)))?.22:1;
+  c.fillStyle=({brick:'#af8258d9',limestone:'#d8bc8cef',floor:'#cea978dc',foundation:'#9a7550eb',wood:'#603d24eb',granite:'#966e62eb',ground:'#b28c56af'})[primeMaterial]??'#ca996cb4';c.strokeStyle=primeMaterial?'#80644494':'#e2b5869c';c.lineWidth=primeMaterial?.65:.85;c.setLineDash(primeMaterial?[]:[3,3]);
   c.beginPath();c.moveTo(...q[0].slice(0,2));
   for(const p of q.slice(1))c.lineTo(...p.slice(0,2));
   c.closePath();c.fill();c.stroke();
@@ -6210,6 +6278,119 @@ if(kktERow){
  kktERow.node.desc='Разрез 182 по Tavares et al., с. 527 и рис. 5. Нижняя восточная терраса на 1 м ниже верхней; ширина 3,36 м в месте раскопа. В 3D отрисован узкий поперечник, без экстраполяции на бассейн, привязки абсолютных отметок и восстановления дна. Западная терраса имеет отдельное наблюдение; её ширина неизвестна.';
  window.inspectGizaLabKkt=()=>({width,drop,profile:kktERow.model[0].points.map(p=>[...p]),westernWidth:null,verticalRegistered:false,rendered:primeVolumesVisible.includes(kktERow.id)});
 }
+
+/* Local traced geometry. Text dimensions calibrate the courts only; plan fits are not GPMP observations. */
+const mpGeometry=new Map();
+const mpMark=new Map();
+const mpRepresented=new Map();
+const mpEdgesVisible=[];
+let mpValleyRoad=null,mpUpperRoad=null;
+const addMP=(id,vertices,faces=boxSide,style='brick')=>{
+ simpleVolume(id,vertices,faces);placeShapes.at(-1).primeMaterial=style;
+ mpGeometry.set(id,(mpGeometry.get(id)??0)+1);
+};
+const mpFrame=(imageX,imageY,sx,sy,ex,ny,z,transpose=false)=>(x,y,h=0)=>transpose?[ex+(y-imageY)*sy,ny-(x-imageX)*sx,z+h]:[ex+(x-imageX)*sx,ny+(y-imageY)*sy,z+h];
+const mpRect=(f,id,x1,y1,x2,y2,base,height,style)=>{
+ const ring=[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
+ addMP(id,[...ring.map(([x,y])=>f(x,y,base)),...ring.map(([x,y])=>f(x,y,base+height))],boxSide,style);
+};
+const mpArea=(f,id,x1,y1,x2,y2,z,lg=1.48)=>{
+ const n=by.get(id),p=f((x1+x2)/2,(y1+y2)/2,z);
+ if(n){const spec=mpNodes.find(row=>row[0]===id);if(spec){n.kind='mod';n.desc=spec[4];}sAnchors.set(n.id,{p,lg});n.src=[...new Set([...(n.src??[]),objectBy[id]?.source].filter(Boolean))];mpMark.set(id,p);}
+};
+const mpLink=(f,id,pts)=>mpRepresented.set(id,pts.map(([x,y,h])=>f(x,y,h)));
+const mpV=gpInvRows.find(q=>q.id===mvt);
+if(mpV?.exact){
+ const [x,y,z]=mpV.exact;
+ // 1800px-long scan of Plate IX. N is image right. Match the NE corner area tentatively;
+ // the disk is on the block top, not an observed corner coordinate or courtyard elevation.
+ const f=mpFrame(1232,1552,41/(1163-180),19.4/(1241-773),x,y,z-1.6,true);
+ mpValleyRoad=f(535,106,.16);
+ const B=(id,x1,y1,x2,y2,h=2.4,base=0,style='brick')=>mpRect(f,id,x1,y1,x2,y2,base,h,style);
+ primeVolumeInventory.delete(mvt);
+ // Early exterior and main eastern door. No rear through-door into the sanctuary.
+ [[114,315,1232,403],[1156,400,1232,1552],[114,403,181,1552],[181,1472,654,1552],[698,1472,1156,1552]].forEach(q=>B(mvt,...q,3));
+ B('MVT_COURT',180,773,1163,1241,.07,-.08,'ground');
+ B('MVT_COURT',664,775,690.37,1241,.085,0,'limestone');
+ for(const q of [[181,706,516,773],[848,706,1156,773],[181,1241,657,1295],[697,1241,1156,1295]])B('MVT_COURT',...q,2.7);
+ // Vestibule geometry copied from plan scale, not silently rescaled to contradictory text.
+ B('MVT_ENTRY',581,1298,776,1472,.09,-.09,'floor');
+ for(const px of [640,716])for(const py of [1353,1409]){B('MVT_ENTRY',px-10,py-10,px+10,py+10,.20,0,'limestone');B('MVT_ENTRY',px-4,py-4,px+4,py+4,2.6,.2,'wood');}
+ for(const q of [[512,1322,582,1472],[774,1322,839,1472],[248,1320,271,1472],[333,1320,356,1472],[420,1320,448,1472],[899,1345,929,1472],[991,1321,1019,1472],[1080,1321,1108,1472]])B('MVT_E_STORAGE',...q,2.3);
+ for(const q of [[194,407,471,421],[207,474,474,521],[221,576,292,625],[342,576,457,624],[292,624,342,705],[465,626,516,704],[476,406,503,507]])B('MVT_S_STORAGE',...q,2.3);
+ for(const px of [818,882,947,1015,1084])B('MVT_N_STORAGE',px,424,px+22,539,2.3);
+ for(const px of [880,947,1015,1084])B('MVT_N_STORAGE',px,577,px+23,705,2.3);
+ for(const q of [[521,625,844,772],[642,372,712,602]])B(q[1]<600?'MVT_OFFERING':'MVT_PORTICO',...q,.19,0,'floor');
+ for(const px of [571,643,714,786])B('MVT_PORTICO',px-5,748,px+5,758,2.6,.19,'wood');
+ for(const px of [643,714])B('MVT_PORTICO',px-5,681,px+5,691,2.6,.19,'wood');
+ for(const q of [[577,406,642,528],[714,405,777,531],[579,578,642,628],[715,578,775,627],[520,624,578,697],[775,624,844,697]])B(q[1]<615?'MVT_OFFERING':'MVT_PORTICO',...q,2.5);
+ for(const q of [[43,243,76,1656],[76,242,479,276],[477,106,515,279],[553,106,590,315]])B('MVT_OUTER_CORRIDOR',...q,2.15);
+ // Keep the western opening in the external turn. Path positions here are a plan model, not an observed walking height.
+ mpLink(f,'MVT_OUTER_CORRIDOR',[[535,122,.16],[535,298,.16],[96,298,.16],[96,1590,.16]]);
+ B('MVT_WATER_TANK',532,989,582,995,.15,0,'limestone');B('MVT_WATER_TANK',532,1009,582,1015,.15,0,'limestone');
+ B('MVT_WATER_TANK',532,995,538,1009,.15,0,'limestone');B('MVT_WATER_TANK',576,995,582,1009,.15,0,'limestone');
+ mpLink(f,'MVT_DRAIN',[[573,1012,.1],[606,1086,.1],[627,1133,.1],[668,1221,.1],[678,1265,.1]]);
+ for(const [id,...v] of [[mvt,105,315,1232,1552,1.3,1.94],['MVT_ENTRY',581,1298,776,1472,.8],['MVT_COURT',181,773,1163,1241,.05,1.61],['MVT_PORTICO',521,625,844,772,1.1],
+ ['MVT_OFFERING',642,372,712,602,.28],['MVT_E_STORAGE',181,1321,582,1472,.8],['MVT_N_STORAGE',799,408,1152,702,1],['MVT_S_STORAGE',222,416,518,681,.85],
+ ['MVT_OUTER_CORRIDOR',76,420,112,1490,.15,1.72],['MVT_WATER_TANK',532,988,582,1016,.16,.85],['MVT_DRAIN',573,1012,678,1265,.18,1.32]])mpArea(f,id,...v);
+ const n=by.get(mvt),summary='Первая сырцовая фаза по плану IX: двор, вестибюль, портик, святилище, кладовые, обход, ёмкость и крытый сток. Единственный позиционный ориентир GIII.1 на блоке СВ основания задаёт район; углы, азимут и абсолютный уровень пола не обмерены в этой сборке.';
+ if(n){n.kind='mod';n.desc=summary;n.src.push('MVT_REISNER_IX','MVT_REISNER_TEXT','MVT_AERA_PHASES','MVT_AERA_CORE');}
+ if(by.has('MVT_ENTRY'))by.get('MVT_ENTRY').desc+=' Чтение плана даёт приблизительно 8 × 8 м на этой части чертежа, а текст — 14,50 × 16,10 м. Показана плановая версия; расхождение не решено.';
+}
+const mpU=gpInvRows.find(q=>q.id===mpt);
+if(mpU?.model.length&&gpInvMk){
+ const T=gpInvRef(mpt,gpInvMk.east,gpInvMk.mid[1],gpInvMk.mid[2]);
+ // Plate I: N up, M.N. arrow. Court scale checked against north–south text span.
+ const f=mpFrame(105,983,44.60/(1354-631),44.60/(1354-631),T[0]+1.5,T[1],T[2]+.35);
+ mpUpperRoad=f(1624,985,.16);
+ const B=(id,x1,y1,x2,y2,h=2.8,base=0,style='limestone')=>mpRect(f,id,x1,y1,x2,y2,base,h,style);
+ primeVolumeInventory.delete(mpt);
+ B('MPT_FOUNDATION',267,546,1183,1415,.65,-.66,'foundation');
+ for(const q of [[305,553,1184,619],[291,1353,1184,1413],[1131,617,1181,864],[1131,1107,1181,1355],[269,552,323,940],[271,1005,323,1410]])B(mpt,...q,3.8);
+ for(const q of [[1126,876,1624,953],[1126,1017,1624,1088]])B('MPT_ENTRY',...q,3.15);
+ B('MPT_ENTRY',1089,955,1632,1016,.08,0,'floor');
+ B('MPT_COURT',721,632,1086,1354,.06,-.02,'floor');
+ B('MPT_COURT',707,974,1127,997,.073,.02,'limestone');
+ for(const q of [[679,616,719,766],[681,794,717,952],[681,1001,716,1182],[681,1210,720,1354]])B('MPT_COURT',...q,2.4);
+ B('MPT_PORTICO',559,854,681,1107,.12,0,'floor');
+ for(const x of [605,652])for(const y of [905,957,1014,1059])B('MPT_PORTICO',x-11,y-8,x+11,y+8,2.8,.12,'granite');
+ for(const q of [[315,925,537,955],[312,1008,534,1048],[309,955,327,1007]])B('MPT_OFFERING',...q,3.05);
+ B('MPT_OFFERING',329,955,551,1008,.08,0,'floor');
+ for(const x of [385,430,472,513])B('MPT_STORE',x,621,x+12,684,2.3);
+ for(const q of [[362,614,549,628],[357,710,551,738],[344,633,361,733],[350,794,553,819],[350,845,486,861],[486,847,501,906]])B('MPT_STORE',...q,2.35);
+ for(const [id,...v] of [[mpt,304,552,1180,1412,.8,2.05],['MPT_ENTRY',1092,955,1632,1016,.6,1.75],['MPT_COURT',720,631,1086,1354,.4,1.81],
+ ['MPT_PORTICO',560,850,681,1107,.7,1.53],['MPT_OFFERING',326,950,556,1008,.6,1.52],['MPT_STORE',357,613,552,740,.7,1.49],
+ ['MPT_FOUNDATION',304,552,1180,1412,-.25,2.0]])mpArea(f,id,...v);
+ const n=by.get(mpt);
+ if(n){n.kind='mod';n.desc='Верхний храм Менкаура по плану I: известняковое основание, вход, открытый вымощенный двор 44,60 м поперёк, портик, западный зал и служебные группы. Помещения имеют условные высоты, современное разрушение не внесено как исходная форма.';n.src.push('MPT_REISNER_I','MPT_REISNER_TEXT');}
+}
+if(mpUpperRoad&&mpValleyRoad){
+ const id='MENKAURE_CAUSEWAY',row=gpInvRows.find(r=>r.id===id),n=by.get(id);
+ if(row&&n){
+  primeVolumeInventory.delete(id);
+  const pts=[mpUpperRoad,mpValleyRoad];
+  row.model=[{closed:false,points:pts}];
+  sAnchors.set(id,{lg:2.86,p:avg(...pts)});
+  n.kind='mod';n.desc='Дорога соединяет оба храма. Пунктир — линия между приблизительно поставленными воротами, не обмер ширины и продольного профиля. У нижнего храма она приходит к южному обходу по плану IX, а не проходит насквозь через святилище.';
+  n.src.push('MVT_REISNER_TEXT','MVT_REISNER_IX','MPT_REISNER_I');
+ }
+}
+if(by.has('MVT_LATE')){const n=by.get('MVT_LATE');n.kind='obs';n.desc=mpNodes.find(x=>x[0]==='MVT_LATE')[4];n.src.push('MVT_AERA_PHASES');}
+function drawMP(){
+ mpEdgesVisible.length=0;
+ if(activeStudy!=='map'||paleoStates.active||!gizaPrimeOn||lg>3.7||lg<.3||norm(center)>3200)return;
+ for(const [id,pts] of mpRepresented){
+  const q=pts.map(project);
+  if(q.some(v=>!v)||q.every(v=>v[0]<0)||q.every(v=>v[0]>W)||q.every(v=>v[1]<0)||q.every(v=>v[1]>H))continue;
+  const col=id==='MVT_DRAIN'?'#65c5ce':'#edc38b';
+  for(let i=1;i<pts.length;i++)line(pts[i-1],pts[i],col,focus===id?2.6:1.55,[5,3]);
+  mpEdgesVisible.push(id);
+  const mid=project(pts[Math.floor(pts.length/2)]);
+  if(mid)hits.push({x:mid[0],y:mid[1],n:by.get(id)});
+ }
+}
+window.inspectMenkaurePrime=()=>({solids:Object.fromEntries(mpGeometry),nodes:mpNodes.map(([id])=>({id,hasLocalGeometry:mpGeometry.has(id)||mpRepresented.has(id),unmeasuredPlacement:true})),edgePaths:[...mpEdgesVisible],paleo:paleoStates.active,
+ outerFootprintMeasured:false,zRegistered:false,floodWallDrawn:false,upperCourtNS:44.6,lowerCourt:[19.4,41],measuredLateRampDrawn:false,legacySilhouette:[primeVolumeInventory.has(mvt),primeVolumeInventory.has(mpt)]});
 
 const localTombPrime={QAR_STEM:['G 7101 M',5.6,7.5,'Кар'],IDU_STEM:['G 7102',6.5,8.2,'Иду']};
 for(const [id,[key,a,b,label]] of Object.entries(localTombPrime)){
