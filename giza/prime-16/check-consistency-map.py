@@ -21,8 +21,11 @@ with sync_playwright() as pw:
         page.get_by_role('button',name='Карта согласованностей',exact=True).click()
         panel=page.locator('#gizaRelationMap')
         expect(panel).to_be_visible()
-        expect(panel.locator('#gizaRelationCounts')).to_contain_text('127 связей')
-        expect(panel.locator('#gizaRelationCounts')).to_contain_text('319 наблюдений')
+        expect(panel.locator('#gizaRelationCounts')).to_contain_text('128 связей')
+        expect(panel.locator('#gizaRelationCounts')).to_contain_text('321 наблюдений')
+        page.wait_for_function("() => document.querySelector('#gizaRelationCounts').textContent.includes('128 связей')")
+        panel.locator('#gizaRelationNode').select_option('KKT_LOWER_TERRACE_E')
+        expect(panel.locator('#gizaRelationNeighbors')).to_contain_text('one_metre_local_step')
         counts=page.evaluate("""()=>{const x=JSON.parse(document.querySelector('#data-pack').textContent);return [x.giza.reduce((a,g)=>a+g.points.length,0),x.registry.objects.length,x.registry.relations.length]}""")
         assert counts==[12078,116,126],counts
         expect(panel.locator('#gizaRelationNode option')).to_have_count(116)
