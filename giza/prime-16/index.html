@@ -471,6 +471,16 @@ node('v','Пустота',V(-1.2,1.35,-.65),'unk','Не измеряли, не �
 node('d','Дельфин',V(1.25,1.35,-.55),'hyp','Меняем проекцию наблюдения и сравниваем остатки. В учебной сцене синфаза и противофаза различимы только относительно заданного опорного сигнала. Это не антиматерия и не добытый космический сигнал.',['dolphin','anti']),
 node('ah','Золото / ртуть',V(.04,-1.75,-.7),'hyp','Золото–ртуть здесь только предлагаемый пользователем компаратор формы и разбавления. Пока не задано наблюдаемое, единицы и опровержение, физическую связь с войдами или веществом не строим.'),
 node('o','Наблюдатель',V(.05,.4,1.28),'mod','Фиксирует, какой канал, диапазон и контроль дали вывод, а также что заставило бы сменить модель.')];
+const kktSectionDatum='KKT_SECTION_182_RELATIVE_NO_Z_TRANSFER';
+const kktSectionSource='TAVARES_ETAL_BIFAO114_2015';
+const kktSectionRows=[
+ ['UPPER_TO_LOWER','KKT_LOWER_TERRACE_E','Перепад поверхностей восточных террас',1,'м','published_measurement','с. 527; рис. 5'],
+ ['WEST_WIDTH','KKT_LOWER_TERRACE_W','Ширина западной террасы',null,'м','unknown','с. 527; западная терраса наблюдалась, размер не установлен']
+];
+for(const [id,object,quantity,value,unit,evidence,locator] of kktSectionRows)
+ R.observations.push({id:'LAB_KKT182_'+id,object,quantity,value,unit,evidence,source:kktSectionSource,locator,datum:kktSectionDatum,uncertainty:null});
+R.relations.push({id:'LAB_KKT182_TERRACE_STEP',from:'KKT_UPPER_TERRACE',to:'KKT_LOWER_TERRACE_E',type:'one_metre_local_step',class:'architectural',source:kktSectionSource,locator:'с. 527, рис. 5',detail:'Ограничение разреза 182, а не перепад по всему периметру; не устанавливает проток.',evidence:'established_documented',physical_energy_coupling:'UNKNOWN'});
+
 const srcBy=Object.fromEntries(R.sources.map(s=>[s.id,s]));
 const objectBy=Object.fromEntries(R.objects.map(o=>[o.id,o]));
 const allG=D.giza.flatMap(g=>g.points);
@@ -659,7 +669,7 @@ function readout(){
 }
 function draw(){
  if(!W||!H)return;timeState.frame=[];bhVisible=[];portraitFrame=null;labState.drawnProfiles=0;labState.drawnFrames=0;dis.drawn=0;observerBegin();S=10**lg;mag=Math.min(W,H)*.65/S;co=Math.cos(yaw);sa=Math.sin(yaw);sp=Math.sin(pitch);cp=Math.cos(pitch);c.clearRect(0,0,W,H);hits=[];masterFrame=[];phaseSymbols=[];gravityFaces=0;phaseInterior=false;gravityPhaseFrame=null;wholePhaseFrame=null;voidModelFrame=[];worldReported=[];worldHits=[];worldOwners=[];worldVolumes=[];if(typeof updatePyramidNavigation==='function')updatePyramidNavigation();
- if(drawPaleoFrame()){if(primeWorldReady)syncPublicCut();return;}
+ if(drawPaleoFrame()){primeVolumesVisible=[];gizaLabEdges=0;apexLab.drawn=0;if(primeWorldReady)syncPublicCut();return;}
  if(activeStudy!=='map'&&$('masterMode').value==='gravity'){
    $('metric').textContent='Дельфин · нативное поле CF4';$('seen').textContent='Черновик: куб вещества без наложения на каталог';
    drawMaster();drawAtlasLabStudy();drawDistinctionCf4();setPhaseNote();syncObserverReport();navDraw();clearObserverObjectLabels();observerEnd();return;
@@ -701,7 +711,7 @@ function draw(){
  drawExpansion();drawPlanetPortrait();renderSpatialLayers();if(primeWorldReady)drawPrimeNile(true);if(!paleoGiza)drawCasing();if(typeof drawSky==='function')drawSky();atomic();wholeModel();expansionHUD();
  for(const n of featured){if(lg<0||lg>27.15||!n.p||!visible(n)||primeExteriorLiving()&&primeExteriorHistoricOnly(n.id)||n.campaign&&n.campaign!==$('campaign').value)continue;if(n.kind==='obs'&&!show.obs||n.kind==='mod'&&!show.ideal)continue;tag(n,n.id==='giza'&&lg>4?.55:1)}
  if(chooseCf&&(lg>=22&&lg<=26)&&show.obs)tag(chooseCf);
- drawWorldIdeals();timeFrame(timeModes[timeState.mode]);if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(primeWorldReady)drawPrimeMonuments();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawBlackHoleEvidence(true);drawMagnetic({labels:false});drawWorldGeometry();drawPrimeApex();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
+ drawWorldIdeals();timeFrame(timeModes[timeState.mode]);if(!paleoGiza&&!detailRockClose()){drawGizaPlaces();drawGizaPrimeInventory();paintPrimeVolumes();}drawGizaLabFunction();drawDetailFootings();drawPrimePyramids();drawMinorPrimeCut();drawPrimeChapelDetails();drawGizaPrimeRock();drawPrimeRockStrata();drawPrimeRegional();drawGizaExcavation();drawEarthContext();if(primeWorldReady)drawPrimeMonuments();if(typeof drawTerrain==='function')drawTerrain();drawMinorPopulation();drawGazetteer();drawEarthPlaces();drawHumanTraces();if(typeof drawMoonCatalog==='function'&&!minorEpoch())drawMoonCatalog();drawMapLens();drawBlackHoleEvidence(true);drawMagnetic({labels:false});drawWorldGeometry();drawPrimeApex();drawApexLabMaterial();drawGcfOutcrop();drawPatternOverlay();drawGoldHex();drawMaster(); if(!show.dolphin)readout();syncObserverReport();syncGizaDetail();navDraw();drawAtlasLabMap();drawDistinctionCut();drawObserverObjectLabels();observerEnd();
 }
 function ptr(e){const q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 function pick(x,y){
@@ -5956,6 +5966,28 @@ if(val?.exact){
  primeCourtyard(val.id,P,4.2);
  val.node.desc+=' Условный объём двора и стен к югу и западу от репера северо-восточного угла; Г.П. III.1 не считается отметкой всего фундамента.';
 }
+/* The one-metre difference applies to section 182, not to the entire basin. */
+const kktEastStep={x:345,y:278.98,z:-16,width:3.36,drop:1};
+const kktERow=gpInvRows.find(q=>q.id==='KKT_LOWER_TERRACE_E');
+if(kktERow){
+ const {x,y,z,width,drop}=kktEastStep;
+ const lo=z-drop;
+ const p0=[x-width,y,lo],p1=[x,y,lo],p2=[x,y,z],p3=[x+3,y,z];
+ kktERow.model=[
+  {closed:false,points:[p0,p1,p2,p3]},
+  {closed:true,points:[[x-width,y-.6,lo],[x,y-.6,lo],[x,y+.6,lo],[x-width,y+.6,lo]]}
+ ];
+ const strip=(a,b)=>{const u=[[a[0],y-.6,a[2]],[b[0],y-.6,b[2]],[b[0],y+.6,b[2]],[a[0],y+.6,a[2]]];
+  return u.concat(u.map(v=>add(v,[0,0,-.12])));
+ };
+ primeVolumeInventory.set(kktERow.id,[strip(p0,p1),strip(p2,p3),strip(p1,p2)]);
+ sAnchors.set(kktERow.id,{lg:1.04,p:[x-.3,y,z-.5]});
+ const basin=by.get('KKT_BASIN');
+ if(basin)basin.desc+=' В восточном разрезе 182 восстановлен локальный перепад террас. Это не профиль дна и не перенос абсолютных высот на плато.';
+ kktERow.node.desc='Разрез 182 по Tavares et al., с. 527 и рис. 5. Нижняя восточная терраса на 1 м ниже верхней; ширина 3,36 м в месте раскопа. В 3D отрисован узкий поперечник, без экстраполяции на бассейн, привязки абсолютных отметок и восстановления дна. Западная терраса имеет отдельное наблюдение; её ширина неизвестна.';
+ window.inspectGizaLabKkt=()=>({width,drop,profile:kktERow.model[0].points.map(p=>[...p]),westernWidth:null,verticalRegistered:false,rendered:primeVolumesVisible.includes(kktERow.id)});
+}
+
 const localTombPrime={QAR_STEM:['G 7101 M',5.6,7.5,'Кар'],IDU_STEM:['G 7102',6.5,8.2,'Иду']};
 for(const [id,[key,a,b,label]] of Object.entries(localTombPrime)){
  const en=gizaFit.coarseCatalogCenter?.[key],n=by.get(id);if(!en||!n)continue;
@@ -9193,6 +9225,151 @@ function initSceneTime(){
 }
 window.inspectSceneTime=()=>({open:timeState.open,mode:timeState.mode,offsetYears:timeState.t*timeModes[timeState.mode].y,yearsPer12s:timeModes[timeState.mode].y,playing:timeState.playing,frame:timeState.frame.map(p=>({...p})),phase:goldIndex,peculiarFlow:'CF4_NATIVE_FIXED_FIELD_TRACERS',flowData:timeState.mode==='flow'?{tracers:timeCf4Data.tracers.length,basinVoxels:timeCf4Data.basinVoxels,orientationControls:timeCf4Data.orientationControls,displayBump:timeCf4DisplayBump}:null,source:timeModes[timeState.mode].url});
 
+/* Giza Lab: recurring affordances, distinct horizons and explicit gaps in coverage. */
+const gizaLabFunctionEpochs=[
+ {id:'paleo',title:'50–10 тыс. лет назад',note:'Скалы и рельеф — сценарий природных условий. Жильё, маршруты и гидросооружения в Гизе этого времени не установлены по данным атласа.',
+ sites:[paleoHome,paleoSphinx,paleoKkt],links:[],source:['Геология Гизы · AERA','https://aeraweb.org/publications/data/']},
+ {id:'long',title:'Голоцен · следы хозяйства',note:'Керны дают ряд признаков земледелия и животноводства у древнего русла. Непрерывность ряда отложений не равна непрерывному заселению плато.',
+ sites:['khufu-paleo-nile','giza-landscape'],links:[],source:['Sheisha et al. · агропасторальные признаки в кернах','https://doi.org/10.1016/j.quascirev.2023.108172']},
+ {id:'transport',title:'IV династия · вода → плато',note:'Пунктир связывает зоны по функции, не трассирует древний канал. Дороги комплексов сохранились не полностью; уровень, шлюзы и гидравлическая связь со скальными выемками не установлены.',
+ sites:['khufu-paleo-nile','KHAFRE_VALLEY_TEMPLE','KHAFRE_MORTUARY_TEMPLE','KHAFRE_PYRAMID'],
+ links:[['khufu-paleo-nile','KHAFRE_VALLEY_TEMPLE','hypothesis'],['KHAFRE_VALLEY_TEMPLE','KHAFRE_MORTUARY_TEMPLE','documented_connection'],['KHAFRE_MORTUARY_TEMPLE','KHAFRE_PYRAMID','documented_proximity']],
+ source:['Sheisha et al. · керны, рукав Хуфу и транспорт','https://doi.org/10.1073/pnas.2202530119']},
+ {id:'waterworks',title:'Хенткаус · уровни и доступ',note:'Локальный разрез 182 показывает перепад в 1 м. Западная терраса наблюдалась, но её ширина неизвестна. Связь с Нилом, назначение бассейна и глубина дна не выводятся из ступени.',
+ sites:['KKT_BASIN','KKT_UPPER_TERRACE','KKT_LOWER_TERRACE_E','KKT_TOWN'],
+ links:[['KKT_BASIN','KKT_UPPER_TERRACE','documented_proximity'],['KKT_UPPER_TERRACE','KKT_LOWER_TERRACE_E','documented_section']],
+ source:['Tavares et al. · раскопки и разрез 182','https://www.ifao.egnet.net/bifao/114/21#page=9']}
+];
+let gizaLabSelected=null,gizaLabEdges=0;
+const gizaLabBar=group($('zenInspector'),'Гиза Лаб · среда обитания');
+$('zenInspector').prepend(gizaLabBar);
+const gizaLabQuick=elem('button','Гиза Лаб');gizaLabQuick.id='gizaLabQuick';gizaLabQuick.type='button';gizaLabQuick.setAttribute('aria-controls','gizaLabFunction');
+$('atlasObjects').insertAdjacentElement('afterend',gizaLabQuick);
+gizaLabBar.id='gizaLabFunction';gizaLabBar.open=true;
+const gizaLabLead=elem('p','Одна местность: рельеф, вода, доступ и хозяйство. Непрерывность обитания проверяем по следам; пока она не доказана для всего периода.');
+const gizaLabButtons=elem('div');gizaLabButtons.className='partButtons';
+const gizaLabNote=elem('p');gizaLabNote.setAttribute('role','status');
+const gizaLabSource=elem('div');gizaLabSource.className='hint';
+const gizaLabTargets=elem('div');gizaLabTargets.className='partButtons';
+gizaLabBar.append(gizaLabLead,gizaLabButtons,gizaLabNote,gizaLabSource,gizaLabTargets);
+function gizaLabAnchor(id){
+ const a=sAnchors.get(id)?.p??by.get(id)?.p;
+ return a?.length===3&&a.every(Number.isFinite)?a:null;
+}
+function gizaLabGo(id){
+ const epoch=gizaLabSelected;
+ if(!epoch)return;
+ if(epoch.id==='paleo'){beginPaleoGeology(id);return;}
+ if(paleoStates.active){paleoStates.active=false;pp.value='prime';paleoToolbar.hidden=true;}
+ gizaPrimeOn=true;paleoGiza=false;worldCut=false;worldPart=null;primeCutId=null;
+ if(mapCamera)returnToMap();
+ if(activeStudy!=='map')chooseMaster('map');
+ if(mapChannel!=='catalog')setMapChannel('catalog');
+ toObject(id);request();
+}
+function gizaLabSelect(id){
+ const epoch=gizaLabFunctionEpochs.find(v=>v.id===id);
+ if(!epoch)return false;
+ gizaLabSelected=epoch;gizaLabNote.textContent=epoch.note;
+ gizaLabSource.replaceChildren();srcLink(gizaLabSource,...epoch.source);
+ gizaLabTargets.replaceChildren();
+ for(const target of epoch.sites){const n=by.get(target);if(n)labBtn(gizaLabTargets,n.name,()=>gizaLabGo(target));}
+ for(const z of gizaLabButtons.children)z.setAttribute('aria-pressed',String(z.dataset.epoch===id));
+ closeObjectMenu();
+ if(id==='transport'){
+  gizaLabGo('giza');
+  const ps=epoch.sites.map(gizaLabAnchor).filter(Boolean);
+  if(ps.length>1){let u=ps[0],v=ps.reduce((a,b)=>norm(sub(b,u))>norm(sub(a,u))?b:a,u);pan=[0,0];fly(Math.log10(Math.max(1000,norm(sub(u,v)))*1.45),avg(u,v));}
+ }else gizaLabGo(id==='waterworks'?'KKT_LOWER_TERRACE_E':epoch.sites[0]);
+ return true;
+}
+for(const {id,title} of gizaLabFunctionEpochs){const z=labBtn(gizaLabButtons,title,()=>gizaLabSelect(id));z.dataset.epoch=id;z.setAttribute('aria-pressed','false');}
+gizaLabQuick.onclick=()=>{
+ if(!gizaLabSelected)gizaLabSelect('transport');
+ openDrawer();gizaLabBar.open=true;gizaLabBar.scrollIntoView({block:'nearest'});
+};
+const [gizaLabMenu,gizaLabMenuActions]=objectMenuGroup('Гиза Лаб · среда обитания','giza-lab-function');
+for(const {id,title} of gizaLabFunctionEpochs)labBtn(gizaLabMenuActions,title,()=>gizaLabSelect(id));
+function drawGizaLabFunction(){
+ gizaLabEdges=0;
+ if(!gizaLabSelected||paleoStates.active||activeStudy!=='map'||mapChannel!=='catalog'||lg>4.5||norm(center)>12000)return;
+ if(gizaLabSelected.id==='waterworks'&&lg<1.6)return; // close-up keeps the section legible
+ for(const [a,b,type] of gizaLabSelected.links){
+  const u=gizaLabAnchor(a),v=gizaLabAnchor(b);
+  if(!u||!v)continue;
+  const x=project(u),y=project(v);
+  if(!x||!y||(x[0]<0&&y[0]<0)||(x[0]>W&&y[0]>W)||(x[1]<0&&y[1]<0)||(x[1]>H&&y[1]>H))continue;
+  line(u,v,type==='hypothesis'?'#d8b7ef':'#8de4d0',2,type==='hypothesis'?[4,6]:[9,4]);
+  gizaLabEdges++;
+ }
+}
+window.inspectGizaLabFunction=()=>({epoch:gizaLabSelected?.id??null,edges:gizaLabEdges,states:gizaLabFunctionEpochs.map(z=>({id:z.id,nodes:z.sites.map(id=>({id,registered:by.has(id)})),edges:z.links})),continuityProven:false});
+
+/* Giza Lab boundary conditions: material comparison; no inferred ancient machine. */
+const apexLabSpectra={
+ Au:[[450.9,1.38,1.914],[548.6,.43,2.455],[659.5,.14,3.697]],
+ Cu:[[450.9,1.24,2.397],[548.6,1.02,2.577],[659.5,.22,3.747]],
+ Ag:[[450.9,.04,2.657],[548.6,.06,3.586],[659.5,.05,4.483]]
+};
+const apexLabVariants={stone:'Камень',Au:'Позолота (сценарий)',Cu:'Медь (контроль)',Ag:'Серебро (контроль)'};
+const apexLabBodies=Object.fromEntries([gMain,kMain,mMain].map(x=>[x.object+':material:2',detailPyramidNames[x.object]]));
+const apexLab={selected:Object.keys(apexLabBodies)[0],material:'stone',enabled:false,drawn:0};
+const apexLabR=(material)=>apexLabSpectra[material]?.map(([nm,n,k])=>({nm,R:((n-1)**2+k*k)/((n+1)**2+k*k)}))??null;
+const apexLabCases=[
+ ['Вода · оседание / вынос','Нужны подвод, перепад уровня, зоны малой и высокой скорости и выход. Отстойник может отделять взвесь, но не удаляет сам по себе растворённые соли.','Отличитель: последовательность отложений по ходу воды, перелив и повторяемый рисунок крупности. Верхушку исключаем из контура, пока нет связующего узла.'],
+ ['Воздух · гул / срыв','Ветер или смена давления могут возбудить гул, если есть открытый путь и полость. Гул не доказывает полезной работы. В модели не дорисованы трубы к навершию.','Отличитель: измеряемая частота и затухание меняются при перекрытии подтверждённого прохода; на тех же сечениях замена камня на тонкое покрытие сама по себе не доказывает иной резонанс.'],
+ ['Кладка · вибрации','Возбуждение в воздухе или в потоке может передаться камню только через механический контакт. Стоячий звук в камере и вибрация всей кладки — не одно и то же.','Отличитель: согласованный спектр, фаза и локализация на датчиках в камерах и снаружи; контроль ветра, шага и внешнего фона.'],
+ ['Вершина · заряд / корона','В условиях сильного внешнего поля острие может дать локальный разряд. Это требует подходящего поля и формы, а для устойчивого тока — механизма подпитки; не специфично для золота и не доказывает связи с водой.','Отличитель: локальная ионизация привязана к полю и погоде. Для контура от вершины вниз нужен собственный след пути тока или другого сопряжения.'],
+ ['Мокрый стык · утечка / изоляция','Конденсат и солёная плёнка могут повысить поверхностную проводимость, но также снять заряд и заглушить, а не усилить эффект.','Отличитель: обратимая зависимость от влажности при неизменной форме. Без следа пути и источника не соединяем с другими контурами.'],
+ ['Поток · пузырьки / давление','Заполнение или опорожнение может вытеснять воздух. Пульсации, подсос воздуха и барботаж требуют реально связанного пути: давление → вода → воздушная полость.','Отличитель: синхронные перепады с воспроизводимым запаздыванием. Пузырьки не равны ионизации; кавитация не следует из наличия бассейна.'],
+ ['Свет · блик / видимость','Золото меняет спектр отражения и сохраняет металлическую поверхность без обычного потускнения. Здесь не требуется неизвестная связь вершины с камерами.','Отличитель: положительный контроль медью и серебром при равной геометрии, шероховатости и освещении. Сохранение работоспособности с другим металлом опровергает уникальность золота для этого канала.']
+];
+const apexLabPanel=group(gizaLabBar,'Что меняет пирамидион?');
+apexLabPanel.id='gizaLabApex';apexLabPanel.open=false;
+apexLabPanel.append(elem('p','Главные навершия: материал неизвестен. Позолота сравнивается как вариант, не как находка. На G III-a Яноши описал известняк и не обнаружил креплений металлической обкладки; это контроль, не доказательство для главных пирамид.'));
+const apexLabB=elem('select');apexLabB.setAttribute('aria-label','Главная пирамида');for(const [id,n] of Object.entries(apexLabBodies))option(apexLabB,id,n);
+const apexLabM=elem('select');apexLabM.setAttribute('aria-label','Материал для сравнения');for(const [id,n] of Object.entries(apexLabVariants))option(apexLabM,id,n);
+const apexLabRead=elem('output');apexLabRead.setAttribute('aria-live','polite');
+const apexLabNote=elem('p','Спектральный контроль: нормальное падение на плоскую непрозрачную поверхность по n, k Джонсона и Кристи. Это не яркость с тропы, не тонкая фольга на камне и не расчёт электрума.');
+const apexLabLinks=elem('div');
+srcLink(apexLabLinks,'Яноши · известняковый пирамидион G III-a','https://www.gizapyramids.org/pdf_library/janosi_fs_kakosy_301-308.pdf#page=3');
+apexLabLinks.append(' · ');
+srcLink(apexLabLinks,'Джонсон и Кристи · оптика Au/Cu/Ag','https://doi.org/10.1103/PhysRevB.6.4370');
+const apexLabOpen=elem('button','К вершине');apexLabOpen.type='button';
+const apexLabExit=elem('button','Снять сравнение');apexLabExit.type='button';
+apexLabPanel.append(apexLabB,apexLabM,apexLabOpen,apexLabExit,apexLabRead,apexLabNote,apexLabLinks);
+for(const [title,mechanism,test] of apexLabCases){const e=group(apexLabPanel,title);e.append(elem('p',mechanism),elem('p',test));}
+function apexLabShow(flyTo=false){
+ apexLab.selected=apexLabB.value;apexLab.material=apexLabM.value;
+ const r=apexLabR(apexLab.material);
+ apexLabRead.textContent=r?'Отражение модели: '+r.map(x=>Math.round(x.nm)+' нм: '+(x.R*100).toFixed(1)+'%').join(' · '):'Каменный контроль: коэффициент не задан без образца и состояния поверхности.';
+ if(flyTo||apexLab.enabled){
+  apexLab.enabled=true;
+  if(flyTo){
+   gizaLabSelected=null;openPrimeApex(apexLab.selected);
+   openDrawer();apexLabPanel.open=true;apexLabPanel.scrollIntoView({block:'nearest'});
+  }
+  request();
+ }
+}
+apexLabOpen.onclick=()=>apexLabShow(true);
+apexLabM.onchange=()=>apexLabShow(false);
+apexLabB.onchange=()=>apexLabShow(apexLab.enabled);
+apexLabExit.onclick=()=>{apexLab.enabled=false;request();};
+apexLabShow();
+function drawApexLabMaterial(){
+ apexLab.drawn=0;
+ if(!apexLab.enabled||focus!==apexLab.selected||!primeExteriorLiving()||activeStudy!=='map'||lg>2)return;
+ const a=primeApex.get(apexLab.selected);
+ const ring=primeApexRing(a),color={stone:'#d0ccbfa0',Au:'#d6aa4488',Cu:'#bc765088',Ag:'#bfcddd88'}[apexLab.material];
+ const faces=ring.map((q,i)=>detailProjected([q,ring[(i+1)%ring.length],a.top])).filter(Boolean);
+ for(const p of faces.sort((u,v)=>u.reduce((n,x)=>n+x[2],0)-v.reduce((n,x)=>n+x[2],0)))
+  detailFace(p,color,'#dac8f1',1.25,[5,3]);
+ apexLab.drawn=faces.length;
+}
+window.inspectGizaLabApex=()=>({enabled:apexLab.enabled,material:apexLab.material,selected:apexLab.selected,drawn:apexLab.drawn,
+ spectrum:apexLabR(apexLab.material),physicalWiringClaimed:false,materialArchaeologicallyKnown:false,cases:apexLabCases.map(x=>x[0])});
+
 initSceneTime();
 const initial=featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|');
 window.universeModel={screen:id=>{const p=sceneAnchor(by.get(id));return p?project(p):null},state:()=>({loaded:true,navigation:navInspect(),detailGiza:inspectGizaDetail(),planetPortrait:inspectPlanetPortrait(),objectLabels:inspectObserverObjectLabels(),facilitation:inspectAtlasLab(),unity:inspectUnity(),distinction:inspectDistinction(),prime:{...inspectPrimePyramids(),inventory:inspectGizaPrimeInventory(),volumes:primeVolumesVisible,rock:{scenario:inspectPrimeRock().prime?.sceneYear,dated:inspectPrimeRock().prime?.sceneYearIsDating,skin:inspectPrimeRock().prime?.active.heightM,west:inspectPrimeRock().west.map(v=>[v.id,v.points.length])}},magnetic:inspectMagnetic(),focus,scale:lg,center:[...center],positionsStable:featured.filter(n=>n.p).map(n=>n.p.join(',')).join('|')===initial,catalog:D.cosmicN,giza:allG.length,registry:[R.objects.length,R.relations.length,R.observations.length], stars:stars.length, controls:R.plateau_control_anchors.map(x=>!!by.get(x.object).p), reconstruction:fromSurvey.map(x=>x.n.id), cosmic:{backgroundPixels:pixelsCmb.length,rcmb:rcmb/M,particle:rparticle/M}, regime:regime(), sky:inspectSky(),world:inspectWorld(),plateau:{...gizaReliefStatus},earth:{...earthWorld,placeCount:neWorldPlaces.length,placesInView:earthPlaceHits.length},terrain:typeof inspectTerrain==='function'?inspectTerrain():null,moons:typeof inspectMoonCatalog==='function'?inspectMoonCatalog():null,smallMoons:typeof inspectSmallMoonCatalog==='function'?inspectSmallMoonCatalog():null,surfaces:{visible:surfaceCount,total:[...surfacePoints.values()].reduce((s,a)=>s+a.length,0)},minor:{total:minorPoints.length,visible:{...minorVisible}},phaseview:{reference:'Au',degrees:goldDeg,phaseIndex:goldIndex,canonicalDegrees:goldCanonical,known:goldKnown,latent:goldLatent,hexCount,hexRms,gravity:gravityPhaseFrame,gravityChecked:$('auGravity').checked,voidModelIds:[...voidModelFrame],supportedVoidModels:cfVoidModels.length,whole:wholePhaseFrame,channel:'unified',camera:{lg,center:[...center],pan:[...pan],yaw,pitch},symbols:[...phaseSymbols],gravityFaces,phaseInterior,interiorFeatures:typeof nativeFeatures==='undefined'?0:nativeFeatures},master:{active:show.dolphin,mode:$('masterMode').value,visible:masterFrame.length,field:fields.nTest,gate:fields.gate,interior:histMap.size,dsm:surfacePrep?.count??0,cropped:surfacePrep?.added??0,q7:facesStats,signatures:MasterMath.phantom().truth},spatial:{coast:earthCo.length,masers:masers.length,bubble:bubRows.length,desi:bgPoints.length,kkt:kktPts.length,interiors:localMeshes.size,anti:['m87-black-hole','sgr-black-hole','void-ref']}, observer:{ready:obsCtl.ready,phase:obsCtl.phase,mode:obsCtl.mode,direction:obsCtl.dir,mean:obsCtl.mean,count:obsCtl.count,renderScale:obsCtl.renderScale,sample:[Phase3.trajectory('Au',+.44,obsCtl.rad),Phase3.trajectory('Hg',+.44,obsCtl.rad)],modes:Phase3.modes}, dynamics:{collapse,consistent:fiber.every((n,i)=>n===2**pop(i)),signSymmetry:ternary.every(({mask},i)=>ternary[2186-i].mask===mask),edgeCount:edges.length}})};
@@ -9206,6 +9383,7 @@ else if(landEntry==='whole'||landEntry==='au-hg'){
  const v=new URLSearchParams(location.search).get('phase');
  if(v!==null&&/^-?\d{1,3}$/.test(v)&&Math.abs(Number(v))<=128){goldSlider.value=String(Number(v));setGoldPhase();}
 }
+else if(landEntry==='giza-lab'){const mode=new URLSearchParams(location.search).get('epoch');if(mode==='apex')apexLabShow(true);else gizaLabSelect(mode||'transport');}
 else if(primeApex.has(landEntry))openPrimeApex(landEntry);
 else if(landEntry==='giza-cut')showWorldCut(true);
 else if(landEntry==='oort-context')oortZoom(14.43);
