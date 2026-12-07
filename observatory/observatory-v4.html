@@ -2951,6 +2951,10 @@ function khufu(h,liveExtras=true){
  // North/south room footprints and roof elevation are published. Projected lower guide is not a continuous floor.
  const outline=[[0,1],[1,2],[2,3],[3,0]];
  f.push(feature('subterranean','Подземная камера · след обмера кровли',ceiling,outline,[],'plan',palette.rock,P+'#page=98','§37: приблизительно 14,06 × 8,28 м. Только контур кровли; стены вниз и пол не достроены.'));
+ f.push(...apexInset(15,0,146.5,51.6597,{window:5,pionH:2.6,casingT:1.2,pen:1.0,source:P+'#page=95',
+  slopeNote:'по обмеру облицовки KMZ-облака, 99 точек: 51,6597° (атлас casing).',
+  pionEvidence:'estimated-placement',
+  pionNote:'Пирамидон Хуфу не найден — показан как сценарий (штрих): монолит, чья наружная грань и есть облицовка апекса, а тело уходит в кладку.'}));
  return model('petrie-khufu','Хуфу · обмерный разрез по Питри','Локальная система Питри. Ходы — оси между реперами с упрощёнными опубликованными сечениями. Штрих = условная посадка или схематичная трасса. Пол подземной камеры и регистрация в GPMP не заданы.',f.filter(Boolean),source);
 }
 function local(id,mesh){
@@ -2992,6 +2996,10 @@ function connectedKhafre(){
  const apex=bz0+bh+m(80);
  f.push(feature('kf-gable','Фронтон кровли · схематично',[[bx0,by0,apex],[bx1,by0,bz0+bh],[bx0,by0,bz0+bh]],[[0,1],[1,2],[2,0]],[],'topology',palette.king,source,'Кровля — фронтоны; высота конька источником не подтверждена в этой сборке, контур схематичен.'));
  f.push(box('kf-pit','Саркофаговый выступ (схема)',bx0+m(80),bx0+m(220),by0+bd/2-m(50),by0+bd/2+m(50),bz0,bz0+m(30),{source,evidence:'topology',color:palette.gallery,detail:'Выступ под саркофаг в полу камеры: задокументирован; габариты условны.'}));
+ f.push(...apexInset(16,0,143.5,53.13,{window:5,pionH:2.6,casingT:1.2,pen:1.0,source:P+'#page=143',
+  slopeNote:'выведен из номиналов реестра (h 143,5 м, основание 215,3 м) — согласуется с опубликованным ≈53,1°.',
+  pionEvidence:'estimated-placement',
+  pionNote:'Пирамидон Хефрена документируется находкой фрагмента у основания; целиком не сохранился — монолит показан схематично.'}));
  return model('khafre-local','Хефрен · связный разрез по обмерам Петри','Локальный разрез: сечения и камера — по §§73–78; длины, отметки и посадка условны (штрих). Не GPMP, трасса не обмерена.',f,source);
 }
 /* Связный схематичный разрез Менкаура: точные обмеры §§85–88, посадка условна (штрих). */
@@ -3020,6 +3028,10 @@ function connectedMenkaure(){
  f.push(corridor('mk-niches-link','Проход к боковой камере (схема)',[gx0+half,gy0+floor*0.5,m(-40)+1.0],[ex0,gy0+floor*0.5,m(-40)+1.0],m(32),m(32),{source,evidence:'topology',color:palette.rock,detail:'Связь с камерой ниш; посадка схематична.'}));
  f.push(corridor('mk-lower-branch','Спуск в нижнюю камеру (схема)',junc,[junc[0],junc[1]-m(220),m(-150)],m(36),m(36),{source,evidence:'topology',color:palette.rock,detail:'Нижняя незавершённая камера: задокументирована; посадка схематична.'}));
  f.push(box('mk-lower','Нижняя незавершённая камера (схема)',junc[0]-2.2,junc[0]+2.2,junc[1]-m(220)-2.6,junc[1]-m(220)+2.6,m(-150)-0.4,m(-150)+1.6,{source,evidence:'estimated-placement',color:palette.rock,detail:'Грубая вырубка; размеры в этой сборке не обмерены — габарит условный.'}));
+ f.push(...apexInset(14,0,65,50.87,{window:5,pionH:2.6,casingT:1.2,pen:1.0,source:P+'#page=157',
+  slopeNote:'выведен из номиналов реестра (h 65 м, основание 105,55 м).',
+  pionEvidence:'estimated-placement',
+  pionNote:'Фрагмент пирамидиона Менкаура найден у восточного основания (Вайз, 1838); целиком не сохранился — монолит схематичен.'}));
  return model('menkaure-local','Менкаур · связный разрез по обмерам Петри','Локальный разрез: профили и планы §§85–88; длины, отметки и посадка условны (штрих). Не GPMP.',f,source);
 }
 function nativeSections(id){
@@ -3057,7 +3069,7 @@ function draw(ctx,model,project,opts={}){
   ctx.font='600 11px system-ui';ctx.textBaseline='middle';
   const placed=[];
   for(const {f,vs} of batches){
-   if(!f.label||(opts.majorOnly&&!['gallery','king','queen','subterranean','burial','ante','descending','ascending','queen-approach','shaft-n','shaft-s','queen-niche','relief-0','well-shaft','kf-desc','kf-horizontal','kf-burial','mk-granite','mk-ante','mk-niches','mk-desc'].includes(f.id)))continue;
+   if(!f.label||(opts.majorOnly&&!['gallery','king','queen','subterranean','burial','ante','descending','ascending','queen-approach','shaft-n','shaft-s','queen-niche','relief-0','well-shaft','kf-desc','kf-horizontal','kf-burial','mk-granite','mk-ante','mk-niches','mk-desc','pyramidion','casing-band'].includes(f.id)))continue;
    const good=vs.filter(is2);if(!good.length)continue;
    const x=good.reduce((s,p)=>s+p[0],0)/good.length+7,y=good.reduce((s,p)=>s+p[1],0)/good.length-9;
    if(placed.some(p=>Math.abs(p[0]-x)<62&&Math.abs(p[1]-y)<13))continue;
@@ -3074,6 +3086,27 @@ function drawKhufuInSitu(ctx,model,pose,project,opts={}){
  const transform=p=>pose.origin.map((o,i)=>o+pose.east[i]*p[0]+pose.north[i]*p[1]+pose.up[i]*p[2]);
  return draw(ctx,model,p=>project(transform(p)),{fill:false,majorOnly:true,...opts});
 }
+/* Апексный фрагмент: силуэт граней + облицовка + пирамидион как монолит «наружу-внутрь». Истинный масштаб. */
+function apexInset(X0,Z0,H,thetaDeg,opt){
+ const th=thetaDeg*Math.PI/180, cot=1/Math.tan(th);
+ const HW=opt.window||5, hP=opt.pionH||2.6, t=opt.casingT||1.2, pen=opt.pen||1.0;
+ const f=[];
+ const ax=X0, az=Z0+HW; // вершина в окне
+ const hw=z=>(Z0+H-z)*cot; // полуширина на высоте z (апекс на Z0+H)
+ // силуэт: две линии граней вниз от вершины окна (условный контур — продолжение за окно не рисуем)
+ const wl=hw(Z0), wr=hw(Z0);
+ f.push(feature('slope-sil','Силуэт граней (условный)',[[ax,0,az],[ax-wl,Z0],[ax+wl,Z0]],[[0,1],[0,2]],[],'metric-idealization',palette.rock,opt.source,'Наклон граней: '+opt.slopeNote+' Оконная ширина '+HW+' м; контур ниже окна не продолжен.'));
+ // облицовка: наружная линия + внутренняя (толщина условна)
+ const dt=t/Math.sin(th);
+ f.push(feature('casing-band','Облицовка (наружная грань + внутренняя граница)',[[ax,0,az],[ax-hw(Z0),Z0],[ax-hw(Z0)+dt,Z0]],[[0,1],[1,2],[2,0]],[],'estimated-placement',palette.gallery,opt.source,'Наружная линия — облицовка; внутренняя — условная граница ядра кладки, толщина '+t+' м принята условно (грейдер меняется по высоте).'));
+ f.push(feature('casing-band-r','Облицовка · правая грань',[[ax,0,az],[ax+hw(Z0),Z0],[ax+hw(Z0)-dt,Z0]],[[0,1],[1,2],[2,0]],[],'estimated-placement',palette.gallery,opt.source,'Наружная линия — облицовка; внутренняя — условная граница ядра.'));
+ // пирамидион: монолит — наружные грани лежат на облицовке, тело уходит внутрь кладки
+ const zb=Z0+HW-hP, hwB=hP*cot, zi=zb-pen, hwI=(H-(zi))*cot*0+ (Z0+H-zi)*cot - dt;
+ const iv=[[ax,0,az],[ax-hwB,0,zb],[ax-hwI,0,zi],[ax+hwI,0,zi],[ax+hwB,0,zb]];
+ f.push(feature('pyramidion','Пирамидион · монолит (наружная грань = облицовка, тело в кладке)',iv,[[0,1],[1,2],[2,3],[3,4],[4,0]],[[0,1,2,3,4]],opt.pionEvidence,'#ffd97a',opt.source,opt.pionNote+' База монолита ≈ '+(2*hwB).toFixed(1)+' м, глубина захода в кладку '+pen+' м — схематично по углу граней.'));
+ return f;
+}
+
 /* Лист обмеров: отдельные детали на одном листе (восстановлено в v4; лист ≠ положение в пирамиде). */
 function reconstruct(id){
  if(id==='khafre-pub-parts')return partsKhafre(id);
@@ -3090,6 +3123,10 @@ function partsKhafre(id){
  f.push(feature('kf-horizontal-section','Горизонтальный ход · сечение',[[x-m(41.59)/2,0,0],[x+m(41.59)/2,0,0],[x+m(41.59)/2,0,m(71.06)],[x-m(41.59)/2,0,m(71.06)]],[[0,1],[1,2],[2,3],[3,0]],[],'plan',palette.path,source(144),'Питри §§73–74: 41,59 × 71,06 дюйма. Только сечение. '+note));x+=m(41.59)+4;
  f.push(plan('kf-lower-plan','Нижняя боковая камера · план',x-10.45337/2,x+10.45337/2,-3.13309/2,3.13309/2,0,{source:source(147),detail:'Питри §78: 411,9 / 411,2″ E–W и 123,1 / 123,6″ N–S. Только план. '+note}));x+=10.45337+5;
  f.push(box('kf-burial-walls','Погребальная камера · до верха стены',x-m((557.9+557.4)/2)/2,x+m((557.9+557.4)/2)/2,-m((195.8+195.9)/2)/2,m((195.8+195.9)/2)/2,0,m(206.4),{source:source(144),color:palette.king,evidence:'metric-idealization',detail:'Питри §75: средние пролёты стен и высота СЗ угла. Показываем стены, не строим кровлю. '+note}));
+ f.push(...apexInset(45,0,143.5,53.13,{window:12,pionH:2.6,casingT:1.2,pen:1.0,source:P+'#page=143',
+  slopeNote:'выведен из номиналов реестра.',
+  pionEvidence:'estimated-placement',
+  pionNote:'Апексный фрагмент в истинном масштабе (окно 12 м): пирамидион-монолит и облицовка.'}));
  const out=model(id,'Хефрен · лист обмеров (§§73–78)','Отдельные обмеренные детали на листе. Связный разрез пирамиды — отдельный режим «Хефрен · помещения и ходы». Координаты внутри корпуса не заданы.',f,source(143));
  out.frame='DISJOINT_PUBLISHED_PARTS_NOT_PLACED';
  return out;
@@ -3105,6 +3142,10 @@ function partsMenkaure(id){
  f.push(sweep('mk-granite-section','Гранитная камера · опорный профиль',ring(x-floor),ring(x+floor),{source:source(158),color:palette.king,evidence:'metric-idealization',detail:'Питри §87: средний габарит и опорные высоты. Заданы стены и гребень; ломаная — ориентир по контрольным точкам, не профиль кривой кровли. '+note,closed:false}));
  f.at(-1).faces=[];f.at(-1).fill='transparent';x+=m(259.79)+5;
  f.push(box('mk-niches-envelope','Боковая камера · без достроенных ниш',x-m(75.5)/2,x+m(75.5)/2,-m(208.05)/2,m(208.05)/2,0,m(78.8),{source:source(158),color:palette.queen,evidence:'estimated-placement',detail:'Питри §88: средние пролёты. Четыре ниши с востока и две с севера документированы, но на листе не моделируются. '+note}));
+ f.push(...apexInset(55,0,65,50.87,{window:12,pionH:2.6,casingT:1.2,pen:1.0,source:P+'#page=157',
+  slopeNote:'выведен из номиналов реестра.',
+  pionEvidence:'estimated-placement',
+  pionNote:'Апексный фрагмент в истинном масштабе (окно 12 м): пирамидион-монолит и облицовка.'}));
  const out=model(id,'Менкаур · лист обмеров (§§85–88)','Отдельные обмеренные детали на листе. Связный разрез — режим «Менкаура · камеры и ходы». Координаты внутри корпуса не заданы.',f,source(157));
  out.frame='DISJOINT_PUBLISHED_PARTS_NOT_PLACED';
  return out;
@@ -10261,6 +10302,7 @@ loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textC
 <tr><td>Хефрен и Менкаур: интерьеры были разрозненными деталями без связи</td><td>ревизия v3</td><td class="ok">связные разрезы §§73–88 добавлены; в v4 листы обмеров восстановлены отдельными режимами — ничего не удалено</td></tr>
 <tr><td>Пирамиды цариц G I-a/b/c: объёмы строятся в режиме «Гиза Прайм» (стороны 49 / 49 / 46,5 м по Digital Giza), на карте масштаба Гизы — маркеры первых точек съёмки</td><td>исходник</td><td class="part">частично применено; для solids на карте нужны углы оснований</td></tr>
 <tr><td>Хенткаус — без метрического центра (честно); облицовка — только Хуфу (99 точек KMZ); Сфинкс — маркер</td><td>исходник</td><td class="part">честные ограничения исходника</td></tr>
+<tr><td>Пирамидион как монолит «наружу-внутрь» и облицовка отсутствовали на разрезах</td><td>ревизия v5</td><td class="ok">исправлено: апексный фрагмент (силуэт граней + облицовка + пирамидион-монолит) на всех трёх разрезах и обоих листах; наклон Хуфу — по обмеру облицовки KMZ 51,6597°</td></tr>
 <tr><td>Листы обмеров Хефрена/Менкаура в v3 были заменены связными разрезами</td><td>ревизия v4</td><td class="ok">исправлено: листы §§73–78 и §§85–88 восстановлены как отдельные режимы изучения</td></tr>
 </table>
 <script>
@@ -10307,7 +10349,7 @@ now();
 })();
 </script>
 
-<div class="oc-foot">Зелёные значения — пройденные вычислительные проверки, а не доказанные факты о мире. Это вычислительный слой, не измерение. PASS ≠ VALIDATION. Репозитории не изменялись. Ревизия v4: листы обмеров восстановлены + связные разрезы; лестница шкалы; журнал доработок.</div>
+<div class="oc-foot">Зелёные значения — пройденные вычислительные проверки, а не доказанные факты о мире. Это вычислительный слой, не измерение. PASS ≠ VALIDATION. Репозитории не изменялись. Ревизия v5: пирамидион-монолит и облицовка на разрезах; листы обмеров восстановлены; лестница шкалы.</div>
 </div>
 </div>
 <script>
