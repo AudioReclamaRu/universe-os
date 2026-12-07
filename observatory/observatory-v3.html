@@ -10156,9 +10156,9 @@ primeBio();
 loadAtlas().then(bootApp).catch(e=>{document.getElementById('load-status').textContent='Данные не открылись: '+e.message+'. Карта не подменяет их рисунком.';console.error(e)});
 </script>
 <style>
-#oc-root{position:fixed;right:14px;bottom:14px;z-index:99999;font:13px/1.5 system-ui,sans-serif;color:#e9eee7}
+#oc-root{position:fixed;left:14px;bottom:44px;z-index:99999;font:13px/1.5 system-ui,sans-serif;color:#e9eee7}
 #oc-toggle{background:#0d1b22;color:#edc181;border:1px solid #edc181;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:12px;letter-spacing:1px}
-#oc-panel{display:none;width:430px;max-height:78vh;overflow:auto;background:#0a141a;border:1px solid #28434c;border-radius:8px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#oc-panel{display:none;position:absolute;left:0;bottom:44px;width:430px;max-height:70vh;overflow:auto;background:#0a141a;border:1px solid #28434c;border-radius:8px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #oc-panel.open{display:block}
 #oc-root h4{margin:10px 0 6px;font-size:12px;letter-spacing:1px;color:#edc181;border-left:3px solid #edc181;padding-left:8px}
 #oc-root .oc-sub{color:#a9bfbd;font-size:11px;margin:4px 0}
