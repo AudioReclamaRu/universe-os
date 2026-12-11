@@ -1,0 +1,120 @@
+[
+  {
+    "id": "BACON21-AS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Sr87",
+    "value": "26117014317814630250",
+    "u": "210",
+    "scale": "10000000000000000000",
+    "source": "https://doi.org/10.1038/s41586-021-03253-4",
+    "locator": "Results, final reported ratios (NIST author PDF p. 3)",
+    "lineage": [
+      "BACON21",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON21-AY",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Yb171",
+    "value": "21628871275166637030",
+    "u": "130",
+    "scale": "10000000000000000000",
+    "source": "https://doi.org/10.1038/s41586-021-03253-4",
+    "locator": "Results, final reported ratios",
+    "lineage": [
+      "BACON21",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON21-YS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Yb171",
+    "denominator": "Sr87",
+    "value": "12075070393433378482",
+    "u": "82",
+    "scale": "10000000000000000000",
+    "source": "https://doi.org/10.1038/s41586-021-03253-4",
+    "locator": "Results, final reported ratios",
+    "lineage": [
+      "BACON21",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON26-AS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Sr87",
+    "value": "26117014317814627101",
+    "u": "58",
+    "scale": "10000000000000000000",
+    "source": "https://arxiv.org/html/2512.21428v1",
+    "locator": "Equation 1; published DOI 10.1103/g865-9mk1",
+    "lineage": [
+      "BACON26",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON26-AY",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Yb171",
+    "value": "21628871275166636674",
+    "u": "70",
+    "scale": "10000000000000000000",
+    "source": "https://arxiv.org/html/2512.21428v1",
+    "locator": "Equation 1",
+    "lineage": [
+      "BACON26",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON26-YS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Yb171",
+    "denominator": "Sr87",
+    "value": "12075070393433377230",
+    "u": "37",
+    "scale": "10000000000000000000",
+    "source": "https://arxiv.org/html/2512.21428v1",
+    "locator": "Equation 1",
+    "lineage": [
+      "BACON26",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "PTB26-AS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Sr87",
+    "value": "26117014317814626680",
+    "u": "360",
+    "scale": "10000000000000000000",
+    "source": "https://arxiv.org/abs/2606.23151",
+    "locator": "Preprint abstract; cross-checked author abstract mirror https://www.alphaxiv.org/abs/2606.23151",
+    "lineage": [
+      "PTB26"
+    ]
+  },
+  {
+    "id": "CHINA26-YS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Yb171",
+    "denominator": "Sr87",
+    "value": "12075070393433377160",
+    "u": "26",
+    "scale": "10000000000000000000",
+    "source": "https://arxiv.org/abs/2610.34250",
+    "locator": "Preprint abstract, 25 Oct 2026",
+    "lineage": [
+      "CHINA26"
+    ]
+  }
+]
