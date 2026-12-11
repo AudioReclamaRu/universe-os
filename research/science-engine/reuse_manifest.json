@@ -1,0 +1,50 @@
+{
+  "schema": "science-engine.method-reuse.v1",
+  "policy": "Reuse existing research modules and source ledgers, do not replace them or claim a runtime integration from a registry entry. Never copy private research data into this public repository.",
+  "archive": {
+    "repository": "AudioReclamaRu/universe-os",
+    "commit": "402ffcf51de6c2dd9e3c6d7993a62d63968da1b6",
+    "root": "research/full-relational-math-reconstruction-001",
+    "methods": [
+      {
+        "phase": "08",
+        "purpose": "Dimension-admissible candidate generation",
+        "module": "relation_discovery.py",
+        "blob": "ce816cc91631956c06acacfbf8eae2128c27bd81",
+        "test": "test_relation_discovery.py",
+        "test_blob": "462866e5de01684f2f0f4e853ab5e2a3d78b0678"
+      },
+      {
+        "phase": "09",
+        "purpose": "Exact dimensionless null-space basis",
+        "module": "buckingham_pi.py",
+        "blob": "6953c78aa96ef8bc0504f2e52a819238765263fa",
+        "test": "test_buckingham_pi.py",
+        "test_blob": "acb690aa2aeac1e124950749763ef562aacd4917"
+      },
+      {
+        "phase": "11",
+        "purpose": "Basis invariance and covariance when supplied",
+        "module": "uncertainty_propagation.py",
+        "blob": "300f87fa40712bde078ae2c0ac0c42cfe541a3c8",
+        "test": "test_uncertainty_propagation.py",
+        "test_blob": "18fcdb02e264f3e756a78a088329a10193d2130b"
+      },
+      {
+        "phase": "14",
+        "purpose": "Exact structural graph and recurrence comparison",
+        "module": "structural_comparator.py",
+        "blob": "f4ba898d26be216612836bfc80f30390dffabb73",
+        "test": "test_structural_comparator.py",
+        "test_blob": "04b1443a2f28395d73302be958506de10d91eee8"
+      }
+    ]
+  },
+  "other_projects": {
+    "source": "giza/registry.json#research.projects",
+    "ASTRAEA": "Declared evidence-chain and typed-absence rules applied in archive_bridge; live trading data not read or admitted.",
+    "VOID": "Nine-state canonical absence vocabulary and aliases reused in archive_bridge; qualified negative readouts require explicit observation contract.",
+    "HO": "Existing original research engine remains separate; no private code or data copied; its frozen finite-case verification was replayed in session, not a live integration.",
+    "OBSERVER": "Existing finite conditional experiment policy is the reference for future experiment-design integration; no new execution claim."
+  }
+}
