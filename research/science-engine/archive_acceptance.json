@@ -16,7 +16,7 @@
     "phase_branch": "research/full-relational-math-reconstruction-001",
     "method_policy": "Use source registry project entries and existing methods, never claim runtime attestation from documentation. Private sources are not copied."
   },
-  "passed": 18,
+  "passed": 22,
   "checks": [
     "preserve exact source numeric lexemes",
     "signed exact scaling",
@@ -29,6 +29,10 @@
     "typed absence without coverage rejected",
     "zero not imputed from missing",
     "qualified negative readout conditional only",
+    "canonical threshold alias",
+    "threshold requires raw evidence",
+    "no event requires declared window",
+    "structural void is not negative detector readout",
     "complete declared receipt chain",
     "missing receipt never completed",
     "mixed entities blocked",
@@ -114,6 +118,7 @@
       ],
       "negative": {
         "state": "NOT_OBSERVED",
+        "original_state": "NOT_OBSERVED",
         "admitted": false,
         "reason": "NOT_A_QUALIFIED_NEGATIVE_READOUT"
       }
@@ -132,6 +137,7 @@
       ],
       "negative": {
         "state": "NOT_OBSERVED",
+        "original_state": "NOT_OBSERVED",
         "admitted": false,
         "reason": "NOT_A_QUALIFIED_NEGATIVE_READOUT"
       }
@@ -150,6 +156,7 @@
       ],
       "negative": {
         "state": "NOT_OBSERVED",
+        "original_state": "NOT_OBSERVED",
         "admitted": false,
         "reason": "NOT_A_QUALIFIED_NEGATIVE_READOUT"
       }
@@ -168,6 +175,7 @@
       ],
       "negative": {
         "state": "NOT_OBSERVED",
+        "original_state": "NOT_OBSERVED",
         "admitted": false,
         "reason": "NOT_A_QUALIFIED_NEGATIVE_READOUT"
       }
@@ -186,6 +194,7 @@
       ],
       "negative": {
         "state": "NOT_OBSERVED",
+        "original_state": "NOT_OBSERVED",
         "admitted": false,
         "reason": "NOT_A_QUALIFIED_NEGATIVE_READOUT"
       }
@@ -204,6 +213,7 @@
       ],
       "negative": {
         "state": "NOT_OBSERVED",
+        "original_state": "NOT_OBSERVED",
         "admitted": false,
         "reason": "NOT_A_QUALIFIED_NEGATIVE_READOUT"
       }
@@ -325,5 +335,6 @@
       }
     },
     "independence": "one historical publication, related coordinates; not independent replication"
-  }
+  },
+  "bridge_blob": "c4d78c246420ab26eccc001c0ea39f83cf608e0e"
 }
