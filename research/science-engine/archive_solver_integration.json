@@ -1,7 +1,7 @@
 {
-  "execution": "Fetched committed public ESM core and bridge via connector; executed unchanged exported functions in isolated V8. Node CLI and host CI not executed.",
+  "execution": "Committed source functions reexecuted in isolated V8, connector blob identities recorded; Node CLI and independent CI pending.",
   "engine_blob": "b29527b0ea6e30a606e9f0ba0d297e0d26260cb8",
-  "bridge_blob": "559a261681c73ad842e78338a4e8ee5fd33eeb27",
+  "bridge_blob": "c4d78c246420ab26eccc001c0ea39f83cf608e0e",
   "registry_blob": "f399146c12fc005656059be1208a8b1352c48fc4",
   "verified_certificate": true,
   "compatible_set_size": 15,
