@@ -20,7 +20,7 @@ function verify(input,certificate){
 const print=x=>console.log(JSON.stringify(x,null,2));
 if(cmd==="test"){
   const input=read(demo),tests=selfTest(JSON.parse(input)),c=envelope(input,"32");
-  if(!verify(input,c)||!verify(input.replace(/\n/g,"\r\n"),c)||verify(input,{...c,result:{...c.result,baseline:{...c.result.baseline,minimum_k:"12"}}})||verify(input.replace("210","211"),c))throw Error("certificate replay/tamper failure");
+  if(!verify(input,c)||!verify(input.replace(/\r?\n/g,"\r\n"),c)||verify(input,{...c,result:{...c.result,baseline:{...c.result.baseline,minimum_k:"12"}}})||verify(input.replace("210","211"),c))throw Error("certificate replay/tamper failure");
   print({...tests,certificate_checks:"4",certificate_sha256:c.certificate_sha256});
 }else if(cmd==="report"){print(report(JSON.parse(read(file??demo)),arg??"1024"))}
 else if(cmd==="certify"){print(envelope(read(file??demo),arg??"1024"))}

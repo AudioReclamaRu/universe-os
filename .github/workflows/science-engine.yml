@@ -53,6 +53,8 @@ jobs:
         run: node research/science-engine/news_consequences_cli.mjs test
       - name: Render human-readable Uho consequence reports from verified maps
         run: node research/science-engine/news_consequence_report_cli.mjs test
+      - name: Settle consequence forecasts only after parent-event confirmation
+        run: node research/science-engine/news_consequence_scoring_cli.mjs test
       - name: Verify Uho scanner-health certificates with synthetic records
         run: node research/science-engine/scanner_health_cli.mjs test
       - name: Verify cross-project contour boundaries

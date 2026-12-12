@@ -243,6 +243,22 @@ supplied in the map; the current local Uho maps are authored in Russian. The
 CLI prints a SHA-256 digest of the rendered report. It consumes no event log
 and does not alter Uho's existing visual model.
 
+`news_consequence_scoring.mjs` settles a consequence chain only after its
+parent event forecast is adjudicated. If the parent is false or indeterminate,
+child forecasts receive `NOT_APPLICABLE_PARENT_NOT_CONFIRMED` and cannot receive
+a score. If the parent is confirmed, each scoreable child is settled against its
+own registered outcome rule; unresolved children remain explicitly
+`CHILD_INDETERMINATE`, and blocked chains remain `NOT_SCOREABLE`. The settlement
+certificate replays the parent and child score certificates with integer Brier
+arithmetic. It measures forecast outcomes, not causality, and does not infer a
+market direction.
+
+```sh
+node research/science-engine/news_consequence_scoring_cli.mjs test
+node research/science-engine/news_consequence_scoring_cli.mjs settle BUNDLE.json MAP.json OUTCOMES.json SETTLEMENT.json
+node research/science-engine/news_consequence_scoring_cli.mjs verify BUNDLE.json MAP.json SETTLEMENT.json
+```
+
 ## Uho scanner-health certificates
 
 The local scanner can append versioned `uho.scanner-health.v2` rows to its
