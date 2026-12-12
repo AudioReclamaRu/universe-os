@@ -80,9 +80,10 @@ structural similarity, or historical geometry.
 contour_registry.json stores project roles and admission boundaries only; it
 contains no source records or copied knowledge base. Giza/LAD remains an
 idealization model and test bench. The pliability boundary is explicitly an
-active, unoperationalized hypothesis. Uho Planety contributes source candidates,
-not measurements. KG remains owner-labelled and scientifically unmapped; the
-“52” branch is protected and disconnected. Studio knowledge repositories are
-internal, domain-context sources and cannot be treated as physical measurements.
-The executable contour check verifies these boundaries and emits a hash-bound
-registry certificate.
+active, unoperationalized hypothesis. Uho Planety contributes JSONL event
+candidates with source/time provenance fields; its MD5 title/source hash is
+deduplication only, not source authentication. KG remains owner-labelled and
+scientifically unmapped; the “52” branch is protected and disconnected. Studio
+knowledge repositories are internal JSON domain-context sources, not physical
+measurements. The executable contour check verifies these boundaries and emits
+a hash-bound registry certificate.
