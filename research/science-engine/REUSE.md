@@ -14,18 +14,19 @@ Giza Lab remains a test bench: synthetic and replay fixtures exercise provenance
 typed absence, conflicts, and non-admission. It is not a second source database,
 and a Giza Lab test result does not become an ASTRAEA observation.
 
-The ASTRAEA adapter defines an executable receipt contract for public Hyperliquid
-market observations. It hashes exact UTF-8 payload bytes, binds the declared
-channel, and links an ASTRAEA integer state tuple to the input digest. Test inputs
-are synthetic and contain no market or account data. Production source records
-remain in ASTRAEA; the receipt carries digests and integer state identifiers only.
+The active local ASTRAEA hook is opt-in. It receives the normalized integer
+slot already produced by the market adapter and the existing phase-feature
+SHA-256. Its receipt exposes only hashes, timestamps, sequence indices, and
+boundary labels; it contains no symbol, price, quantity, or market payload. A
+synthetic cross-language golden vector checks the canonical input and receipt
+digests. The hash proves byte-level consistency of the supplied projection, not
+upstream authenticity or correctness of ASTRAEA's feature model.
 
-The certificate verifies payload, state-output, and receipt hashes. It does not
-authenticate the public transport, bind the declared timestamp or asset to the
-payload, replay ASTRAEA's private state algorithm, or establish a scientific
-claim. Market receipts are explicitly blocked from TABAK's dimensionless physical
-ratio solver. A future live adapter needs a reviewed export contract from ASTRAEA;
-no trading, authentication, or order path is changed here.
+The public adapter and fixtures are synthetic contract tests; they are not a
+copy of ASTRAEA runtime code and do not create a live admission path. Every
+market receipt is RECEIPT_ONLY and blocked from TABAK's dimensionless physical
+ratio solver. No trading decision, order path, market record, or visual model is
+changed by this opt-in receipt hook.
 
 ## Executable archive bridge
 ```sh
@@ -73,3 +74,15 @@ protected legacy visualization is included.
 
 No physical coupling is inferred from proximity, missing measurements,
 structural similarity, or historical geometry.
+
+## Contour registry and information sources
+
+contour_registry.json stores project roles and admission boundaries only; it
+contains no source records or copied knowledge base. Giza/LAD remains an
+idealization model and test bench. The pliability boundary is explicitly an
+active, unoperationalized hypothesis. Uho Planety contributes source candidates,
+not measurements. KG remains owner-labelled and scientifically unmapped; the
+“52” branch is protected and disconnected. Studio knowledge repositories are
+internal, domain-context sources and cannot be treated as physical measurements.
+The executable contour check verifies these boundaries and emits a hash-bound
+registry certificate.
