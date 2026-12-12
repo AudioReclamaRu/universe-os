@@ -35,10 +35,29 @@
       "id": "uho_planety",
       "role": "information contour for published news and event candidates",
       "status": "SOURCE_SCANNER_OBSERVED",
-      "source_classes": ["RSS", "web_headlines"],
+      "source_classes": [
+        "science_technology_RSS",
+        "crypto_RSS"
+      ],
       "admission": "CANDIDATE_ONLY",
       "automatic_scientific_evidence": false,
-      "ratio_solver_admission": false
+      "ratio_solver_admission": false,
+      "record_format": "JSONL",
+      "provenance_fields": [
+        "source",
+        "source_url",
+        "event_time",
+        "source_publish_time",
+        "ingestion_time"
+      ],
+      "deduplication_hash": "MD5(title.lower().strip() + source_name); deduplication only, not provenance or integrity",
+      "derived_fields": [
+        "category",
+        "relevance",
+        "sentiment"
+      ],
+      "web_scraper": "defined but not called by scan_all",
+      "record_level_audit": "NOT_PERFORMED"
     },
     {
       "id": "kg",
@@ -66,7 +85,14 @@
       "data_class": "INTERNAL",
       "admission": "DOMAIN_CONTEXT_ONLY",
       "physical_measurement_admission": false,
-      "content_copied": false
+      "content_copied": false,
+      "record_format": "PRIVATE_JSON_KNOWLEDGE_FILES",
+      "provenance_required": [
+        "owner_scope",
+        "source_file_sha256",
+        "observed_or_retrieved_timestamp"
+      ],
+      "content_audit": "FILENAMES_ONLY; CONTENT_NOT_READ"
     }
   ],
   "research_targets": [
