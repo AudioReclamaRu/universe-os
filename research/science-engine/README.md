@@ -44,17 +44,25 @@ and negative controls.
 
 ## Other information contours
 
-The Uho Planety contour scans published science and technology news and produces
-event candidates. Those candidates require source-level provenance and review
-before any scientific use; they are not measurements and do not enter the ratio
-solver automatically. The owner-labelled KG branch is included with its
+The Uho Planety contour scans published science/technology and crypto RSS
+sources and produces event candidates. The reviewed source code writes JSONL
+records with source, source_url, event_time, source_publish_time, and
+ingestion_time fields. Its hash field is MD5 over normalized title plus source
+for deduplication; it is not a content-integrity or provenance digest.
+Category, relevance, and sentiment are derived labels. RSS is wired into the
+scan loop; a web-scraper helper exists but is not called by that loop. No
+record-level audit was performed. These events are not measurements and do not
+enter the ratio solver automatically. The owner-labelled KG branch is included with its
 scientific mapping unresolved. The “52” branch is recorded as protected
 reference-only and is not read, changed, or ingested by this PR.
 
 Studio knowledge repositories remain their owners' internal source of truth for
-studio and editorial facts. This PR records only their role and admission
-boundary; it copies no prices, FAQs, articles, customer records, credentials,
-or other repository contents. No second source database is created.
+studio and editorial facts. The catalogued knowledge format is private JSON;
+the contents were not read. Future source admission requires owner scope, a
+source-file SHA-256, and an observed/retrieved timestamp. This PR records only
+their role and admission boundary; it copies no prices, FAQs, articles, customer
+records, credentials, or other repository contents. No second source database
+is created.
 
 ## Contract
 
