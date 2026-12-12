@@ -1,0 +1,14 @@
+{
+  "schema": "uho.forecast-commitment.v1",
+  "claim_scope": "RECORDED_FEED_VOLUME_ONLY",
+  "forecast_schema": "uho.volume-forecast.v2",
+  "forecast_model": "TRAILING_MEAN",
+  "as_of_utc": "2026-12-12T12:18:05Z",
+  "target_start_day_utc": "2026-12-13",
+  "target_end_day_utc": "2026-12-19",
+  "outcome_status": "PENDING",
+  "admission": "SHADOW_RESEARCH_ONLY",
+  "collection_coverage": "EVENT_LOG_ONLY_SCANNER_HEALTH_UNATTESTED",
+  "forecast_file_sha256": "b62bf0024530c23dd053ab26368ec27ce214d735eba928aa6c08d761e6cfabaa",
+  "privacy_note": "Only this digest is public. The forecast file, predictions, and event records remain in Uho local storage."
+}

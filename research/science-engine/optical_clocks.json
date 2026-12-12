@@ -1,0 +1,128 @@
+[
+  {
+    "id": "BACON21-AS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Sr87",
+    "value": "26117014317814630250",
+    "u": "210",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://doi.org/10.1038/s41586-021-03253-4",
+    "locator": "Results, final reported ratios and posterior standard deviations; NIST author PDF; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
+    "lineage": [
+      "BACON21",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON21-AY",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Yb171",
+    "value": "21628871275166637030",
+    "u": "130",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://doi.org/10.1038/s41586-021-03253-4",
+    "locator": "Results, final reported ratios and posterior standard deviations; NIST author PDF; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
+    "lineage": [
+      "BACON21",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON21-YS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Yb171",
+    "denominator": "Sr87",
+    "value": "12075070393433378482",
+    "u": "82",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://doi.org/10.1038/s41586-021-03253-4",
+    "locator": "Results, final reported ratios and posterior standard deviations; NIST author PDF; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
+    "lineage": [
+      "BACON21",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON26-AS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Sr87",
+    "value": "26117014317814627101",
+    "u": "58",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://arxiv.org/html/2512.21428v1",
+    "locator": "Main text Eq. (1), arXiv v1; reported ratio and standard uncertainty",
+    "lineage": [
+      "BACON26",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON26-AY",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Yb171",
+    "value": "21628871275166636674",
+    "u": "70",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://arxiv.org/html/2512.21428v1",
+    "locator": "Main text Eq. (1), arXiv v1; reported ratio and standard uncertainty",
+    "lineage": [
+      "BACON26",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "BACON26-YS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Yb171",
+    "denominator": "Sr87",
+    "value": "12075070393433377230",
+    "u": "37",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://arxiv.org/html/2512.21428v1",
+    "locator": "Main text Eq. (1), arXiv v1; reported ratio and standard uncertainty",
+    "lineage": [
+      "BACON26",
+      "BACON-laboratories"
+    ]
+  },
+  {
+    "id": "PTB26-AS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Al27+",
+    "denominator": "Sr87",
+    "value": "26117014317814626680",
+    "u": "360",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://arxiv.org/abs/2606.23151v1",
+    "locator": "Main text Eq. (2), arXiv v1; reported ratio and standard uncertainty",
+    "lineage": [
+      "PTB26"
+    ]
+  },
+  {
+    "id": "CHINA26-YS",
+    "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+    "numerator": "Yb171",
+    "denominator": "Sr87",
+    "value": "12075070393433377160",
+    "u": "26",
+    "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://arxiv.org/abs/2610.34250v1",
+    "locator": "Main text Eq. (1), arXiv v1; parenthesized digits state the total standard uncertainty",
+    "lineage": [
+      "CHINA26"
+    ]
+  }
+]

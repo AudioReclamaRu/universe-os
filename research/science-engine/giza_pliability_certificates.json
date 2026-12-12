@@ -1,0 +1,128 @@
+{
+  "schema": "tabak.giza-pliability-certificate-batch.v1",
+  "certificate": {
+    "schema": "tabak.giza-pliability-certificate.v1",
+    "result": "CANDIDATE_BOUNDARY_FOUND",
+    "classification": "SYNTHETIC_ONLY",
+    "criterion": "FIRST_PERTURBATION_WITH_PHASE_CHANGE_OR_RECOVERY_RESIDUAL_ABOVE_TOLERANCE",
+    "input_sha256": "162786175b2d97172a9bbe07740d5eeaee5fa672ed31cec3b9ac43d549a0e862",
+    "tested_steps": "5",
+    "baseline_phase": "phase_0",
+    "baseline_observable": "10",
+    "observable_scale": "1",
+    "perturbation_scale": "1",
+    "boundary": {
+      "perturbation": "3",
+      "phase": "phase_1",
+      "residual": "1",
+      "reason": "PHASE_CHANGED"
+    },
+    "physical_claim": "NONE",
+    "certificate_sha256": "770c780daccefe5b01455e84707aa691c2754d61a8ba5b945a4a5cd7c94e6525"
+  },
+  "sensitivity_certificate": {
+    "schema": "tabak.giza-pliability-sensitivity-certificate.v1",
+    "result": "SENSITIVITY_ANALYSIS_COMPLETE",
+    "classification": "SYNTHETIC_ONLY",
+    "criterion": "FIRST_PERTURBATION_WITH_PHASE_CHANGE_OR_RECOVERY_RESIDUAL_ABOVE_TOLERANCE",
+    "sampling_rule": "ZERO_CONTROL_PLUS_EVERY_NTH_RECORDED_STEP",
+    "input_sha256": "57ece1efe1d5eaee70e5db141339d71ae2655032540fba32562a7d9bea498b4d",
+    "trial_sha256": "162786175b2d97172a9bbe07740d5eeaee5fa672ed31cec3b9ac43d549a0e862",
+    "sensitivity_sha256": "feb6426b6c32f227c6eeee0c74ede1d42415be7e1e2d30ec83b15327ee325124",
+    "perturbation_scale": "1",
+    "scenario_count": "6",
+    "boundary_found_count": "6",
+    "no_boundary_count": "0",
+    "minimum_boundary_perturbation": "2",
+    "maximum_boundary_perturbation": "4",
+    "boundary_spread": "2",
+    "stability": "SENSITIVE_TO_TESTED_GRID",
+    "scenarios": [
+      {
+        "recovery_tolerance": "0",
+        "sampling_stride_steps": "1",
+        "sampled_steps": "5",
+        "maximum_tested_perturbation": "4",
+        "result": "CANDIDATE_BOUNDARY_FOUND",
+        "boundary": {
+          "perturbation": "2",
+          "phase": "phase_0",
+          "residual": "1",
+          "reason": "RECOVERY_OUTSIDE_TOLERANCE"
+        }
+      },
+      {
+        "recovery_tolerance": "0",
+        "sampling_stride_steps": "2",
+        "sampled_steps": "3",
+        "maximum_tested_perturbation": "4",
+        "result": "CANDIDATE_BOUNDARY_FOUND",
+        "boundary": {
+          "perturbation": "2",
+          "phase": "phase_0",
+          "residual": "1",
+          "reason": "RECOVERY_OUTSIDE_TOLERANCE"
+        }
+      },
+      {
+        "recovery_tolerance": "1",
+        "sampling_stride_steps": "1",
+        "sampled_steps": "5",
+        "maximum_tested_perturbation": "4",
+        "result": "CANDIDATE_BOUNDARY_FOUND",
+        "boundary": {
+          "perturbation": "3",
+          "phase": "phase_1",
+          "residual": "1",
+          "reason": "PHASE_CHANGED"
+        }
+      },
+      {
+        "recovery_tolerance": "1",
+        "sampling_stride_steps": "2",
+        "sampled_steps": "3",
+        "maximum_tested_perturbation": "4",
+        "result": "CANDIDATE_BOUNDARY_FOUND",
+        "boundary": {
+          "perturbation": "4",
+          "phase": "phase_1",
+          "residual": "5",
+          "reason": "PHASE_CHANGED"
+        }
+      },
+      {
+        "recovery_tolerance": "2",
+        "sampling_stride_steps": "1",
+        "sampled_steps": "5",
+        "maximum_tested_perturbation": "4",
+        "result": "CANDIDATE_BOUNDARY_FOUND",
+        "boundary": {
+          "perturbation": "3",
+          "phase": "phase_1",
+          "residual": "1",
+          "reason": "PHASE_CHANGED"
+        }
+      },
+      {
+        "recovery_tolerance": "2",
+        "sampling_stride_steps": "2",
+        "sampled_steps": "3",
+        "maximum_tested_perturbation": "4",
+        "result": "CANDIDATE_BOUNDARY_FOUND",
+        "boundary": {
+          "perturbation": "4",
+          "phase": "phase_1",
+          "residual": "5",
+          "reason": "PHASE_CHANGED"
+        }
+      }
+    ],
+    "physical_claim": "NONE",
+    "limitations": [
+      "SYNTHETIC_ONLY",
+      "GRID_DEPENDENT",
+      "NO_PHYSICAL_CALIBRATION"
+    ],
+    "certificate_sha256": "ff9879ae4c3a1f293ed0965e923614888d7b2096b6b9a0f1a8b95bb4fddd9156"
+  }
+}

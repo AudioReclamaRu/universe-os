@@ -1,0 +1,71 @@
+name: TABAK science engine acceptance
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'research/science-engine/**'
+      - '.github/workflows/science-engine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  executable-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run TABAK core checks
+        run: node research/science-engine/cli.mjs test
+      - name: Test TABAK reproducibility certificate and tamper rejection
+        run: node research/science-engine/reproducibility_cli.mjs
+      - name: Replay pinned optical clocks audit certificate
+        run: >-
+          node research/science-engine/cli.mjs verify
+          research/science-engine/optical_clocks.json
+          research/science-engine/optical_clocks_certificate.json
+          research/science-engine/optical_clocks_source_manifest.json
+      - name: Test source archive provenance verifier
+        run: node research/science-engine/source_cli.mjs test
+      - name: Check optical clocks source manifest mapping
+        run: >-
+          node research/science-engine/source_cli.mjs check-manifest
+          research/science-engine/optical_clocks.json
+          research/science-engine/optical_clocks_source_manifest.json
+      - name: Verify ASTRAEA receipt contract with synthetic fixture
+        run: node research/science-engine/astraea_cli.mjs test
+      - name: Verify integer-only STARSHIP envelope and Uho forecast adapter
+        run: node research/science-engine/starship_cli.mjs test
+      - name: Verify Uho temporal volume forecast and replayable certificates
+        run: node research/science-engine/news_evaluation_cli.mjs test
+      - name: Audit Uho news timestamp and event-hash provenance
+        run: node research/science-engine/news_provenance_cli.mjs test
+      - name: Verify integer-only specific-news forecasts and Brier certificates
+        run: node research/science-engine/specific_news_cli.mjs test
+      - name: Verify Uho scanner-health certificates with synthetic records
+        run: node research/science-engine/scanner_health_cli.mjs test
+      - name: Verify cross-project contour boundaries
+        run: node research/science-engine/contour_cli.mjs test
+      - name: Run synthetic Giza pliability-boundary certificate
+        run: node research/science-engine/pliability_cli.mjs test
+      - uses: actions/checkout@v4
+        with:
+          repository: AudioReclamaRu/universe-os
+          ref: 402ffcf51de6c2dd9e3c6d7993a62d63968da1b6
+          path: science-engine-source
+      - name: Verify pinned Giza and Phase B sources with integer certificates
+        run: >-
+          node research/science-engine/archive_cli.mjs test
+          giza/registry.json
+          science-engine-source/research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_observations.json
+          science-engine-source/research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_relation_candidates.json
+      - name: Run original pinned UNIVERSE module tests
+        run: >-
+          python research/science-engine/check_existing_methods.py
+          science-engine-source/research/full-relational-math-reconstruction-001
+
