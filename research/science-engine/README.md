@@ -22,12 +22,39 @@ fixtures, provenance gates, typed absence, and negative controls. The local Giza
 Lab database is not copied or duplicated. The public Phase B archive used by the
 existing acceptance bridge remains a pinned external test source.
 
-The ASTRAEA adapter is contract-level and read-only. Its synthetic acceptance
-fixture checks exact payload-byte hashes, channel binding, and integer state
-receipt hashes. It emits no market data and cannot feed the dimensionless
-physical ratio solver. It does not authenticate Hyperliquid, replay ASTRAEA's
-state algorithm, or prove a scientific result. Live integration is blocked on a
-safe, shareable ASTRAEA export boundary. No trading path or visual model changes.
+The publicly checked adapter is synthetic-only. It mirrors the active
+ASTRAEA receipt boundary: a normalized six-field integer slot projection plus
+the existing feature-output SHA-256. It emits canonical integer indices and
+hashes only. A shared golden vector is checked across Python and JavaScript
+canonicalizers. The receipt does not hash raw WebSocket bytes, authenticate the
+upstream source, replay ASTRAEA's feature model, or establish a scientific
+claim. The active runtime hook is opt-in and does not change market records,
+decision logic, orders, or the visual model. Receipts stay outside TABAK's
+dimensionless physical ratio solver.
+
+## Giza model and phase boundary
+
+Giza Lab is the project's idealization model of seamless being with phase
+transitions and remains its experimental test bench. The pinned public archive
+is marked SYNTHETIC_DEMONSTRATOR; mathematical markers alone do not establish a
+site-bound physical transition. The “pliability boundary” remains an active
+hypothesis. Before computation, it needs an operational state variable,
+observable, integer threshold or scale, uncertainty and sensitivity treatment,
+and negative controls.
+
+## Other information contours
+
+The Uho Planety contour scans published science and technology news and produces
+event candidates. Those candidates require source-level provenance and review
+before any scientific use; they are not measurements and do not enter the ratio
+solver automatically. The owner-labelled KG branch is included with its
+scientific mapping unresolved. The “52” branch is recorded as protected
+reference-only and is not read, changed, or ingested by this PR.
+
+Studio knowledge repositories remain their owners' internal source of truth for
+studio and editorial facts. This PR records only their role and admission
+boundary; it copies no prices, FAQs, articles, customer records, credentials,
+or other repository contents. No second source database is created.
 
 ## Contract
 
