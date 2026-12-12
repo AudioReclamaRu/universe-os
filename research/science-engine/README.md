@@ -136,6 +136,28 @@ aggregate errors, and input-quality counts. Appending new Uho events does not
 invalidate an older certificate; changing or deleting any certified prefix
 record does. This preserves replay against the owning log without copying the
 event database into TABAK.
+
+## Uho scanner-health certificates
+
+The local scanner can append versioned `uho.scanner-health.v2` rows to its
+existing operational scan log. Each row describes attempted feed hashes, HTTP
+status, parser warnings, inserted-event counts, and a shared scan-cycle ID; it
+contains no feed URL or story text. `scanner_health.mjs` independently checks
+the integer-string totals and reconciles each source's `COMPLETE`, `PARTIAL`,
+or `FAILED` state. It then certifies the exact append-only log prefix, expected
+source order, feed-hash set, and hashes of the producer and runner code.
+
+```sh
+node research/science-engine/scanner_health_cli.mjs test
+node research/science-engine/scanner_health_cli.mjs certify SCAN_LOG.jsonl CYCLE_ID source-a,source-b real_scanner.py scanner_scheduler.py scanner_provenance.py HEALTH_CERTIFICATE.json
+node research/science-engine/scanner_health_cli.mjs verify SCAN_LOG.jsonl HEALTH_CERTIFICATE.json real_scanner.py scanner_scheduler.py scanner_provenance.py
+```
+
+The certificate records only aggregate integer counts and hashes; it does not
+copy Uho's event database or claim publisher identity, source completeness
+beyond the recorded HTTP/parser observations, news prediction skill, or market
+edge. Local scan logs and certificates must stay with the owning Uho project.
+
 Forecast records are prospective and remain `PENDING`; replay proves only that
 the same inputs reproduce the same predictions. Keep real event logs,
 certificates, and forecasts in the local Uho output directory. Do not commit
@@ -199,3 +221,4 @@ Eight published optical clock ratios from four publications, checked against the
 ## Limits
 
 Only positive pairwise ratio constraints, manually curated sources and explicit common scope. Not general polynomial/causal/probabilistic scientific inference; no automatic semantic extraction or statistical covariance handling. Inference is conditional on intervals and invariance assumptions. No proof of discrete physical reality, Great Comma or new physics. Bounded exhaustive search is exponential; next step scalable conflict enumeration and source/assumption registry.
+
