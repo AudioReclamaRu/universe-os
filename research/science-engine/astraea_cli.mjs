@@ -11,28 +11,49 @@ function rejects(fn) {
   try { fn(); return false; } catch { return true; }
 }
 const receipt = createReceipt(fixture);
-const certificate = verifyReceipt(receipt,fixture.payload_utf8);
-check("receipt reproduces from exact synthetic payload bytes",() =>
-  JSON.stringify(createReceipt(fixture)) === JSON.stringify(receipt) &&
-  certificate.result === "PASS" && certificate.checks.exact_payload_bytes_match);
-check("channel is bound to the payload",() =>
-  rejects(() => createReceipt({...fixture,payload_utf8:"{\"channel\":\"trades\"}"})));
-check("changed payload is rejected",() =>
-  rejects(() => verifyReceipt(receipt,fixture.payload_utf8 + " ")));
-check("changed ASTRAEA state is rejected",() =>
-  rejects(() => verifyReceipt({...receipt,state:{...receipt.state,z_index:"84"}},fixture.payload_utf8)));
-check("fractional state representation is rejected",() =>
-  rejects(() => createReceipt({...fixture,state:{...fixture.state,z_index:"85.0"}})));
-check("JSON numeric quantities are rejected",() =>
-  rejects(() => createReceipt({...fixture,state:{...fixture.state,z_index:85}})));
-check("receipt contains no payload or market values",() =>
-  !Object.hasOwn(receipt,"payload_utf8") && !JSON.stringify(receipt).includes("synthetic-only"));
-check("market receipt cannot enter the ratio solver",() =>
+const certificate = verifyReceipt(receipt,fixture);
+check("cross-language canonical integer receipt vector",() =>
+  receipt.normalized_input_sha256 === "c10ffc5033cb22a8626c1af71c9153e4b918d64b38e3d124cec41497ddeff92f" &&
+  receipt.receipt_sha256 === "a73187374c88d18b2aabefab36b8410a9d56a9b1bf8bd423b20dff4024ba29e2" &&
+  verifyReceipt(createReceipt(fixture),fixture).receipt_sha256 === receipt.receipt_sha256);
+check("slot and symbol changes alter the normalized digest",() => {
+  const changedSlot = {...fixture,slot:{...fixture.slot,price_fp:"271829"}};
+  const changedSymbol = {...fixture,symbol:"OTHER-SYNTHETIC-ASSET"};
+  return createReceipt(changedSlot).normalized_input_sha256 !== receipt.normalized_input_sha256 &&
+    createReceipt(changedSymbol).normalized_input_sha256 !== receipt.normalized_input_sha256;
+});
+check("missing slot fields are rejected",() => {
+  const slot = {...fixture.slot}; delete slot.qty;
+  return rejects(() => createReceipt({...fixture,slot}));
+});
+check("fractional and JSON numeric slots are rejected",() =>
+  rejects(() => createReceipt({...fixture,slot:{...fixture.slot,price_fp:"271828.5"}})) &&
+  rejects(() => createReceipt({...fixture,slot:{...fixture.slot,price_fp:271828}})));
+check("invalid feature digest is rejected",() =>
+  rejects(() => createReceipt({...fixture,feature_sha256:"not-a-digest"})));
+check("changed feature digest invalidates the receipt",() =>
+  rejects(() => verifyReceipt(receipt,{...fixture,feature_sha256:"b".repeat(64)})));
+check("receipt tampering is rejected",() =>
+  rejects(() => verifyReceipt({...receipt,phase_sequence_id:"10"},fixture)));
+check("receipt contains only hashes, indices, and boundary labels",() => {
+  const allowed = new Set([
+    "schema","producer","source","domain","derivation","event_timestamp_ns",
+    "process_timestamp_ns","market_sequence_id","phase_sequence_id",
+    "normalized_input_sha256","feature_output_sha256","upstream_attestation",
+    "admission","receipt_sha256"
+  ]);
+  return Object.keys(receipt).every(key => allowed.has(key)) &&
+    Object.values(receipt).every(value => typeof value === "string") &&
+    !Object.hasOwn(receipt,"symbol") && !Object.hasOwn(receipt,"price_fp") &&
+    !Object.hasOwn(receipt,"qty");
+});
+check("market receipt cannot enter the physical ratio solver",() =>
   rejects(() => assertRatioEligible(receipt)));
-check("certificate does not claim source authentication or scientific replay",() =>
-  certificate.checks.source_identity_authenticated === false &&
+check("certificate does not claim authentication, replay, or science",() =>
+  certificate.checks.upstream_source_authenticated === false &&
   certificate.checks.astraea_algorithm_replayed === false &&
-  certificate.checks.scientific_inference_admitted === false &&
-  certificate.checks.ratio_solver_admitted === false);
+  certificate.checks.scientific_claim_established === false &&
+  certificate.checks.ratio_solver_admitted === false &&
+  receipt.upstream_attestation === "UPSTREAM_NOT_ATTESTED");
 
-console.log(JSON.stringify({suite:"ASTRAEA receipt contract",passed:checks.length,checks,certificate},null,2));
+console.log(JSON.stringify({suite:"ASTRAEA normalized integer receipt contract",passed:checks.length,checks,certificate},null,2));
