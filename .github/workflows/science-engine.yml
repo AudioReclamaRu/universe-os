@@ -26,6 +26,8 @@ jobs:
         run: node research/science-engine/astraea_cli.mjs test
       - name: Verify cross-project contour boundaries
         run: node research/science-engine/contour_cli.mjs test
+      - name: Run synthetic Giza pliability-boundary certificate
+        run: node research/science-engine/pliability_cli.mjs test
       - uses: actions/checkout@v4
         with:
           repository: AudioReclamaRu/universe-os
