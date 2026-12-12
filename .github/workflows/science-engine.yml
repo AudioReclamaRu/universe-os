@@ -24,6 +24,8 @@ jobs:
         run: node research/science-engine/cli.mjs test
       - name: Verify ASTRAEA receipt contract with synthetic fixture
         run: node research/science-engine/astraea_cli.mjs test
+      - name: Verify cross-project contour boundaries
+        run: node research/science-engine/contour_cli.mjs test
       - uses: actions/checkout@v4
         with:
           repository: AudioReclamaRu/universe-os
