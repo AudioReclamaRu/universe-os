@@ -171,6 +171,7 @@ function coverageBody(forecast,rawHealthLog,certificates,expectedSources,produce
     claim_scope:"RECORDED_VOLUME_SCAN_COVERAGE_ONLY",
     forecast_sha256:f.forecastSha,
     forecast_input_sha256:f.forecastInputSha,
+    forecast_attestation:"HASH_AND_SCHEMA_CHECK_ONLY_FORECAST_REPLAY_SEPARATE",
     training_start_day_utc:f.days[0],
     training_end_day_utc:f.days.at(-1),
     training_day_count_integer:String(f.days.length),

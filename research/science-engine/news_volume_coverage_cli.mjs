@@ -59,6 +59,7 @@ function runTests(){
   const coverage=createUhoVolumeCoverageCertificate(...args);
   assert.equal(coverage.coverage_status,"POLICY_MET");
   assert.equal(coverage.scoreability,"COVERAGE_POLICY_MET_NOT_SOURCE_COMPLETENESS_PROOF");
+  assert.equal(coverage.forecast_attestation,"HASH_AND_SCHEMA_CHECK_ONLY_FORECAST_REPLAY_SEPARATE");
   assert.equal(coverage.training_day_count_integer,"7");
   assert(coverage.daily_coverage.every(day=>day.status==="PASS"&&day.scan_cycles_integer==="24"));
   assert.equal(verifyUhoVolumeCoverageCertificate(coverage,...args),true);

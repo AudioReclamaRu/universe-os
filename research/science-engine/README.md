@@ -291,7 +291,8 @@ certificate. The output contains forecast and log digests, integer day
 summaries, and certificate digests; it does not copy event rows, titles, feed
 URLs, or a second database. Passing means the declared sampling policy was
 met. It is not proof that no unseen story existed or that sources were
-authentic.
+authentic. This certificate binds the forecast digest and schema; replay the
+forecast separately with `news_evaluation_cli.mjs verify-forecast`.
 
 ```sh
 node research/science-engine/news_volume_coverage_cli.mjs test
