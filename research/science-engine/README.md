@@ -151,6 +151,44 @@ forecast hash and the append-only outcome-log prefix. Scanner-health coverage
 is currently reported as unattested, so this score alone is not evidence of
 real-world news prediction skill.
 
+## Uho specific-news forecasts
+
+`specific_news.mjs` records binary story-level claims with an explicit UTC
+deadline, positive/negative/indeterminate resolution rules, source locators,
+and a probability stored as an integer from 0 to 10,000. The scale is
+dimensionless; certificates contain no floating-point values or fractional
+probabilities. Each source locator records retrieval time and, when captured,
+a SHA-256 with its scope (`HTTP_RESPONSE_BODY_BYTES` or
+`EXTRACTED_TEXT_UTF8_BYTES`); otherwise its scope is `NOT_CAPTURED`. A supplied
+hash does not authenticate the publisher or prove the underlying page was
+captured correctly. Source payloads stay local and are not copied into the
+public repository; this creates no second event database.
+
+After the deadline, `score` records a source URL and SHA-256 supplied for the
+adjudicated outcome and computes the squared Brier error with integer
+arithmetic. Aggregation replays score arithmetic even if a score has been
+tampered with and re-hashed. `INDETERMINATE` is kept separate from a miss. The
+default 5,000 reference is a neutral coin-flip baseline, not a learned base
+rate; a score against it cannot establish calibration or predictive skill.
+Outcomes require human source review and are not authenticated by the hash
+alone.
+
+```sh
+node research/science-engine/specific_news_cli.mjs test
+node research/science-engine/specific_news_cli.mjs forecast INPUT.json FORECAST.json
+node research/science-engine/specific_news_cli.mjs verify-forecast FORECAST.json
+node research/science-engine/specific_news_cli.mjs score FORECAST.json OUTCOME.json SCORE.json
+node research/science-engine/specific_news_cli.mjs verify-score FORECAST.json OUTCOME.json SCORE.json
+node research/science-engine/specific_news_cli.mjs aggregate SCORES.jsonl AGGREGATE.json
+node research/science-engine/specific_news_cli.mjs verify-aggregate SCORES.jsonl AGGREGATE.json
+```
+
+Forecasts labeled
+`EXPECTED_FOLLOW_UP_NOT_UNEXPECTED_NEWS` test whether a published promise is
+followed up; they do not establish discovery of an unexpected story. A
+pre-registered event forecast remains pending until its deadline and must be
+scored against the declared criterion before it can enter a comparative result.
+
 ## Uho scanner-health certificates
 
 The local scanner can append versioned `uho.scanner-health.v2` rows to its
