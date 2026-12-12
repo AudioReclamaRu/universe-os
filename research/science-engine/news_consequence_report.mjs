@@ -14,6 +14,7 @@ export function renderNewsConsequenceReport(map,parent,children,runnerSource="")
     "# Ухо Планеты — последствия и проверяемые признаки",
     "",
     `- Прогноз-событие: \`${safeText(parent.id)}\``,
+    `- Вероятность прогноза-события: ${parent.probability_integer} целочисленных пунктов по шкале ${parent.probability_scale_integer}; срок \`${parent.resolution_deadline_utc}\`; статус \`${parent.outcome_status}\`.`,
     `- Карта последствий: \`${safeText(map.id)}\``,
     `- Время регистрации (UTC): \`${map.registered_at_utc}\``,
     `- Сертификат карты SHA-256: \`${map.map_sha256}\``,

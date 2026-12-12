@@ -25,7 +25,8 @@ function test(){
   const report=renderNewsConsequenceReport(map,parent,[child],runner);
   assert.equal(renderNewsConsequenceReport(map,parent,[child],runner),report,"rendered report must be deterministic");
   assert(report.includes("Ожидаемое следствие"));
-  assert(report.includes("6000 целочисленных пунктов по шкале 10000"));
+  assert(report.includes("Вероятность прогноза-события: 6000 целочисленных пунктов по шкале 10000"));
+  assert(report.includes("вероятность 6000 целочисленных пунктов по шкале 10000"));
   assert(report.includes("НЕ ОЦЕНИВАЕТСЯ"));
   assert(report.includes("LIVE\\_ORDER"));
   assert(!/\b[0-9]+\.[0-9]+\b/.test(report),"report must not emit fractional numbers");
