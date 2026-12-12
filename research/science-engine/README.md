@@ -103,6 +103,46 @@ does not attest that a forecast is true, demonstrate market edge, or enter a
 trading decision path. Those blockers must be cleared with source-linked,
 time-stamped outcomes and falsification before any strategy claim.
 
+## Uho temporal forecast evaluation
+
+`news_evaluation.mjs` evaluates one narrow, observable claim: the next day's
+number of unique Uho feed records in each explicitly supplied category. It
+compares a seven-day seasonal lag with a seven-day trailing mean on chronological
+holdout days. It does not predict the text or direction of an unexpected story.
+The outcome unit is a recorded feed article, not all real-world news; scanner
+health is not attested by `events.jsonl`, so an empty day is rejected rather
+than scored as zero.
+
+The evaluator uses only exact `source_publish_time` and `ingestion_time` rows,
+deduplicates with Uho's existing event hash, excludes records without those
+fields, and makes each historical day's count available only if it was
+ingested before that UTC day closed. A forecast origin cannot use records
+ingested later. Outcome days must be complete through the following UTC
+midnight. Category taxonomy, dates, scale, and as-of time are explicit inputs.
+All counts and scores are integer strings in `MILLI_RECORDED_ARTICLES`; no
+floating-point values or story text are emitted.
+
+```sh
+node research/science-engine/news_evaluation_cli.mjs test
+node research/science-engine/news_evaluation_cli.mjs evaluate EVENTS.jsonl 2026-12-06 2026-12-11 2026-12-12T10:00:00Z biotech,crypto,ecology,finance,geopolitics,other,physics,space,tech UHO_PRODUCER.py EVALUATION.json
+node research/science-engine/news_evaluation_cli.mjs forecast EVENTS.jsonl 2026-12-13 2026-12-19 2026-12-12T10:00:00Z biotech,crypto,ecology,finance,geopolitics,other,physics,space,tech UHO_PRODUCER.py FORECAST.json
+node research/science-engine/news_evaluation_cli.mjs verify-evaluation EVENTS.jsonl UHO_PRODUCER.py EVALUATION.json
+node research/science-engine/news_evaluation_cli.mjs verify-forecast EVENTS.jsonl UHO_PRODUCER.py FORECAST.json
+```
+
+Evaluation certificates bind the normalized append-only event-log prefix,
+including its row count, producer source, evaluator, runner, parameters,
+aggregate errors, and input-quality counts. Appending new Uho events does not
+invalidate an older certificate; changing or deleting any certified prefix
+record does. This preserves replay against the owning log without copying the
+event database into TABAK.
+Forecast records are prospective and remain `PENDING`; replay proves only that
+the same inputs reproduce the same predictions. Keep real event logs,
+certificates, and forecasts in the local Uho output directory. Do not commit
+them. These aggregate results are exploratory and cannot establish successful
+prediction of specific news, source completeness, market edge, or an ASTRAEA
+trading signal.
+
 ## Giza model and phase boundary
 
 Giza Lab is the project's idealization model of seamless being with phase
