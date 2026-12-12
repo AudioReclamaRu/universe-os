@@ -227,6 +227,7 @@ local to Uho and are not copied into this repository.
 node research/science-engine/news_consequences_cli.mjs test
 node research/science-engine/news_consequences_cli.mjs create BUNDLE.json MAP.json
 node research/science-engine/news_consequences_cli.mjs verify BUNDLE.json MAP.json
+node research/science-engine/news_consequence_report_cli.mjs render BUNDLE.json MAP.json REPORT.md
 ```
 
 The bundle supplies the parent forecast, child forecasts, and consequence-map
@@ -234,7 +235,13 @@ input. Replay checks all forecast hashes, source ordering, integer-only data,
 ASTRAEA boundaries, and the complete map digest. Registration proves only that
 the proposed chain was specified before its parent outcome; it does not prove
 the consequence or forecast skill. Resolve and score child forecasts against
-reviewed sources after their deadlines.
+reviewed sources after their deadlines. The report command first replays the
+map, then renders a deterministic Markdown summary with the map digest,
+expected consequence, scoreability, observables, falsifiers, confounders,
+source locators, and ASTRAEA boundary. Narrative text follows the language
+supplied in the map; the current local Uho maps are authored in Russian. The
+CLI prints a SHA-256 digest of the rendered report. It consumes no event log
+and does not alter Uho's existing visual model.
 
 ## Uho scanner-health certificates
 
