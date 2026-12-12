@@ -70,6 +70,8 @@ jobs:
           giza/registry.json
           science-engine-source/research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_observations.json
           science-engine-source/research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_relation_candidates.json
+      - name: Verify Giza historical resilience using the original pinned archive bridge
+        run: node research/science-engine/giza_resilience_cli.mjs test giza/registry.json
       - name: Run original pinned UNIVERSE module tests
         run: >-
           python research/science-engine/check_existing_methods.py

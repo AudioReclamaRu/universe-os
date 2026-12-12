@@ -20,3 +20,15 @@ The report is bounded to 64 rows, 32 nodes, and 128 lineage tags per scope. The 
 ## Pinned optical-clock acceptance
 
 The eight existing ledger records have first feasible integer k=13; at k=12 a strict cycle still excludes feasibility. Removing BACON21 restores compatibility at k=2, removing BACON26 leaves k=13, and deleting the common BACON-laboratories lineage leaves two edges without a redundant cycle. Individual campaigns are compatible at k=1. These are conditional mathematical statements about the existing curated intervals. Cross-campaign covariance and scientific interpretation remain unverified. No new physical phenomenon, statistical significance, prediction skill, or independence of evidence is claimed.
+
+## Pinned Giza acceptance — the same operator, a different evidence structure
+
+The adapter reuses the original archive bridge and requires the pinned registry blob. The sixteen historical sums all have symmetric source-box widths. Five independently recomputed native tolerance grids (0, 1, 13, 14, 32) match the integer solver inputs exactly. The minimum common integer multiplier is 14; the strict-cycle obstruction at 13 and an integer witness at 14 replay against the original archive. Only removal of QC_NE restores k=1; each other single-row removal leaves k=14. The cycle rank changes from 15 to 14 after removing QC_NE; removing the sole common source yields NO_EVIDENCE rather than a successful result. This illustrates portability of the method, not shared physics with atomic clocks. Historical probable errors and optical-clock standard uncertainties are not statistically comparable.
+
+```sh
+node research/science-engine/giza_resilience_cli.mjs test giza/registry.json
+node research/science-engine/giza_resilience_cli.mjs certify giza/registry.json > giza-resilience-certificate.json
+node research/science-engine/giza_resilience_cli.mjs verify giza/registry.json giza-resilience-certificate.json
+```
+
+The adapter rejects asymmetric summed uncertainties or blocked rows rather than silently reinterpreting or dropping them. Its certificate binds the original registry, pins, bridge, solver, resilience module, and runner. No new historical data or physical inference is claimed.
