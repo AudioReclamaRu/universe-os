@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Run TABAK core checks
         run: node research/science-engine/cli.mjs test
+      - name: Verify relational resilience thresholds, witnesses and lineage sensitivity
+        run: node research/science-engine/resilience_cli.mjs test
       - name: Test TABAK reproducibility certificate and tamper rejection
         run: node research/science-engine/reproducibility_cli.mjs
       - name: Replay pinned optical clocks audit certificate
