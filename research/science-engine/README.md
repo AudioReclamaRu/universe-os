@@ -280,6 +280,25 @@ copy Uho's event database or claim publisher identity, source completeness
 beyond the recorded HTTP/parser observations, news prediction skill, or market
 edge. Local scan logs and certificates must stay with the owning Uho project.
 
+`news_volume_coverage.mjs` binds a pending volume forecast to the existing
+scan-health certificates for every day in its training window. A day passes
+only when every recorded cycle has a replayable certificate, every expected
+source is `COMPLETE`, and the first, internal, and final sampling gaps stay
+within the declared integer-second limit (default: 5,400 seconds for a 3,600
+second scheduler interval). Missing certificates, partial sources, and larger
+gaps produce an explicit `NOT_SCOREABLE` day and a replayable coverage
+certificate. The output contains forecast and log digests, integer day
+summaries, and certificate digests; it does not copy event rows, titles, feed
+URLs, or a second database. Passing means the declared sampling policy was
+met. It is not proof that no unseen story existed or that sources were
+authentic.
+
+```sh
+node research/science-engine/news_volume_coverage_cli.mjs test
+node research/science-engine/news_volume_coverage_cli.mjs assess FORECAST.json SCAN_LOG.jsonl CERT_DIR SOURCE_NAMES_CSV PRODUCER_FILES_SEMICOLON_LIST scanner_health_cli.mjs COVERAGE.json 3600 5400
+node research/science-engine/news_volume_coverage_cli.mjs verify FORECAST.json SCAN_LOG.jsonl CERT_DIR SOURCE_NAMES_CSV PRODUCER_FILES_SEMICOLON_LIST scanner_health_cli.mjs COVERAGE.json 3600 5400
+```
+
 Forecast records are prospective and remain `PENDING`; replay proves only that
 the same inputs reproduce the same predictions. Keep real event logs,
 certificates, and forecasts in the local Uho output directory. Do not commit

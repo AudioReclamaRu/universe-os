@@ -57,6 +57,8 @@ jobs:
         run: node research/science-engine/news_consequence_scoring_cli.mjs test
       - name: Verify Uho scanner-health certificates with synthetic records
         run: node research/science-engine/scanner_health_cli.mjs test
+      - name: Bind Uho volume forecasts to certified scan coverage
+        run: node research/science-engine/news_volume_coverage_cli.mjs test
       - name: Verify cross-project contour boundaries
         run: node research/science-engine/contour_cli.mjs test
       - name: Run synthetic Giza pliability-boundary certificate
