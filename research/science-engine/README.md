@@ -205,6 +205,37 @@ followed up; they do not establish discovery of an unexpected story. A
 pre-registered event forecast remains pending until its deadline and must be
 scored against the declared criterion before it can enter a comparative result.
 
+## Uho consequence chains
+
+`news_consequences.mjs` binds a pending parent event forecast to one or more
+conditional consequence chains. Each chain records its trigger, proposed
+mechanism, evidence class, observable signals, falsifiers, confounders, and
+either a separately replayable child forecast or an explicit
+`NOT_SCOREABLE` blocker. Source locators and their retrieval times are checked
+against registration time. Parent and child forecast hashes bind the chain to
+the exact forecasts in the owning Uho output directory.
+
+The certificate distinguishes a source fact from a supported mechanism and
+from an inference; it does not convert an inferred mechanism into causal proof.
+ASTRAEA guidance is fixed to `WATCH_ONLY`, with direction unresolved and live
+orders and position changes forbidden. A missing, incomplete, or confounded
+market observable must remain `NOT_SCOREABLE`; the map itself is not a market
+signal. Forecast text, source snapshots, event rows, and consequence maps stay
+local to Uho and are not copied into this repository.
+
+```sh
+node research/science-engine/news_consequences_cli.mjs test
+node research/science-engine/news_consequences_cli.mjs create BUNDLE.json MAP.json
+node research/science-engine/news_consequences_cli.mjs verify BUNDLE.json MAP.json
+```
+
+The bundle supplies the parent forecast, child forecasts, and consequence-map
+input. Replay checks all forecast hashes, source ordering, integer-only data,
+ASTRAEA boundaries, and the complete map digest. Registration proves only that
+the proposed chain was specified before its parent outcome; it does not prove
+the consequence or forecast skill. Resolve and score child forecasts against
+reviewed sources after their deadlines.
+
 ## Uho scanner-health certificates
 
 The local scanner can append versioned `uho.scanner-health.v2` rows to its
