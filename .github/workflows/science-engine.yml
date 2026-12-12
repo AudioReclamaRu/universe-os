@@ -43,6 +43,8 @@ jobs:
         run: node research/science-engine/starship_cli.mjs test
       - name: Verify Uho temporal volume forecast and replayable certificates
         run: node research/science-engine/news_evaluation_cli.mjs test
+      - name: Verify Uho scanner-health certificates with synthetic records
+        run: node research/science-engine/scanner_health_cli.mjs test
       - name: Verify cross-project contour boundaries
         run: node research/science-engine/contour_cli.mjs test
       - name: Run synthetic Giza pliability-boundary certificate
@@ -62,3 +64,4 @@ jobs:
         run: >-
           python research/science-engine/check_existing_methods.py
           science-engine-source/research/full-relational-math-reconstruction-001
+
