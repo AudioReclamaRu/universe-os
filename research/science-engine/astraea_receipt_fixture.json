@@ -1,0 +1,14 @@
+{
+  "slot": {
+    "timestamp_ns": "1000000007",
+    "price_fp": "271828",
+    "qty": "31415",
+    "side": "1",
+    "sequence_id": "41",
+    "flags": "1"
+  },
+  "symbol": "SYNTHETIC-ASSET",
+  "process_timestamp_ns": "1000000011",
+  "decision_sequence": "9",
+  "feature_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

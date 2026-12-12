@@ -1,0 +1,10 @@
+{
+  "schema": "uho.specific-news-commitment.v1",
+  "artifact_kind": "SPECIFIC_NEWS_FORECAST",
+  "registered_at_utc": "2026-12-12T15:13:44.152Z",
+  "resolution_deadline_utc": "2027-01-20T08:00:00Z",
+  "outcome_status": "PENDING",
+  "admission": "SHADOW_RESEARCH_ONLY",
+  "forecast_file_sha256": "941d552ed85b08315740767b22f415c086d79bb3013ecb6e703e4137c24f55bb",
+  "privacy_note": "Only this digest and timing metadata are public. The claim, probability, sources, and local snapshots remain outside the repository."
+}

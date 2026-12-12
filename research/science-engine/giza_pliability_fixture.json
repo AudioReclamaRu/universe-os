@@ -1,0 +1,17 @@
+{
+  "schema": "tabak.giza-pliability-trial.v1",
+  "mode": "SYNTHETIC_TEST",
+  "domain": "DIMENSIONLESS_INTEGER_SYNTHETIC",
+  "baseline_phase": "phase_0",
+  "baseline_observable": "10",
+  "observable_scale": "1",
+  "perturbation_scale": "1",
+  "recovery_tolerance": "1",
+  "steps": [
+    {"perturbation": "0", "phase": "phase_0", "return_observable": "10"},
+    {"perturbation": "1", "phase": "phase_0", "return_observable": "10"},
+    {"perturbation": "2", "phase": "phase_0", "return_observable": "11"},
+    {"perturbation": "3", "phase": "phase_1", "return_observable": "11"},
+    {"perturbation": "4", "phase": "phase_1", "return_observable": "15"}
+  ]
+}

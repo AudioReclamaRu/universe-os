@@ -1,0 +1,17 @@
+{
+  "registry": {
+    "path": "giza/registry.json",
+    "blob": "f399146c12fc005656059be1208a8b1352c48fc4"
+  },
+  "observations": {
+    "path": "research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_observations.json",
+    "blob": "01bb2b7cb70178f7b85bb354d99e065f28cf6ea5"
+  },
+  "relations": {
+    "path": "research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_relation_candidates.json",
+    "blob": "00eb569711d395ac9ca13f87fefd40b97dfdef3b"
+  },
+  "phase_commit": "402ffcf51de6c2dd9e3c6d7993a62d63968da1b6",
+  "phase_branch": "research/full-relational-math-reconstruction-001",
+  "method_policy": "Use source registry project entries and existing methods, never claim runtime attestation from documentation. Private sources are not copied."
+}

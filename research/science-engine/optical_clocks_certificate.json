@@ -1,0 +1,98 @@
+{
+  "schema": "tabak.audit-certificate.v1",
+  "input_sha256": "a5fbd9ccb77e88031cac8976b7eb0dde5977eec02f28698ddd7d62590965ca21",
+  "engine_sha256": "767268183cef2bc19d14b7f86d3d21a17f89cc5251380ca71554333f32bddeb3",
+  "runner_sha256": "603d1fb780bea4704b7dbd7afc6bc29f79672f0861f2a25bc29487f62c941cbf",
+  "source_manifest_sha256": "95874cb28222aaa12bfd7d5ebf98b7e71965599db5c7c584cd987ed8fa6ffe41",
+  "source_validator_sha256": "0c1ccef2f11310af02eabad8d40f0b0c2243056c917b9246126c42cb3fe66773",
+  "parameters": {
+    "k": "2",
+    "output_scale": "10000000000000000000"
+  },
+  "results": [
+    {
+      "scope": "rest-frame optical transition frequency ratios; same isotopes/transitions; assume common invariant corrected ratios",
+      "count": 8,
+      "ok": false,
+      "lineage": [
+        {
+          "root": "BACON21",
+          "ids": [
+            "BACON21-AS",
+            "BACON21-AY",
+            "BACON21-YS"
+          ],
+          "note": "shared declared lineage; independence is not established"
+        },
+        {
+          "root": "BACON-laboratories",
+          "ids": [
+            "BACON21-AS",
+            "BACON21-AY",
+            "BACON21-YS",
+            "BACON26-AS",
+            "BACON26-AY",
+            "BACON26-YS"
+          ],
+          "note": "shared declared lineage; independence is not established"
+        },
+        {
+          "root": "BACON26",
+          "ids": [
+            "BACON26-AS",
+            "BACON26-AY",
+            "BACON26-YS"
+          ],
+          "note": "shared declared lineage; independence is not established"
+        }
+      ],
+      "conflict": {
+        "ids": [
+          "BACON21-AS",
+          "BACON26-AS"
+        ],
+        "certificate": {
+          "kind": "strict_integer_cycle",
+          "left_product": "261170143178146272170000000000000000000",
+          "right_product": "261170143178146298300000000000000000000",
+          "path": [
+            {
+              "from": "Sr87",
+              "to": "Al27+",
+              "integer_factor": "26117014317814627217",
+              "integer_scale": "10000000000000000000",
+              "id": "BACON26-AS",
+              "side": "upper"
+            },
+            {
+              "from": "Al27+",
+              "to": "Sr87",
+              "integer_factor": "10000000000000000000",
+              "integer_scale": "26117014317814629830",
+              "id": "BACON21-AS",
+              "side": "inverse_lower"
+            }
+          ]
+        },
+        "kind": "inclusion-minimal, not necessarily minimum cardinality"
+      },
+      "maxCompatible": {
+        "status": "EXACT",
+        "checked": 256,
+        "size": 6,
+        "sets": [
+          [
+            "BACON21-AY",
+            "BACON26-AS",
+            "BACON26-AY",
+            "BACON26-YS",
+            "PTB26-AS",
+            "CHINA26-YS"
+          ]
+        ]
+      },
+      "relations": []
+    }
+  ],
+  "certificate_sha256": "9c01d76fa44c4a38a5bf974d60066fcb09cb2bf799c4e9324fc7b330b703633b"
+}

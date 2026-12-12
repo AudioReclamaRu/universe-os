@@ -1,0 +1,50 @@
+{
+  "schema": "tabak.source-archive-manifest.v1",
+  "retrieved_date_utc": "2026-12-12",
+  "artifacts": [
+    {
+      "id": "BACON21",
+      "source_url": "https://doi.org/10.1038/s41586-021-03253-4",
+      "artifact_url": "https://tf.nist.gov/general/pdf/3104.pdf",
+      "revision": "NIST author PDF for DOI 10.1038/s41586-021-03253-4",
+      "file_name": "BACON_2021_NIST_author.pdf",
+      "media_type": "application/pdf",
+      "byte_length": "7862746",
+      "sha256": "bbc1d6724dff74fd32b8b2741e41fb462fc152bdc09f9ed0ad799092a41f5929",
+      "record_ids": ["BACON21-AS", "BACON21-AY", "BACON21-YS"]
+    },
+    {
+      "id": "BACON26",
+      "source_url": "https://arxiv.org/html/2512.21428v1",
+      "artifact_url": "https://arxiv.org/pdf/2512.21428v1",
+      "revision": "arXiv:2512.21428v1",
+      "file_name": "BACON_2025_arXiv_v1.pdf",
+      "media_type": "application/pdf",
+      "byte_length": "2916973",
+      "sha256": "f14b1ec485bb223603d8360fdfcabe2c2f4a8d40c45c20bb8ee619b5b493ccb9",
+      "record_ids": ["BACON26-AS", "BACON26-AY", "BACON26-YS"]
+    },
+    {
+      "id": "CHINA26",
+      "source_url": "https://arxiv.org/abs/2610.34250v1",
+      "artifact_url": "https://arxiv.org/pdf/2610.34250v1",
+      "revision": "arXiv:2610.34250v1",
+      "file_name": "China_2026_arXiv_v1.pdf",
+      "media_type": "application/pdf",
+      "byte_length": "2612150",
+      "sha256": "568e724ceb1a850a42e52887119639693d3738f32efdb74cb2606d0e8c7905cc",
+      "record_ids": ["CHINA26-YS"]
+    },
+    {
+      "id": "PTB26",
+      "source_url": "https://arxiv.org/abs/2606.23151v1",
+      "artifact_url": "https://arxiv.org/pdf/2606.23151v1",
+      "revision": "arXiv:2606.23151v1",
+      "file_name": "PTB_2026_arXiv_v1.pdf",
+      "media_type": "application/pdf",
+      "byte_length": "4065386",
+      "sha256": "5e19d35d0d37c4614aa06fe86671b215b834a59446b3d363890189383702441a",
+      "record_ids": ["PTB26-AS"]
+    }
+  ]
+}
