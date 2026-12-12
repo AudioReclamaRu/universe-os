@@ -1,0 +1,39 @@
+name: TABAK science engine acceptance
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'research/science-engine/**'
+      - '.github/workflows/science-engine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  executable-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run TABAK core checks
+        run: node research/science-engine/cli.mjs test
+      - uses: actions/checkout@v4
+        with:
+          repository: AudioReclamaRu/universe-os
+          ref: 402ffcf51de6c2dd9e3c6d7993a62d63968da1b6
+          path: science-engine-source
+      - name: Verify pinned Giza and Phase B sources with integer certificates
+        run: >-
+          node research/science-engine/archive_cli.mjs test
+          giza/registry.json
+          science-engine-source/research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_observations.json
+          science-engine-source/research/full-relational-math-reconstruction-001/giza-prime-inventory/phase_b_relation_candidates.json
+      - name: Run original pinned UNIVERSE module tests
+        run: >-
+          python research/science-engine/check_existing_methods.py
+          science-engine-source/research/full-relational-math-reconstruction-001

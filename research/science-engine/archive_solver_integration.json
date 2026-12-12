@@ -1,19 +1,52 @@
 {
-  "execution": "Committed source functions reexecuted in isolated V8, connector blob identities recorded; Node CLI and independent CI pending.",
-  "engine_blob": "b29527b0ea6e30a606e9f0ba0d297e0d26260cb8",
-  "bridge_blob": "c4d78c246420ab26eccc001c0ea39f83cf608e0e",
-  "registry_blob": "f399146c12fc005656059be1208a8b1352c48fc4",
-  "verified_certificate": true,
-  "compatible_set_size": 15,
-  "bounds": {
-    "lower": [
-      "45335",
-      "45341"
-    ],
-    "upper": [
-      "45347",
-      "45341"
-    ]
+  "schema": "science-engine.integer-certificate.v2",
+  "source_commit": "402ffcf51de6c2dd9e3c6d7993a62d63968da1b6",
+  "source_blobs": {
+    "registry": "f399146c12fc005656059be1208a8b1352c48fc4",
+    "observations": "01bb2b7cb70178f7b85bb354d99e065f28cf6ea5",
+    "relations": "00eb569711d395ac9ca13f87fefd40b97dfdef3b"
   },
-  "passed": true
+  "acceptance_checks_passed": 23,
+  "conflict_certificate": {
+    "kind": "strict_integer_cycle",
+    "left_product": "8171717748",
+    "right_product": "8222136940",
+    "path": [
+      {
+        "from": "Petrie64-nominal-entrance-sum",
+        "to": "Petrie64-common-reference",
+        "integer_factor": "90114",
+        "integer_scale": "90682",
+        "id": "PETRIE64-QC_NE",
+        "side": "upper"
+      },
+      {
+        "from": "Petrie64-common-reference",
+        "to": "Petrie64-nominal-entrance-sum",
+        "integer_factor": "90682",
+        "integer_scale": "90670",
+        "id": "PETRIE64-ENTRANCE",
+        "side": "inverse_lower"
+      }
+    ],
+    "verified": true
+  },
+  "maximum_compatible_set": {
+    "size": 15,
+    "count": 1,
+    "excluded_id": "QC_NE",
+    "interpretation": "conditional interval compatibility within one historical source; not an error correction or independent replication"
+  },
+  "bounds": {
+    "lower": "999867669438256765",
+    "upper": "1000132330561743235",
+    "integer_scale": "1000000000000000000"
+  },
+  "uncertainty_kind": "published_probable_error",
+  "original_universe_test_suites": {
+    "archive_commit": "402ffcf51de6c2dd9e3c6d7993a62d63968da1b6",
+    "tests_passed": 43,
+    "module_phases": ["08", "09", "11", "14"]
+  },
+  "reproduction": "node research/science-engine/archive_cli.mjs test REGISTRY.json PHASE_B_OBSERVATIONS.json PHASE_B_RELATIONS.json"
 }

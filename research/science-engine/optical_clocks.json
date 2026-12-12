@@ -7,8 +7,9 @@
     "value": "26117014317814630250",
     "u": "210",
     "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://doi.org/10.1038/s41586-021-03253-4",
-    "locator": "Results, final reported ratios (NIST author PDF p. 3)",
+    "locator": "Results, final reported ratios; NIST author PDF p. 3; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
     "lineage": [
       "BACON21",
       "BACON-laboratories"
@@ -22,8 +23,9 @@
     "value": "21628871275166637030",
     "u": "130",
     "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://doi.org/10.1038/s41586-021-03253-4",
-    "locator": "Results, final reported ratios",
+    "locator": "Results, final reported ratios; NIST author PDF p. 3; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
     "lineage": [
       "BACON21",
       "BACON-laboratories"
@@ -37,8 +39,9 @@
     "value": "12075070393433378482",
     "u": "82",
     "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://doi.org/10.1038/s41586-021-03253-4",
-    "locator": "Results, final reported ratios",
+    "locator": "Results, final reported ratios; NIST author PDF p. 3; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
     "lineage": [
       "BACON21",
       "BACON-laboratories"
@@ -52,6 +55,7 @@
     "value": "26117014317814627101",
     "u": "58",
     "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/html/2512.21428v1",
     "locator": "Equation 1; published DOI 10.1103/g865-9mk1",
     "lineage": [
@@ -67,6 +71,7 @@
     "value": "21628871275166636674",
     "u": "70",
     "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/html/2512.21428v1",
     "locator": "Equation 1",
     "lineage": [
@@ -82,6 +87,7 @@
     "value": "12075070393433377230",
     "u": "37",
     "scale": "10000000000000000000",
+    "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/html/2512.21428v1",
     "locator": "Equation 1",
     "lineage": [
@@ -97,8 +103,9 @@
     "value": "26117014317814626680",
     "u": "360",
     "scale": "10000000000000000000",
-    "source": "https://arxiv.org/abs/2606.23151",
-    "locator": "Preprint abstract; cross-checked author abstract mirror https://www.alphaxiv.org/abs/2606.23151",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://arxiv.org/abs/2606.23151v1",
+    "locator": "Abstract, v1, submitted 22 June 2026",
     "lineage": [
       "PTB26"
     ]
@@ -111,8 +118,9 @@
     "value": "12075070393433377160",
     "u": "26",
     "scale": "10000000000000000000",
-    "source": "https://arxiv.org/abs/2610.34250",
-    "locator": "Preprint abstract, 25 Oct 2026",
+    "uncertainty_kind": "reported_standard_uncertainty",
+    "source": "https://arxiv.org/abs/2610.34250v1",
+    "locator": "Abstract, v1, submitted 25 October 2026",
     "lineage": [
       "CHINA26"
     ]
