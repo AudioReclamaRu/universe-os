@@ -151,6 +151,22 @@ forecast hash and the append-only outcome-log prefix. Scanner-health coverage
 is currently reported as unattested, so this score alone is not evidence of
 real-world news prediction skill.
 
+## Uho timestamp and hash provenance
+
+`news_provenance.mjs` emits an integer-count certificate over an append-only
+prefix of the owning Uho event log. It checks the declared publication-time
+precision (`second`) against the millisecond timestamp, separates explicit
+UTC `Z` ingestion times from legacy timezone-naive times treated as UTC, and
+replays the two known Uho MD5 deduplication formulas. It also binds hashes of
+the supplied local producer sources, evaluator, and runner. The certificate
+contains no event titles, story text, or source URLs.
+
+This verifies field formats and known hash formulas, not publisher identity or
+the historical producer version for each row. Rows with missing publication
+precision are not treated as second-precision records; naive ingestion times
+remain a separate legacy class and cannot support the strict UTC subset.
+Source MD5 values are deduplication keys, not content-integrity hashes.
+
 ## Uho specific-news forecasts
 
 `specific_news.mjs` records binary story-level claims with an explicit UTC

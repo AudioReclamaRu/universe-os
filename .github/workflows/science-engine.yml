@@ -43,6 +43,8 @@ jobs:
         run: node research/science-engine/starship_cli.mjs test
       - name: Verify Uho temporal volume forecast and replayable certificates
         run: node research/science-engine/news_evaluation_cli.mjs test
+      - name: Audit Uho news timestamp and event-hash provenance
+        run: node research/science-engine/news_provenance_cli.mjs test
       - name: Verify integer-only specific-news forecasts and Brier certificates
         run: node research/science-engine/specific_news_cli.mjs test
       - name: Verify Uho scanner-health certificates with synthetic records
