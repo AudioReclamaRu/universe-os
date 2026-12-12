@@ -34,11 +34,23 @@
     {
       "id": "uho_planety",
       "role": "information contour for published news and event candidates",
-      "status": "SOURCE_SCANNER_OBSERVED",
+      "status": "SOURCE_SCANNER_AND_FORECAST_ADAPTER_REPLAYABLE",
       "source_classes": ["RSS", "web_headlines"],
       "admission": "CANDIDATE_ONLY",
       "automatic_scientific_evidence": false,
-      "ratio_solver_admission": false
+      "ratio_solver_admission": false,
+      "forecast_adapter": "STARSHIP_ENVELOPE_V1",
+      "evaluation_status": "UNSCORED",
+      "blockers": ["MISSING_OPERATIONAL_EVENT_CRITERION", "MISSING_ORIGINAL_EVIDENCE_LOCATOR"],
+      "trading_path": "ASTRAEA_SHADOW_ONLY"
+    },
+    {
+      "id": "starship_envelope",
+      "role": "integer-only cross-project receipt envelope with deterministic replay certificates",
+      "status": "LOCAL_SYNTHETIC_AND_SOURCE_SNAPSHOT_REPLAY",
+      "source_payloads_copied": false,
+      "fractional_representation": false,
+      "live_trading_admission": false
     },
     {
       "id": "kg",

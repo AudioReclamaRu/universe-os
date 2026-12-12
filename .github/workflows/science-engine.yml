@@ -24,6 +24,8 @@ jobs:
         run: node research/science-engine/cli.mjs test
       - name: Verify ASTRAEA receipt contract with synthetic fixture
         run: node research/science-engine/astraea_cli.mjs test
+      - name: Verify integer-only STARSHIP envelope and Uho forecast adapter
+        run: node research/science-engine/starship_cli.mjs test
       - name: Verify cross-project contour boundaries
         run: node research/science-engine/contour_cli.mjs test
       - name: Run synthetic Giza pliability-boundary certificate

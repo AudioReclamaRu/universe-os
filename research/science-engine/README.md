@@ -11,6 +11,7 @@ node research/science-engine/cli.mjs audit ledger.json 3 1000000000000000000
 node research/science-engine/cli.mjs append ledger.json record.json
 node research/science-engine/astraea_cli.mjs test
 node research/science-engine/pliability_cli.mjs test
+node research/science-engine/starship_cli.mjs test
 ```
 
 Copy optical_clocks.json or start ledger.json with [] before append. Single writer only; append stores even inconsistent evidence and reports conflicts, never silently discards it. Keep input under version control. The pure Engine cache invalidates only the modified physical scope within a running process; CLI restarts recompute from ledger. No scheduled ingestion, no live deployment.
@@ -32,6 +33,33 @@ upstream source, replay ASTRAEA's feature model, or establish a scientific
 claim. The active runtime hook is opt-in and does not change market records,
 decision logic, orders, or the visual model. Receipts stay outside TABAK's
 dimensionless physical ratio solver.
+
+## STARSHIP envelope and Uho forecast candidates
+
+`starship.mjs` defines a replayable integer-only envelope for cross-project
+receipts. The Uho adapter reads the existing `news_forecast.py` JSON shape
+(`generated` plus `events`) without executing or changing that producer. It
+keeps only UTC day, four unit-interval ratios represented as integer
+basis-points, and hashes of the exact forecast snapshot, producer source,
+event ID, and event contents. It does not copy titles, summaries, triggers, or
+an information database into TABAK.
+
+Run `node research/science-engine/starship_cli.mjs capture UHO_FORECAST.json
+E:/path/to/news_forecast.py` to print a certificate batch, then save that output
+as a certificate artifact. Replay it with
+`node research/science-engine/starship_cli.mjs verify UHO_FORECAST.json
+E:/path/to/news_forecast.py CERTIFICATE.json`. The verifier checks the same
+source snapshot and producer bytes; changing either invalidates the batch.
+Only integer strings appear in certificate fields. Decimal input is converted
+exactly to a 10,000-point integer scale; values that would require rounding are
+rejected.
+
+Uho events remain unscored `ASTRAEA_SHADOW_ONLY` candidates. The current
+producer uses prewritten scheduled and building-event lists, and the adapter
+has no original evidence locator or operational event criterion. Its output
+does not attest that a forecast is true, demonstrate market edge, or enter a
+trading decision path. Those blockers must be cleared with source-linked,
+time-stamped outcomes and falsification before any strategy claim.
 
 ## Giza model and phase boundary
 
