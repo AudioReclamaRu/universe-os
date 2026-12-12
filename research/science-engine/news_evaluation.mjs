@@ -4,7 +4,6 @@ import {fileURLToPath} from "node:url";
 
 const DAY_NS = 86400000000000n;
 const NS_PER_MS = 1000000n;
-const DEFAULT_SCALE = 1000n;
 const HASH32 = /^[0-9a-f]{32}$/;
 const INTEGER = /^(0|[1-9][0-9]*)$/;
 
@@ -168,8 +167,9 @@ function validatedParameters(options, mode) {
   if (new Set(normalizedCategories).size !== normalizedCategories.length) throw Error("duplicate category in taxonomy");
   const historyDays = options.historyDays ?? 7;
   if (historyDays !== 7) throw Error("this evaluator is pinned to a 7-day forecast and history window");
-  const scale = options.scaleInteger === undefined ? DEFAULT_SCALE : BigInt(options.scaleInteger);
-  if (scale <= 0n) throw Error("positive integer forecast scale required");
+  if (options.scaleInteger !== undefined && BigInt(options.scaleInteger) !== 1n) {
+    throw Error("whole integer article counts only; fractional forecast scales are not supported");
+  }
   const asOf = options.asOf;
   const asOfNs = parseUtcTimestamp(asOf, false);
   const asOfDay = dayString(asOfNs - (asOfNs % DAY_NS));
@@ -182,7 +182,7 @@ function validatedParameters(options, mode) {
   } else {
     if (parseDay(startDay) <= parseDay(asOfDay)) throw Error("forecast targets must begin after the UTC as-of day");
   }
-  return {startDay,endDay,asOf,asOfNs,categories:normalizedCategories,historyDays,scale};
+  return {startDay,endDay,asOf,asOfNs,categories:normalizedCategories,historyDays};
 }
 
 function countDay(records, day, categories, visibleBeforeNs) {
@@ -222,9 +222,9 @@ function evaluationResult(parsed, options) {
 
     let seasonalDayError = 0n, meanDayError = 0n;
     for (const category of p.categories) {
-      const actual = outcome.counts.get(category) * p.scale;
-      const seasonal = seasonalTrain.get(category) * p.scale;
-      const mean = roundHalfUp(rollingTotals.get(category) * p.scale, BigInt(p.historyDays));
+      const actual = outcome.counts.get(category);
+      const seasonal = seasonalTrain.get(category);
+      const mean = roundHalfUp(rollingTotals.get(category), BigInt(p.historyDays));
       const seasonalDelta = actual >= seasonal ? actual - seasonal : seasonal - actual;
       const meanDelta = actual >= mean ? actual - mean : mean - actual;
       seasonalDayError += seasonalDelta;
@@ -239,9 +239,8 @@ function evaluationResult(parsed, options) {
     days.push(target);
   }
 
-  const divideForDisplay = total => roundHalfUp(total, cells);
   return {
-    schema:"uho.volume-evaluation-result.v1",
+    schema:"uho.volume-evaluation-result.v2",
     claim_scope:"RECORDED_FEED_VOLUME_ONLY",
     status:"EXPLORATORY_NOT_PROOF",
     collection_coverage:"EVENT_LOG_ONLY_SCANNER_HEALTH_UNATTESTED",
@@ -249,23 +248,20 @@ function evaluationResult(parsed, options) {
     end_day_utc:p.endDay,
     as_of_utc:p.asOf,
     history_days_integer:String(p.historyDays),
-    output_scale_integer:p.scale.toString(),
-    output_unit:"MILLI_RECORDED_ARTICLES",
+    prediction_rule:"SEVEN_DAY_MEAN_ROUNDED_HALF_UP_TO_WHOLE_ARTICLES",
     categories:p.categories,
     target_days_integer:String(days.length),
     cell_count_integer:cells.toString(),
     input_audit:parsed.audit,
     models:{
       seasonal_lag_7:{
-        absolute_error_sum_scaled:seasonalError.toString(),
-        mean_absolute_error_scaled:divideForDisplay(seasonalError).toString(),
+        absolute_error_sum_integer:seasonalError.toString(),
         target_cells_integer:cells.toString(),
         winning_days_integer:seasonalWins.toString(),
         tied_days_integer:dayTies.toString()
       },
       trailing_mean_7:{
-        absolute_error_sum_scaled:meanError.toString(),
-        mean_absolute_error_scaled:divideForDisplay(meanError).toString(),
+        absolute_error_sum_integer:meanError.toString(),
         target_cells_integer:cells.toString(),
         winning_days_integer:meanWins.toString(),
         tied_days_integer:dayTies.toString()
@@ -288,14 +284,12 @@ function forecastResult(parsed, options) {
   for (const day of history) for (const category of p.categories) totals.set(category, totals.get(category) + day.counts.get(category));
   const counts = p.categories.map(category => ({
     category,
-    value_integer:roundHalfUp(totals.get(category) * p.scale, BigInt(p.historyDays)).toString(),
-    scale_integer:p.scale.toString(),
-    unit:"RECORDED_ARTICLES"
+    value_integer:roundHalfUp(totals.get(category), BigInt(p.historyDays)).toString()
   }));
   const predictions = [];
   for (let target = p.startDay; target <= p.endDay; target = addDays(target, 1)) predictions.push({target_day_utc:target, counts});
   return {
-    schema:"uho.volume-forecast.v1",
+    schema:"uho.volume-forecast.v2",
     claim_scope:"RECORDED_FEED_VOLUME_ONLY",
     model:"TRAILING_MEAN",
     origin_day_utc:originDay,
@@ -303,8 +297,7 @@ function forecastResult(parsed, options) {
     training_start_day_utc:firstHistoryDay,
     training_end_day_utc:lastHistoryDay,
     history_days_integer:String(p.historyDays),
-    output_scale_integer:p.scale.toString(),
-    output_unit:"MILLI_RECORDED_ARTICLES",
+    prediction_rule:"SEVEN_DAY_MEAN_ROUNDED_HALF_UP_TO_WHOLE_ARTICLES",
     categories:p.categories,
     input_audit:parsed.audit,
     predictions,
@@ -322,7 +315,7 @@ function certificateBody(result, rawText, producerSource, runnerSource) {
   if (typeof producerSource !== "string" || !producerSource) throw Error("producer source text required for provenance");
   if (typeof runnerSource !== "string") throw Error("runner source must be text");
   return {
-    schema:"uho.volume-evaluation-certificate.v1",
+    schema:"uho.volume-evaluation-certificate.v2",
     claim_scope:"RECORDED_FEED_VOLUME_ONLY",
     input_sha256:sha256(snapshotPrefix(rawText, result.input_audit.input_rows_integer)),
     input_prefix_rows_integer:result.input_audit.input_rows_integer,
@@ -334,7 +327,6 @@ function certificateBody(result, rawText, producerSource, runnerSource) {
       end_day_utc:result.end_day_utc,
       as_of_utc:result.as_of_utc,
       history_days_integer:result.history_days_integer,
-      output_scale_integer:result.output_scale_integer,
       categories:result.categories
     },
     result
@@ -353,7 +345,7 @@ export function verifyUhoVolumeEvaluationCertificate(certificate, rawText, produ
     if (!certificate || typeof certificate !== "object" || Array.isArray(certificate)) return false;
     const {certificate_sha256,...body} = certificate;
     if (typeof certificate_sha256 !== "string" || digestObject(body) !== certificate_sha256) return false;
-    if (certificate.schema !== "uho.volume-evaluation-certificate.v1") return false;
+    if (certificate.schema !== "uho.volume-evaluation-certificate.v2") return false;
     const parameters = certificate.parameters;
     const snapshot = snapshotPrefix(rawText, certificate.result?.input_audit?.input_rows_integer);
     const replay = createUhoVolumeEvaluationCertificate(snapshot, producerSource, {
@@ -361,7 +353,6 @@ export function verifyUhoVolumeEvaluationCertificate(certificate, rawText, produ
       endDay:parameters.end_day_utc,
       asOf:parameters.as_of_utc,
       historyDays:Number(parameters.history_days_integer),
-      scaleInteger:parameters.output_scale_integer,
       categories:parameters.categories
     }, runnerSource);
     return canonical(replay) === canonical(certificate);
@@ -394,7 +385,7 @@ export function verifyUhoVolumeForecast(forecast, rawText, producerSource, runne
     if (!forecast || typeof forecast !== "object" || Array.isArray(forecast)) return false;
     const {forecast_sha256,...body} = forecast;
     if (typeof forecast_sha256 !== "string" || digestObject(body) !== forecast_sha256) return false;
-    if (forecast.schema !== "uho.volume-forecast.v1") return false;
+    if (forecast.schema !== "uho.volume-forecast.v2") return false;
     const snapshot = snapshotPrefix(rawText, forecast.source_hashes?.input_prefix_rows_integer);
     const replay = createUhoVolumeForecast(snapshot, producerSource, {
       asOf:forecast.as_of_utc,
@@ -402,8 +393,132 @@ export function verifyUhoVolumeForecast(forecast, rawText, producerSource, runne
       endDay:forecast.predictions.at(-1)?.target_day_utc,
       categories:forecast.categories,
       historyDays:Number(forecast.history_days_integer),
-      scaleInteger:forecast.output_scale_integer
     }, runnerSource);
     return canonical(replay) === canonical(forecast);
   } catch { return false; }
 }
+
+function forecastScoreResult(forecast, rawText, asOf) {
+  if (!forecast || forecast.schema !== "uho.volume-forecast.v2") throw Error("integer-only v2 forecast required");
+  if (forecast.outcome_status !== "PENDING") throw Error("only pending forecasts can be scored");
+  const asOfNs = parseUtcTimestamp(asOf, false);
+  const startDay = forecast.predictions[0]?.target_day_utc;
+  const endDay = forecast.predictions.at(-1)?.target_day_utc;
+  if (!startDay || !endDay || asOfNs < parseDay(addDays(endDay, 1))) {
+    throw Error("scoring requires the complete forecast outcome window");
+  }
+  const parsed = parseUhoEventLog(rawText);
+  const categories = forecast.categories;
+  const predictionByDay = new Map(forecast.predictions.map(day => [
+    day.target_day_utc,
+    new Map(day.counts.map(count => [count.category, BigInt(count.value_integer)]))
+  ]));
+  let forecastError = 0n, forecastCells = 0n;
+  let seasonalError = 0n, seasonalCells = 0n, seasonalDays = 0n;
+  let comparableForecastError = 0n, comparableForecastCells = 0n;
+  const outcomes = [];
+  const seasonalAsOfNs = parseUtcTimestamp(forecast.as_of_utc, false);
+
+  for (const target of forecast.predictions.map(day => day.target_day_utc)) {
+    const targetStart = parseDay(target);
+    const outcome = countDay(parsed.records, target, categories, targetStart + DAY_NS);
+    const predictions = predictionByDay.get(target);
+    const counts = [];
+    let seasonalDayError = 0n;
+    const lagDay = addDays(target, -7);
+    const lagDayEnd = parseDay(lagDay) + DAY_NS;
+    const seasonalAvailable = lagDayEnd <= seasonalAsOfNs;
+    const seasonal = seasonalAvailable
+      ? countDay(parsed.records, lagDay, categories, seasonalAsOfNs).counts
+      : null;
+
+    for (const category of categories) {
+      const actual = outcome.counts.get(category);
+      const predicted = predictions?.get(category);
+      if (predicted === undefined) throw Error("forecast category prediction missing");
+      const delta = actual >= predicted ? actual - predicted : predicted - actual;
+      forecastError += delta;
+      forecastCells++;
+      counts.push({
+        category,
+        actual_integer:actual.toString(),
+        predicted_integer:predicted.toString(),
+        absolute_error_integer:delta.toString()
+      });
+      if (seasonalAvailable) {
+        const baseline = seasonal.get(category);
+        const baselineDelta = actual >= baseline ? actual - baseline : baseline - actual;
+        comparableForecastError += delta;
+        comparableForecastCells++;
+        seasonalDayError += baselineDelta;
+        seasonalError += baselineDelta;
+        seasonalCells++;
+      }
+    }
+    if (seasonalAvailable) seasonalDays++;
+    outcomes.push({
+      target_day_utc:target,
+      seasonal_lag_7_status:seasonalAvailable ? "SCORED" : "UNAVAILABLE_AT_FORECAST_ORIGIN",
+      counts
+    });
+  }
+
+  return {
+    schema:"uho.volume-forecast-score-result.v1",
+    claim_scope:"RECORDED_FEED_VOLUME_ONLY",
+    status:"SCORED_EVENT_LOG_ONLY_NOT_PROOF",
+    collection_coverage:"EVENT_LOG_ONLY_SCANNER_HEALTH_UNATTESTED",
+    as_of_utc:asOf,
+    forecast_origin_as_of_utc:forecast.as_of_utc,
+    outcome_start_day_utc:startDay,
+    outcome_end_day_utc:endDay,
+    forecast_model:forecast.model,
+    input_audit:parsed.audit,
+    forecast_model_score:{
+      absolute_error_sum_integer:forecastError.toString(),
+      scored_days_integer:String(outcomes.length),
+      scored_cells_integer:forecastCells.toString()
+    },
+    seasonal_lag_7_baseline:{
+      status:seasonalDays === BigInt(outcomes.length) ? "COMPLETE" : "PARTIAL_ORIGIN_COVERAGE",
+      absolute_error_sum_integer:seasonalError.toString(),
+      scored_days_integer:seasonalDays.toString(),
+      scored_cells_integer:seasonalCells.toString(),
+      comparable_forecast_error_sum_integer:comparableForecastError.toString(),
+      comparable_forecast_cells_integer:comparableForecastCells.toString()
+    },
+    model_beats_seasonal_lag_7_baseline:seasonalDays > 0n && comparableForecastError * seasonalCells < seasonalError * comparableForecastCells,
+    outcomes
+  };
+}
+
+export function scoreUhoVolumeForecast(forecast, rawText, producerSource, runnerSource, asOf) {
+  if (!verifyUhoVolumeForecast(forecast, rawText, producerSource, runnerSource)) {
+    throw Error("forecast replay failed before outcome scoring");
+  }
+  const result = forecastScoreResult(forecast, rawText, asOf);
+  const body = {
+    schema:"uho.volume-forecast-score-certificate.v1",
+    claim_scope:"RECORDED_FEED_VOLUME_ONLY",
+    forecast_sha256:forecast.forecast_sha256,
+    input_sha256:sha256(snapshotPrefix(rawText, result.input_audit.input_rows_integer)),
+    input_prefix_rows_integer:result.input_audit.input_rows_integer,
+    producer_source_sha256:sha256(producerSource),
+    evaluator_source_sha256:sha256(sourceCode()),
+    runner_source_sha256:sha256(runnerSource),
+    result
+  };
+  return {...body,score_sha256:digestObject(body)};
+}
+
+export function verifyUhoVolumeForecastScore(score, forecast, rawText, producerSource, runnerSource, asOf) {
+  try {
+    if (!score || typeof score !== "object" || Array.isArray(score)) return false;
+    const {score_sha256,...body} = score;
+    if (typeof score_sha256 !== "string" || digestObject(body) !== score_sha256) return false;
+    if (score.schema !== "uho.volume-forecast-score-certificate.v1") return false;
+    const replay = scoreUhoVolumeForecast(forecast, rawText, producerSource, runnerSource, asOf);
+    return canonical(replay) === canonical(score);
+  } catch { return false; }
+}
+

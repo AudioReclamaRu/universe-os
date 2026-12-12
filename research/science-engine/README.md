@@ -118,9 +118,12 @@ deduplicates with Uho's existing event hash, excludes records without those
 fields, and makes each historical day's count available only if it was
 ingested before that UTC day closed. A forecast origin cannot use records
 ingested later. Outcome days must be complete through the following UTC
-midnight. Category taxonomy, dates, scale, and as-of time are explicit inputs.
-All counts and scores are integer strings in `MILLI_RECORDED_ARTICLES`; no
-floating-point values or story text are emitted.
+midnight. Category taxonomy, dates, and as-of time are explicit inputs.
+The v2 forecast and certificate emit whole article counts and absolute-error
+sums as nonnegative integer strings. The seven-day mean is rounded half-up to a
+whole article using integer arithmetic; no fractional article scale or
+floating-point value is emitted. The evaluator reports exact error sums and
+sample counts rather than a fractional mean score. Story text is never emitted.
 
 ```sh
 node research/science-engine/news_evaluation_cli.mjs test
@@ -128,6 +131,8 @@ node research/science-engine/news_evaluation_cli.mjs evaluate EVENTS.jsonl 2026-
 node research/science-engine/news_evaluation_cli.mjs forecast EVENTS.jsonl 2026-12-13 2026-12-19 2026-12-12T10:00:00Z biotech,crypto,ecology,finance,geopolitics,other,physics,space,tech UHO_PRODUCER.py FORECAST.json
 node research/science-engine/news_evaluation_cli.mjs verify-evaluation EVENTS.jsonl UHO_PRODUCER.py EVALUATION.json
 node research/science-engine/news_evaluation_cli.mjs verify-forecast EVENTS.jsonl UHO_PRODUCER.py FORECAST.json
+node research/science-engine/news_evaluation_cli.mjs score-forecast EVENTS.jsonl UHO_PRODUCER.py FORECAST.json 2026-12-20T00:00:00Z SCORE.json
+node research/science-engine/news_evaluation_cli.mjs verify-forecast-score EVENTS.jsonl UHO_PRODUCER.py FORECAST.json SCORE.json 2026-12-20T00:00:00Z
 ```
 
 Evaluation certificates bind the normalized append-only event-log prefix,
@@ -136,6 +141,15 @@ aggregate errors, and input-quality counts. Appending new Uho events does not
 invalidate an older certificate; changing or deleting any certified prefix
 record does. This preserves replay against the owning log without copying the
 event database into TABAK.
+
+`score-forecast` settles the registered forecast against unique Uho records
+published and ingested before each target day's UTC close. It requires the full
+outcome window, reports whole-count absolute errors, and compares the forecast
+with the seven-day seasonal lag only for days whose matching historical day was
+already complete at the forecast origin. The score certificate binds both the
+forecast hash and the append-only outcome-log prefix. Scanner-health coverage
+is currently reported as unattested, so this score alone is not evidence of
+real-world news prediction skill.
 
 ## Uho scanner-health certificates
 
@@ -221,4 +235,5 @@ Eight published optical clock ratios from four publications, checked against the
 ## Limits
 
 Only positive pairwise ratio constraints, manually curated sources and explicit common scope. Not general polynomial/causal/probabilistic scientific inference; no automatic semantic extraction or statistical covariance handling. Inference is conditional on intervals and invariance assumptions. No proof of discrete physical reality, Great Comma or new physics. Bounded exhaustive search is exponential; next step scalable conflict enumeration and source/assumption registry.
+
 
