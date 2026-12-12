@@ -1,3 +1,5 @@
+import {createHash} from "node:crypto";
+
 // TABAK Science Engine 0.2.0; scaled integers only, with replayable path certificates.
 function nat(s){if(typeof s!=="string"||!/^(0|[1-9][0-9]*)$/.test(s))throw Error("integer must be a canonical decimal digit string");return BigInt(s)}
 
@@ -102,6 +104,60 @@ class Engine {
 
 function json(x){return JSON.stringify(x,(_,v)=>typeof v==="bigint"?String(v):v,2)}
 
+function canonical(x){
+ if(x===null||typeof x==="string"||typeof x==="boolean")return JSON.stringify(x);
+ if(typeof x==="number"){if(!Number.isSafeInteger(x))throw Error("certificate numbers must be safe integers");return String(x)}
+ if(Array.isArray(x))return "["+x.map(canonical).join(",")+"]";
+ if(x&&typeof x==="object")return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+canonical(x[k])).join(",")+"}";
+ throw Error("unsupported certificate value");
+}
+
+function sha256(text){return createHash("sha256").update(text,"utf8").digest("hex")}
+function sourceSha256(text){return sha256(text.replace(/\r\n/g,"\n"))}
+
+function createAuditCertificate(inputText,engineSource,runnerSource,k=2n,outputScale=10n**18n,sourceManifestText=null,sourceValidatorText=null){
+ if(typeof inputText!=="string"||typeof engineSource!=="string"||typeof runnerSource!=="string")throw Error("exact input, engine, and runner source text required");
+ if(sourceManifestText!==null&&typeof sourceManifestText!=="string")throw Error("source manifest must be exact text or null");
+ if(sourceValidatorText!==null&&typeof sourceValidatorText!=="string")throw Error("source validator must be exact text or null");
+ if((sourceManifestText===null)!==(sourceValidatorText===null))throw Error("source manifest and validator must be pinned together");
+ if(typeof k!=="bigint"||k<0n)throw Error("nonnegative integer tolerance required");
+ if(typeof outputScale!=="bigint"||outputScale<=0n)throw Error("positive integer output scale required");
+ const rows=JSON.parse(inputText);
+ if(!Array.isArray(rows))throw Error("ledger must be an array");
+ const results=JSON.parse(json(new Engine(rows).audit(k,outputScale)));
+ const body={
+  schema:"tabak.audit-certificate.v1",
+  input_sha256:sourceSha256(inputText),
+  engine_sha256:sourceSha256(engineSource),
+  runner_sha256:sourceSha256(runnerSource),
+  source_manifest_sha256:sourceManifestText===null?null:sourceSha256(sourceManifestText),
+  source_validator_sha256:sourceValidatorText===null?null:sourceSha256(sourceValidatorText),
+  parameters:{k:String(k),output_scale:String(outputScale)},
+  results
+ };
+ return {...body,certificate_sha256:sha256(canonical(body))};
+}
+
+function verifyAuditCertificate(certificate,inputText,engineSource,runnerSource,sourceManifestText=null,sourceValidatorText=null){
+ try{
+  if(!certificate||typeof certificate!=="object"||Array.isArray(certificate))return false;
+  const keys=["certificate_sha256","engine_sha256","input_sha256","parameters","results","runner_sha256","schema","source_manifest_sha256","source_validator_sha256"].sort();
+  if(JSON.stringify(Object.keys(certificate).sort())!==JSON.stringify(keys))return false;
+  if(certificate.schema!=="tabak.audit-certificate.v1")return false;
+  if(!/^[0-9a-f]{64}$/.test(certificate.certificate_sha256)||!/^[0-9a-f]{64}$/.test(certificate.input_sha256)||!/^[0-9a-f]{64}$/.test(certificate.engine_sha256)||!/^[0-9a-f]{64}$/.test(certificate.runner_sha256))return false;
+  if(certificate.source_manifest_sha256!==null&&(typeof certificate.source_manifest_sha256!=="string"||!/^[0-9a-f]{64}$/.test(certificate.source_manifest_sha256)))return false;
+  if(certificate.source_validator_sha256!==null&&(typeof certificate.source_validator_sha256!=="string"||!/^[0-9a-f]{64}$/.test(certificate.source_validator_sha256)))return false;
+  if((sourceManifestText===null)!==(sourceValidatorText===null))return false;
+  const p=certificate.parameters;
+  if(!p||typeof p!=="object"||Array.isArray(p)||JSON.stringify(Object.keys(p).sort())!==JSON.stringify(["k","output_scale"]))return false;
+  if(typeof p.k!=="string"||!/^(0|[1-9][0-9]*)$/.test(p.k)||typeof p.output_scale!=="string"||!/^[1-9][0-9]*$/.test(p.output_scale))return false;
+  const {certificate_sha256,...body}=certificate;
+  if(sha256(canonical(body))!==certificate_sha256)return false;
+  const replay=createAuditCertificate(inputText,engineSource,runnerSource,BigInt(p.k),BigInt(p.output_scale),sourceManifestText,sourceValidatorText);
+  return canonical(replay)===canonical(certificate);
+ }catch{return false}
+}
+
 function selfTest(rows){
  let passed=[];
  function test(name,f){if(!f())throw Error("FAIL "+name);passed.push(name)}
@@ -143,4 +199,4 @@ function selfTest(rows){
  return {passed:passed.length,tests:passed,max,refined:q,heldOut:hold,conflict:minimalConflict(rows,2n)};
 }
 
-export {Engine,solve,bounds,verifyCertificate,minimalConflict,maximumCompatible,lineageWarnings,json,selfTest,validate};
+export {Engine,solve,bounds,verifyCertificate,minimalConflict,maximumCompatible,lineageWarnings,json,selfTest,validate,createAuditCertificate,verifyAuditCertificate};

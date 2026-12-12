@@ -22,6 +22,21 @@ jobs:
           python-version: '3.12'
       - name: Run TABAK core checks
         run: node research/science-engine/cli.mjs test
+      - name: Test TABAK reproducibility certificate and tamper rejection
+        run: node research/science-engine/reproducibility_cli.mjs
+      - name: Replay pinned optical clocks audit certificate
+        run: >-
+          node research/science-engine/cli.mjs verify
+          research/science-engine/optical_clocks.json
+          research/science-engine/optical_clocks_certificate.json
+          research/science-engine/optical_clocks_source_manifest.json
+      - name: Test source archive provenance verifier
+        run: node research/science-engine/source_cli.mjs test
+      - name: Check optical clocks source manifest mapping
+        run: >-
+          node research/science-engine/source_cli.mjs check-manifest
+          research/science-engine/optical_clocks.json
+          research/science-engine/optical_clocks_source_manifest.json
       - name: Verify ASTRAEA receipt contract with synthetic fixture
         run: node research/science-engine/astraea_cli.mjs test
       - name: Verify integer-only STARSHIP envelope and Uho forecast adapter

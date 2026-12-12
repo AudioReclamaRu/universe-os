@@ -8,6 +8,12 @@ A bounded first executable core for UNIVERSE OS / Relation Skeleton / Observatio
 node research/science-engine/cli.mjs test
 node research/science-engine/cli.mjs audit
 node research/science-engine/cli.mjs audit ledger.json 3 1000000000000000000
+node research/science-engine/cli.mjs certify research/science-engine/optical_clocks.json research/science-engine/optical_clocks_certificate.json 2 10000000000000000000 research/science-engine/optical_clocks_source_manifest.json
+node research/science-engine/cli.mjs verify research/science-engine/optical_clocks.json research/science-engine/optical_clocks_certificate.json research/science-engine/optical_clocks_source_manifest.json
+node research/science-engine/reproducibility_cli.mjs
+node research/science-engine/source_cli.mjs test
+node research/science-engine/source_cli.mjs check-manifest research/science-engine/optical_clocks.json research/science-engine/optical_clocks_source_manifest.json
+node research/science-engine/source_cli.mjs verify research/science-engine/optical_clocks.json research/science-engine/optical_clocks_source_manifest.json PATH_TO_SOURCE_ARCHIVES
 node research/science-engine/cli.mjs append ledger.json record.json
 node research/science-engine/astraea_cli.mjs test
 node research/science-engine/pliability_cli.mjs test
@@ -16,6 +22,41 @@ node research/science-engine/starship_cli.mjs test
 ```
 
 Copy optical_clocks.json or start ledger.json with [] before append. Single writer only; append stores even inconsistent evidence and reports conflicts, never silently discards it. Keep input under version control. The pure Engine cache invalidates only the modified physical scope within a running process; CLI restarts recompute from ledger. No scheduled ingestion, no live deployment.
+
+## Reproducible computational certificate
+
+`certify` binds the LF-normalized UTF-8 text of the ledger, `engine.mjs`,
+`cli.mjs`, source manifest, and source validator, along with integer tolerance
+`k`, integer output scale, and deterministic audit result in a SHA-256
+certificate. The source manifest itself binds the exact binary source PDFs by
+byte length and SHA-256. `verify` checks those hashes, validates the manifest
+against the ledger, reruns the audit, and compares the complete result.
+Changing logical ledger content, executable source, source manifest, validator,
+parameters, or result makes verification fail. LF and CRLF line endings are
+normalized so Windows and Linux checkouts produce the same certificate. The checked-in
+`optical_clocks_certificate.json` is regenerated with the command above and
+replayed in CI. It stores findings and proof paths, not a second copy of the
+input ledger or the cited publications. No execution timestamp or local
+absolute path is included, so identical inputs and source bytes yield identical
+certificate bytes.
+
+`optical_clocks_source_manifest.json` maps each of the eight ledger records to
+one versioned primary publication and pins the original PDF's exact byte length
+and SHA-256. `check-manifest` verifies complete one-to-one record coverage and
+the source URLs without network access. `verify` additionally checks locally
+retrieved PDF files (including their PDF signature); it does not download them.
+The PDFs themselves stay with the original publishers and are not copied into
+this repository. CI checks the manifest mapping and its hash in the audit
+certificate; local source replay checks the four archived files.
+
+This establishes computational replay for the pinned ledger and code, and
+content-addressed replay for the four local primary-source archives. A hash
+confirms file identity, not scientific interpretation. The record locators were
+reviewed against the pinned versions, but this certificate does not evaluate
+the publications' statistical models or resolve cross-campaign covariance.
+All scientific ratios, bounds, and certificate products remain integer-scaled.
+JSON counts are safe integers; quotient values and fractional representations
+are not emitted.
 
 ## ASTRAEA and Giza Lab
 

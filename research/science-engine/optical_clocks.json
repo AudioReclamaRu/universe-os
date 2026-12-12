@@ -9,7 +9,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://doi.org/10.1038/s41586-021-03253-4",
-    "locator": "Results, final reported ratios; NIST author PDF p. 3; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
+    "locator": "Results, final reported ratios and posterior standard deviations; NIST author PDF; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
     "lineage": [
       "BACON21",
       "BACON-laboratories"
@@ -25,7 +25,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://doi.org/10.1038/s41586-021-03253-4",
-    "locator": "Results, final reported ratios; NIST author PDF p. 3; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
+    "locator": "Results, final reported ratios and posterior standard deviations; NIST author PDF; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
     "lineage": [
       "BACON21",
       "BACON-laboratories"
@@ -41,7 +41,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://doi.org/10.1038/s41586-021-03253-4",
-    "locator": "Results, final reported ratios; NIST author PDF p. 3; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
+    "locator": "Results, final reported ratios and posterior standard deviations; NIST author PDF; cross-check: Margolis et al., Metrologia 61, 035005 (2024), Table 5",
     "lineage": [
       "BACON21",
       "BACON-laboratories"
@@ -57,7 +57,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/html/2512.21428v1",
-    "locator": "Equation 1; published DOI 10.1103/g865-9mk1",
+    "locator": "Main text Eq. (1), arXiv v1; reported ratio and standard uncertainty",
     "lineage": [
       "BACON26",
       "BACON-laboratories"
@@ -73,7 +73,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/html/2512.21428v1",
-    "locator": "Equation 1",
+    "locator": "Main text Eq. (1), arXiv v1; reported ratio and standard uncertainty",
     "lineage": [
       "BACON26",
       "BACON-laboratories"
@@ -89,7 +89,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/html/2512.21428v1",
-    "locator": "Equation 1",
+    "locator": "Main text Eq. (1), arXiv v1; reported ratio and standard uncertainty",
     "lineage": [
       "BACON26",
       "BACON-laboratories"
@@ -105,7 +105,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/abs/2606.23151v1",
-    "locator": "Abstract, v1, submitted 22 June 2026",
+    "locator": "Main text Eq. (2), arXiv v1; reported ratio and standard uncertainty",
     "lineage": [
       "PTB26"
     ]
@@ -120,7 +120,7 @@
     "scale": "10000000000000000000",
     "uncertainty_kind": "reported_standard_uncertainty",
     "source": "https://arxiv.org/abs/2610.34250v1",
-    "locator": "Abstract, v1, submitted 25 October 2026",
+    "locator": "Main text Eq. (1), arXiv v1; parenthesized digits state the total standard uncertainty",
     "lineage": [
       "CHINA26"
     ]
