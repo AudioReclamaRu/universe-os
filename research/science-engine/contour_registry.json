@@ -1,0 +1,88 @@
+{
+  "schema": "tabak.science-contour-registry.v1",
+  "policy": "catalogue boundaries and provenance only; source records stay in their owning projects; no second evidence database",
+  "contours": [
+    {
+      "id": "astraea",
+      "role": "primary observation and evidence-provenance contour",
+      "status": "LOCAL_OPT_IN_RECEIPT_PROTOTYPE",
+      "output": "normalized integer-slot digest, feature digest, canonical integer indices, receipt digest",
+      "admission": "RECEIPT_ONLY",
+      "upstream_attestation": "NOT_ESTABLISHED",
+      "trading_or_decision_path": "UNCHANGED"
+    },
+    {
+      "id": "giza_lad",
+      "role": "idealization model of seamless being with phase transitions; experimental test bench",
+      "status": "SYNTHETIC_DEMONSTRATOR",
+      "output": "synthetic and replay fixtures, hypotheses, negative controls",
+      "physical_claim_from_markers_alone": false,
+      "duplicate_source_database": false
+    },
+    {
+      "id": "hø",
+      "role": "absence, observability and typed-unknown methods",
+      "status": "DOCUMENTED_NOT_RUNTIME_ATTESTED",
+      "admission": "METHOD_REFERENCE_ONLY"
+    },
+    {
+      "id": "universe_2",
+      "role": "dimensionless relations, invariants and reusable mathematical methods",
+      "status": "PINNED_ARCHIVE_TESTS",
+      "admission": "EXPLICIT_SCOPE_AND_SOURCE_REQUIRED"
+    },
+    {
+      "id": "uho_planety",
+      "role": "information contour for published news and event candidates",
+      "status": "SOURCE_SCANNER_OBSERVED",
+      "source_classes": ["RSS", "web_headlines"],
+      "admission": "CANDIDATE_ONLY",
+      "automatic_scientific_evidence": false,
+      "ratio_solver_admission": false
+    },
+    {
+      "id": "kg",
+      "owner_label": "КГ",
+      "parent_id": "uho_planety",
+      "role": "owner-labelled information branch; exact scientific scope not yet verified",
+      "status": "OWNER_LABEL_UNMAPPED",
+      "admission": "CONTEXT_ONLY",
+      "source_payloads_copied": false
+    },
+    {
+      "id": "52",
+      "owner_label": "52",
+      "parent_id": "uho_planety",
+      "role": "protected information/publication branch",
+      "status": "PROTECTED_REFERENCE_ONLY",
+      "read_or_write_integration": false,
+      "admission": "NONE",
+      "source_payloads_copied": false
+    },
+    {
+      "id": "studio_knowledge_repositories",
+      "role": "internal studio facts and editorial knowledge",
+      "status": "OWNER_MANAGED_SOURCE_OF_TRUTH",
+      "data_class": "INTERNAL",
+      "admission": "DOMAIN_CONTEXT_ONLY",
+      "physical_measurement_admission": false,
+      "content_copied": false
+    }
+  ],
+  "research_targets": [
+    {
+      "id": "pliability_boundary",
+      "parent_id": "giza_lad",
+      "status": "ACTIVE_HYPOTHESIS",
+      "operational_definition": "NOT_YET_ESTABLISHED",
+      "needed_before_computation": [
+        "state_variable",
+        "observable",
+        "threshold_or_integer_scale",
+        "uncertainty_and_sensitivity",
+        "negative_control"
+      ],
+      "interpretation": "not a verified physical transition"
+    }
+  ]
+}
