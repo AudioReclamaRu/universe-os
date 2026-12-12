@@ -11,6 +11,7 @@ node research/science-engine/cli.mjs audit ledger.json 3 1000000000000000000
 node research/science-engine/cli.mjs append ledger.json record.json
 node research/science-engine/astraea_cli.mjs test
 node research/science-engine/pliability_cli.mjs test
+node research/science-engine/pliability_cli.mjs certificate
 node research/science-engine/starship_cli.mjs test
 ```
 
@@ -72,7 +73,15 @@ perturbation where phase differs from baseline or recovered-state residual
 exceeds an integer tolerance. It produces only a synthetic certificate. The
 physical observable, scale calibration, uncertainty/sensitivity, repeatable
 protocol, and negative controls remain to be established before physical
-inference.
+inference. The pinned synthetic output is in
+`giza_pliability_certificates.json`; `pliability_cli.mjs certificate` re-emits
+the boundary and sensitivity certificates from their input fixtures. The
+sensitivity certificate varies integer recovery tolerance and recorded-step
+stride, then reports the observed boundary range without averaging or
+interpolating. The current fixture gives boundaries from 2 to 4 integer
+perturbation units across 6 scenarios, marked `SENSITIVE_TO_TESTED_GRID`. This
+is only a sensitivity result for that synthetic grid; it establishes no
+physical boundary or calibrated scale.
 
 ## Other information contours
 

@@ -1,0 +1,5 @@
+{
+  "schema": "tabak.giza-pliability-sensitivity.v1",
+  "recovery_tolerances": ["0", "1", "2"],
+  "sampling_stride_steps": ["1", "2"]
+}
