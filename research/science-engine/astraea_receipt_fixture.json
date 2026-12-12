@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "schema": "astraea.market-observation.v1",
+    "capture_mode": "SYNTHETIC_TEST",
+    "channel": "l2Book",
+    "asset": "BTC",
+    "source_timestamp_ms": "1"
+  },
+  "payload_utf8": "{\"channel\":\"l2Book\",\"data\":{\"fixture\":\"synthetic-only\"}}",
+  "state": {
+    "timestamp_ns": "1",
+    "transition_id": "1",
+    "z_index": "85",
+    "octave": "6"
+  }
+}

@@ -9,13 +9,29 @@ node research/science-engine/cli.mjs test
 node research/science-engine/cli.mjs audit
 node research/science-engine/cli.mjs audit ledger.json 3 1000000000000000000
 node research/science-engine/cli.mjs append ledger.json record.json
+node research/science-engine/astraea_cli.mjs test
 ```
 
 Copy optical_clocks.json or start ledger.json with [] before append. Single writer only; append stores even inconsistent evidence and reports conflicts, never silently discards it. Keep input under version control. The pure Engine cache invalidates only the modified physical scope within a running process; CLI restarts recompute from ledger. No scheduled ingestion, no live deployment.
 
+## ASTRAEA and Giza Lab
+
+ASTRAEA is the primary observation contour; TABAK provides integer arithmetic and
+replayable certificates. Giza Lab remains a test bench for synthetic/replay
+fixtures, provenance gates, typed absence, and negative controls. The local Giza
+Lab database is not copied or duplicated. The public Phase B archive used by the
+existing acceptance bridge remains a pinned external test source.
+
+The ASTRAEA adapter is contract-level and read-only. Its synthetic acceptance
+fixture checks exact payload-byte hashes, channel binding, and integer state
+receipt hashes. It emits no market data and cannot feed the dimensionless
+physical ratio solver. It does not authenticate Hyperliquid, replay ASTRAEA's
+state algorithm, or prove a scientific result. Live integration is blocked on a
+safe, shareable ASTRAEA export boundary. No trading path or visual model changes.
+
 ## Contract
 
-Each record contains id, scope (same corrected physical quantities and applicable assumptions), numerator, denominator, value/u/scale (canonical nonnegative integer strings; positive value and scale), `uncertainty_kind`, source HTTPS, source locator, and declared lineage tags. It represents a conditional closed interval [(value-k*u):scale, (value+k*u):scale] for a positive dimensionless ratio. The uncertainty label preserves whether `u` is a standard uncertainty, probable error, or synthetic bound; the engine does not assign probability semantics. Scientific arithmetic accepts integers only. Path bounds stay as integer edge factors; comparisons cross-multiply integers, and reports round outward to a caller-selected integer scale (default 10^18). Certificates list those integer edges and the two integer products checked. No decimal or quotient value is emitted. A nonpositive lower bound is rejected, not clipped. Scope matching is explicit and must be curated; source verification is not automatic. Lineage tags flag shared inputs, not prove independence. A statistical standard uncertainty is not a guaranteed bound or a simultaneous confidence region.
+Each record contains id, scope (same corrected physical quantities and applicable assumptions), numerator, denominator, value/u/scale (canonical nonnegative integer strings; positive value and scale), uncertainty_kind, source HTTPS, source locator, and declared lineage tags. It represents a conditional closed interval [(value-k*u):scale, (value+k*u):scale] for a positive dimensionless ratio. The uncertainty label preserves whether u is a standard uncertainty, probable error, or synthetic bound; the engine does not assign probability semantics. Scientific arithmetic accepts integers only. Path bounds stay as integer edge factors; comparisons cross-multiply integers, and reports round outward to a caller-selected integer scale (default 10^18). It emits no decimal or quotient value. A nonpositive lower bound is rejected, not clipped. Scope matching is explicit and must be curated; source verification is not automatic. Lineage tags flag shared inputs, not prove independence. A statistical standard uncertainty is not a guaranteed bound or a simultaneous confidence region.
 
 For X/Y <= U and X/Y >= L, directed constraints use integer-scaled upper and inverse-lower edges. Floyd-Warshall compares path products by integer cross-multiplication; it stores only original integer edges and their paths. A cycle is rejected when its integer-factor product is strictly below its integer-scale product. The certificate verifier recomputes both products from source records. Reverse paths provide outward-rounded integer lower and upper bounds at the requested scale. Disconnected ratios return null. Diagnosis returns one inclusion-minimal conflict and all maximum-cardinality compatible subsets (at most 16 records per scope). These subsets are NOT a finding of experimental error and must not be interpreted as statistically preferred estimates.
 
