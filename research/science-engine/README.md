@@ -10,6 +10,7 @@ node research/science-engine/cli.mjs audit
 node research/science-engine/cli.mjs audit ledger.json 3 1000000000000000000
 node research/science-engine/cli.mjs append ledger.json record.json
 node research/science-engine/astraea_cli.mjs test
+node research/science-engine/pliability_cli.mjs test
 ```
 
 Copy optical_clocks.json or start ledger.json with [] before append. Single writer only; append stores even inconsistent evidence and reports conflicts, never silently discards it. Keep input under version control. The pure Engine cache invalidates only the modified physical scope within a running process; CLI restarts recompute from ledger. No scheduled ingestion, no live deployment.
@@ -38,9 +39,12 @@ Giza Lab is the project's idealization model of seamless being with phase
 transitions and remains its experimental test bench. The pinned public archive
 is marked SYNTHETIC_DEMONSTRATOR; mathematical markers alone do not establish a
 site-bound physical transition. The “pliability boundary” remains an active
-hypothesis. Before computation, it needs an operational state variable,
-observable, integer threshold or scale, uncertainty and sensitivity treatment,
-and negative controls.
+hypothesis. A candidate synthetic rule is executable: the first integer
+perturbation where phase differs from baseline or recovered-state residual
+exceeds an integer tolerance. It produces only a synthetic certificate. The
+physical observable, scale calibration, uncertainty/sensitivity, repeatable
+protocol, and negative controls remain to be established before physical
+inference.
 
 ## Other information contours
 
